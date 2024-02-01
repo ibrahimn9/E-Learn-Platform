@@ -1,9 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError.js");
 const Assignment = require("../model/assignment.model.js");
-const multer = require("multer");
 const File = require("../model/file.model.js");
-const { v4: uuidv4 } = require("uuid");
 const path = require("path");
 const createAssignment = asyncHandler(async (req, res, next) => {
   const { moduleId, name, timeEnd, description } = req.body;

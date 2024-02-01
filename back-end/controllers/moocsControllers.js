@@ -1,5 +1,3 @@
-const axios = require("axios");
-const FormData = require("form-data");
 const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError");
 const multer = require("multer");
@@ -9,7 +7,6 @@ const { v4: uuidv4 } = require("uuid");
 const ffmpegStatic = require("ffmpeg-static");
 const ffmpeg = require("fluent-ffmpeg");
 const Mooc = require("../model/mooc.model");
-const Module = require("../model/module.model");
 require('dotenv').config();
 
 // Tell fluent-ffmpeg where it can find FFmpeg
@@ -84,33 +81,6 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 	});
 });
 
-
-async function uploadVideoToUpStreamApi(
-	apiKey,
-	videoFile,
-	videoTitle,
-	videoDescription,
-	videoThumbnail,
-	fileName
-) {
-	//  Create FormData
-	const formData = new FormData();
-	formData.append("key", apiKey);
-	formData.append("file", fs.createReadStream(videoFile), fileName);
-	formData.append("file_title", videoTitle);
-	formData.append("file_descr", videoDescription);
-	formData.append("snapshot", fs.createReadStream(videoThumbnail), "image.png");
-	formData.append("fld_id", process.env.E_LEARN_FOLDER_ID);
-	// 3- make apiCall
-	try {
-		const response = await axios.post(process.env.UPSTREAM_URL, formData, {
-			headers: formData.getHeaders(),
-		});
-		return response.data;
-	} catch (error) {
-		return error;
-	}
-}
 
 const getAllMooc = asyncHandler(async (req, res, next) => {
 	const { title, description } = req.query;
