@@ -4,7 +4,6 @@ const Submission = require("../model/submission.model.js");
 const File = require("../model/file.model.js");
 const path = require("path");
 const fs = require("fs");
-const { v4: uuidv4 } = require("uuid");
 
 const submitAssignment = asyncHandler(async (req, res, next) => {
   try {
