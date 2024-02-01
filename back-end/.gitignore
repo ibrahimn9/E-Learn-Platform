@@ -10,3 +10,11 @@ sql.js
 # Secrets
 credentials*.json
 *.pem
+
+# User uploaded content
+public/uploads/*
+public/videos/*
+public/img/*
+!public/uploads/.gitkeep
+!public/videos/.gitkeep
+!public/img/.gitkeep
