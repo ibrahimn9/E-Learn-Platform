@@ -1,7 +1,6 @@
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
 const Document = require("../model/document.model.js");
-const { uploadFile } = require("../utils/documentCloud.js");
 const fs = require("fs");
 const db = require("../config/database");
 const path = require("path"); 

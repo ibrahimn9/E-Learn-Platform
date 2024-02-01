@@ -2,7 +2,6 @@ const ApiError = require("../utils/ApiError");
 const asyncHandler = require("express-async-handler");
 const Submission = require("../model/submission.model.js");
 const File = require("../model/file.model.js");
-const { uploadFile } = require("../utils/documentCloud.js");
 const path = require("path");
 const fs = require("fs");
 const { v4: uuidv4 } = require("uuid");
