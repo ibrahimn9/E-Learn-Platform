@@ -24,8 +24,8 @@ const submissionRoute = require("./route/submissionRoute.js");
 const assignmentRoute = require("./route/assignmentRoute.js");
 const ApiError = require("./utils/ApiError.js");
 const cors = require("cors");
-require('dotenv').config();
-const PORT = process.env.PORT;
+const config = require("./config");
+const PORT = config.port;
 const app = express();
 
 
@@ -47,9 +47,9 @@ app.use(express.json({ limit: "20kb" }));
 app.use(cookieParser());
 
 //set express view engine
-if (process.env.NODE_ENV === "development") {
+if (config.isDevelopment) {
   app.use(morgan("dev"));
-  console.log(`mode: ${process.env.NODE_ENV}`);
+  console.log(`mode: ${config.env}`);
 }
 
 app.use("/api/v1/auth", routerAuth);

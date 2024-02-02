@@ -1,12 +1,12 @@
 const jwt = require("jsonwebtoken");
-require('dotenv').config();
+const config = require("../config");
 
 const createToken = (payload) =>
 	jwt.sign(
 		{ userId: payload[0], role: payload[1] },
-		process.env.JWT_SECRET_KEY,
+		config.jwt.secret,
 		{
-			expiresIn: process.env.ExpiresIn,
+			expiresIn: config.jwt.expiresIn,
 		}
 	);
 

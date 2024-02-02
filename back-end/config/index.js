@@ -1,0 +1,70 @@
+/**
+ * Central application configuration.
+ *
+ * Environment variables are loaded once (from `.env` when present) and
+ * validated here, so the rest of the code base never reads `process.env`
+ * directly. The process exits early with a clear message when a required
+ * variable is missing.
+ */
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
+
+const env = process.env;
+
+const required = ["DB_HOST", "DB_USER", "DB_NAME", "JWT_SECRET_KEY"];
+const missing = required.filter((name) => !env[name]);
+if (missing.length && env.NODE_ENV !== "test") {
+	// eslint-disable-next-line no-console
+	console.error(
+		`Missing required environment variables: ${missing.join(", ")}.\n` +
+			"Copy back-end/.env.example to back-end/.env and fill it in."
+	);
+	process.exit(1);
+}
+
+const toInt = (value, fallback) => {
+	const parsed = Number.parseInt(value, 10);
+	return Number.isNaN(parsed) ? fallback : parsed;
+};
+
+const nodeEnv = env.NODE_ENV || "development";
+
+const config = {
+	env: nodeEnv,
+	isProduction: nodeEnv === "production",
+	isDevelopment: nodeEnv === "development",
+	isTest: nodeEnv === "test",
+	port: toInt(env.PORT, 3000),
+
+	/** Public URL of the React application (used in emails and CORS). */
+	frontendUrl: (env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, ""),
+	/** Public URL of this API (used to build links to uploaded files). */
+	apiUrl: (env.API_URL || `http://localhost:${toInt(env.PORT, 3000)}`).replace(
+		/\/$/,
+		""
+	),
+
+	db: {
+		host: env.DB_HOST,
+		port: toInt(env.DB_PORT, 3306),
+		user: env.DB_USER,
+		password: env.DB_PASSWORD || "",
+		database: env.DB_NAME,
+		connectionLimit: toInt(env.DB_CONNECTION_LIMIT, 10),
+	},
+
+	jwt: {
+		secret: env.JWT_SECRET_KEY,
+		expiresIn: env.JWT_EXPIRES_IN || "7d",
+	},
+
+	email: {
+		host: env.EMAIL_HOST,
+		port: toInt(env.EMAIL_PORT, 587),
+		user: env.EMAIL_USER,
+		password: env.EMAIL_PASSWORD,
+		from: env.EMAIL_FROM || env.EMAIL_USER,
+	},
+};
+
+module.exports = config;

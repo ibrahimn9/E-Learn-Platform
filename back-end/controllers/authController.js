@@ -11,7 +11,7 @@ const ApiError = require("../utils/ApiError.js");
 const createToken = require("../utils/createToken.js");
 const sendEmail = require("../utils/sendEmail.js");
 const jwt = require("jsonwebtoken");
-require('dotenv').config();
+const config = require("../config");
 
 const { allowedNodeEnvironmentFlags } = require("process");
 
@@ -59,10 +59,10 @@ const signInController = asyncHandler(async (req, res, next) => {
 	//  2.Check if The user have signIn in our platform {isVerified}
 	if (userData.isVerified) {
 		// 3.generate token
-		const token = createToken([userData.id, role], process.env.JWT_SECRET_KEY);
+		const token = createToken([userData.id, role]);
 		res
 			.cookie("access_token", token, {
-				secure: process.env.NODE_ENV === "production",
+				secure: config.isProduction,
 			})
 			.status(200)
 			.json({ message: "Logged in successfully", userData, role, token });
@@ -87,7 +87,7 @@ const signInController = asyncHandler(async (req, res, next) => {
 			ejs
 				.renderFile(path.join(__dirname, "../views/emailTemplate.ejs"), {
 					user_fullName: userData.fullName,
-					confirm_link: `${process.env.CLIENT_DOMAIN}/api/v1/auth/${userData.id}/verify/${verificationToken.token}`,
+					confirm_link: `${config.apiUrl}/api/v1/auth/${userData.id}/verify/${verificationToken.token}`,
 					logoImage: "/img/photo_2024-03-08_18-31-04.jpg",
 				})
 				.then(async (result) => {
@@ -164,10 +164,10 @@ const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
 	userData.isVerified = true;
 	const { email, password } = userData;
 	// 3.generate token
-	const token = createToken([userData.id, role], process.env.JWT_SECRET_KEY);
+	const token = createToken([userData.id, role]);
 	res
 		.cookie("access_token", token, {
-			secure: process.env.NODE_ENV === "production",
+			secure: config.isProduction,
 		})
 		.status(200)
 		.json({ message: "Your account verified", userData, role });
@@ -190,7 +190,7 @@ const protect = asyncHandler(async (req, res, next) => {
 		);
 
 	// 2) verify the token (no changes happen , expired token ) :: if change happen in the payload or the token is expired
-	const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+	const decoded = jwt.verify(token, config.jwt.secret);
 
 	// 3) verify if the user exist in database (this step is important when user is deleted by admin he also has the ability to access route because have the token )
 	const role = decoded.role;
@@ -299,7 +299,7 @@ const forgotPasswordController = asyncHandler(async (req, res, next) => {
 	}
 
 	// 4. Send reset instructions
-	const resetLink = `${process.env.CLIENT_DOMAIN1}/reset-password?token=${token}`;
+	const resetLink = `${config.frontendUrl}/reset-password?token=${token}`;
 
 	try {
 		let emailTemplate;
@@ -434,7 +434,7 @@ const resendEmail = asyncHandler(async (req, res, next) => {
 	ejs
 		.renderFile(path.join(__dirname, "../views/emailTemplate.ejs"), {
 			user_fullName: userData.fullName,
-			confirm_link: `${process.env.CLIENT_DOMAIN}/api/v1/auth/${userData.id}/verify/${verificationToken.token}`,
+			confirm_link: `${config.apiUrl}/api/v1/auth/${userData.id}/verify/${verificationToken.token}`,
 			logoImage: "/img/photo_2024-03-08_18-31-04.jpg",
 		})
 		.then(async (result) => {
@@ -478,7 +478,7 @@ const verifytoken = asyncHandler(async (req, res, next) => {
 		);
 
 	// 2) verify the token (no changes happen , expired token ) :: if change happen in the payload or the token is expired
-	const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+	const decoded = jwt.verify(token, config.jwt.secret);
 	if (!decoded) {
 		return next(new ApiError("invalid token", 401));
 	}
