@@ -1,0 +1,81 @@
+#!/usr/bin/env node
+/**
+ * Minimal SQL migration runner.
+ *
+ * Applies every `db/migrations/NNN_name.sql` file that has not been applied
+ * yet, in lexical order, and records it in the `schema_migrations` table.
+ * The database itself is created when it does not exist.
+ *
+ * Usage:
+ *   npm run db:migrate          apply pending migrations
+ *   npm run db:migrate -- --status   list applied / pending migrations
+ */
+const fs = require("fs");
+const path = require("path");
+const mysql = require("mysql2/promise");
+const config = require("../config");
+
+const MIGRATIONS_DIR = path.join(__dirname, "..", "db", "migrations");
+
+async function connect() {
+	const base = {
+		host: config.db.host,
+		port: config.db.port,
+		user: config.db.user,
+		password: config.db.password,
+		multipleStatements: true,
+	};
+	const admin = await mysql.createConnection(base);
+	await admin.query(
+		`CREATE DATABASE IF NOT EXISTS \`${config.db.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+	);
+	await admin.end();
+	return mysql.createConnection({ ...base, database: config.db.database });
+}
+
+async function run({ statusOnly = false } = {}) {
+	const conn = await connect();
+	try {
+		await conn.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
+			name VARCHAR(255) PRIMARY KEY,
+			applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+		)`);
+		const [rows] = await conn.query("SELECT name FROM schema_migrations");
+		const applied = new Set(rows.map((row) => row.name));
+		const files = fs
+			.readdirSync(MIGRATIONS_DIR)
+			.filter((file) => file.endsWith(".sql"))
+			.sort();
+
+		if (statusOnly) {
+			files.forEach((file) =>
+				console.log(`${applied.has(file) ? "[x]" : "[ ]"} ${file}`)
+			);
+			return;
+		}
+
+		const pending = files.filter((file) => !applied.has(file));
+		if (!pending.length) {
+			console.log("Database is up to date.");
+			return;
+		}
+		for (const file of pending) {
+			const sql = fs.readFileSync(path.join(MIGRATIONS_DIR, file), "utf8");
+			process.stdout.write(`Applying ${file} ... `);
+			await conn.query(sql);
+			await conn.query("INSERT INTO schema_migrations (name) VALUES (?)", [file]);
+			console.log("done");
+		}
+	} finally {
+		await conn.end();
+	}
+}
+
+if (require.main === module) {
+	run({ statusOnly: process.argv.includes("--status") }).catch((err) => {
+		console.error(`\nMigration failed: ${err.message}`);
+		process.exit(1);
+	});
+}
+
+module.exports = { run };
