@@ -1,4 +1,4 @@
-require('dotenv').config();
+const config = require("../config");
 
 const sendErrorForDev = (err, res) =>
 	res.status(400).json({
@@ -17,7 +17,7 @@ const sendErrorForPro = (err, res) =>
 const globalError = (err, req, res, next) => {
 	err.statusCode = err.statusCode || 500;
 	err.status = err.status || "Error";
-	if (process.env.NODE_ENV === "development") {
+	if (config.isDevelopment) {
 		sendErrorForDev(err, res);
 	} else {
 		sendErrorForPro(err, res);

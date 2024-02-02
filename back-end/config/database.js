@@ -1,21 +1,15 @@
 const mysql = require("mysql2");
-require('dotenv').config();
+const config = require("./index");
 
+// Promise based pool so queries can be used with async/await.
 const pool = mysql
 	.createPool({
-		host: process.env.DB_HOST,
-		user: process.env.DB_USER,
-		password: process.env.DB_PASSWORD,
-		database: process.env.DB_NAME,
+		host: config.db.host,
+		port: config.db.port,
+		user: config.db.user,
+		password: config.db.password,
+		database: config.db.database,
 	})
 	.promise();
-	
-	module.exports = pool;
-	// for using the the power of promise with async/await or chaining the promise with .then().catch()
-	
-	// For Production
-	// host: process.env.MYSQL_ADDON_HOST,
-	// database: process.env.MYSQL_ADDON_DB,
-	// user: process.env.MYSQL_ADDON_USER,
-	// password: process.env.MYSQL_ADDON_PASSWORD,
-	
+
+module.exports = pool;
