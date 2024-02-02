@@ -3,7 +3,7 @@ const ApiError = require("../utils/ApiError");
 const multer = require("multer");
 const fs = require("fs");
 const path = require("path");
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID } = require("crypto");
 const ffmpegStatic = require("ffmpeg-static");
 const ffmpeg = require("fluent-ffmpeg");
 const Mooc = require("../model/mooc.model");
@@ -40,7 +40,7 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 			// Get file buffer and extension
 			const inputBuffer = req.file.buffer;
 			const inputFileExtension = path.extname(req.file.originalname);
-			const videoFileName = `mooc-${uuidv4()}${inputFileExtension}`;
+			const videoFileName = `mooc-${randomUUID()}${inputFileExtension}`;
 			const videoFilePath = `./public/videos/${videoFileName}`;
 			const videoUrl = `/videos/${videoFileName}`; // This is what will be saved in DB
 
