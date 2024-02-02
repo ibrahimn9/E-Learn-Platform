@@ -1,15 +1,24 @@
 {
-  "name": "back-end",
+  "name": "e-learn-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "REST API of the E-Learn platform (Express + MySQL)",
   "main": "index.js",
-  "scripts": {
-    "start": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "e-learning",
+    "express",
+    "mysql",
+    "lms"
+  ],
+  "author": "ibrahimn9",
+  "license": "MIT",
   "dependencies": {
     "bcrypt": "5.1.1",
     "cookie-parser": "1.4.6",
