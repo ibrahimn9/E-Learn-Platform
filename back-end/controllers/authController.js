@@ -485,24 +485,6 @@ const getMe = (req, res) => {
 	res.status(200).json({ userData: req.user, role: req.role });
 };
 
-const verifytoken = asyncHandler(async (req, res, next) => {
-	const { token } = req.body;
-	if (!token) {
-		return next(new ApiError("No token provided", 401));
-	}
-	const decoded = decodeToken(token);
-	if (!decoded) {
-		return next(new ApiError("Invalid or expired token", 401));
-	}
-	const user = await findUserByRole(decoded.role, decoded.userId);
-	if (!user) {
-		return next(
-			new ApiError("The user that belongs to this token no longer exists", 401)
-		);
-	}
-	return res.status(200).json({ userData: toPublicUser(user), role: decoded.role });
-});
-
 module.exports = {
 	signInController,
 	verifyUserAccountCtrl,
@@ -512,6 +494,5 @@ module.exports = {
 	resendEmail,
 	allowedTo,
 	protect,
-	verifytoken,
 	getMe,
 };

@@ -6,7 +6,6 @@ const {
   forgotPasswordController,
   resetPasswordController,
   resendEmail,
-  verifytoken,
   getMe,
   protect,
 } = require("../controllers/authController.js");
@@ -30,8 +29,6 @@ router.post(
   forgetPasswordValidator,
   forgotPasswordController
 );
-
-router.post('/verifytoken',verifytoken);
 
 // /api/v1/auth/me
 router.get("/me", protect, getMe);

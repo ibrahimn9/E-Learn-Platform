@@ -4,7 +4,7 @@ const baseUrl = "http://localhost:3000/api/v1/auth";
 
 
 const signIn = async(body) => {
-    return await axios.post(`${baseUrl}/signIn/`, body);
+    return await axios.post(`${baseUrl}/signIn/`, body, { withCredentials: true });
 }
 
 const resendEmail = async(body) => {
@@ -20,8 +20,9 @@ const resetPassword = async(token, body) => {
 }
 
 
-const verifyToken = async(body) => {
-    return await axios.post(`${baseUrl}/verifytoken`, body);
+// Returns the user of the current session (httpOnly cookie).
+const me = async() => {
+    return await axios.get(`${baseUrl}/me`, { withCredentials: true });
 }
 
 export default {
@@ -29,5 +30,5 @@ export default {
     resendEmail,
     forgetPassword,
     resetPassword,
-    verifyToken
+    me
 }

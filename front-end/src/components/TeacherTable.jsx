@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import images from "../constants/images";
 import { IoSearchOutline } from "react-icons/io5";
 import { RxReset } from "react-icons/rx";
-import Cookies from "js-cookie";
 import { FaChevronLeft } from "react-icons/fa";
 import { FaChevronRight } from "react-icons/fa";
 import { FaChevronUp } from "react-icons/fa";

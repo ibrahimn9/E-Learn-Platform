@@ -6,7 +6,6 @@ import { FaArrowLeft } from "react-icons/fa6";
 import auth from "../services/auth";
 import { useStateContext } from "../context/StateContext";
 import { useNavigate } from "react-router-dom";
-import Cookies from "js-cookie";
 
 const Authentification = () => {
   const defaultOptions = {
@@ -38,7 +37,6 @@ const Authentification = () => {
         if (response.data.message === "Email Verification Was sent To user")
           setCurrPage("emailsent");
         else {
-          Cookies.set("access_token", response.data.token, { expires: 7 });
           navigate(`/${response.data.role}/${response.data.userData.id}`);
           setUserData(response.data);
         }
