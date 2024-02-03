@@ -193,6 +193,7 @@ const protect = asyncHandler(async (req, res, next) => {
 
 	// 3) verify if the user exist in database (this step is important when user is deleted by admin he also has the ability to access route because have the token )
 	const role = decoded.role;
+	let user;
 	if (role === "student") {
 		// Searching in the students table
 		user = await Student.findById(decoded.userId);
@@ -491,6 +492,7 @@ const verifytoken = asyncHandler(async (req, res, next) => {
 
 	// 3) verify if the user exist in database (this step is important when user is deleted by admin he also has the ability to access route because have the token )
 	const role = decoded.role;
+	let user;
 	if (role === "student") {
 		// Searching in the students table
 		user = await Student.findById(decoded.userId);

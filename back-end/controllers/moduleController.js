@@ -44,7 +44,7 @@ const getModuleAll = asyncHandler(async (req, res, next) => {
   );
   let teachers;
   result.teachers = [];
-  for (i = 0; i < result.length; i++) {
+  for (let i = 0; i < result.length; i++) {
     [teachers] = await Module.getTeachersFromModuleId(result[i].id);
     if (teachers.length > 0) {
       const ids = teachers.map((teacher) => teacher.idTeacher);

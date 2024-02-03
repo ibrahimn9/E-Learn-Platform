@@ -21,7 +21,7 @@ const createQuiz = asyncHandler(async (req, res, next) => {
 		const [done] = await quiz.save();
 		const [result] = await module_cohorte_association.getStudentIds(moduleId);
 		const ids = result.map((item) => item.id).filter((id) => id !== null);
-		for (id of ids) {
+		for (const id of ids) {
 			const quizItem = new quizStudentModel(id, done.insertId);
 			await quizItem.save();
 		}
