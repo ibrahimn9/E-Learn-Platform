@@ -1,44 +1,44 @@
 const db = require("../config/database");
+
+/**
+ * One-time tokens used for email verification (`verify`) and password
+ * reset (`reset`). Only the SHA-256 hash of a token is stored.
+ */
 class VerificationToken {
-	// constructor
-	constructor(idUser, token, role) {
+	constructor(idUser, tokenHash, role, purpose, expiresAt) {
 		this.idUser = idUser;
-		this.token = token;
+		this.token = tokenHash;
 		this.role = role;
+		this.purpose = purpose;
+		this.expiresAt = expiresAt;
 	}
 	save() {
 		return db.execute(
-			`INSERT INTO verificationToken (idUser, token ,role) VALUES (?,?,?) `,
-			[this.idUser, this.token, this.role]
+			`INSERT INTO verificationToken (idUser, token, role, purpose, expires_at) VALUES (?,?,?,?,?)`,
+			[this.idUser, this.token, this.role, this.purpose, this.expiresAt]
 		);
 	}
 	static deleteById(id) {
-		return db.execute(`DELETE FROM verificationToken WHERE id=? `, [id]);
+		return db.execute(`DELETE FROM verificationToken WHERE id = ?`, [id]);
 	}
-	static deleteAll(idUser, role) {
+	static deleteAll(idUser, role, purpose) {
 		return db.execute(
-			`DELETE FROM verificationToken WHERE idUser =? And role =?`,
-			[idUser, role]
+			`DELETE FROM verificationToken WHERE idUser = ? AND role = ? AND purpose = ?`,
+			[idUser, role, purpose]
 		);
 	}
-	static findByToken(token) {
-		return db.execute(`SELECT * FROM verificationToken WHERE token=? `, [
-			token,
-		]);
-	}
-	static fetchAll() {
-		return db.execute("SELECT * FROM verificationToken");
-	}
-	static findOne(userId, token) {
+	/** Returns the non-expired token row matching the hash and purpose. */
+	static findValid(tokenHash, purpose) {
 		return db.execute(
-			"SELECT * FROM verificationToken WHERE `idUser` = ? AND `token`=?",
-			[userId, token]
+			`SELECT * FROM verificationToken WHERE token = ? AND purpose = ? AND expires_at > NOW()`,
+			[tokenHash, purpose]
 		);
 	}
-	static findByUserIdAndRole(userId, role) {
+	/** Returns the non-expired tokens of a user for a purpose. */
+	static findActiveForUser(userId, role, purpose) {
 		return db.execute(
-			"SELECT * FROM verificationToken WHERE `idUser` = ? AND `role`=?",
-			[userId, role]
+			`SELECT * FROM verificationToken WHERE idUser = ? AND role = ? AND purpose = ? AND expires_at > NOW()`,
+			[userId, role, purpose]
 		);
 	}
 }
