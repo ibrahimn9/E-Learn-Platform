@@ -338,9 +338,7 @@ const forgotPasswordController = asyncHandler(async (req, res, next) => {
 		return next(new ApiError("Failed to send reset instructions", 500));
 	}
 
-	res
-		.status(200)
-		.json({ message: "Reset instructions sent to your email", token: token });
+	res.status(200).json({ message: "Reset instructions sent to your email" });
 });
 
 /**-----------------------------------------------
