@@ -8,28 +8,26 @@ import { Teacher, Student, CreateCohort, CreateModules } from "./pages/admin";
 import CourseManagement from "./pages/teacher/CourseManagement";
 import { MoocManagement, Resource, CreateQuiz, QuizResults, Assignment, AssignmentAnswers } from "./pages/teacher";
 import { useStateContext } from "./context/StateContext";
-import Cookies from "js-cookie";
 import auth from "./services/auth";
 import Module from "./pages/student/Module";
 
 const App = () => {
   
-  const token = Cookies.get("access_token");
-
   const { userData, setUserData } = useStateContext();
-  const sendToken = async () => {
+
+  // Restore the session from the httpOnly cookie (not readable from JS).
+  const loadSession = async () => {
     try {
-      const response = await auth.verifyToken({ token });
-      if (response.status >= 200 && response.status < 300)
-        setUserData(response.data);
+      const response = await auth.me();
+      setUserData(response.data);
     } catch (error) {
-      console.error("Login failed:", error.message);
+      // 401: not logged in
     }
   };
 
   useEffect(() => {
-    if (token && !userData?.userData?.id) {
-      sendToken();
+    if (!userData?.userData?.id) {
+      loadSession();
     }
   }, []);
 

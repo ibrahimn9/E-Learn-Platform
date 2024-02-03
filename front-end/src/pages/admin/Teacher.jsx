@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { AdminNav, TeacherTable } from "../../components";
 import { FaPlus } from "react-icons/fa6";
 import images from "../../constants/images";
-import Cookies from "js-cookie";
 import { useStateContext } from "../../context/StateContext";
 import users from "../../services/users";
 import admin from "../../services/admin";
@@ -38,7 +37,6 @@ const Teacher = () => {
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState();
   const [successMsg, setSuccessMsg] = useState();
-  const token = Cookies.get("access_token");
 
   const handleInsertOneTeacher = async (e) => {
     e.preventDefault();
