@@ -1,5 +1,8 @@
 const db = require("../config/database");
 const bcrypt = require("bcrypt");
+
+// Columns safe to expose (never the password hash).
+const PUBLIC_COLUMNS = "id, fullName, email, isVerified";
 class Admin {
 	// constructor
 	constructor(fullName, email, password) {
@@ -16,14 +19,14 @@ class Admin {
 		);
 	}
 	static fetchAll() {
-		return db.execute("SELECT * FROM admins");
+		return db.execute(`SELECT ${PUBLIC_COLUMNS} FROM admins`);
 	}
 
 	static findByEmail(email) {
 		return db.execute("SELECT * FROM `admins` WHERE `email` = ?", [email]);
 	}
 	static findById(id) {
-		return db.execute("SELECT * FROM admins WHERE `id` = ?  ", [id]);
+		return db.execute(`SELECT ${PUBLIC_COLUMNS} FROM admins WHERE id = ?`, [id]);
 	}
 	static updateUserVerified(isVerified, id) {
 		return db.execute(
