@@ -8,6 +8,7 @@ const Admin = require("../model/admin.model.js");
 const VerificationToken = require("../model/verificationToken.model.js");
 const ApiError = require("../utils/ApiError.js");
 const createToken = require("../utils/createToken.js");
+const { setAuthCookie, clearAuthCookie, COOKIE_NAME } = require("../utils/authCookie.js");
 const sendEmail = require("../utils/sendEmail.js");
 const jwt = require("jsonwebtoken");
 const toPublicUser = require("../utils/publicUser.js");
@@ -61,16 +62,12 @@ const signInController = asyncHandler(async (req, res, next) => {
 	if (userData.isVerified) {
 		// 3.generate token
 		const token = createToken([userData.id, role]);
-		res
-			.cookie("access_token", token, {
-				secure: config.isProduction,
-			})
+		setAuthCookie(res, token)
 			.status(200)
 			.json({
 				message: "Logged in successfully",
 				userData: toPublicUser(userData),
 				role,
-				token,
 			});
 	} else {
 		// Check if Email Was Sent Before
@@ -170,10 +167,7 @@ const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
 	const { email, password } = userData;
 	// 3.generate token
 	const token = createToken([userData.id, role]);
-	res
-		.cookie("access_token", token, {
-			secure: config.isProduction,
-		})
+	setAuthCookie(res, token)
 		.status(200)
 		.json({ message: "Your account verified", userData: toPublicUser(userData), role });
 });
@@ -201,7 +195,7 @@ const decodeToken = (token) => {
 
 const protect = asyncHandler(async (req, res, next) => {
 	// 1) check if token exist
-	const token = req.cookies.access_token;
+	const token = req.cookies[COOKIE_NAME];
 	if (!token) {
 		return next(
 			new ApiError("You are not logged in. Please log in to access this route", 401)
@@ -247,7 +241,7 @@ const allowedTo = (...roles) =>
 
 const logoutController = asyncHandler(async (req, res, next) => {
 	// Clear the access token cookie
-	res.clearCookie("access_token");
+	clearAuthCookie(res);
 
 	res.status(200).json({ message: "Logged out successfully" });
 });
@@ -481,6 +475,16 @@ const resendEmail = asyncHandler(async (req, res, next) => {
 	res.status(200).json({ message: `Email Verification Was sent To user` });
 });
 
+/**-----------------------------------------------
+ * @desc    Current authenticated user
+ * @route   /api/v1/auth/me
+ * @method  GET
+ * @access  authenticated
+ ------------------------------------------------*/
+const getMe = (req, res) => {
+	res.status(200).json({ userData: req.user, role: req.role });
+};
+
 const verifytoken = asyncHandler(async (req, res, next) => {
 	const { token } = req.body;
 	if (!token) {
@@ -509,4 +513,5 @@ module.exports = {
 	allowedTo,
 	protect,
 	verifytoken,
+	getMe,
 };

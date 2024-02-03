@@ -6,7 +6,9 @@ const {
   forgotPasswordController,
   resetPasswordController,
   resendEmail,
-  verifytoken
+  verifytoken,
+  getMe,
+  protect,
 } = require("../controllers/authController.js");
 const { signInValidator } = require("../utils/validator/authValidator.js");
 const {
@@ -30,6 +32,9 @@ router.post(
 );
 
 router.post('/verifytoken',verifytoken);
+
+// /api/v1/auth/me
+router.get("/me", protect, getMe);
 
 router.post(
   "/reset-password/:token",
