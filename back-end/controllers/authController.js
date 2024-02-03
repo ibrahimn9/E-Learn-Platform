@@ -174,46 +174,49 @@ const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
 
 // Authorization
 
+const userModels = { student: Student, teacher: Teacher, admin: Admin };
+
+/** Loads a user row by role and id, or undefined when it does not exist. */
+const findUserByRole = async (role, id) => {
+	const Model = userModels[role];
+	if (!Model) return undefined;
+	const [[row]] = await Model.findById(id);
+	return row;
+};
+
+/** Verifies a JWT and returns its payload, or null when invalid/expired. */
+const decodeToken = (token) => {
+	try {
+		return jwt.verify(token, config.jwt.secret);
+	} catch (err) {
+		return null;
+	}
+};
+
 const protect = asyncHandler(async (req, res, next) => {
 	// 1) check if token exist
-	let token;
-	if (req.cookies["access_token"]) {
-		token = req.cookies.access_token;
-	}
-	if (!token)
+	const token = req.cookies.access_token;
+	if (!token) {
 		return next(
-			new ApiError(
-				"You are not log in , Please log in to access to this route ",
-				400
-			)
+			new ApiError("You are not logged in. Please log in to access this route", 401)
 		);
-
-	// 2) verify the token (no changes happen , expired token ) :: if change happen in the payload or the token is expired
-	const decoded = jwt.verify(token, config.jwt.secret);
-
-	// 3) verify if the user exist in database (this step is important when user is deleted by admin he also has the ability to access route because have the token )
-	const role = decoded.role;
-	let user;
-	if (role === "student") {
-		// Searching in the students table
-		user = await Student.findById(decoded.userId);
-	} else if (role === "teacher") {
-		// Searching in the teachers table
-		user = await Teacher.findById(decoded.userId);
-	} else {
-		// Searching in the admins table
-		user = await Admin.findById(decoded.userId);
 	}
+
+	// 2) verify the token signature and expiry
+	const decoded = decodeToken(token);
+	if (!decoded) {
+		return next(new ApiError("Invalid or expired session, please log in again", 401));
+	}
+
+	// 3) make sure the user still exists (a deleted user keeps a valid token)
+	const user = await findUserByRole(decoded.role, decoded.userId);
 	if (!user) {
 		return next(
-			new ApiError(
-				"The user that belong to this token has no longer exist ",
-				400
-			)
+			new ApiError("The user that belongs to this token no longer exists", 401)
 		);
 	}
-	req.role = role;
-	req.user = await user[0][0];
+	req.role = decoded.role;
+	req.user = user;
 	next();
 });
 
@@ -473,45 +476,21 @@ const resendEmail = asyncHandler(async (req, res, next) => {
 });
 
 const verifytoken = asyncHandler(async (req, res, next) => {
-	// 1) check if token exist
 	const { token } = req.body;
-
-	if (!token)
-		return next(
-			new ApiError(
-				"You are not log in , Please log in to access to this route ",
-				400
-			)
-		);
-
-	// 2) verify the token (no changes happen , expired token ) :: if change happen in the payload or the token is expired
-	const decoded = jwt.verify(token, config.jwt.secret);
+	if (!token) {
+		return next(new ApiError("No token provided", 401));
+	}
+	const decoded = decodeToken(token);
 	if (!decoded) {
-		return next(new ApiError("invalid token", 401));
+		return next(new ApiError("Invalid or expired token", 401));
 	}
-
-	// 3) verify if the user exist in database (this step is important when user is deleted by admin he also has the ability to access route because have the token )
-	const role = decoded.role;
-	let user;
-	if (role === "student") {
-		// Searching in the students table
-		user = await Student.findById(decoded.userId);
-	} else if (role === "teacher") {
-		// Searching in the teachers table
-		user = await Teacher.findById(decoded.userId);
-	} else {
-		// Searching in the admins table
-		user = await Admin.findById(decoded.userId);
-	}
+	const user = await findUserByRole(decoded.role, decoded.userId);
 	if (!user) {
 		return next(
-			new ApiError(
-				"The user that belong to this token has no longer exist ",
-				400
-			)
+			new ApiError("The user that belongs to this token no longer exists", 401)
 		);
 	}
-	return res.status(200).json({ userData: user[0][0], role });
+	return res.status(200).json({ userData: user, role: decoded.role });
 });
 
 module.exports = {
