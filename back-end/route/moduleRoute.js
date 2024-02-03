@@ -11,11 +11,16 @@ const {
 const { createModuleValidator } = require("../utils/validator/moduleValidator");
 
 const authServices = require("../controllers/authController");
-// Those End points Are Public
-router.get("/", getModuleAll);
-router.get("/:moduleId", getModuleById);
-// Those EndPoints Are Authorized For Admin
-router.post("/", createModuleValidator, createModule);
-router.route("/:moduleId").delete(deleteModule).put(updateModule);
+const { protect, allowedTo } = authServices;
+
+// Reading modules requires an authenticated user
+router.get("/", protect, getModuleAll);
+router.get("/:moduleId", protect, getModuleById);
+// Managing modules is reserved to admins
+router.post("/", protect, allowedTo("admin"), createModuleValidator, createModule);
+router
+  .route("/:moduleId")
+  .delete(protect, allowedTo("admin"), deleteModule)
+  .put(protect, allowedTo("admin"), updateModule);
 
 module.exports = router;

@@ -23,7 +23,7 @@ router
 		setQuizIdToBody,
 		addSingleQuestion
 	)
-	.get(setQuizIdToBody, getQuestionsQuiz);
+	.get(authServices.protect, setQuizIdToBody, getQuestionsQuiz);
 router.post(
 	"/multiple",
 	authServices.protect,
@@ -41,7 +41,11 @@ router
 		deleteQuestion
 	);
 router
-    .route("/:idQuiz/student")
-	.get(getQuestionsQuizStudent)
+	.route("/:idQuiz/student")
+	.get(
+		authServices.protect,
+		authServices.allowedTo("student", "teacher"),
+		getQuestionsQuizStudent
+	);
 
 module.exports = router;

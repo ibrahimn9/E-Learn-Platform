@@ -24,12 +24,17 @@ router.use(
 );
 router
 	.route("/")
-	.post(authServices.protect, createQuiz)
-	.get(searchQuiz);
-router.get("/student", getStudentQuiz);
+	.post(authServices.protect, authServices.allowedTo("teacher"), createQuiz)
+	.get(authServices.protect, searchQuiz);
+router.get(
+	"/student",
+	authServices.protect,
+	authServices.allowedTo("student"),
+	getStudentQuiz
+);
 router
 	.route("/:quizId")
-	.get(getQuizById)
+	.get(authServices.protect, getQuizById)
 	.put(authServices.protect, editQuiz)
 	.delete(authServices.protect, authServices.allowedTo("teacher"), deleteQuiz);
 router.get(
