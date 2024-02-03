@@ -1,0 +1,87 @@
+# Local development stack: `docker compose up`
+#
+#   web      http://localhost:5173   React front-end (Vite dev server)
+#   api      http://localhost:3000   Express API (migrations + seed on start)
+#   mailhog  http://localhost:8025   catches every email sent by the API
+#   mysql    localhost:3306          MySQL 8 (user/password: elearn/elearn)
+#
+# Demo accounts are created by the seed script; their passwords are taken
+# from SEED_*_PASSWORD below (change them if the stack is reachable by others).
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: elearn
+      MYSQL_USER: elearn
+      MYSQL_PASSWORD: elearn
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  api:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run db:migrate && npm run db:seed && npm run dev"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      API_URL: http://localhost:3000
+      FRONTEND_URL: http://localhost:5173
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: elearn
+      DB_PASSWORD: elearn
+      DB_NAME: elearn
+      JWT_SECRET_KEY: dev-only-secret-change-me
+      JWT_EXPIRES_IN: 7d
+      EMAIL_HOST: mailhog
+      EMAIL_PORT: 1025
+      EMAIL_FROM: E-Learn <no-reply@elearn.local>
+      SEED_ADMIN_PASSWORD: Admin12345
+      SEED_TEACHER_PASSWORD: Teacher12345
+      SEED_STUDENT_PASSWORD: Student12345
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./back-end:/app
+      - api-node-modules:/app/node_modules
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
+
+  web:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_URL: http://localhost:3000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./front-end:/app
+      - web-node-modules:/app/node_modules
+    depends_on:
+      - api
+
+volumes:
+  mysql-data:
+  api-node-modules:
+  web-node-modules:
