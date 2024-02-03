@@ -1,5 +1,4 @@
 const path = require("path");
-const crypto = require("crypto");
 const ejs = require("ejs");
 const bcrypt = require("bcrypt");
 const asyncHandler = require("express-async-handler");
@@ -11,6 +10,7 @@ const ApiError = require("../utils/ApiError.js");
 const createToken = require("../utils/createToken.js");
 const sendEmail = require("../utils/sendEmail.js");
 const jwt = require("jsonwebtoken");
+const { generateToken, hashToken } = require("../utils/tokens.js");
 const config = require("../config");
 
 const { allowedNodeEnvironmentFlags } = require("process");
@@ -68,26 +68,29 @@ const signInController = asyncHandler(async (req, res, next) => {
 			.json({ message: "Logged in successfully", userData, role, token });
 	} else {
 		// Check if Email Was Sent Before
-		const to = await VerificationToken.findByUserIdAndRole(userData.id, role);
-		const [[rows], fields] = to;
-		// const DateCreated = new Date(rows.created_at);
-		// const DateExpiration = DateCreated.getTime() + 20 * 60 * 1000 - Date.now();
-		if (!rows /*||  DateExpiration < 0 */) {
-			// 3.delete the existing token
-			if (rows) {
-				await VerificationToken.deleteById(rows.id);
-			}
-			// 4.create new verification token
-			// Creating new VerificationToken & save it toDB
-			const token = crypto.randomBytes(32).toString("hex");
-			const verificationToken = new VerificationToken(userData.id, token, role);
+		const [[activeToken]] = await VerificationToken.findActiveForUser(
+			userData.id,
+			role,
+			"verify"
+		);
+		if (!activeToken) {
+			// Expired tokens are removed before a new one is issued
+			await VerificationToken.deleteAll(userData.id, role, "verify");
+			const { token, hash, expiresAt } = generateToken("verify");
+			const verificationToken = new VerificationToken(
+				userData.id,
+				hash,
+				role,
+				"verify",
+				expiresAt
+			);
 			await verificationToken.save();
 			// 5.Send Link To User Email That will verify him
 			let emailTemplate;
 			ejs
 				.renderFile(path.join(__dirname, "../views/emailTemplate.ejs"), {
 					user_fullName: userData.fullName,
-					confirm_link: `${config.apiUrl}/api/v1/auth/${userData.id}/verify/${verificationToken.token}`,
+					confirm_link: `${config.apiUrl}/api/v1/auth/${userData.id}/verify/${token}`,
 					logoImage: "/img/photo_2024-03-08_18-31-04.jpg",
 				})
 				.then(async (result) => {
@@ -129,15 +132,11 @@ const signInController = asyncHandler(async (req, res, next) => {
  * @access  public
  ------------------------------------------------*/
 const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
-	const verificationToken = await VerificationToken.findOne(
-		req.params.userId,
-		req.params.token
+	const [[rows]] = await VerificationToken.findValid(
+		hashToken(req.params.token),
+		"verify"
 	);
-	const [[rows], fields] = verificationToken;
-
-	const DateCreated = new Date(rows.created_at);
-	const DateExpiration = DateCreated.getTime() + 20 * 60 * 1000 - Date.now();
-	if (!rows || DateExpiration < 0) {
+	if (!rows || String(rows.idUser) !== String(req.params.userId)) {
 		return next(new ApiError("Invalid Link Or Have Been Expired", 400));
 	}
 	let user;
@@ -257,9 +256,6 @@ const forgotPasswordController = asyncHandler(async (req, res, next) => {
 		return next(new ApiError("Email is required", 400));
 	}
 
-	// 2. Generate reset token
-	const token = crypto.randomBytes(32).toString("hex");
-
 	// 3. Update user record with reset token
 	let role;
 	let userData;
@@ -289,10 +285,17 @@ const forgotPasswordController = asyncHandler(async (req, res, next) => {
 		return next(new ApiError("User not found", 401));
 	}
 
-	let verificationToken;
+	// 2. Generate a reset token (previous reset tokens become invalid)
+	const { token, hash, expiresAt } = generateToken("reset");
 	try {
-		// Update reset token based on user type
-		verificationToken = new VerificationToken(userData.id, token, role);
+		await VerificationToken.deleteAll(userData.id, role, "reset");
+		const verificationToken = new VerificationToken(
+			userData.id,
+			hash,
+			role,
+			"reset",
+			expiresAt
+		);
 		await verificationToken.save();
 	} catch (error) {
 		return next(new ApiError("Failed to update reset token", 500));
@@ -351,11 +354,11 @@ const forgotPasswordController = asyncHandler(async (req, res, next) => {
 const resetPasswordController = asyncHandler(async (req, res, next) => {
 	const { newPassword } = req.body;
 	const { token } = req.params;
-	const [rows] = await VerificationToken.findByToken(token);
+	const [rows] = await VerificationToken.findValid(hashToken(token), "reset");
 
 	// 1. Validate token and new password
 	if (!rows[0]) {
-		return next(new ApiError("Invalid Token", 400));
+		return next(new ApiError("Invalid or expired token", 400));
 	}
 	// 2. Verify token and update password
 	let user;
@@ -420,19 +423,24 @@ const resendEmail = asyncHandler(async (req, res, next) => {
 		return next(new ApiError("Invalid email", 401));
 	}
 	// Clear The Verification Token That was Sent
-	await VerificationToken.deleteAll(userData.id, role);
+	await VerificationToken.deleteAll(userData.id, role, "verify");
 
 	// 3.create new verification token
-	// Creating new VerificationToken & save it toDB
-	const token = crypto.randomBytes(32).toString("hex");
-	const verificationToken = new VerificationToken(userData.id, token, role);
+	const { token, hash, expiresAt } = generateToken("verify");
+	const verificationToken = new VerificationToken(
+		userData.id,
+		hash,
+		role,
+		"verify",
+		expiresAt
+	);
 	await verificationToken.save();
 	// 4.Send Link To User Email That will verify him
 	let emailTemplate;
 	ejs
 		.renderFile(path.join(__dirname, "../views/emailTemplate.ejs"), {
 			user_fullName: userData.fullName,
-			confirm_link: `${config.apiUrl}/api/v1/auth/${userData.id}/verify/${verificationToken.token}`,
+			confirm_link: `${config.apiUrl}/api/v1/auth/${userData.id}/verify/${token}`,
 			logoImage: "/img/photo_2024-03-08_18-31-04.jpg",
 		})
 		.then(async (result) => {
