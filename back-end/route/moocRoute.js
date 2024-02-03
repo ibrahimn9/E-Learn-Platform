@@ -11,12 +11,19 @@ const {
 } = require("../controllers/moocsControllers");
 
 const authServices = require("../controllers/authController");
-// This route is Authorized For Admin
+const { protect, allowedTo } = authServices;
 
+// Every MOOC route requires an authenticated user
+router.use(protect);
 
-router.post("/upload", uploadMooc);
+// Teachers manage MOOCs
+router.post("/upload", allowedTo("teacher"), uploadMooc);
 router.get("/", getAllMooc);
-router.route("/:moocId").get(getMoocById).put(updateMooc).delete(deleteMooc);
+router
+	.route("/:moocId")
+	.get(getMoocById)
+	.put(allowedTo("teacher"), updateMooc)
+	.delete(allowedTo("teacher"), deleteMooc);
 router.get("/module/:idModule", getMoocByModule);
 
 module.exports = router;

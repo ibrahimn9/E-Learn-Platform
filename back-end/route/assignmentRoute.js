@@ -20,7 +20,12 @@ router.get("/file/:fileId", authServices.protect, getAssignmentFile);
 
 router
   .route("/")
-  .post(upload.single("file"), authServices.protect, createAssignment)
+  .post(
+    authServices.protect,
+    authServices.allowedTo("teacher"),
+    upload.single("file"),
+    createAssignment
+  )
   .get(authServices.protect, getAssignments);
 router
   .route("/:assignmentId")
