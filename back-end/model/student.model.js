@@ -1,5 +1,8 @@
 const db = require("../config/database");
 const bcrypt = require("bcrypt");
+
+// Columns safe to expose (never the password hash).
+const PUBLIC_COLUMNS = "id, fullName, email, isVerified, adminCreator, idCohorte";
 class Student {
   // constructor
   constructor(fullName, email, password, adminCreator, idCohorte) {
@@ -24,7 +27,7 @@ class Student {
     );
   }
   static fetchAll() {
-    return db.execute("SELECT * FROM students");
+    return db.execute(`SELECT ${PUBLIC_COLUMNS} FROM students`);
   }
 
   static findByEmail(email) {
@@ -32,7 +35,7 @@ class Student {
   }
   static findByIdWithinAdmin(id, idAdmin) {
     return db.execute(
-      "SELECT * FROM students WHERE `id` = ? AND adminCreator = ? ",
+      `SELECT ${PUBLIC_COLUMNS} FROM students WHERE id = ? AND adminCreator = ? `,
       [id, idAdmin]
     );
   }
@@ -64,7 +67,7 @@ class Student {
     email = email ? `%${email}%` : null;
 
     return db.execute(
-      "SELECT * FROM students WHERE (fullName LIKE ? OR ? IS NULL) AND (email LIKE ? OR ? IS NULL) AND adminCreator = ?",
+      `SELECT ${PUBLIC_COLUMNS} FROM students WHERE (fullName LIKE ? OR ? IS NULL) AND (email LIKE ? OR ? IS NULL) AND adminCreator = ?`,
       [name, name, email, email, adminCreator]
     );
   }

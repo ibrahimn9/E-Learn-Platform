@@ -10,6 +10,7 @@ const ApiError = require("../utils/ApiError.js");
 const createToken = require("../utils/createToken.js");
 const sendEmail = require("../utils/sendEmail.js");
 const jwt = require("jsonwebtoken");
+const toPublicUser = require("../utils/publicUser.js");
 const { generateToken, hashToken } = require("../utils/tokens.js");
 const config = require("../config");
 
@@ -65,7 +66,12 @@ const signInController = asyncHandler(async (req, res, next) => {
 				secure: config.isProduction,
 			})
 			.status(200)
-			.json({ message: "Logged in successfully", userData, role, token });
+			.json({
+				message: "Logged in successfully",
+				userData: toPublicUser(userData),
+				role,
+				token,
+			});
 	} else {
 		// Check if Email Was Sent Before
 		const [[activeToken]] = await VerificationToken.findActiveForUser(
@@ -169,7 +175,7 @@ const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
 			secure: config.isProduction,
 		})
 		.status(200)
-		.json({ message: "Your account verified", userData, role });
+		.json({ message: "Your account verified", userData: toPublicUser(userData), role });
 });
 
 // Authorization
@@ -216,7 +222,7 @@ const protect = asyncHandler(async (req, res, next) => {
 		);
 	}
 	req.role = decoded.role;
-	req.user = user;
+	req.user = toPublicUser(user);
 	next();
 });
 
@@ -490,7 +496,7 @@ const verifytoken = asyncHandler(async (req, res, next) => {
 			new ApiError("The user that belongs to this token no longer exists", 401)
 		);
 	}
-	return res.status(200).json({ userData: user, role: decoded.role });
+	return res.status(200).json({ userData: toPublicUser(user), role: decoded.role });
 });
 
 module.exports = {

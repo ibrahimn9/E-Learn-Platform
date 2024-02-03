@@ -1,5 +1,8 @@
 const db = require("../config/database");
 const bcrypt = require("bcrypt");
+
+// Columns safe to expose (never the password hash).
+const PUBLIC_COLUMNS = "id, fullName, email, isVerified, adminCreator";
 class Teacher {
   // constructor
   constructor(fullName, email, password, adminCreator) {
@@ -17,12 +20,12 @@ class Teacher {
     );
   }
   static fetchAll() {
-    return db.execute("SELECT * FROM teachers");
+    return db.execute(`SELECT ${PUBLIC_COLUMNS} FROM teachers`);
   }
 
   static searchByNameOrEmail(email) {
     return db.execute(
-      "SELECT * FROM teachers WHERE email = ? OR fullName = ?",
+      `SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE email = ? OR fullName = ?`,
       [email, email]
     );
   }
@@ -30,11 +33,11 @@ class Teacher {
     return db.execute("SELECT * FROM teachers WHERE email = ?", [email]);
   }
   static findById(id) {
-    return db.execute("SELECT * FROM teachers WHERE id = ?", [id]);
+    return db.execute(`SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE id = ?`, [id]);
   }
   static findByIdWithinAdmin(id, idAdmin) {
     return db.execute(
-      "SELECT * FROM teachers WHERE id = ? AND adminCreator = ? ",
+      `SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE id = ? AND adminCreator = ? `,
       [id, idAdmin]
     );
   }
@@ -60,7 +63,7 @@ class Teacher {
     email = email ? `${email}` : null;
 
     return db.execute(
-      "SELECT * FROM teachers WHERE (fullName LIKE ? OR ? IS NULL) AND (email LIKE ? OR ? IS NULL) AND adminCreator = ?",
+      `SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE (fullName LIKE ? OR ? IS NULL) AND (email LIKE ? OR ? IS NULL) AND adminCreator = ?`,
       [name, name, email, email, adminCreator]
     );
   }
