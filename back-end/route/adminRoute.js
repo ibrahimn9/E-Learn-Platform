@@ -10,7 +10,7 @@ const {
   getTeacherWithModules,
   updateStudent,
 } = require("../controllers/adminController");
-const { upload } = require("../middlewares/multer");
+const { csvUpload } = require("../middlewares/multer");
 const {
   uploadValidator,
   uploadStudentValidator,
@@ -24,14 +24,14 @@ router.use(authServices.protect, authServices.allowedTo("admin"));
 // /api/v1/admin/insert-new-students
 router.post(
   "/insert-new-students",
-  upload.single("file"),
+  csvUpload.single("file"),
   uploadValidator,
   uploadStudents
 );
 // /api/v1/admin/insert-new-teachers
 router.post(
   "/insert-new-teachers",
-  upload.single("file"),
+  csvUpload.single("file"),
   uploadValidator,
   uploadTeachers
 );

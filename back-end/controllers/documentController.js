@@ -3,7 +3,6 @@ const asyncHandler = require("express-async-handler");
 const Document = require("../model/document.model.js");
 const fs = require("fs");
 const db = require("../config/database");
-const path = require("path"); 
 /**-----------------------------------------------
  * @desc    insert new document
  * @route   /api/v1/teacher/document/insert-new-document/:chapterId
@@ -21,14 +20,9 @@ const addNewDocument = asyncHandler(async (req, res, next) => {
     return next(new ApiError("No file provided", 400));
   }
 
-  // Generate a new file name to avoid name conflicts
-  const fileName = `${Date.now()}-${file.originalname}`;
-  
-  // Define the file path where the file will be saved
-  const filePath = path.join(__dirname, "../public/uploads", fileName);
-
-  // Move the file from temporary location to uploads folder
-  fs.renameSync(file.path, filePath);
+  // multer already stored the file under a safe, unique name
+  const fileName = file.filename;
+  const filePath = file.path;
 
   // Save the document with the local file path
   const document = new Document(

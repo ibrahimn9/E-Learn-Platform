@@ -7,9 +7,6 @@ exports.uploadValidator = [
       if (!req.file) {
         throw new Error("CSV file is required");
       }
-      if (!req.file.mimetype.includes("csv")) {
-        throw new Error("File must be a CSV");
-      }
       return true;
     }),
   validatorMiddleware,
