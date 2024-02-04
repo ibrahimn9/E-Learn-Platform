@@ -6,6 +6,7 @@ const router = express.Router();
 const { upload } = require("../middlewares/multer");
 
 const { protect, allowedTo } = authServices;
+const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 
 router.use(protect);
 
@@ -15,12 +16,18 @@ router.get("/counts", allowedTo("admin"), getCount);
 router.post(
   "/insert-new-document/:chapterId",
   allowedTo("teacher"),
+  requireModuleAccess(moduleOf.chapter("chapterId")),
   upload.single("file"),
   documentValidator,
   addNewDocument
 );
 // /api/v1/teacher/document/:documentId
-router.delete("/:documentId", allowedTo("teacher"), deleteDocument);
+router.delete(
+  "/:documentId",
+  allowedTo("teacher"),
+  requireModuleAccess(moduleOf.document("documentId")),
+  deleteDocument
+);
 
 
 module.exports = router;

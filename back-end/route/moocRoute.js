@@ -11,6 +11,7 @@ const {
 } = require("../controllers/moocsControllers");
 
 const authServices = require("../controllers/authController");
+const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const { protect, allowedTo } = authServices;
 
 // Every MOOC route requires an authenticated user
@@ -18,12 +19,17 @@ router.use(protect);
 
 // Teachers manage MOOCs
 router.post("/upload", allowedTo("teacher"), uploadMooc);
-router.get("/", getAllMooc);
+router.get("/", allowedTo("teacher", "admin"), getAllMooc);
+router.get(
+	"/module/:idModule",
+	requireModuleAccess(moduleOf.param("idModule")),
+	getMoocByModule
+);
+const moocAccess = requireModuleAccess(moduleOf.mooc("moocId"));
 router
 	.route("/:moocId")
-	.get(getMoocById)
-	.put(allowedTo("teacher"), updateMooc)
-	.delete(allowedTo("teacher"), deleteMooc);
-router.get("/module/:idModule", getMoocByModule);
+	.get(moocAccess, getMoocById)
+	.put(allowedTo("teacher"), moocAccess, updateMooc)
+	.delete(allowedTo("teacher"), moocAccess, deleteMooc);
 
 module.exports = router;

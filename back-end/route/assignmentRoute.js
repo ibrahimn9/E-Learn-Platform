@@ -12,27 +12,51 @@ const {
 } = require("../controllers/assignmentController");
 const submissionRoute = require("./submissionRoute");
 const evaluationRoute = require("./evaluationRoute");
-const authServices = require("../controllers/authController");
-router.use("/:assignmentId/submission", authServices.protect, submissionRoute);
-router.use("/:assignmentId/evaluation", authServices.protect, evaluationRoute);
-router.get("/file/:fileId", authServices.protect, getAssignmentFile);
-// This route is Authorized For Admin
+const { protect, allowedTo } = require("../controllers/authController");
+const { requireModuleAccess, moduleOf } = require("../middlewares/access");
+const db = require("../config/database");
+
+const assignmentAccess = requireModuleAccess(moduleOf.assignment("assignmentId"));
+const fileAccess = requireModuleAccess(async (req) => {
+  const [[row]] = await db.execute(
+    "SELECT a.moduleId FROM file f JOIN assignments a ON a.id = f.assignmentId WHERE f.id = ?",
+    [req.params.fileId]
+  );
+  return row && row.moduleId;
+});
+// Teachers only list their own assignments
+const scopeToTeacher = (req, res, next) => {
+  if (req.role === "teacher") req.query.teacherId = req.user.id;
+  next();
+};
+
+router.use("/:assignmentId/submission", protect, assignmentAccess, submissionRoute);
+router.use(
+  "/:assignmentId/evaluation",
+  protect,
+  allowedTo("teacher"),
+  assignmentAccess,
+  evaluationRoute
+);
+router.get("/file/:fileId", protect, fileAccess, getAssignmentFile);
 
 router
   .route("/")
   .post(
-    authServices.protect,
-    authServices.allowedTo("teacher"),
+    protect,
+    allowedTo("teacher"),
     upload.single("file"),
+    requireModuleAccess(moduleOf.body("moduleId")),
     createAssignment
   )
-  .get(authServices.protect, getAssignments);
-router
-  .route("/:assignmentId")
-  .get(authServices.protect, getAssignment)
-  .delete(authServices.protect, deleteAssignment)
-  .put(authServices.protect, updateAssignment);
+  .get(protect, allowedTo("teacher", "admin"), scopeToTeacher, getAssignments);
 router
   .route("/module/:moduleId")
-  .get(authServices.protect, getStudentAssignments);
+  .get(protect, requireModuleAccess(moduleOf.param("moduleId")), getStudentAssignments);
+router
+  .route("/:assignmentId")
+  .get(protect, assignmentAccess, getAssignment)
+  .delete(protect, allowedTo("teacher"), assignmentAccess, deleteAssignment)
+  .put(protect, allowedTo("teacher"), assignmentAccess, updateAssignment);
+
 module.exports = router;

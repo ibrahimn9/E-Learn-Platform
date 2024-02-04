@@ -7,6 +7,7 @@ const { randomUUID } = require("crypto");
 const ffmpegStatic = require("ffmpeg-static");
 const ffmpeg = require("fluent-ffmpeg");
 const Mooc = require("../model/mooc.model");
+const { canAccessModule } = require("../middlewares/access");
 
 // Tell fluent-ffmpeg where it can find FFmpeg
 ffmpeg.setFfmpegPath(ffmpegStatic);
@@ -34,6 +35,9 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 			const { videoTitle, videoDescription, idModule } = req.body;
 			if (!videoTitle || !videoDescription || !idModule) {
 				return next(new ApiError("Title, description ou idModule manquant.", 400));
+			}
+			if (!(await canAccessModule(req.user, req.role, idModule))) {
+				return next(new ApiError("You do not have access to this module", 403));
 			}
 
 			// Get file buffer and extension

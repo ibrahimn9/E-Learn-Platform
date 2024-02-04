@@ -1,10 +1,12 @@
 const express = require("express");
 const router = express.Router();
-const {getModulesOfTeacher}= require('../controllers/teacherController');
+const { getModulesOfTeacher } = require("../controllers/teacherController");
+const { protect, allowedTo } = require("../controllers/authController");
+const { requireSelf } = require("../middlewares/access");
 
-const authServices = require("../controllers/authController");
-router.use(authServices.protect, authServices.allowedTo("teacher"));
-// /api/v1/teacher/:teacherId
-router.get('/:teacherId',getModulesOfTeacher);
+router.use(protect, allowedTo("teacher"));
+
+// /api/v1/teacher/:teacherId (a teacher can only list their own modules)
+router.get("/:teacherId", requireSelf("teacherId"), getModulesOfTeacher);
 
 module.exports = router;
