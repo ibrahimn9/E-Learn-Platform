@@ -1,6 +1,6 @@
 const express = require("express");
 
-// merge Params : allow us to access parameters on other route
+// mergeParams gives access to :quizId when mounted under /quiz/:quizId/questions
 const router = express.Router({ mergeParams: true });
 const {
 	addSingleQuestion,
@@ -9,43 +9,49 @@ const {
 	getQuestionsQuiz,
 	updateQuestion,
 	deleteQuestion,
-	getQuestionsQuizStudent
+	getQuestionsQuizStudent,
 } = require("../controllers/questionController");
+const { protect, allowedTo } = require("../controllers/authController");
+const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 
-const authServices = require("../controllers/authController");
-// This route is Authorized For Teacher
+// Module access is checked against the quiz (route param or body.idQuiz)
+const quizAccess = requireModuleAccess(moduleOf.quiz("quizId"));
 
 router
 	.route("/")
-	.post(
-		authServices.protect,
-		authServices.allowedTo("teacher"),
-		setQuizIdToBody,
-		addSingleQuestion
-	)
-	.get(authServices.protect, setQuizIdToBody, getQuestionsQuiz);
+	.post(protect, allowedTo("teacher"), setQuizIdToBody, quizAccess, addSingleQuestion)
+	.get(protect, setQuizIdToBody, quizAccess, getQuestionsQuiz);
+
 router.post(
 	"/multiple",
-	authServices.protect,
-	authServices.allowedTo("teacher"),
+	protect,
+	allowedTo("teacher"),
 	setQuizIdToBody,
+	quizAccess,
 	addMultipleQuestion
 );
+
 router
 	.route("/:questionId")
-	.get()
-	.put(authServices.protect, authServices.allowedTo("teacher"), updateQuestion)
+	.put(
+		protect,
+		allowedTo("teacher"),
+		requireModuleAccess(moduleOf.question("questionId")),
+		updateQuestion
+	)
 	.delete(
-		authServices.protect,
-		authServices.allowedTo("teacher"),
+		protect,
+		allowedTo("teacher"),
+		requireModuleAccess(moduleOf.question("questionId")),
 		deleteQuestion
 	);
-router
-	.route("/:idQuiz/student")
-	.get(
-		authServices.protect,
-		authServices.allowedTo("student", "teacher"),
-		getQuestionsQuizStudent
-	);
+
+router.get(
+	"/:idQuiz/student",
+	protect,
+	allowedTo("student", "teacher"),
+	requireModuleAccess(moduleOf.quiz("idQuiz")),
+	getQuestionsQuizStudent
+);
 
 module.exports = router;

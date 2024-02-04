@@ -12,40 +12,64 @@ const {
 	getStudentQuiz,
 } = require("../controllers/quizController");
 const resultRoute = require("./resultRoute");
-const authServices = require("../controllers/authController");
 const questionRoute = require("./questionRoute");
-// This route is Authorized For Teacher
+const { protect, allowedTo } = require("../controllers/authController");
+const {
+	requireModuleAccess,
+	requireSelf,
+	moduleOf,
+} = require("../middlewares/access");
+
+// Nested routes: /api/v1/quiz/:quizId/result and /api/v1/quiz/:quizId/questions
 router.use("/:quizId/result", resultRoute);
 router.use(
 	"/:quizId/questions",
-	authServices.protect,
-	authServices.allowedTo("student", "teacher"),
+	protect,
+	allowedTo("student", "teacher"),
+	requireModuleAccess(moduleOf.quiz("quizId")),
 	questionRoute
 );
+
 router
 	.route("/")
-	.post(authServices.protect, authServices.allowedTo("teacher"), createQuiz)
-	.get(authServices.protect, searchQuiz);
-router.get(
-	"/student",
-	authServices.protect,
-	authServices.allowedTo("student"),
-	getStudentQuiz
-);
-router
-	.route("/:quizId")
-	.get(authServices.protect, getQuizById)
-	.put(authServices.protect, editQuiz)
-	.delete(authServices.protect, authServices.allowedTo("teacher"), deleteQuiz);
+	.post(
+		protect,
+		allowedTo("teacher"),
+		requireModuleAccess(moduleOf.body("moduleId")),
+		createQuiz
+	)
+	.get(protect, allowedTo("teacher", "admin"), searchQuiz);
+
+router.get("/student", protect, allowedTo("student"), getStudentQuiz);
+
 router.get(
 	"/module/:moduleId",
-	authServices.protect,
+	protect,
+	requireModuleAccess(moduleOf.param("moduleId")),
 	fetchQuizByModule
 );
 router.get(
 	"/teacher/:teacherId",
-	authServices.protect,
-	authServices.allowedTo("teacher"),
+	protect,
+	allowedTo("teacher"),
+	requireSelf("teacherId"),
 	fetchQuizByTeacher
 );
+
+router
+	.route("/:quizId")
+	.get(protect, requireModuleAccess(moduleOf.quiz("quizId")), getQuizById)
+	.put(
+		protect,
+		allowedTo("teacher"),
+		requireModuleAccess(moduleOf.quiz("quizId")),
+		editQuiz
+	)
+	.delete(
+		protect,
+		allowedTo("teacher"),
+		requireModuleAccess(moduleOf.quiz("quizId")),
+		deleteQuiz
+	);
+
 module.exports = router;

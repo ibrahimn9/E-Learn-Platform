@@ -6,35 +6,35 @@ const {
   getUserResults,
   getPassedStudents,
 } = require("../controllers/resultController");
-
-const authServices = require("../controllers/authController");
+const { protect, allowedTo } = require("../controllers/authController");
 const { setQuizIdToBody } = require("../controllers/questionController");
-// This route is Authorized For Teacher
+const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 
+const quizAccess = requireModuleAccess(moduleOf.quiz("quizId"));
+
+// /api/v1/quiz/:quizId/result
 router
   .route("/")
-  .post(
-    authServices.protect,
-    authServices.allowedTo("student"),
-    setQuizIdToBody,
-    submitResult
-  )
-  .get(
-    authServices.protect,
-    authServices.allowedTo("teacher"),
-    setQuizIdToBody,
-    getUserResults
-  );
+  .post(protect, allowedTo("student"), setQuizIdToBody, quizAccess, submitResult)
+  .get(protect, allowedTo("teacher"), setQuizIdToBody, quizAccess, getUserResults);
 router.route("/:resultId").get().put().delete();
 
+// /api/v1/result/module/:moduleId (results of the current student)
 router.get(
   "/module/:moduleId",
-  authServices.protect,
-  authServices.allowedTo("student"),
+  protect,
+  allowedTo("student"),
+  requireModuleAccess(moduleOf.param("moduleId")),
   getUserResults
 );
 
-router.get("/quiz/:quizId/students",
-  authServices.protect, getPassedStudents);
+// /api/v1/result/quiz/:quizId/students
+router.get(
+  "/quiz/:quizId/students",
+  protect,
+  allowedTo("teacher", "admin"),
+  quizAccess,
+  getPassedStudents
+);
 
 module.exports = router;
