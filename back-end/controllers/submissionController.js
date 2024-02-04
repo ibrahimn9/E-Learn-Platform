@@ -44,7 +44,7 @@ const submitAssignment = asyncHandler(async (req, res, next) => {
 
     res.status(200).json({ msg: "Submission ajoutée avec succès" });
   } catch (error) {
-    next(new ApiError("Erreur lors de la soumission : " + error.message, 500));
+    next(error);
   }
 });
 const showUserSubmission = asyncHandler(async (req, res, next) => {

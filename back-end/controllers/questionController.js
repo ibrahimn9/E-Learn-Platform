@@ -33,7 +33,7 @@ const addSingleQuestion = asyncHandler(async (req, res, next) => {
       })
     );
   } catch (err) {
-    return next(new ApiError(err.message, 400));
+    return next(err);
   }
   res.status(200).json({ msg: "Question Added" });
 });
@@ -69,7 +69,7 @@ const addMultipleQuestion = asyncHandler(async (req, res, next) => {
       })
     );
   } catch (err) {
-    return next(new ApiError(err.message, 400));
+    return next(err);
   }
   res.status(200).json({ msg: "Questions Added" });
 });
@@ -96,7 +96,7 @@ const updateQuestion = asyncHandler(async (req, res, next) => {
         })
       );
     } catch (err) {
-      return next(new ApiError(err.message, 400));
+      return next(err);
     }
   }
   const [[result]] = await Question.findById(req.params.questionId);
@@ -106,7 +106,7 @@ const updateQuestion = asyncHandler(async (req, res, next) => {
   try {
     await Question.updateQuestion(req.params.questionId, note, questionText);
   } catch (err) {
-    return next(new ApiError(err.message, 400));
+    return next(err);
   }
   res.status(200).json({ msg: "updated Successfully" });
 });
@@ -121,7 +121,7 @@ const deleteQuestion = asyncHandler(async (req, res, next) => {
     await Option.deleteByQuestionId(req.params.questionId);
     await Question.deleteById(req.params.questionId);
   } catch (err) {
-    return next(new ApiError(err.message, 400));
+    return next(err);
   }
   res.status(204).send();
 });

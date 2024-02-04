@@ -79,7 +79,7 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 				videoUrl,
 			});
 		} catch (error) {
-			return next(new ApiError("Erreur serveur : " + error.message, 500));
+			return next(error);
 		}
 	});
 });

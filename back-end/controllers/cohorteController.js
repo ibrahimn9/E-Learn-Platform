@@ -131,7 +131,7 @@ const deleteCohort = asyncHandler(async (req, res, next) => {
     // delete cohort from cohorts table
     await cohort.deleteById(cohortId);
   } catch (error) {
-    return next(new ApiError(error.message, 400));
+    return next(error);
   }
   res.status(204).send();
 });

@@ -61,7 +61,7 @@ const updateAssignment = asyncHandler(async (req, res, next) => {
       timeEnd
     );
   } catch (err) {
-    return next(new ApiError(err.message, 400));
+    return next(err);
   }
   res.status(200).json({ msg: "Assignment Updated" });
 });

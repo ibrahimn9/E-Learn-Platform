@@ -27,7 +27,7 @@ const createQuiz = asyncHandler(async (req, res, next) => {
 		}
 	} catch (err) {
 		// Handle  error
-		return next(new ApiError(`There is Error Occurred ${err.message}`, 400));
+		return next(err);
 	}
 
 	res.status(201).json({ message: "Quiz Added" });
@@ -50,7 +50,7 @@ const editQuiz = asyncHandler(async (req, res, next) => {
 			timeEnd
 		);
 	} catch (err) {
-		return next(new ApiError(err.message, 400));
+		return next(err);
 	}
 	return res.status(200).json({ msg: "Updated Successfully" });
 });
@@ -76,7 +76,7 @@ const searchQuiz = asyncHandler(async (req, res, next) => {
 	try {
 		[result] = await Quiz.fetchAll(quizName);
 	} catch (err) {
-		return next(new ApiError(err.message, 400));
+		return next(err);
 	}
 	res.status(200).json(result);
 });
@@ -90,7 +90,7 @@ const fetchQuizByModule = asyncHandler(async (req, res, next) => {
 		}
 		[data] = await Quiz.findByIdModule(moduleId);
 	} catch (err) {
-		return next(new ApiError(err.message, 400));
+		return next(err);
 	}
 
 	res.status(200).json(data);
@@ -105,7 +105,7 @@ const fetchQuizByTeacher = asyncHandler(async (req, res, next) => {
 		}
 		[data] = await Quiz.findByIdTeacher(teacherId);
 	} catch (err) {
-		return next(new ApiError(err.message, 400));
+		return next(err);
 	}
 
 	res.status(200).json(data);
