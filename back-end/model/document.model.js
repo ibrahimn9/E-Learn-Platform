@@ -3,7 +3,7 @@ const db = require("../config/database");
 class Document {
   constructor(title, description, type, file, idChapter) {
     this.title = title;
-    this.description = description;
+    this.description = description || null;
     this.type = type;
     this.file = file;
     this.idChapter = idChapter;

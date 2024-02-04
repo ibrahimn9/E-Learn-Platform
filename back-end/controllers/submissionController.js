@@ -2,8 +2,6 @@ const ApiError = require("../utils/ApiError");
 const asyncHandler = require("express-async-handler");
 const Submission = require("../model/submission.model.js");
 const File = require("../model/file.model.js");
-const path = require("path");
-const fs = require("fs");
 
 const submitAssignment = asyncHandler(async (req, res, next) => {
   try {
@@ -14,14 +12,8 @@ const submitAssignment = asyncHandler(async (req, res, next) => {
       return next(new ApiError("Aucun fichier soumis", 400));
     }
 
-    const fileExtension = path.extname(file.originalname);
-    const newFileName = `${Date.now()}-${file.originalname}`;
-    const filePath = `./public/uploads/${newFileName}`;
-    const fileUrl = `/uploads/${newFileName}`;
-
-
-    fs.renameSync(file.path, filePath);
-    console.log("hi");
+    // multer already stored the file under a safe, unique name
+    const fileUrl = `/uploads/${file.filename}`;
 
     // Save submission
     const submission = new Submission(
