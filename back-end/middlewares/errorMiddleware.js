@@ -1,27 +1,55 @@
 const config = require("../config");
 
-const sendErrorForDev = (err, res) =>
-	res.status(400).json({
-		status: err.status,
-		err,
-		message: err.message,
-		stack: err.stack,
-	});
-
-const sendErrorForPro = (err, res) =>
-	res.status(400).json({
-		status: err.status,
-		message: err.message,
-	});
-
-const globalError = (err, req, res, next) => {
-	err.statusCode = err.statusCode || 500;
-	err.status = err.status || "Error";
-	if (config.isDevelopment) {
-		sendErrorForDev(err, res);
-	} else {
-		sendErrorForPro(err, res);
+/**
+ * Translates known low-level errors (JWT, MySQL, multer, body parser) into
+ * an HTTP status and a message that is safe to show to clients.
+ */
+const normalizeError = (err) => {
+	if (err.isOperational) {
+		return { statusCode: err.statusCode, message: err.message };
 	}
+	if (err.name === "JsonWebTokenError" || err.name === "TokenExpiredError") {
+		return { statusCode: 401, message: "Invalid or expired session, please log in again" };
+	}
+	if (err.type === "entity.parse.failed") {
+		return { statusCode: 400, message: "Malformed JSON body" };
+	}
+	if (err.type === "entity.too.large") {
+		return { statusCode: 413, message: "Request body too large" };
+	}
+	if (err.name === "MulterError") {
+		const statusCode = err.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+		return { statusCode, message: err.message };
+	}
+	switch (err.code) {
+		case "ER_DUP_ENTRY":
+			return { statusCode: 409, message: "This record already exists" };
+		case "ER_NO_REFERENCED_ROW_2":
+			return { statusCode: 400, message: "A referenced record does not exist" };
+		case "ER_ROW_IS_REFERENCED_2":
+			return { statusCode: 409, message: "This record is still referenced by other data" };
+		default:
+			return { statusCode: err.statusCode || 500, message: "Internal server error" };
+	}
+};
+
+// eslint-disable-next-line no-unused-vars
+const globalError = (err, req, res, next) => {
+	const { statusCode, message } = normalizeError(err);
+	const status = `${statusCode}`.startsWith("4") ? "failed" : "error";
+
+	if (statusCode >= 500 && !config.isTest) {
+		// eslint-disable-next-line no-console
+		console.error(err);
+	}
+
+	const body = { status, message };
+	if (config.isDevelopment) {
+		// Help debugging locally; never sent in production
+		body.originalMessage = err.message;
+		body.stack = err.stack;
+	}
+	res.status(statusCode).json(body);
 };
 
 module.exports = globalError;

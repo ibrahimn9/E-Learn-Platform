@@ -73,7 +73,7 @@ app.use("/api/v1/submission", submissionRoute);
 
 // For Unmounted Url
 app.all("*", (req, res, next) => {
-  next(new ApiError(`Can't find this route: ${req.originalUrl}`, 400));
+  next(new ApiError(`Can't find this route: ${req.originalUrl}`, 404));
 });
 
 // Global error handling middleware for express
