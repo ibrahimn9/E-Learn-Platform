@@ -1,5 +1,4 @@
 const http = require("http");
-const path = require("path");
 const express = require("express");
 const morgan = require("morgan");
 const cookieParser = require("cookie-parser");
@@ -23,6 +22,7 @@ const quizRoute = require("./route/quizRoute.js");
 const submissionRoute = require("./route/submissionRoute.js");
 const assignmentRoute = require("./route/assignmentRoute.js");
 const ApiError = require("./utils/ApiError.js");
+const { mountProtectedFiles } = require("./middlewares/fileAccess.js");
 const cors = require("cors");
 const config = require("./config");
 const PORT = config.port;
@@ -30,7 +30,6 @@ const app = express();
 
 
 
-// Serve static files from the public directory
 
 
 app.use(cors());
@@ -42,7 +41,6 @@ app.use(
 );
 
 app.set("view engine", "ejs");
-app.use(express.static(path.join(__dirname, "public")));
 app.use(express.json({ limit: "20kb" }));
 app.use(cookieParser());
 
@@ -51,6 +49,9 @@ if (config.isDevelopment) {
   app.use(morgan("dev"));
   console.log(`mode: ${config.env}`);
 }
+
+// Uploaded files are only served to users allowed to see them
+mountProtectedFiles(app);
 
 app.use("/api/v1/auth", routerAuth);
 app.use("/api/v1/cohort", cohortRoute);
