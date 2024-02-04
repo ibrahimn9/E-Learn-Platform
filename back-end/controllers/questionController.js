@@ -127,13 +127,17 @@ const deleteQuestion = asyncHandler(async (req, res, next) => {
 });
 const getQuestionsQuiz = asyncHandler(async (req, res, next) => {
   const { quiz } = req.body;
+  // Only teachers may see which options are correct
+  const showAnswers = req.role === "teacher";
   let total = 0;
   const [result] = await Question.findQuestionsByQuiz(quiz);
   await Promise.all(
     result.map(async (item, index) => {
       total += item.note;
       const [options] = await Question.findOptions(item.id);
-      result[index].options = options;
+      result[index].options = showAnswers
+        ? options
+        : options.map(({ isCorrect, ...option }) => option);
       result[index].optionsIds = options.map((value) => value.id);
     })
   );
