@@ -1,30 +1,31 @@
-const nodemailer = require("nodemailer")
+const nodemailer = require("nodemailer");
 const config = require("../config");
 
-const sendEmail = async (options) => {
-	// 1) create a transporter (the service that will send email like : "Gmail","mailGun","mailTrap","Send Grid")
+// Port 465 uses implicit TLS; other ports (587, 25, 1025 for local mail
+// catchers) start in clear text and upgrade with STARTTLS when offered.
+// Certificates are always verified.
+const transporter = nodemailer.createTransport({
+	host: config.email.host,
+	port: config.email.port,
+	secure: config.email.port === 465,
+	// Local mail catchers (MailHog) need no authentication
+	auth:
+		config.email.user && config.email.password
+			? { user: config.email.user, pass: config.email.password }
+			: undefined,
+});
 
-	const transporter = nodemailer.createTransport({
-		host: config.email.host,
-		port: config.email.port, // if secure false port will be 587 , if true port will be 465
-		secure: true, // true for 465, false for other ports
-		auth: {
-			user: config.email.user,
-			pass: config.email.password,
-		},
-		tls: {
-			rejectUnauthorized: false, // reject
-		},
-	});
-	// 2) Define email Options (like : from, to, subject,email content)
-	const emailOptions = {
-		from: `E-LEARN APP < ${config.email.from} >`,
+/**
+ * Sends an HTML email.
+ * @param {{ email: string, subject: string, message: string }} options
+ */
+const sendEmail = async (options) => {
+	await transporter.sendMail({
+		from: config.email.from,
 		to: options.email,
 		subject: options.subject,
 		html: options.message,
-	};
-	// 3) send email
-	await transporter.sendMail(emailOptions);
+	});
 };
 
 module.exports = sendEmail;
