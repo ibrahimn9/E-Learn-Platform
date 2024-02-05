@@ -398,6 +398,8 @@ const resetPasswordController = asyncHandler(async (req, res, next) => {
 	} else if (role === "admin") {
 		await Admin.updatePassword(hashedPw, data.id);
 	}
+	// The user proved they own the email address
+	await userModels[role].updateUserVerified(true, data.id);
 	await VerificationToken.deleteById(rows[0].id);
 
 	res.status(200).json({ message: "Password updated successfully" });
