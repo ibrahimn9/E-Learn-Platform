@@ -5,7 +5,7 @@
 const toPublicUser = (user) => {
 	if (!user) return user;
 	// eslint-disable-next-line no-unused-vars
-	const { password, ...publicFields } = user;
+	const { password, tokenVersion, ...publicFields } = user;
 	return publicFields;
 };
 

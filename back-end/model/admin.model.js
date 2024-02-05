@@ -26,7 +26,7 @@ class Admin {
 		return db.execute("SELECT * FROM `admins` WHERE `email` = ?", [email]);
 	}
 	static findById(id) {
-		return db.execute(`SELECT ${PUBLIC_COLUMNS} FROM admins WHERE id = ?`, [id]);
+		return db.execute(`SELECT ${PUBLIC_COLUMNS}, tokenVersion FROM admins WHERE id = ?`, [id]);
 	}
 	static updateUserVerified(isVerified, id) {
 		return db.execute(
@@ -44,6 +44,13 @@ class Admin {
 			[password, id]
 		);
 	}
+  /** Revokes every session issued to this user so far. */
+  static incrementTokenVersion(id) {
+    return db.execute(
+      "UPDATE admins SET tokenVersion = tokenVersion + 1 WHERE id = ?",
+      [id]
+    );
+  }
 }
 
 module.exports = Admin;
