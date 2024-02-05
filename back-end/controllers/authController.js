@@ -17,6 +17,11 @@ const config = require("../config");
 
 const { allowedNodeEnvironmentFlags } = require("process");
 
+const GENERIC_RESET_MESSAGE =
+	"If an account exists for this email, password reset instructions have been sent";
+const GENERIC_VERIFY_MESSAGE =
+	"If this account exists and is not verified yet, a new verification email has been sent";
+
 function capitalizeUserName(string) {
 	return string?.charAt(0).toUpperCase() + string.slice(1);
 }
@@ -285,8 +290,9 @@ const forgotPasswordController = asyncHandler(async (req, res, next) => {
 		}
 	}
 
+	// Same answer whether or not the account exists (no user enumeration)
 	if (!userData) {
-		return next(new ApiError("User not found", 401));
+		return res.status(200).json({ message: GENERIC_RESET_MESSAGE });
 	}
 
 	// 2. Generate a reset token (previous reset tokens become invalid)
@@ -345,7 +351,7 @@ const forgotPasswordController = asyncHandler(async (req, res, next) => {
 		return next(new ApiError("Failed to send reset instructions", 500));
 	}
 
-	res.status(200).json({ message: "Reset instructions sent to your email" });
+	res.status(200).json({ message: GENERIC_RESET_MESSAGE });
 });
 
 /**-----------------------------------------------
@@ -423,8 +429,9 @@ const resendEmail = asyncHandler(async (req, res, next) => {
 		}
 	}
 	// Compare The password With The hashed Password In Database
-	if (!userData) {
-		return next(new ApiError("Invalid email", 401));
+	// Same answer whether or not the account exists (no user enumeration)
+	if (!userData || userData.isVerified) {
+		return res.status(200).json({ message: GENERIC_VERIFY_MESSAGE });
 	}
 	// Clear The Verification Token That was Sent
 	await VerificationToken.deleteAll(userData.id, role, "verify");
@@ -472,7 +479,7 @@ const resendEmail = asyncHandler(async (req, res, next) => {
 				401
 			);
 		});
-	res.status(200).json({ message: `Email Verification Was sent To user` });
+	res.status(200).json({ message: GENERIC_VERIFY_MESSAGE });
 });
 
 /**-----------------------------------------------
