@@ -11,6 +11,7 @@ const {
 } = require("../controllers/moocsControllers");
 
 const authServices = require("../controllers/authController");
+const { videoUpload } = require("../middlewares/multer");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const { protect, allowedTo } = authServices;
 
@@ -18,7 +19,7 @@ const { protect, allowedTo } = authServices;
 router.use(protect);
 
 // Teachers manage MOOCs
-router.post("/upload", allowedTo("teacher"), uploadMooc);
+router.post("/upload", allowedTo("teacher"), videoUpload.single("mooc"), uploadMooc);
 router.get("/", allowedTo("teacher", "admin"), getAllMooc);
 router.get(
 	"/module/:idModule",

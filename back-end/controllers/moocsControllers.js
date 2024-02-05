@@ -1,9 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError");
-const multer = require("multer");
 const fs = require("fs");
 const path = require("path");
-const { randomUUID } = require("crypto");
 const ffmpegStatic = require("ffmpeg-static");
 const ffmpeg = require("fluent-ffmpeg");
 const Mooc = require("../model/mooc.model");
@@ -12,78 +10,56 @@ const { canAccessModule } = require("../middlewares/access");
 // Tell fluent-ffmpeg where it can find FFmpeg
 ffmpeg.setFfmpegPath(ffmpegStatic);
 
-const videoFilter = (req, file, cb) => {
-	// Accept video files only
-	if (!file.originalname.match(/\.(mp4|MP4|avi|mkv)$/)) {
-		return cb(new Error("Only video files are allowed!"), false);
-	}
-	cb(null, true);
+/** Removes an uploaded file that will not be kept. */
+const discardFile = (file) => {
+	if (file) fs.promises.unlink(file.path).catch(() => {});
 };
 
-const upload = multer({
-	//fileFilter: videoFilter,
-	storage: multer.memoryStorage(),
-}).single("mooc");
-
+/**-----------------------------------------------
+ * @desc    Upload a MOOC video (multipart field "mooc")
+ * @route   /api/v1/moocs/upload
+ * @method  POST
+ * @access  Teacher of the module
+------------------------------------------------*/
 const uploadMooc = asyncHandler(async (req, res, next) => {
-	upload(req, res, async function (err) {
-		try {
-			if (err) {
-				return next(new ApiError("Erreur d'upload. Assurez-vous que c'est une vidéo.", 403));
-			}
+	const { videoTitle, videoDescription, idModule } = req.body;
+	if (!req.file) {
+		return next(new ApiError("A video file is required (field \"mooc\")", 400));
+	}
+	if (!videoTitle || !videoDescription || !idModule) {
+		discardFile(req.file);
+		return next(new ApiError("videoTitle, videoDescription and idModule are required", 400));
+	}
+	if (!(await canAccessModule(req.user, req.role, idModule))) {
+		discardFile(req.file);
+		return next(new ApiError("You do not have access to this module", 403));
+	}
 
-			const { videoTitle, videoDescription, idModule } = req.body;
-			if (!videoTitle || !videoDescription || !idModule) {
-				return next(new ApiError("Title, description ou idModule manquant.", 400));
-			}
-			if (!(await canAccessModule(req.user, req.role, idModule))) {
-				return next(new ApiError("You do not have access to this module", 403));
-			}
+	const videoFileName = req.file.filename;
+	const videoUrl = `/videos/${videoFileName}`;
 
-			// Get file buffer and extension
-			const inputBuffer = req.file.buffer;
-			const inputFileExtension = path.extname(req.file.originalname);
-			const videoFileName = `mooc-${randomUUID()}${inputFileExtension}`;
-			const videoFilePath = `./public/videos/${videoFileName}`;
-			const videoUrl = `/videos/${videoFileName}`; // This is what will be saved in DB
+	// Generate a thumbnail in the background
+	ffmpeg(req.file.path)
+		.screenshots({
+			timestamps: ["10%"],
+			filename: `${videoFileName}.png`,
+			folder: path.join(__dirname, "..", "public", "img"),
+			size: "720x?",
+		})
+		.on("error", (err) => {
+			console.error("Thumbnail generation failed:", err.message);
+		});
 
-			// Save video to public/videos
-			fs.writeFileSync(videoFilePath, inputBuffer);
+	const mooc = new Mooc(videoTitle, videoDescription, videoUrl, idModule);
+	try {
+		await mooc.save();
+	} catch (err) {
+		discardFile(req.file);
+		throw err;
+	}
 
-			// Optional: generate thumbnail
-			const imageFileName = `${videoFileName}.png`;
-			const imagePath = `./public/img/${imageFileName}`;
-
-			ffmpeg(videoFilePath)
-				.screenshots({
-					timestamps: ["10%"],
-					filename: imageFileName,
-					folder: "./public/img",
-					size: "720x?"
-				})
-				.on("error", (err) => {
-					console.error("Erreur thumbnail :", err.message);
-				});
-
-			// Save to DB
-			const mooc = new Mooc(
-				videoTitle,
-				videoDescription,
-				videoUrl, // this is the local URL
-				idModule
-			);
-			await mooc.save();
-
-			res.status(201).json({
-				message: "Vidéo enregistrée avec succès",
-				videoUrl,
-			});
-		} catch (error) {
-			return next(error);
-		}
-	});
+	res.status(201).json({ message: "Video uploaded successfully", videoUrl });
 });
-
 
 const getAllMooc = asyncHandler(async (req, res, next) => {
 	const { title, description } = req.query;

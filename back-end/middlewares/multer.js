@@ -4,6 +4,7 @@ const multer = require("multer");
 const ApiError = require("../utils/ApiError");
 
 const UPLOAD_DIR = path.join(__dirname, "..", "public", "uploads");
+const VIDEO_DIR = path.join(__dirname, "..", "public", "videos");
 const MB = 1024 * 1024;
 
 /** Allowed extensions per upload kind. */
@@ -13,25 +14,29 @@ const FILE_TYPES = {
 		".txt", ".md", ".zip", ".rar", ".7z", ".png", ".jpg", ".jpeg",
 	],
 	csv: [".csv"],
+	video: [".mp4", ".webm", ".mkv", ".mov", ".avi"],
 };
 
-const storage = multer.diskStorage({
-	destination: (req, file, callback) => callback(null, UPLOAD_DIR),
-	// Never trust the client file name: it may contain path separators.
-	filename: (req, file, callback) => {
-		const ext = path.extname(file.originalname).toLowerCase();
-		callback(null, `${Date.now()}-${crypto.randomUUID()}${ext}`);
-	},
-});
+const diskStorage = (directory, prefix = "") =>
+	multer.diskStorage({
+		destination: (req, file, callback) => callback(null, directory),
+		// Never trust the client file name: it may contain path separators.
+		filename: (req, file, callback) => {
+			const ext = path.extname(file.originalname).toLowerCase();
+			callback(null, `${prefix}${Date.now()}-${crypto.randomUUID()}${ext}`);
+		},
+	});
 
 /**
  * Creates a multer instance accepting a single kind of file.
  * @param {keyof FILE_TYPES} kind
  * @param {number} maxSizeMb
+ * @param {string} [directory] destination folder
+ * @param {string} [prefix] file name prefix
  */
-const createUpload = (kind, maxSizeMb) =>
+const createUpload = (kind, maxSizeMb, directory = UPLOAD_DIR, prefix = "") =>
 	multer({
-		storage,
+		storage: diskStorage(directory, prefix),
 		limits: { fileSize: maxSizeMb * MB, files: 1 },
 		fileFilter: (req, file, callback) => {
 			const ext = path.extname(file.originalname).toLowerCase();
@@ -51,5 +56,7 @@ const createUpload = (kind, maxSizeMb) =>
 const upload = createUpload("document", 25);
 // Account imports
 const csvUpload = createUpload("csv", 2);
+// MOOC videos are streamed to disk, never buffered in memory
+const videoUpload = createUpload("video", 500, VIDEO_DIR, "mooc-");
 
-module.exports = { upload, csvUpload, UPLOAD_DIR, FILE_TYPES };
+module.exports = { upload, csvUpload, videoUpload, UPLOAD_DIR, VIDEO_DIR, FILE_TYPES };
