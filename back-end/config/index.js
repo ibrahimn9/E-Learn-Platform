@@ -44,6 +44,12 @@ const config = {
 		""
 	),
 
+	/** Origins allowed to call the API (comma separated CORS_ORIGINS, defaults to FRONTEND_URL). */
+	corsOrigins: (env.CORS_ORIGINS || env.FRONTEND_URL || "http://localhost:5173")
+		.split(",")
+		.map((origin) => origin.trim().replace(/\/$/, ""))
+		.filter(Boolean),
+
 	db: {
 		host: env.DB_HOST,
 		port: toInt(env.DB_PORT, 3306),
