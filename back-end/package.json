@@ -12,7 +12,8 @@
     "dev": "nodemon index.js",
     "db:migrate": "node scripts/migrate.js",
     "db:status": "node scripts/migrate.js --status",
-    "db:seed": "node scripts/seed.js"
+    "db:seed": "node scripts/seed.js",
+    "audit": "npm audit --omit=dev --audit-level=high"
   },
   "keywords": [
     "e-learning",
