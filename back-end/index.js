@@ -24,6 +24,8 @@ const assignmentRoute = require("./route/assignmentRoute.js");
 const ApiError = require("./utils/ApiError.js");
 const { mountProtectedFiles } = require("./middlewares/fileAccess.js");
 const cors = require("cors");
+const helmet = require("helmet");
+const hpp = require("hpp");
 const config = require("./config");
 const PORT = config.port;
 const app = express();
@@ -46,7 +48,19 @@ app.use(
 );
 
 app.set("view engine", "ejs");
-app.use(express.json({ limit: "20kb" }));
+// Security headers. Uploaded media is served to the front-end origin.
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  })
+);
+app.disable("x-powered-by");
+
+// Body parsers with strict size limits (files go through multer)
+app.use(express.json({ limit: "100kb" }));
+app.use(express.urlencoded({ extended: false, limit: "100kb" }));
+// Protect against HTTP parameter pollution (?a=1&a=2)
+app.use(hpp());
 app.use(cookieParser());
 
 //set express view engine
