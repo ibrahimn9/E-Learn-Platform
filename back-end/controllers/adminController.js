@@ -6,6 +6,7 @@ const Teacher = require("../model/teacher.model");
 const Cohorte = require("../model/cohort.model");
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
+const { sendInvitation, unusablePassword } = require("../utils/invite.js");
 
 /**-----------------------------------------------
  * @desc    insert new students
@@ -193,8 +194,8 @@ const uploadStudent = asyncHandler(async (req, res, next) => {
     // Extract student data from the request body
     const { fullName, email, password, idClass, groupeNumber } = req.body;
 
-    // Check if all required fields are provided
-    if (!fullName || !email || !password || !idClass || !groupeNumber) {
+    // Check if all required fields are provided (password is optional)
+    if (!fullName || !email || !idClass || !groupeNumber) {
       return next(new ApiError("Missing required fields", 400));
     }
 
@@ -218,16 +219,24 @@ const uploadStudent = asyncHandler(async (req, res, next) => {
     const student = new Student(
       fullName,
       email,
-      password,
+      password || unusablePassword(),
       req.user.id, // Assuming req.user.id contains the admin user's ID
       rows[0].id // Using the first row's cohort ID
     );
 
     // Save the student to the database
-    await student.save();
+    const [inserted] = await student.save();
 
-    // Send success response
-    res.status(200).json({ message: "Student inserted successfully" });
+    // Without a password, the student chooses one through an emailed link
+    if (!password) {
+      await sendInvitation({ id: inserted.insertId, fullName, email }, "student");
+    }
+
+    res.status(201).json({
+      message: password
+        ? "Student inserted successfully"
+        : "Student inserted, an invitation email was sent",
+    });
   } catch (error) {
     console.error("Error inserting student:", error);
     return next(new ApiError("Internal server error", 500));
@@ -250,8 +259,8 @@ const uploadTeacher = asyncHandler(async (req, res, next) => {
     // Extract teacher data from the request body
     const { fullName, email, password } = req.body;
 
-    // Check if all required fields are provided
-    if (!fullName || !email || !password) {
+    // Check if all required fields are provided (password is optional)
+    if (!fullName || !email) {
       return next(new ApiError("Missing required fields", 400));
     }
 
@@ -265,15 +274,23 @@ const uploadTeacher = asyncHandler(async (req, res, next) => {
     const teacher = new Teacher(
       fullName,
       email,
-      password,
+      password || unusablePassword(),
       req.user.id // Assuming req.user.id contains the admin user's ID
     );
 
     // Save the teacher to the database
-    await teacher.save();
+    const [inserted] = await teacher.save();
 
-    // Send success response
-    res.status(201).json({ message: "Teacher inserted successfully" });
+    // Without a password, the teacher chooses one through an emailed link
+    if (!password) {
+      await sendInvitation({ id: inserted.insertId, fullName, email }, "teacher");
+    }
+
+    res.status(201).json({
+      message: password
+        ? "Teacher inserted successfully"
+        : "Teacher inserted, an invitation email was sent",
+    });
   } catch (err) {
     console.error("Error inserting teacher:", err);
     return next("Internal Server Error", 500);

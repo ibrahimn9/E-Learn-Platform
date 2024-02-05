@@ -1,5 +1,6 @@
 const { body, check, validationResult } = require("express-validator");
 const validatorMiddleware = require("../../middlewares/validator");
+const { passwordValidator } = require("../passwordPolicy");
 
 exports.uploadValidator = [
   body("file")
@@ -21,11 +22,8 @@ exports.uploadStudentValidator = [
     .withMessage("Email is required")
     .isEmail()
     .withMessage("Invalid email format"),
-  body("password")
-    .notEmpty()
-    .withMessage("Password is required")
-    .isLength({ min: 6 })
-    .withMessage("Password must be at least 6 characters long"),
+  // Optional: without a password the user receives an invitation email
+  body("password").optional({ values: "falsy" }).custom(passwordValidator),
   body("idClass")
     .notEmpty()
     .withMessage("Class ID is required"),
@@ -44,10 +42,7 @@ exports.uploadTeacherValidator = [
     .withMessage("Email is required")
     .isEmail()
     .withMessage("Invalid email format"),
-  body("password")
-    .notEmpty()
-    .withMessage("Password is required")
-    .isLength({ min: 6 })
-    .withMessage("Password must be at least 6 characters long"),
+  // Optional: without a password the user receives an invitation email
+  body("password").optional({ values: "falsy" }).custom(passwordValidator),
   validatorMiddleware // Your custom validator middleware to handle errors
 ];
