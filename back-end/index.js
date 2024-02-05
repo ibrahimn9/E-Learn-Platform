@@ -32,10 +32,15 @@ const app = express();
 
 
 
-app.use(cors());
+// Only the configured front-end may call the API with credentials
+const allowedOrigins = config.corsOrigins;
 app.use(
   cors({
-    origin: "http://localhost:5173", // Update with your client's origin
+    origin: (origin, callback) => {
+      // Allow same-origin / non-browser requests (no Origin header)
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new ApiError(`Origin ${origin} is not allowed by CORS`, 403));
+    },
     credentials: true,
   })
 );
