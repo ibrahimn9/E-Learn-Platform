@@ -23,6 +23,7 @@ const submissionRoute = require("./route/submissionRoute.js");
 const assignmentRoute = require("./route/assignmentRoute.js");
 const ApiError = require("./utils/ApiError.js");
 const { mountProtectedFiles } = require("./middlewares/fileAccess.js");
+const csrfProtection = require("./middlewares/csrf.js");
 const cors = require("cors");
 const helmet = require("helmet");
 const hpp = require("hpp");
@@ -68,6 +69,9 @@ if (config.isDevelopment) {
   app.use(morgan("dev"));
   console.log(`mode: ${config.env}`);
 }
+
+// CSRF protection for state-changing API calls
+app.use("/api", csrfProtection);
 
 // Uploaded files are only served to users allowed to see them
 mountProtectedFiles(app);
