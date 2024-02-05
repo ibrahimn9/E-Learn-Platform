@@ -16,16 +16,18 @@ const {
 const {
   resetPasswordValidator,
 } = require("../utils/validator/resetPasswordValidator.js");
+const { loginLimiter, emailLimiter } = require("../middlewares/rateLimit.js");
 const router = express.Router();
 
-router.post("/signIn", signInValidator, signInController);
+router.post("/signIn", loginLimiter, signInValidator, signInController);
 // /api/v1/auth/:userId/verify/:token
 router.get("/:userId/verify/:token", verifyUserAccountCtrl);
 
-router.post("/resend-Email", forgetPasswordValidator, resendEmail);
+router.post("/resend-Email", emailLimiter, forgetPasswordValidator, resendEmail);
 
 router.post(
   "/forgot-password",
+  emailLimiter,
   forgetPasswordValidator,
   forgotPasswordController
 );
@@ -35,6 +37,7 @@ router.get("/me", protect, getMe);
 
 router.post(
   "/reset-password/:token",
+  emailLimiter,
   resetPasswordValidator,
   resetPasswordController
 );
