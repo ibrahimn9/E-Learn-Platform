@@ -20,6 +20,11 @@ const resetPassword = async(token, body) => {
 }
 
 
+// Confirms an account from the link sent by email (opens a session).
+const verifyEmail = async(userId, token) => {
+    return await axios.get(`${baseUrl}/${userId}/verify/${token}`, { withCredentials: true });
+}
+
 // Returns the user of the current session (httpOnly cookie).
 const me = async() => {
     return await axios.get(`${baseUrl}/me`, { withCredentials: true });
@@ -30,5 +35,6 @@ export default {
     resendEmail,
     forgetPassword,
     resetPassword,
-    me
+    me,
+    verifyEmail
 }

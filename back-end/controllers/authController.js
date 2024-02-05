@@ -98,7 +98,7 @@ const signInController = asyncHandler(async (req, res, next) => {
 			ejs
 				.renderFile(path.join(__dirname, "../views/emailTemplate.ejs"), {
 					user_fullName: userData.fullName,
-					confirm_link: `${config.apiUrl}/api/v1/auth/${userData.id}/verify/${token}`,
+					confirm_link: `${config.frontendUrl}/verify-email/${userData.id}/${token}`,
 					logoImage: "/img/photo_2024-03-08_18-31-04.jpg",
 				})
 				.then(async (result) => {
@@ -464,7 +464,7 @@ const resendEmail = asyncHandler(async (req, res, next) => {
 	ejs
 		.renderFile(path.join(__dirname, "../views/emailTemplate.ejs"), {
 			user_fullName: userData.fullName,
-			confirm_link: `${config.apiUrl}/api/v1/auth/${userData.id}/verify/${token}`,
+			confirm_link: `${config.frontendUrl}/verify-email/${userData.id}/${token}`,
 			logoImage: "/img/photo_2024-03-08_18-31-04.jpg",
 		})
 		.then(async (result) => {
