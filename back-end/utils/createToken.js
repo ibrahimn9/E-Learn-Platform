@@ -1,13 +1,13 @@
 const jwt = require("jsonwebtoken");
 const config = require("../config");
 
-const createToken = (payload) =>
-	jwt.sign(
-		{ userId: payload[0], role: payload[1] },
-		config.jwt.secret,
-		{
-			expiresIn: config.jwt.expiresIn,
-		}
-	);
+/**
+ * Signs a session token.
+ * @param {[number, string, number?]} payload [userId, role, tokenVersion]
+ */
+const createToken = ([userId, role, tokenVersion = 0]) =>
+	jwt.sign({ userId, role, tv: tokenVersion }, config.jwt.secret, {
+		expiresIn: config.jwt.expiresIn,
+	});
 
 module.exports = createToken;

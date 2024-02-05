@@ -66,7 +66,7 @@ const signInController = asyncHandler(async (req, res, next) => {
 	//  2.Check if The user have signIn in our platform {isVerified}
 	if (userData.isVerified) {
 		// 3.generate token
-		const token = createToken([userData.id, role]);
+		const token = createToken([userData.id, role, userData.tokenVersion]);
 		setAuthCookie(res, token)
 			.status(200)
 			.json({
@@ -171,7 +171,7 @@ const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
 	userData.isVerified = true;
 	const { email, password } = userData;
 	// 3.generate token
-	const token = createToken([userData.id, role]);
+	const token = createToken([userData.id, role, userData.tokenVersion]);
 	setAuthCookie(res, token)
 		.status(200)
 		.json({ message: "Your account verified", userData: toPublicUser(userData), role });
@@ -220,6 +220,10 @@ const protect = asyncHandler(async (req, res, next) => {
 			new ApiError("The user that belongs to this token no longer exists", 401)
 		);
 	}
+	// 4) the session must not have been revoked (logout / password reset)
+	if ((decoded.tv || 0) !== (user.tokenVersion || 0)) {
+		return next(new ApiError("Your session has ended, please log in again", 401));
+	}
 	req.role = decoded.role;
 	req.user = toPublicUser(user);
 	next();
@@ -245,6 +249,11 @@ const allowedTo = (...roles) =>
  ------------------------------------------------*/
 
 const logoutController = asyncHandler(async (req, res, next) => {
+	// Revoke the session server-side so a copied token stops working
+	const decoded = decodeToken(req.cookies[COOKIE_NAME]);
+	if (decoded && userModels[decoded.role]) {
+		await userModels[decoded.role].incrementTokenVersion(decoded.userId);
+	}
 	// Clear the access token cookie
 	clearAuthCookie(res);
 
@@ -400,6 +409,8 @@ const resetPasswordController = asyncHandler(async (req, res, next) => {
 	}
 	// The user proved they own the email address
 	await userModels[role].updateUserVerified(true, data.id);
+	// Log out every existing session after a password change
+	await userModels[role].incrementTokenVersion(data.id);
 	await VerificationToken.deleteById(rows[0].id);
 
 	res.status(200).json({ message: "Password updated successfully" });

@@ -33,7 +33,7 @@ class Teacher {
     return db.execute("SELECT * FROM teachers WHERE email = ?", [email]);
   }
   static findById(id) {
-    return db.execute(`SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE id = ?`, [id]);
+    return db.execute(`SELECT ${PUBLIC_COLUMNS}, tokenVersion FROM teachers WHERE id = ?`, [id]);
   }
   static findByIdWithinAdmin(id, idAdmin) {
     return db.execute(
@@ -105,6 +105,13 @@ class Teacher {
         FROM modules
         INNER JOIN teachers ON modules.idEditor = teachers.id;
     `);
+  }
+  /** Revokes every session issued to this user so far. */
+  static incrementTokenVersion(id) {
+    return db.execute(
+      "UPDATE teachers SET tokenVersion = tokenVersion + 1 WHERE id = ?",
+      [id]
+    );
   }
 }
 

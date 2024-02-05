@@ -41,7 +41,7 @@ class Student {
   }
   static findById(id) {
     return db.execute(
-      "SELECT students.id, students.fullname, students.email, students.idCohorte, cohorts.groupeNumber FROM students LEFT JOIN cohorts ON cohorts.id = students.idCohorte WHERE students.id = ?",
+      "SELECT students.id, students.fullname, students.email, students.idCohorte, students.tokenVersion, cohorts.groupeNumber FROM students LEFT JOIN cohorts ON cohorts.id = students.idCohorte WHERE students.id = ?",
       [id]
     );
   }
@@ -88,6 +88,13 @@ class Student {
 			idCohorte = ?
 		  WHERE id = ?`,
       [fullName, email, idCohorte, id]
+    );
+  }
+  /** Revokes every session issued to this user so far. */
+  static incrementTokenVersion(id) {
+    return db.execute(
+      "UPDATE students SET tokenVersion = tokenVersion + 1 WHERE id = ?",
+      [id]
     );
   }
 }
