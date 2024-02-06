@@ -1,5 +1,3 @@
-const path = require("path");
-const ejs = require("ejs");
 const bcrypt = require("bcrypt");
 const asyncHandler = require("express-async-handler");
 const Student = require("../model/student.model.js");
@@ -9,7 +7,7 @@ const VerificationToken = require("../model/verificationToken.model.js");
 const ApiError = require("../utils/ApiError.js");
 const createToken = require("../utils/createToken.js");
 const { setAuthCookie, clearAuthCookie, COOKIE_NAME } = require("../utils/authCookie.js");
-const sendEmail = require("../utils/sendEmail.js");
+const { sendTemplateEmail } = require("../utils/mailer.js");
 const jwt = require("jsonwebtoken");
 const toPublicUser = require("../utils/publicUser.js");
 const { generateToken, hashToken } = require("../utils/tokens.js");
@@ -94,38 +92,15 @@ const signInController = asyncHandler(async (req, res, next) => {
 			);
 			await verificationToken.save();
 			// 5.Send Link To User Email That will verify him
-			let emailTemplate;
-			ejs
-				.renderFile(path.join(__dirname, "../views/emailTemplate.ejs"), {
+			await sendTemplateEmail({
+				to: userData.email,
+				subject: "Verify your E-Learn account",
+				template: "emailTemplate",
+				data: {
 					user_fullName: userData.fullName,
 					confirm_link: `${config.frontendUrl}/verify-email/${userData.id}/${token}`,
-					logoImage: "/img/photo_2024-03-08_18-31-04.jpg",
-				})
-				.then(async (result) => {
-					emailTemplate = result;
-					try {
-						await sendEmail({
-							email: userData.email,
-							subject: "Verification Link to E-Learn Platform",
-							message: emailTemplate,
-						});
-					} catch (err) {
-						return next(
-							new ApiError(
-								"There is an error in the Sending Email . Please try again",
-								500
-							)
-						);
-					}
-				})
-				.catch((err) => {
-					return next(
-						new ApiError(
-							"Email Was Not Sent , Error While Rendering the Ejs file ",
-							400
-						)
-					);
-				});
+				},
+			});
 			res.status(200).json({ message: `Email Verification Was sent To user` });
 		} else {
 			return next(new ApiError("Email Already Sent", 400));
@@ -323,42 +298,12 @@ const forgotPasswordController = asyncHandler(async (req, res, next) => {
 	// 4. Send reset instructions
 	const resetLink = `${config.frontendUrl}/reset-password?token=${token}`;
 
-	try {
-		let emailTemplate;
-		ejs
-			.renderFile(path.join(__dirname, "../views/emailTemplate.ejs"), {
-				user_fullName: userData.fullName,
-				confirm_link: resetLink,
-				logoImage: "/img/photo_2024-03-08_18-31-04.jpg",
-			})
-			.then(async (result) => {
-				emailTemplate = result;
-				try {
-					await sendEmail({
-						email: userData.email,
-						subject: "forgot-password Link to E-Learn Platform",
-						message: emailTemplate,
-					});
-				} catch (err) {
-					return next(
-						new ApiError(
-							"There is an error in the Sending Email . Please try again",
-							500
-						)
-					);
-				}
-			})
-			.catch((err) => {
-				return next(
-					new ApiError(
-						"Email Was Not Sent , Error While Rendering the Ejs file "
-					),
-					401
-				);
-			});
-	} catch (error) {
-		return next(new ApiError("Failed to send reset instructions", 500));
-	}
+	await sendTemplateEmail({
+		to: userData.email,
+		subject: "Reset your E-Learn password",
+		template: "emailTemplate",
+		data: { user_fullName: userData.fullName, confirm_link: resetLink },
+	});
 
 	res.status(200).json({ message: GENERIC_RESET_MESSAGE });
 });
@@ -460,38 +405,15 @@ const resendEmail = asyncHandler(async (req, res, next) => {
 	);
 	await verificationToken.save();
 	// 4.Send Link To User Email That will verify him
-	let emailTemplate;
-	ejs
-		.renderFile(path.join(__dirname, "../views/emailTemplate.ejs"), {
+	await sendTemplateEmail({
+		to: userData.email,
+		subject: "Verify your E-Learn account",
+		template: "emailTemplate",
+		data: {
 			user_fullName: userData.fullName,
 			confirm_link: `${config.frontendUrl}/verify-email/${userData.id}/${token}`,
-			logoImage: "/img/photo_2024-03-08_18-31-04.jpg",
-		})
-		.then(async (result) => {
-			emailTemplate = result;
-			try {
-				await sendEmail({
-					email: userData.email,
-					subject: "Verification Link to E-Learn Platform",
-					message: emailTemplate,
-				});
-			} catch (err) {
-				return next(
-					new ApiError(
-						"There is an error in the Sending Email . Please try again",
-						500
-					)
-				);
-			}
-		})
-		.catch((err) => {
-			return next(
-				new ApiError(
-					"Email Was Not Sent , Error While Rendering the Ejs file "
-				),
-				401
-			);
-		});
+		},
+	});
 	res.status(200).json({ message: GENERIC_VERIFY_MESSAGE });
 });
 

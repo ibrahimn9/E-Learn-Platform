@@ -1,8 +1,6 @@
-const path = require("path");
 const crypto = require("crypto");
-const ejs = require("ejs");
 const config = require("../config");
-const sendEmail = require("./sendEmail");
+const { sendTemplateEmail } = require("./mailer");
 const VerificationToken = require("../model/verificationToken.model");
 const { generateToken } = require("./tokens");
 
@@ -23,17 +21,14 @@ const sendInvitation = async ({ id, fullName, email }, role) => {
 	await VerificationToken.deleteAll(id, role, "reset");
 	await new VerificationToken(id, hash, role, "reset", expiresAt).save();
 
-	const message = await ejs.renderFile(
-		path.join(__dirname, "..", "views", "emailTemplate.ejs"),
-		{
+	await sendTemplateEmail({
+		to: email,
+		subject: "Your E-Learn account: choose a password",
+		template: "emailTemplate",
+		data: {
 			user_fullName: fullName,
 			confirm_link: `${config.frontendUrl}/reset-password?token=${token}`,
-		}
-	);
-	await sendEmail({
-		email,
-		subject: "Your E-Learn account: choose a password",
-		message,
+		},
 	});
 };
 
