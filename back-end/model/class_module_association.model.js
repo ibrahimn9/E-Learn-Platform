@@ -4,8 +4,8 @@ class ClassModuleAssociation {
 		this.idModule = idModule;
 		this.idClass = idClass;
 	}
-	save() {
-		return db.execute(
+	save(conn = db) {
+		return conn.execute(
 			`INSERT INTO class_module_association (idModule,idClass) VALUES (?,?) `,
 			[this.idModule, this.idClass]
 		);

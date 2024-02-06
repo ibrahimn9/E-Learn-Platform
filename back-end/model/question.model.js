@@ -6,8 +6,8 @@ class Question {
 		this.questionText = questionText;
 		this.note = note;
 	}
-	save() {
-		return db.execute(
+	save(conn = db) {
+		return conn.execute(
 			`INSERT INTO questions (note,quizId,questionText) VALUES (?,?,?) `,
 			[this.note, this.quizId, this.questionText]
 		);
@@ -36,10 +36,10 @@ class Question {
 		);
 	}
 
-	static updateQuestion(id, note, text) {
+	static updateQuestion(id, note, text, conn = db) {
 		note = note || null;
 		text = text || null;
-		return db.execute(
+		return conn.execute(
 			"UPDATE questions SET note = IFNULL(?, note),  questionText = IFNULL(?, questionText)WHERE id = ?",
 			[note, text, id]
 		);

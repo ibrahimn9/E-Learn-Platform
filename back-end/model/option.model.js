@@ -6,8 +6,8 @@ class Option {
 		this.isCorrect = isCorrect;
 		this.optionText = optionText;
 	}
-	save() {
-		return db.execute(
+	save(conn = db) {
+		return conn.execute(
 			`INSERT INTO options (questionId,isCorrect,optionText) VALUES (?,?,?) `,
 			[this.questionId, this.isCorrect, this.optionText]
 		);
@@ -20,8 +20,8 @@ class Option {
 	static deleteById(id) {
 		return db.execute("DELETE FROM  options WHERE id = ?", [id]);
 	}
-	static deleteByQuestionId(id) {
-		return db.execute("DELETE FROM options WHERE questionId = ?", [id]);
+	static deleteByQuestionId(id, conn = db) {
+		return conn.execute("DELETE FROM options WHERE questionId = ?", [id]);
 	}
 	static getRightOptionsOfQuestion(id) {
 		return db.execute(

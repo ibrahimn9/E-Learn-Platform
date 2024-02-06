@@ -7,8 +7,8 @@ class Module {
 		this.description = description;
 		this.idEditor = idEditor;
 	}
-	save() {
-		return db.execute(
+	save(conn = db) {
+		return conn.execute(
 			`INSERT INTO modules (name, semester, description, idEditor ) VALUES (?,?,?,?) `,
 			[this.name, this.semester, this.description, this.idEditor]
 		);
@@ -73,12 +73,12 @@ class Module {
 		return db.execute("DELETE FROM modules WHERE id = ?", [id]);
 	}
 
-	static updateEditor(name, description, semester, idEditor, id) {
+	static updateEditor(name, description, semester, idEditor, id, conn = db) {
 		name = name || null;
 		description = description || null;
 		idEditor = idEditor || null;
 		semester = semester || null;
-		return db.execute(
+		return conn.execute(
 			`UPDATE modules
 SET name = CASE WHEN ? IS NULL THEN name ELSE ? END,
     description = CASE WHEN ? IS NULL THEN description ELSE ? END,
@@ -109,8 +109,8 @@ WHERE id = ?;`,
 			[idStudent]
 		);
 	}
-	static fetchCohortsByClassIdAndModuleId(idModule, classId) {
-		return db.execute(
+	static fetchCohortsByClassIdAndModuleId(idModule, classId, conn = db) {
+		return conn.execute(
 			"SELECT cohorts.id FROM modules LEFT JOIN class_module_association ON modules.id = class_module_association.idModule LEFT JOIN cohorts ON class_module_association.idClass = cohorts.idClass WHERE modules.id = ? AND  class_module_association.idClass = ? ",
 			[idModule, classId]
 		);

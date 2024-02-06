@@ -5,8 +5,8 @@ class ModuleCohorteAssociation {
 		this.idCohorte = idCohorte;
 		this.idModule = idModule;
 	}
-	save() {
-		return db.execute(
+	save(conn = db) {
+		return conn.execute(
 			`INSERT INTO module_cohorte_association (idModule,idCohorte) VALUES (?,?) `,
 			[this.idModule, this.idCohorte]
 		);

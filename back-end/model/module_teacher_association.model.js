@@ -4,8 +4,8 @@ class ModuleTeacherAssociation {
     this.idModule = idModule;
     this.idTeacher = idTeacher;
   }
-  save() {
-    return db.execute(
+  save(conn = db) {
+    return conn.execute(
       `INSERT INTO module_teacher_association (idTeacher,idModule) VALUES (?,?) `,
       [this.idTeacher, this.idModule]
     );
@@ -25,8 +25,8 @@ class ModuleTeacherAssociation {
       [idModule, idTeacher]
     );
   }
-  static deleteTeachers(id) {
-    return db.execute(
+  static deleteTeachers(id, conn = db) {
+    return conn.execute(
       "DELETE FROM module_teacher_association WHERE idModule = ?",
       [id]
     );

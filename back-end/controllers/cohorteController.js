@@ -3,6 +3,7 @@ const ApiError = require("../utils/ApiError");
 const cohort = require("../model/cohort.model");
 const Class = require("../model/class.model");
 const associationCohortTeacher = require("../model/cohorte_teacher_association.model");
+const withTransaction = require("../utils/transaction");
 
 /**-----------------------------------------------
  * @desc    get cohort All
@@ -81,37 +82,28 @@ const createCohort = asyncHandler(async (req, res, next) => {
   if (!dataClass) {
     return next(new ApiError(`there is no class with this name `, 400));
   }
-  // get the data from body
   const { groupNumber } = req.body;
-  // insert new Cohort
-  let data;
-  const newCohort = new cohort(groupNumber, dataClass.id, req.user.id);
+  const teachers = req.body.teachers || [];
+  // The cohort and its teacher links are created together or not at all
   try {
-    data = await newCohort.save();
+    await withTransaction(async (conn) => {
+      const newCohort = new cohort(groupNumber, dataClass.id, req.user.id);
+      const [{ insertId: cohortId }] = await newCohort.save(conn);
+      for (const teacherId of teachers) {
+        await new associationCohortTeacher(teacherId, cohortId).save(conn);
+      }
+    });
   } catch (err) {
-    if (err.code === "ER_DUP_ENTRY") {
-      // Handle duplicate entry error
+    if (err.code === "ER_DUP_ENTRY" && /uq_cohorts_class_group/.test(err.message)) {
       return next(
         new ApiError(
-          "Duplicate entry error: The combination of idClass and groupeNumber already exists.",
-          400
+          "A cohort with this group number already exists in this class",
+          409
         )
       );
-    } else {
-      throw new Error("Database error: Failed to insert the record.");
     }
+    throw err;
   }
-  // Create the association cohort_teacher
-  const { teachers } = req.body;
-  teachers.map(async (teacherId) => {
-    const association = new associationCohortTeacher(
-      teacherId,
-      data[0].insertId
-    );
-    await association.save();
-  });
-  // create the association module_cohort
-  const [modules] = await cohort.fetchModulesWithinClass(dataClass.id);
 
   res.status(201).json({ message: "Cohort Created" });
 });
@@ -146,17 +138,14 @@ const editCohort = asyncHandler(async (req, res, next) => {
     );
   }
 
-  if (teachers) {
-    // `1-delete all the teachers with this cohortId
-    await associationCohortTeacher.deleteByIdCohort(cohortId);
-    teachers.map(async (teacherId) => {
-      const association = new associationCohortTeacher(teacherId, cohortId);
-      await association.save();
-    });
-  }
-  if (groupNumber) {
-    await cohort.updateGroupNumber(cohortId, groupNumber);
-  }
+  // Replace the teacher links and the group number in one transaction
+  await withTransaction(async (conn) => {
+    await associationCohortTeacher.deleteByIdCohort(cohortId, conn);
+    for (const teacherId of teachers) {
+      await new associationCohortTeacher(teacherId, cohortId).save(conn);
+    }
+    await cohort.updateGroupNumber(cohortId, groupNumber, conn);
+  });
 
   return res.status(200).json({ message: "cohort edited successfully" });
 });

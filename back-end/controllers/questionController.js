@@ -3,11 +3,20 @@ const ApiError = require("../utils/ApiError.js");
 const Quiz = require("../model/quiz.model.js");
 const Question = require("../model/question.model.js");
 const Option = require("../model/option.model.js");
+const withTransaction = require("../utils/transaction");
 const setQuizIdToBody = (req, res, next) => {
   // Nested Route
   if (!req.body.quiz) req.body.quiz = req.params.quizId;
   next();
 };
+// Insert one question and its options using the given transaction connection
+const saveQuestionWithOptions = async (conn, idQuiz, text, note, options = []) => {
+  const [{ insertId: questionId }] = await new Question(idQuiz, text, note).save(conn);
+  for (const item of options) {
+    await new Option(questionId, item.isCorrect, item.text).save(conn);
+  }
+};
+
 const addSingleQuestion = asyncHandler(async (req, res, next) => {
   const { questionText, note, options, idQuiz } = req.body;
   // 1-check if the quizId Is valid
@@ -15,26 +24,10 @@ const addSingleQuestion = asyncHandler(async (req, res, next) => {
   if (!data) {
     return next(new ApiError(`There is no Quiz For this Id `, 404));
   }
-  let result;
-  // 2- Save the question To db
-  try {
-    const question = new Question(idQuiz, questionText, note);
-    [result] = await question.save();
-    // 2-save the options
-    await Promise.all(
-      options.map(async (item) => {
-        try {
-          const option = new Option(result.insertId, item.isCorrect, item.text);
-          await option.save();
-        } catch (err) {
-          // Handle the error
-          throw new Error(err.message);
-        }
-      })
-    );
-  } catch (err) {
-    return next(err);
-  }
+  // 2- save the question and its options together
+  await withTransaction((conn) =>
+    saveQuestionWithOptions(conn, idQuiz, questionText, note, options)
+  );
   res.status(200).json({ msg: "Question Added" });
 });
 
@@ -44,70 +37,37 @@ const addMultipleQuestion = asyncHandler(async (req, res, next) => {
   if (!data) {
     return next(new ApiError(`There is no Quiz For this Id `, 404));
   }
-  let result;
-  // 2- Save the question To db In the Same time  with the options
-  try {
-    await Promise.all(
-      questions.map(async (data, index) => {
-        const question = new Question(idQuiz, data.text, data.note);
-        [result] = await question.save();
-        try {
-          options[index].map(async (item) => {
-            try {
-              let option;
-
-              option = new Option(result.insertId, item.isCorrect, item.text);
-              await option.save();
-            } catch (err) {
-              // Handle the error
-              throw new Error(err.message);
-            }
-          });
-        } catch (err) {
-          throw new Error(err.message);
-        }
-      })
-    );
-  } catch (err) {
-    return next(err);
-  }
+  // 2- all questions and their options are saved, or none of them
+  await withTransaction(async (conn) => {
+    for (const [index, question] of questions.entries()) {
+      await saveQuestionWithOptions(
+        conn,
+        idQuiz,
+        question.text,
+        question.note,
+        (options && options[index]) || []
+      );
+    }
+  });
   res.status(200).json({ msg: "Questions Added" });
 });
 const updateQuestion = asyncHandler(async (req, res, next) => {
-  const { note, questionText, options } = req.body || null;
-  if (options) {
-    try {
-      // delete all the options under a single question
-      await Option.deleteByQuestionId(req.params.questionId);
-      // update the options
-      await Promise.all(
-        options.map(async (item) => {
-          try {
-            const option = new Option(
-              req.params.questionId,
-              item.isCorrect,
-              item.text
-            );
-            await option.save();
-          } catch (err) {
-            // Handle the error
-            throw new Error(err.message);
-          }
-        })
-      );
-    } catch (err) {
-      return next(err);
-    }
-  }
-  const [[result]] = await Question.findById(req.params.questionId);
+  const { note, questionText, options } = req.body || {};
+  const { questionId } = req.params;
+  const [[result]] = await Question.findById(questionId);
   if (!result) {
     return next(new ApiError(`There is no Question for this `, 404));
   }
-  try {
-    await Question.updateQuestion(req.params.questionId, note, questionText);
-  } catch (err) {
-    return next(err);
-  }
+  await withTransaction(async (conn) => {
+    if (options) {
+      // replace all the options of this question
+      await Option.deleteByQuestionId(questionId, conn);
+      for (const item of options) {
+        await new Option(questionId, item.isCorrect, item.text).save(conn);
+      }
+    }
+    await Question.updateQuestion(questionId, note, questionText, conn);
+  });
   res.status(200).json({ msg: "updated Successfully" });
 });
 const deleteQuestion = asyncHandler(async (req, res, next) => {

@@ -6,8 +6,8 @@ class Cohort {
     this.idClass = idClass;
     this.adminCreator = adminCreator;
   }
-  save() {
-    return db.execute(
+  save(conn = db) {
+    return conn.execute(
       `INSERT INTO cohorts (groupeNumber, idClass, adminCreator) VALUES (?,?,?) `,
       [this.groupeNumber, this.idClass, this.adminCreator]
     );
@@ -61,8 +61,8 @@ class Cohort {
       [idClass, groupeNumber]
     );
   }
-  static async updateGroupNumber(cohortId, newGroupNumber) {
-    return await db.execute(
+  static updateGroupNumber(cohortId, newGroupNumber, conn = db) {
+    return conn.execute(
       "UPDATE cohorts SET groupeNumber = ? WHERE id = ?",
       [newGroupNumber, cohortId]
     );

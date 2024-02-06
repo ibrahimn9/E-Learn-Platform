@@ -6,6 +6,7 @@ const Module = require("../model/module.model");
 const associationModuleTeacher = require("../model/module_teacher_association.model");
 const associationCohortModule = require("../model/module_cohorte_association.model");
 const associationModuleClass = require("../model/class_module_association.model");
+const withTransaction = require("../utils/transaction");
 
 /**-----------------------------------------------
  * @desc    get Module By query Option(class ,semester ,specialty)
@@ -97,52 +98,36 @@ const createModule = asyncHandler(async (req, res, next) => {
       new ApiError(`there is no teacher  with this name or Email`, 400)
     );
   }
-  // get the classes id
-  let classesIds = req.body.classes;
-
-  const { teachers } = req.body;
-
-  // get the body data and insert new record in database
   const { name, description, semester } = req.body;
-  const newModule = new Module(name, semester, description, dataTeacher.id);
-  const data = await newModule.save();
-  if (!data[0]) {
-    return next(new ApiError(`there is error in creating cohort`, 400));
-  }
-  // Handling the association now
-  // association between modules And teachers
-  // 1-Implement the association module_teacher
-  for (const teacherId of teachers) {
-    const association = new associationModuleTeacher(
-      data[0].insertId,
-      teacherId
-    );
-    await association.save();
-  }
+  const teachers = req.body.teachers || [];
+  const classesIds = req.body.classes || [];
 
-  // 2-Implement the association module_class
-  let cohortIds = [];
-  for (const classId of classesIds) {
-    const association = new associationModuleClass(data[0].insertId, classId);
-    await association.save();
+  // The module and all its associations are created together or not at all
+  await withTransaction(async (conn) => {
+    const newModule = new Module(name, semester, description, dataTeacher.id);
+    const [{ insertId: moduleId }] = await newModule.save(conn);
 
-    // get the cohorts for the specified class
-    const [result] = await Module.fetchCohortsByClassIdAndModuleId(
-      data[0].insertId,
-      classId
-    );
+    // 1- module_teacher
+    for (const teacherId of teachers) {
+      await new associationModuleTeacher(moduleId, teacherId).save(conn);
+    }
 
-    for (let i = 0; i < result.length; i++) {
-      if (result[i].id !== null) {
-        cohortIds.push(result[i].id);
+    // 2- module_class, then 3- module_cohort for every cohort of that class
+    for (const classId of classesIds) {
+      await new associationModuleClass(moduleId, classId).save(conn);
+      const [cohorts] = await Module.fetchCohortsByClassIdAndModuleId(
+        moduleId,
+        classId,
+        conn
+      );
+      for (const { id: cohortId } of cohorts) {
+        if (cohortId !== null) {
+          await new associationCohortModule(cohortId, moduleId).save(conn);
+        }
       }
     }
-  }
-  // 3-Implement the association module_cohort
-  cohortIds.map(async (cohortId) => {
-    const association = new associationCohortModule(cohortId, data[0].insertId);
-    await association.save();
   });
+
   res.status(201).json({ message: "Module Created" });
 });
 
@@ -171,79 +156,45 @@ const deleteModule = asyncHandler(async (req, res, next) => {
 ------------------------------------------------*/
 
 const updateModule = asyncHandler(async (req, res, next) => {
-  // update the editor
+  const { moduleId } = req.params;
   // get the editor id [teacher]
   let dataTeacher = { id: null };
   if (req.body.editor) {
     [[dataTeacher]] = await Teacher.findById(req.body.editor);
     if (!dataTeacher) {
       return next(
-        new ApiError(
-          `there is no teacher  with this id ${req.params.editor}`,
-          400
-        )
+        new ApiError(`there is no teacher with this id ${req.body.editor}`, 400)
       );
     }
+  }
 
-    try {
-      const association = new associationModuleTeacher(
-        req.params.moduleId,
-        dataTeacher.id
-      );
-      await association.save();
-    } catch (err) {
-      if (err.code === "ER_DUP_ENTRY") {
-        await associationModuleTeacher.deleteByIdModuleAndTeacherId(
-          req.params.moduleId,
-          dataTeacher.id
-        );
-        const association = new associationModuleTeacher(
-          req.params.moduleId,
-          dataTeacher.id
-        );
-        await association.save();
-      } else {
-        throw new Error("Database error: Failed to insert the record.");
+  const { name, description, semester, teachers } = req.body;
+
+  await withTransaction(async (conn) => {
+    if (dataTeacher.id) {
+      // the editor is also a teacher of the module (already linked is fine)
+      try {
+        await new associationModuleTeacher(moduleId, dataTeacher.id).save(conn);
+      } catch (err) {
+        if (err.code !== "ER_DUP_ENTRY") throw err;
       }
     }
-  }
-  if (req.body.teachers) {
-    // update the teacher-module association (by deleting and inserting new one)
-    // await associationModuleTeacher.deleteByIdModule(req.params.moduleId);
-    // association between modules And teacher
-    await associationModuleTeacher.deleteTeachers(req.params.moduleId);
-    await Promise.all(
-      req.body.teachers.map(async (teacherId) => {
-        const association = new associationModuleTeacher(
-          req.params.moduleId,
-          teacherId
-        );
-        try {
-          await association.save();
-        } catch (err) {
-          if (err.code === "ER_DUP_ENTRY") {
-            // Handle duplicate entry error
-            return next(
-              new ApiError(
-                "Duplicate entry error: The  Teacher are already exists In Module",
-                400
-              )
-            );
-          } else {
-            throw new Error("Database error: Failed to insert the record.");
-          }
-        }
-      })
+    if (teachers) {
+      // replace the teacher-module associations
+      await associationModuleTeacher.deleteTeachers(moduleId, conn);
+      for (const teacherId of teachers) {
+        await new associationModuleTeacher(moduleId, teacherId).save(conn);
+      }
+    }
+    await Module.updateEditor(
+      name,
+      description,
+      semester,
+      dataTeacher.id,
+      moduleId,
+      conn
     );
-  }
-  const { name, description, semester } = req.body;
-  const data = await Module.updateEditor(
-    name,
-    description,
-    semester,
-    dataTeacher.id,
-    req.params.moduleId
-  );
+  });
 
   res.status(200).json({ message: "Module Updated" });
 });
