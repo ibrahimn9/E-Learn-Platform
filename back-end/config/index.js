@@ -57,6 +57,11 @@ const config = {
 		password: env.DB_PASSWORD || "",
 		database: env.DB_NAME,
 		connectionLimit: toInt(env.DB_CONNECTION_LIMIT, 10),
+		// startup: how often to retry before giving up
+		connect: {
+			retries: toInt(env.DB_CONNECT_RETRIES, 5),
+			delayMs: toInt(env.DB_CONNECT_DELAY_MS, 2000),
+		},
 	},
 
 	jwt: {

@@ -3,7 +3,6 @@ const express = require("express");
 const morgan = require("morgan");
 const cookieParser = require("cookie-parser");
 const globalError = require("./middlewares/errorMiddleware.js");
-const pool = require("./config/database.js");
 const routerAuth = require("./route/authRoute.js");
 const cohortRoute = require("./route/cohortRoute");
 const moduleRoute = require("./route/moduleRoute");
@@ -28,6 +27,8 @@ const cors = require("cors");
 const helmet = require("helmet");
 const hpp = require("hpp");
 const config = require("./config");
+const { waitForDatabase } = require("./utils/dbReady");
+const { health } = require("./controllers/healthController");
 const PORT = config.port;
 const app = express();
 
@@ -76,6 +77,9 @@ app.use("/api", csrfProtection);
 // Uploaded files are only served to users allowed to see them
 mountProtectedFiles(app);
 
+// Health check (no auth): reports whether the database is reachable
+app.get("/api/v1/health", health);
+
 app.use("/api/v1/auth", routerAuth);
 app.use("/api/v1/cohort", cohortRoute);
 app.use("/api/v1/module", moduleRoute);
@@ -104,15 +108,25 @@ app.all("*", (req, res, next) => {
 app.use(globalError);
 
 const server = http.createServer(app);
-server.listen(PORT, async () => {
+
+// Fail fast: only start accepting requests once the database answers
+const start = async () => {
   try {
-    await pool.execute("SELECT 1");
-    console.log(`Connected To Database `);
-    console.log(`Server is Listening on PORT ${PORT}`);
-  } catch (error) {
-    console.log(error);
+    await waitForDatabase(config.db.connect);
+  } catch (err) {
+    console.error(
+      `Cannot connect to MySQL at ${config.db.host}:${config.db.port} (${err.code || err.message}). ` +
+        "Check the DB_* settings in back-end/.env and that MySQL is running."
+    );
+    process.exit(1);
   }
-});
+  console.log("Connected to database");
+  server.listen(PORT, () => {
+    console.log(`Server is listening on port ${PORT}`);
+  });
+};
+
+start();
 
 // Event => list =>callback(err)
 // Handle rejection outside express
