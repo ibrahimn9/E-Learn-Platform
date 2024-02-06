@@ -1,4 +1,5 @@
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const asyncHandler = require("express-async-handler");
 const Student = require("../model/student.model.js");
 const Teacher = require("../model/teacher.model.js");
@@ -6,155 +7,31 @@ const Admin = require("../model/admin.model.js");
 const VerificationToken = require("../model/verificationToken.model.js");
 const ApiError = require("../utils/ApiError.js");
 const createToken = require("../utils/createToken.js");
+const toPublicUser = require("../utils/publicUser.js");
 const { setAuthCookie, clearAuthCookie, COOKIE_NAME } = require("../utils/authCookie.js");
 const { sendTemplateEmail } = require("../utils/mailer.js");
-const jwt = require("jsonwebtoken");
-const toPublicUser = require("../utils/publicUser.js");
 const { generateToken, hashToken } = require("../utils/tokens.js");
 const config = require("../config");
-
-const { allowedNodeEnvironmentFlags } = require("process");
 
 const GENERIC_RESET_MESSAGE =
 	"If an account exists for this email, password reset instructions have been sent";
 const GENERIC_VERIFY_MESSAGE =
 	"If this account exists and is not verified yet, a new verification email has been sent";
 
-function capitalizeUserName(string) {
-	return string?.charAt(0).toUpperCase() + string.slice(1);
-}
-
-/**-----------------------------------------------
- * @desc    Sign In New User
- * @route   /api/v1/auth/signIn
- * @method  POST
- * @access  public
-------------------------------------------------*/
-
-const signInController = asyncHandler(async (req, res, next) => {
-	// 1.Check If user Exist (if it's (admin , teacher , student)  ) / Error if not Based On{Email / Password}
-	const { email, password } = req.body;
-	// Search for the user in every single table (Student , Teacher , Admin)
-	let role;
-	let userData; // Variable to hold user data
-	// Search for student
-	const [[student]] = await Student.findByEmail(email);
-	if (student) {
-		userData = student;
-		role = "student";
-	} else {
-		// Search for teacher
-		const [[teacher]] = await Teacher.findByEmail(email);
-		if (teacher) {
-			userData = teacher;
-			role = "teacher";
-		} else {
-			// Search for admin
-			const [[admin]] = await Admin.findByEmail(email);
-			if (admin) {
-				userData = admin;
-				role = "admin";
-			}
-		}
-	}
-	// Compare The password With The hashed Password In Database
-	if (!userData || !(await bcrypt.compare(password, userData.password))) {
-		return next(new ApiError("Invalid email or password", 400));
-	}
-	//  2.Check if The user have signIn in our platform {isVerified}
-	if (userData.isVerified) {
-		// 3.generate token
-		const token = createToken([userData.id, role, userData.tokenVersion]);
-		setAuthCookie(res, token)
-			.status(200)
-			.json({
-				message: "Logged in successfully",
-				userData: toPublicUser(userData),
-				role,
-			});
-	} else {
-		// Check if Email Was Sent Before
-		const [[activeToken]] = await VerificationToken.findActiveForUser(
-			userData.id,
-			role,
-			"verify"
-		);
-		if (!activeToken) {
-			// Expired tokens are removed before a new one is issued
-			await VerificationToken.deleteAll(userData.id, role, "verify");
-			const { token, hash, expiresAt } = generateToken("verify");
-			const verificationToken = new VerificationToken(
-				userData.id,
-				hash,
-				role,
-				"verify",
-				expiresAt
-			);
-			await verificationToken.save();
-			// 5.Send Link To User Email That will verify him
-			await sendTemplateEmail({
-				to: userData.email,
-				subject: "Verify your E-Learn account",
-				template: "emailTemplate",
-				data: {
-					user_fullName: userData.fullName,
-					confirm_link: `${config.frontendUrl}/verify-email/${userData.id}/${token}`,
-				},
-			});
-			res.status(200).json({ message: `Email Verification Was sent To user` });
-		} else {
-			return next(new ApiError("Email Already Sent", 400));
-		}
-	}
-});
-
-/**-----------------------------------------------
- * @desc    Verify User Account
- * @route   /api/v1/auth/:userId/verify/:token
- * @method  GET
- * @access  public
- ------------------------------------------------*/
-const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
-	const [[rows]] = await VerificationToken.findValid(
-		hashToken(req.params.token),
-		"verify"
-	);
-	if (!rows || String(rows.idUser) !== String(req.params.userId)) {
-		return next(new ApiError("Invalid Link Or Have Been Expired", 400));
-	}
-	let user;
-	const role = rows.role;
-
-	if (role === "student") {
-		// Searching in the students table
-		user = await Student.findById(req.params.userId);
-		await Student.updateUserVerified(true, req.params.userId);
-	} else if (role === "teacher") {
-		// Searching in the teachers table
-		user = await Teacher.findById(req.params.userId);
-		await Teacher.updateUserVerified(true, req.params.userId);
-	} else {
-		// Searching in the admins table
-		user = await Admin.findById(req.params.userId);
-		await Admin.updateUserVerified(true, req.params.userId);
-	}
-	if (!user) {
-		return next(new ApiError("Invalid Link", 401));
-	}
-	const [[userData]] = user;
-	await VerificationToken.deleteById(rows.id);
-	userData.isVerified = true;
-	const { email, password } = userData;
-	// 3.generate token
-	const token = createToken([userData.id, role, userData.tokenVersion]);
-	setAuthCookie(res, token)
-		.status(200)
-		.json({ message: "Your account verified", userData: toPublicUser(userData), role });
-});
-
-// Authorization
-
+/** Model of each role. Users live in one table per role. */
 const userModels = { student: Student, teacher: Teacher, admin: Admin };
+
+/**
+ * Finds a user by email across the three user tables.
+ * @returns {Promise<{ user: object, role: string } | null>} the row includes the password hash
+ */
+const findUserByEmail = async (email) => {
+	for (const [role, Model] of Object.entries(userModels)) {
+		const [[user]] = await Model.findByEmail(email);
+		if (user) return { user, role };
+	}
+	return null;
+};
 
 /** Loads a user row by role and id, or undefined when it does not exist. */
 const findUserByRole = async (role, id) => {
@@ -173,27 +50,99 @@ const decodeToken = (token) => {
 	}
 };
 
+/** Opens a session: sets the cookie and returns the public user. */
+const startSession = (res, user, role, message) => {
+	const token = createToken([user.id, role, user.tokenVersion]);
+	setAuthCookie(res, token)
+		.status(200)
+		.json({ message, userData: toPublicUser(user), role });
+};
+
+/** Issues a fresh verification token and emails the link. */
+const sendVerificationEmail = async (user, role) => {
+	await VerificationToken.deleteAll(user.id, role, "verify");
+	const { token, hash, expiresAt } = generateToken("verify");
+	await new VerificationToken(user.id, hash, role, "verify", expiresAt).save();
+	await sendTemplateEmail({
+		to: user.email,
+		subject: "Verify your E-Learn account",
+		template: "emailTemplate",
+		data: {
+			user_fullName: user.fullName,
+			confirm_link: `${config.frontendUrl}/verify-email/${user.id}/${token}`,
+		},
+	});
+};
+
+/**-----------------------------------------------
+ * @desc    Sign in (admin, teacher or student)
+ * @route   /api/v1/auth/signIn
+ * @method  POST
+ * @access  public
+------------------------------------------------*/
+const signInController = asyncHandler(async (req, res, next) => {
+	const { email, password } = req.body;
+	const found = await findUserByEmail(email);
+	if (!found || !(await bcrypt.compare(password, found.user.password))) {
+		return next(new ApiError("Invalid email or password", 400));
+	}
+	const { user, role } = found;
+
+	if (user.isVerified) {
+		return startSession(res, user, role, "Logged in successfully");
+	}
+
+	// Unverified account: (re)send the verification link unless one is pending
+	const [[activeToken]] = await VerificationToken.findActiveForUser(user.id, role, "verify");
+	if (activeToken) {
+		return next(
+			new ApiError("A verification email was already sent, please check your inbox", 400)
+		);
+	}
+	await sendVerificationEmail(user, role);
+	res.status(200).json({ message: "Email Verification Was sent To user" });
+});
+
+/**-----------------------------------------------
+ * @desc    Verify a user account from the emailed link
+ * @route   /api/v1/auth/:userId/verify/:token
+ * @method  GET
+ * @access  public
+ ------------------------------------------------*/
+const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
+	const [[tokenRow]] = await VerificationToken.findValid(hashToken(req.params.token), "verify");
+	if (!tokenRow || String(tokenRow.idUser) !== String(req.params.userId)) {
+		return next(new ApiError("This link is invalid or has expired", 400));
+	}
+	const { role } = tokenRow;
+	const user = await findUserByRole(role, tokenRow.idUser);
+	if (!user) {
+		return next(new ApiError("This link is invalid or has expired", 400));
+	}
+	await userModels[role].updateUserVerified(true, user.id);
+	await VerificationToken.deleteById(tokenRow.id);
+	user.isVerified = true;
+	startSession(res, user, role, "Your account verified");
+});
+
+/** Authentication middleware: loads the user of the session cookie. */
 const protect = asyncHandler(async (req, res, next) => {
-	// 1) check if token exist
+	// 1) the session cookie must be present
 	const token = req.cookies[COOKIE_NAME];
 	if (!token) {
 		return next(
 			new ApiError("You are not logged in. Please log in to access this route", 401)
 		);
 	}
-
-	// 2) verify the token signature and expiry
+	// 2) signature and expiry must be valid
 	const decoded = decodeToken(token);
 	if (!decoded) {
 		return next(new ApiError("Invalid or expired session, please log in again", 401));
 	}
-
-	// 3) make sure the user still exists (a deleted user keeps a valid token)
+	// 3) the user must still exist (a deleted user keeps a valid token)
 	const user = await findUserByRole(decoded.role, decoded.userId);
 	if (!user) {
-		return next(
-			new ApiError("The user that belongs to this token no longer exists", 401)
-		);
+		return next(new ApiError("The user that belongs to this token no longer exists", 401));
 	}
 	// 4) the session must not have been revoked (logout / password reset)
 	if ((decoded.tv || 0) !== (user.tokenVersion || 0)) {
@@ -204,216 +153,101 @@ const protect = asyncHandler(async (req, res, next) => {
 	next();
 });
 
-const allowedTo = (...roles) =>
-	// 1) access roles ;
-	// 2) access user register ;
-	asyncHandler(async (req, res, next) => {
+/** Authorization middleware: only lets the given roles through. */
+const allowedTo =
+	(...roles) =>
+	(req, res, next) => {
 		if (!roles.includes(req.role)) {
-			return next(
-				new ApiError("You are not allowed to access this route ", 403)
-			);
+			return next(new ApiError("You are not allowed to access this route", 403));
 		}
 		next();
-	});
+	};
 
 /**-----------------------------------------------
- * @desc    Sign out User
- * @route   /api/auth/logOut
+ * @desc    Sign out (revokes every session of the user)
+ * @route   /api/v1/auth/logOut
  * @method  POST
  * @access  public
  ------------------------------------------------*/
-
-const logoutController = asyncHandler(async (req, res, next) => {
-	// Revoke the session server-side so a copied token stops working
+const logoutController = asyncHandler(async (req, res) => {
 	const decoded = decodeToken(req.cookies[COOKIE_NAME]);
 	if (decoded && userModels[decoded.role]) {
 		await userModels[decoded.role].incrementTokenVersion(decoded.userId);
 	}
-	// Clear the access token cookie
 	clearAuthCookie(res);
-
 	res.status(200).json({ message: "Logged out successfully" });
 });
 
 /**-----------------------------------------------
- * @desc    forget password for user
- * @route   /api/auth/forgot-password
+ * @desc    Send a password reset link
+ * @route   /api/v1/auth/forgot-password
  * @method  POST
  * @access  public
  ------------------------------------------------*/
-
-const forgotPasswordController = asyncHandler(async (req, res, next) => {
-	// 1. Validate user input
-	const { email } = req.body;
-	if (!email) {
-		return next(new ApiError("Email is required", 400));
-	}
-
-	// 3. Update user record with reset token
-	let role;
-	let userData;
-
-	// Determine the type of user based on email domain or other criteria
-	const [[student]] = await Student.findByEmail(email);
-	if (student) {
-		userData = student;
-		role = "student";
-	} else {
-		// Search for teacher
-		const [[teacher]] = await Teacher.findByEmail(email);
-		if (teacher) {
-			userData = teacher;
-			role = "teacher";
-		} else {
-			// Search for admin
-			const [[admin]] = await Admin.findByEmail(email);
-			if (admin) {
-				userData = admin;
-				role = "admin";
-			}
-		}
-	}
-
+const forgotPasswordController = asyncHandler(async (req, res) => {
+	const found = await findUserByEmail(req.body.email);
 	// Same answer whether or not the account exists (no user enumeration)
-	if (!userData) {
+	if (!found) {
 		return res.status(200).json({ message: GENERIC_RESET_MESSAGE });
 	}
+	const { user, role } = found;
 
-	// 2. Generate a reset token (previous reset tokens become invalid)
+	// Previous reset links become invalid
+	await VerificationToken.deleteAll(user.id, role, "reset");
 	const { token, hash, expiresAt } = generateToken("reset");
-	try {
-		await VerificationToken.deleteAll(userData.id, role, "reset");
-		const verificationToken = new VerificationToken(
-			userData.id,
-			hash,
-			role,
-			"reset",
-			expiresAt
-		);
-		await verificationToken.save();
-	} catch (error) {
-		return next(new ApiError("Failed to update reset token", 500));
-	}
-
-	// 4. Send reset instructions
-	const resetLink = `${config.frontendUrl}/reset-password?token=${token}`;
+	await new VerificationToken(user.id, hash, role, "reset", expiresAt).save();
 
 	await sendTemplateEmail({
-		to: userData.email,
+		to: user.email,
 		subject: "Reset your E-Learn password",
 		template: "emailTemplate",
-		data: { user_fullName: userData.fullName, confirm_link: resetLink },
+		data: {
+			user_fullName: user.fullName,
+			confirm_link: `${config.frontendUrl}/reset-password?token=${token}`,
+		},
 	});
-
 	res.status(200).json({ message: GENERIC_RESET_MESSAGE });
 });
 
 /**-----------------------------------------------
- * @desc    reset password for user
- * @route   /api/auth/reset-password/:token
+ * @desc    Set a new password from a reset / invitation link
+ * @route   /api/v1/auth/reset-password/:token
  * @method  POST
  * @access  public
  ------------------------------------------------*/
-
 const resetPasswordController = asyncHandler(async (req, res, next) => {
-	const { newPassword } = req.body;
-	const { token } = req.params;
-	const [rows] = await VerificationToken.findValid(hashToken(token), "reset");
-
-	// 1. Validate token and new password
-	if (!rows[0]) {
+	const [[tokenRow]] = await VerificationToken.findValid(hashToken(req.params.token), "reset");
+	if (!tokenRow) {
 		return next(new ApiError("Invalid or expired token", 400));
 	}
-	// 2. Verify token and update password
-	let user;
-	let data;
-	let role = rows[0].role;
-
-	// Find user by reset token
-	if (role === "student") {
-		user = await Student.findById(rows[0].idUser);
-		data = user[0][0];
-	} else if (role === "teacher") {
-		user = await Teacher.findById(rows[0].idUser);
-		data = user[0][0];
-	} else if (role === "admin") {
-		user = await Admin.findById(rows[0].idUser);
-		data = user[0][0];
-	}
-	if (!data) {
+	const { role } = tokenRow;
+	const user = await findUserByRole(role, tokenRow.idUser);
+	if (!user) {
 		return next(new ApiError("Invalid or expired token", 400));
 	}
-	const hashedPw = await bcrypt.hash(newPassword, 12);
-	// Update password based on user type
-	if (role === "student") {
-		await Student.updatePassword(hashedPw, data.id);
-	} else if (role === "teacher") {
-		await Teacher.updatePassword(hashedPw, data.id);
-	} else if (role === "admin") {
-		await Admin.updatePassword(hashedPw, data.id);
-	}
+	const Model = userModels[role];
+	await Model.updatePassword(await bcrypt.hash(req.body.newPassword, 12), user.id);
 	// The user proved they own the email address
-	await userModels[role].updateUserVerified(true, data.id);
+	await Model.updateUserVerified(true, user.id);
 	// Log out every existing session after a password change
-	await userModels[role].incrementTokenVersion(data.id);
-	await VerificationToken.deleteById(rows[0].id);
+	await Model.incrementTokenVersion(user.id);
+	await VerificationToken.deleteById(tokenRow.id);
 
 	res.status(200).json({ message: "Password updated successfully" });
 });
 
-const resendEmail = asyncHandler(async (req, res, next) => {
-	const { email } = req.body;
-	// Search for the user in every single table (Student , Teacher , Admin)
-	let role;
-	let userData; // Variable to hold user data
-	// Search for student
-	const [[student]] = await Student.findByEmail(email);
-	if (student) {
-		userData = student;
-		role = "student";
-	} else {
-		// Search for teacher
-		const [[teacher]] = await Teacher.findByEmail(email);
-		if (teacher) {
-			userData = teacher;
-			role = "teacher";
-		} else {
-			// Search for admin
-			const [[admin]] = await Admin.findByEmail(email);
-			if (admin) {
-				userData = admin;
-				role = "admin";
-			}
-		}
-	}
-	// Compare The password With The hashed Password In Database
+/**-----------------------------------------------
+ * @desc    Resend the verification email
+ * @route   /api/v1/auth/resend-Email
+ * @method  POST
+ * @access  public
+ ------------------------------------------------*/
+const resendEmail = asyncHandler(async (req, res) => {
+	const found = await findUserByEmail(req.body.email);
 	// Same answer whether or not the account exists (no user enumeration)
-	if (!userData || userData.isVerified) {
-		return res.status(200).json({ message: GENERIC_VERIFY_MESSAGE });
+	if (found && !found.user.isVerified) {
+		await sendVerificationEmail(found.user, found.role);
 	}
-	// Clear The Verification Token That was Sent
-	await VerificationToken.deleteAll(userData.id, role, "verify");
-
-	// 3.create new verification token
-	const { token, hash, expiresAt } = generateToken("verify");
-	const verificationToken = new VerificationToken(
-		userData.id,
-		hash,
-		role,
-		"verify",
-		expiresAt
-	);
-	await verificationToken.save();
-	// 4.Send Link To User Email That will verify him
-	await sendTemplateEmail({
-		to: userData.email,
-		subject: "Verify your E-Learn account",
-		template: "emailTemplate",
-		data: {
-			user_fullName: userData.fullName,
-			confirm_link: `${config.frontendUrl}/verify-email/${userData.id}/${token}`,
-		},
-	});
 	res.status(200).json({ message: GENERIC_VERIFY_MESSAGE });
 });
 
