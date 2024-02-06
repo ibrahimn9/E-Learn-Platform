@@ -29,6 +29,13 @@ class Teacher {
       [email, email]
     );
   }
+  /** Insert with an already hashed password (bulk imports, inside a transaction). */
+  static insertHashed({ fullName, email, passwordHash, adminCreator }, conn = db) {
+    return conn.execute(
+      "INSERT INTO teachers (fullName, email, password, adminCreator) VALUES (?,?,?,?)",
+      [fullName, email, passwordHash, adminCreator]
+    );
+  }
   static findByEmail(email) {
     return db.execute("SELECT * FROM teachers WHERE email = ?", [email]);
   }

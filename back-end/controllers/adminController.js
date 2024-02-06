@@ -1,95 +1,65 @@
-const csv = require("csv-parser");
-const fs = require("fs");
-const bcrypt = require("bcrypt")
 const Student = require("../model/student.model");
 const Teacher = require("../model/teacher.model");
 const Cohorte = require("../model/cohort.model");
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
 const { sendInvitation, unusablePassword } = require("../utils/invite.js");
+const { importUsers } = require("../utils/csvImport.js");
 
 /**-----------------------------------------------
- * @desc    insert new students
+ * @desc    insert new students from a CSV file
+ *          columns: fullName, email, idClass, groupeNumber, password (optional)
  * @route   /api/v1/admin/insert-new-students
  * @method  POST
  * @access  Admin
 ------------------------------------------------*/
-const uploadStudents = asyncHandler(async (req, res, next) => {
-  try {
-    if (!req.file) {
-      return next(new ApiError("No file uploaded", 400));
-    }
-
-    const results = [];
-
-    // Read the uploaded CSV file
-    fs.createReadStream(req.file.path)
-      .pipe(csv())
-      .on("data", (data) => results.push(data))
-      .on("end", async () => {
-        // Iterate over each row in the CSV file
-        for (const studentData of results) {
-          const [rows, fields] = await Cohorte.getCohortIdByClassAndGroupNumber(
-            studentData.idClass,
-            studentData.groupeNumber
-          );
-          try {
-            // Create a new Student object using data from CSV
-            const student = new Student(
-              studentData.fullName,
-              studentData.email,
-              studentData.password,
-              req.user.id,
-              rows[0].id
-            );
-            // Save the student to the database
-            await student.save();
-          } catch (error) {
-            return next(new ApiError("Error saving student:", error));
-            // Handle error appropriately (skip or stop processing)
-          }
-        }
-
-        // Delete the uploaded file after processing
-        fs.unlinkSync(req.file.path);
-        res.status(200).json({ message: "Students inserted successfully" });
-      });
-  } catch (error) {
-    console.error("Error uploading file:", error);
-    return next(new ApiError("Internal server error", 500));
-  }
+const uploadStudents = asyncHandler(async (req, res) => {
+  const cohorts = new Map(); // "idClass/groupeNumber" -> cohort id (or null)
+  const report = await importUsers({
+    filePath: req.file.path,
+    adminId: req.user.id,
+    label: "student",
+    columns: ["idClass", "groupeNumber"],
+    validateRow: async (row, errors) => {
+      if (!row.idClass) errors.push("idClass is required");
+      if (!row.groupeNumber) errors.push("groupeNumber is required");
+      if (!row.idClass || !row.groupeNumber) return undefined;
+      const key = `${row.idClass}/${row.groupeNumber}`;
+      if (!cohorts.has(key)) {
+        const [found] = await Cohorte.getCohortIdByClassAndGroupNumber(
+          row.idClass,
+          row.groupeNumber
+        );
+        cohorts.set(key, found.length ? found[0].id : null);
+      }
+      const idCohorte = cohorts.get(key);
+      if (!idCohorte) {
+        errors.push(`no cohort ${row.groupeNumber} in class ${row.idClass}`);
+        return undefined;
+      }
+      return { idCohorte };
+    },
+    insert: (conn, account) => Student.insertHashed(account, conn),
+  });
+  res.status(201).json(report);
 });
 
 /**-----------------------------------------------
- * @desc    insert new teachers
+ * @desc    insert new teachers from a CSV file
+ *          columns: fullName, email, password (optional)
  * @route   /api/v1/admin/insert-new-teachers
  * @method  POST
  * @access  Admin
 ------------------------------------------------*/
-const uploadTeachers = asyncHandler(async (req, res, next) => {
-  try {
-    if (!req.file) {
-      return next(new ApiError("No file uploaded", 400));
-    }
-    const teachers = [];
-    fs.createReadStream(req.file.path)
-      .pipe(csv())
-      .on("data", async (row) => {
-        const { fullName, email, password } = row;
-        // Assuming adminCreator is provided in the CSV file
-        const teacher = new Teacher(fullName, email, password, req.user.id);
-        teachers.push(teacher);
-      })
-      .on("end", async () => {
-        for (const teacher of teachers) {
-          await teacher.save();
-        }
-        res.status(201).json({ message: "Teachers inserted successfully" });
-      });
-  } catch (err) {
-    console.error("Error inserting teachers:", err);
-    return next("Internal Server Error", 500);
-  }
+const uploadTeachers = asyncHandler(async (req, res) => {
+  const report = await importUsers({
+    filePath: req.file.path,
+    adminId: req.user.id,
+    label: "teacher",
+    validateRow: async () => undefined,
+    insert: (conn, account) => Teacher.insertHashed(account, conn),
+  });
+  res.status(201).json(report);
 });
 
 /**-----------------------------------------------

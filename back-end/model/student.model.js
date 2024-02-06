@@ -26,6 +26,13 @@ class Student {
       ]
     );
   }
+  /** Insert with an already hashed password (bulk imports, inside a transaction). */
+  static insertHashed({ fullName, email, passwordHash, adminCreator, idCohorte }, conn = db) {
+    return conn.execute(
+      "INSERT INTO students (fullName, email, password, adminCreator, idCohorte) VALUES (?,?,?,?,?)",
+      [fullName, email, passwordHash, adminCreator, idCohorte]
+    );
+  }
   static fetchAll() {
     return db.execute(`SELECT ${PUBLIC_COLUMNS} FROM students`);
   }

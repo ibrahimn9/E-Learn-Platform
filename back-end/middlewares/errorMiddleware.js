@@ -44,6 +44,8 @@ const globalError = (err, req, res, next) => {
 	}
 
 	const body = { status, message };
+	// Operational errors may carry structured details (e.g. a per-row report)
+	if (err.isOperational && err.details) Object.assign(body, err.details);
 	if (config.isDevelopment) {
 		// Help debugging locally; never sent in production
 		body.originalMessage = err.message;
