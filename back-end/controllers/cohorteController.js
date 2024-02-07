@@ -3,6 +3,7 @@ const ApiError = require("../utils/ApiError");
 const cohort = require("../model/cohort.model");
 const Class = require("../model/class.model");
 const associationCohortTeacher = require("../model/cohorte_teacher_association.model");
+const associationCohortModule = require("../model/module_cohorte_association.model");
 const withTransaction = require("../utils/transaction");
 
 /**-----------------------------------------------
@@ -84,13 +85,18 @@ const createCohort = asyncHandler(async (req, res, next) => {
   }
   const { groupNumber } = req.body;
   const teachers = req.body.teachers || [];
-  // The cohort and its teacher links are created together or not at all
+  // The cohort, its teacher links and its module links are created together
   try {
     await withTransaction(async (conn) => {
       const newCohort = new cohort(groupNumber, dataClass.id, req.user.id);
       const [{ insertId: cohortId }] = await newCohort.save(conn);
       for (const teacherId of teachers) {
         await new associationCohortTeacher(teacherId, cohortId).save(conn);
+      }
+      // the cohort follows every module already taught to its class
+      const [modules] = await cohort.fetchModulesWithinClass(dataClass.id, conn);
+      for (const { idModule } of modules) {
+        await new associationCohortModule(cohortId, idModule).save(conn);
       }
     });
   } catch (err) {

@@ -38,9 +38,10 @@ class Cohort {
       [idCohort]
     );
   }
-  static fetchModulesWithinClass(idClass) {
-    return db.execute(
-      "SELECT idModule FROM cohorts LEFT JOIN class_module_association ON cohorts.idClass = class_module_association.idClass WHERE cohorts.idClass = ?",
+  /** Ids of the modules taught to a class (a new cohort inherits them). */
+  static fetchModulesWithinClass(idClass, conn = db) {
+    return conn.execute(
+      "SELECT idModule FROM class_module_association WHERE idClass = ?",
       [idClass]
     );
   }

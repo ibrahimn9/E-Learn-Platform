@@ -199,24 +199,10 @@ const updateModule = asyncHandler(async (req, res, next) => {
   res.status(200).json({ message: "Module Updated" });
 });
 
-const getModulesWithAllData = async (req, res, next) => {
-  const [modules] = await Module.getAll();
-  for (let module of modules) {
-    const [chapters] = await Chapter.getAllByModuleId(module.id);
-    for (let chapter of chapters) {
-      const [documents] = await Document.getAllDocumentsForChapter(chapter.id);
-      chapter.documents = [...documents];
-    }
-    module.chapters = [...chapters];
-  }
-  return res.status(200).json(modules);
-};
-
 module.exports = {
   getModuleAll,
   getModuleById,
   createModule,
   deleteModule,
   updateModule,
-  getModulesWithAllData,
 };
