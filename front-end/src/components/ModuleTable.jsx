@@ -161,7 +161,8 @@ const ModuleTable = ({ allTeachers, classes }) => {
 
     const matchFilters = () => {
       const matchClass =
-        !filters._class.length || filters._class.includes(module.classId);
+        !filters._class.length ||
+        module.classIds.some((id) => filters._class.includes(id));
 
       const matchModules =
         !filters.modules.length > 0 ||
@@ -585,7 +586,10 @@ const ModuleTable = ({ allTeachers, classes }) => {
               <tr key={index}>
                 <td className="p-4">{module.name.toUpperCase()}</td>
                 <td className="p-4">
-                  {classes.find((_class) => _class.id === module.classId)?.name}
+                  {classes
+                    .filter((_class) => module.classIds.includes(_class.id))
+                    .map((_class) => _class.name)
+                    .join(", ")}
                 </td>
                 <td className="p-4">
                   {

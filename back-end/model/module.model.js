@@ -1,4 +1,16 @@
 const db = require("../config/database");
+
+const MODULE_WITH_CLASSES = `
+  SELECT m.id, m.idEditor, m.name, m.semester, m.description,
+         GROUP_CONCAT(cma.idClass ORDER BY cma.idClass) AS classIds
+    FROM modules m
+    LEFT JOIN class_module_association cma ON cma.idModule = m.id`;
+
+/** "1,3" -> [1, 3] (null when the module has no class -> []) */
+const withClassIds = (row) => ({
+	...row,
+	classIds: row.classIds ? row.classIds.split(",").map(Number) : [],
+});
 class Module {
 	// constructor
 	constructor(name, semester, description, idEditor) {
@@ -31,29 +43,34 @@ class Module {
 		);
 	}
 
-	static fetchAll(name, idEditor, idClass, semester) {
-		// Check if name ,idEditor , semester is null
+	/**
+	 * Modules with the ids of all their classes, one row per module
+	 * (joining the classes directly returned a module once per class).
+	 */
+	static async fetchAll(name, idEditor, idClass, semester) {
 		name = name ? `%${name}%` : null;
 		idEditor = idEditor || null;
+		idClass = idClass || null;
 		semester = semester || null;
-		// Check if idClass is null
-		if (idClass) {
-			return db.execute(
-				"SELECT modules.id, modules.idEditor, modules.name,modules.semester,modules.description,classes.id AS classId FROM modules  LEFT JOIN class_module_association ON modules.id =class_module_association.idModule  LEFT JOIN classes ON  class_module_association.idClass = classes.id  WHERE class_module_association.idClass = ? AND (modules.name LIKE ? OR ? IS NULL) AND (modules.idEditor = ? OR ? IS NULL) AND (modules.semester = ? OR ? IS NULL)",
-				[idClass, name, name, idEditor, idEditor, semester, semester]
-			);
-		} else {
-			return db.execute(
-				"SELECT modules.id, modules.idEditor, modules.name,modules.semester,modules.description,classes.id AS classId FROM modules LEFT JOIN class_module_association ON modules.id =class_module_association.idModule  LEFT JOIN classes ON  class_module_association.idClass = classes.id  WHERE  (modules.name  LIKE ? OR ? IS NULL) AND (modules.idEditor = ? OR ? IS NULL) AND (modules.semester = ? OR ? IS NULL)",
-				[name, name, idEditor, idEditor, semester, semester]
-			);
-		}
+		const [rows] = await db.execute(
+			`${MODULE_WITH_CLASSES}
+			 WHERE (m.name LIKE ? OR ? IS NULL)
+			   AND (m.idEditor = ? OR ? IS NULL)
+			   AND (m.semester = ? OR ? IS NULL)
+			   AND (? IS NULL OR EXISTS (SELECT 1 FROM class_module_association f
+			                             WHERE f.idModule = m.id AND f.idClass = ?))
+			 GROUP BY m.id
+			 ORDER BY m.id`,
+			[name, name, idEditor, idEditor, semester, semester, idClass, idClass]
+		);
+		return [rows.map(withClassIds)];
 	}
-	static findById(id) {
-		return db.execute(
-			"SELECT modules.id, modules.idEditor, modules.name,modules.semester,modules.description,classes.id AS classId FROM modules  LEFT JOIN class_module_association ON modules.id =class_module_association.idModule  LEFT JOIN classes ON  class_module_association.idClass = classes.id WHERE modules.id = ? ",
+	static async findById(id) {
+		const [rows] = await db.execute(
+			`${MODULE_WITH_CLASSES} WHERE m.id = ? GROUP BY m.id`,
 			[id]
 		);
+		return [rows.map(withClassIds)];
 	}
 	static getModulesByCohorteId(cohorteId) {
 		return db.execute(

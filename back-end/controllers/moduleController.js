@@ -9,10 +9,10 @@ const associationModuleClass = require("../model/class_module_association.model"
 const withTransaction = require("../utils/transaction");
 
 /**-----------------------------------------------
- * @desc    get Module By query Option(class ,semester ,specialty)
- * @route   /api/v1/module?class= ,semester= , specialty
+ * @desc    get Modules, filtered by className/specialty, name, editor, semester
+ * @route   /api/v1/module?className=&specialty=&name=&editor=&semester=
  * @method  GET
- * @access  Public
+ * @access  Admin, teacher
 ------------------------------------------------*/
 const getModuleAll = asyncHandler(async (req, res, next) => {
   // get the editor id [teacher]
@@ -43,16 +43,9 @@ const getModuleAll = asyncHandler(async (req, res, next) => {
     dataClass.id,
     semester
   );
-  let teachers;
-  result.teachers = [];
-  for (let i = 0; i < result.length; i++) {
-    [teachers] = await Module.getTeachersFromModuleId(result[i].id);
-    if (teachers.length > 0) {
-      const ids = teachers.map((teacher) => teacher.idTeacher);
-      result[i].teachers = ids;
-    } else {
-      result[i].teachers = []; // Handle case where no teachers are found
-    }
+  for (const module of result) {
+    const [teachers] = await Module.getTeachersFromModuleId(module.id);
+    module.teachers = teachers.map((teacher) => teacher.idTeacher);
   }
   res.status(200).json({ data: result });
 });
@@ -163,19 +156,20 @@ const updateModule = asyncHandler(async (req, res, next) => {
   const { name, description, semester, teachers } = req.body;
 
   await withTransaction(async (conn) => {
+    // 1- teachers: replace the whole list when one is sent
+    if (teachers) {
+      await associationModuleTeacher.deleteTeachers(moduleId, conn);
+      for (const teacherId of teachers) {
+        await new associationModuleTeacher(moduleId, teacherId).save(conn);
+      }
+    }
+    // 2- editor: always one of the module's teachers (after step 1, so the
+    //    replacement above cannot drop it; already linked is fine)
     if (dataTeacher.id) {
-      // the editor is also a teacher of the module (already linked is fine)
       try {
         await new associationModuleTeacher(moduleId, dataTeacher.id).save(conn);
       } catch (err) {
         if (err.code !== "ER_DUP_ENTRY") throw err;
-      }
-    }
-    if (teachers) {
-      // replace the teacher-module associations
-      await associationModuleTeacher.deleteTeachers(moduleId, conn);
-      for (const teacherId of teachers) {
-        await new associationModuleTeacher(moduleId, teacherId).save(conn);
       }
     }
     await Module.updateEditor(
