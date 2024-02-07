@@ -97,25 +97,11 @@ const removeStudentById = asyncHandler(async (req, res, next) => {
  * @access  Admin
 ------------------------------------------------*/
 const removeTeacherById = asyncHandler(async (req, res, next) => {
-  const teacherId = req.params.id; // Assuming the ID is passed in the request parameters
-
-  try {
-    // Call the static method to remove the student
-    const [result] = await Teacher.removeById(teacherId);
-
-    // Check if any rows were affected by the deletion
-    if (result.affectedRows > 0) {
-      // Student successfully removed
-      return res.status(200).json({ message: "Teacher removed successfully" });
-    } else {
-      // No student found with the given ID
-      return next(new ApiError("Student not found", 404));
-    }
-  } catch (error) {
-    // Handle any errors that occur during the deletion process
-    console.error("Error removing student:", error);
-    return next(new ApiError("An internal server error occurred", 500));
+  const [result] = await Teacher.removeById(req.params.id);
+  if (result.affectedRows === 0) {
+    return next(new ApiError("Teacher not found", 404));
   }
+  return res.status(200).json({ message: "Teacher removed successfully" });
 });
 
 /**-----------------------------------------------
