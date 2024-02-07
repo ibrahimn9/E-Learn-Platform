@@ -286,38 +286,54 @@ const getTeacherWithModules = asyncHandler(async (req, res, next) => {
   return res.status(200).json({ modules });
 });
 
+/**-----------------------------------------------
+ * @desc    update a student's name, email or cohort
+ *          groupeNumber picks that group in the student's class,
+ *          or in idClass when the student moves to another class
+ * @route   /api/v1/admin/update-student/:id
+ * @method  PUT
+ * @access  Admin
+------------------------------------------------*/
 const updateStudent = asyncHandler(async (req, res, next) => {
-  const { id } = req.params; // Assuming you're passing the student ID in the URL params
-  const { fullName, email, groupeNumber } = req.body;
+  const { id } = req.params;
+  const { fullName, email, groupeNumber, idClass } = req.body;
 
-  try {
-      // Fetch the existing student data
-      const data = await Student.findById(id);
-      const studentData = await data[0][0];
-      if(!studentData){
-        return res.status(401).json({ error: "student not founded" });
-      }
-      let idcohorte;
-      if(groupeNumber){
-        const grNbr = parseInt(groupeNumber)
-        const datta = await Cohorte.findByGroupeNumber(grNbr);
-        idcohorte = await datta[0][0].id;
-      }
-      // Preserve old data if fields are not provided
-      const updatedFullName = fullName || studentData.fullName;
-      const updatedEmail = email || studentData.email;
-      const updatedIdCohorte = idcohorte || studentData.idCohorte;
-
-
-      // Update the student
-      await Student.updateStudentDetails(updatedFullName, updatedEmail, updatedIdCohorte, id);
-
-      res.status(200).json({ message: "Student updated successfully" });
-  } catch (error) {
-      console.error("Error updating student:", error);
-      res.status(500).json({ error: "Internal server error" });
+  const [[student]] = await Student.findWithClass(id);
+  if (!student) {
+    return next(new ApiError("Student not found", 404));
   }
-})
+
+  let { idCohorte } = student;
+  if (groupeNumber || idClass) {
+    const targetClass = idClass || student.idClass;
+    const targetGroup = groupeNumber || student.groupeNumber;
+    if (!targetClass || !targetGroup) {
+      return next(
+        new ApiError("Both idClass and groupeNumber are required for this student", 400)
+      );
+    }
+    const [[cohort]] = await Cohorte.getCohortIdByClassAndGroupNumber(
+      targetClass,
+      targetGroup
+    );
+    if (!cohort) {
+      return next(
+        new ApiError(`There is no group ${targetGroup} in class ${targetClass}`, 404)
+      );
+    }
+    idCohorte = cohort.id;
+  }
+
+  // Keep the current values for fields that were not sent
+  await Student.updateStudentDetails(
+    fullName || student.fullName,
+    email || student.email,
+    idCohorte,
+    id
+  );
+
+  res.status(200).json({ message: "Student updated successfully" });
+});
 
 
 module.exports ={

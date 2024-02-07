@@ -21,11 +21,6 @@ class Cohort {
       [id, idAdmin]
     );
   }
-  static findByGroupeNumber(groupeNumber) {
-    return db.execute("SELECT * FROM cohorts WHERE groupeNumber=?", [
-      groupeNumber,
-    ]);
-  }
   static fetchAll(idClass, groupeNumber, adminCreator) {
     // Check if idClass is null or undefined, and set it to NULL if it is
     idClass = idClass || null;

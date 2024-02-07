@@ -46,3 +46,27 @@ exports.uploadTeacherValidator = [
   body("password").optional({ values: "falsy" }).custom(passwordValidator),
   validatorMiddleware // Your custom validator middleware to handle errors
 ];
+exports.updateStudentValidator = [
+  check("id").isInt({ min: 1 }).withMessage("Invalid student id"),
+  body("fullName")
+    .optional({ values: "falsy" })
+    .trim()
+    .isLength({ max: 100 })
+    .withMessage("Full name is too long"),
+  body("email")
+    .optional({ values: "falsy" })
+    .trim()
+    .isEmail()
+    .withMessage("Invalid email format"),
+  // groupeNumber moves the student to that group of their class;
+  // idClass (optional) moves them to another class
+  body("groupeNumber")
+    .optional({ values: "falsy" })
+    .isInt({ min: 1 })
+    .withMessage("Group number must be a positive integer"),
+  body("idClass")
+    .optional({ values: "falsy" })
+    .isInt({ min: 1 })
+    .withMessage("Invalid class id"),
+  validatorMiddleware,
+];

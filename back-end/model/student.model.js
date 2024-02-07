@@ -52,6 +52,15 @@ class Student {
       [id]
     );
   }
+  /** Student with the class of their current cohort (for updates). */
+  static findWithClass(id) {
+    return db.execute(
+      `SELECT s.id, s.fullName, s.email, s.idCohorte, c.idClass, c.groupeNumber
+         FROM students s LEFT JOIN cohorts c ON c.id = s.idCohorte
+        WHERE s.id = ?`,
+      [id]
+    );
+  }
   static updateUserVerified(isVerified, id) {
     return db.execute(
       `UPDATE students 

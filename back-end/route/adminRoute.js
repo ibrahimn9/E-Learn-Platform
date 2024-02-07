@@ -15,6 +15,7 @@ const {
   uploadValidator,
   uploadStudentValidator,
   uploadTeacherValidator,
+  updateStudentValidator,
 } = require("../utils/validator/userValidator");
 const router = express.Router();
 
@@ -49,6 +50,6 @@ router.post("/insert-new-teacher", uploadTeacherValidator, uploadTeacher);
 router.get("/teacher-modules", getTeacherWithModules);
 
 ///api/v1/admin/update-student/:id
-router.put("/update-student/:id", updateStudent);
+router.put("/update-student/:id", updateStudentValidator, updateStudent);
 
 module.exports = router;
