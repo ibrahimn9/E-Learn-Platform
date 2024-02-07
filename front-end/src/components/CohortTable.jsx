@@ -66,7 +66,7 @@ const CohortTable = ({ allTeachers }) => {
       const matchCohort =
         cohort.id == filters.groupNumber || filters.groupNumber === "";
       const matchSpecialty =
-        cohort.speciality === filters.specialty || filters.specialty === "";
+        cohort.specialty === filters.specialty || filters.specialty === "";
 
       return matchClassName && matchCohort && matchSpecialty;
     };
@@ -233,8 +233,8 @@ const CohortTable = ({ allTeachers }) => {
               )
               .map((cohort, index) => (
                 <option value={cohort.id} key={index}>
-                  {cohort.speciality
-                    ? `${cohort.name}/${cohort.speciality}/${cohort.groupeNumber}`
+                  {cohort.specialty
+                    ? `${cohort.name}/${cohort.specialty}/${cohort.groupeNumber}`
                     : `${cohort.name}/${cohort.groupeNumber}`}
                 </option>
               ))}
@@ -310,7 +310,7 @@ const CohortTable = ({ allTeachers }) => {
                   {cohort.teachers.length ? cohort.teachers.join(", ") : "null"}
                 </td>
                 <td className="p-4">
-                  {cohort.speciality ? cohort.speciality : "null"}
+                  {cohort.specialty ? cohort.specialty : "null"}
                 </td>
                 <td className="p-4 flex justify-center">
                   <div className="border border-[#D5D5D5] rounded-lg flex gap-2 items-center justify-center w-[70px] h-[28px] text-center">

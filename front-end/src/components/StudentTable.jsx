@@ -110,7 +110,7 @@ const StudentTable = ({ students }) => {
     const selectedClasses = filters._class;
     if (selectedClasses.length) {
       const promises = selectedClasses.map(async (cls) => {
-        const specialty = cls.speciality;
+        const specialty = cls.specialty;
         const res = await cohort.getAll(
           "",
           cls.name,
@@ -181,7 +181,7 @@ const StudentTable = ({ students }) => {
       filters._class.some(
         (cls) =>
           cls.name === studentCohort?.name &&
-          cls.speciality === studentCohort.speciality
+          cls.specialty === studentCohort.specialty
       );
 
     const matchCohort =
@@ -336,8 +336,8 @@ const StudentTable = ({ students }) => {
                         <img src={images.notcheck} alt="notcheck" />
                       )}
                       <div>
-                        {_class.speciality
-                          ? `${_class.name}/${_class.speciality}`
+                        {_class.specialty
+                          ? `${_class.name}/${_class.specialty}`
                           : _class.name}
                       </div>
                     </div>

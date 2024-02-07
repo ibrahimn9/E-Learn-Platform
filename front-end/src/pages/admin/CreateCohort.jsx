@@ -31,16 +31,16 @@ const CreateCohort = () => {
     setSpecialties([
       ...new Set(
         res.data.data
-          .filter((_class) => _class.speciality !== null)
+          .filter((_class) => _class.specialty !== null)
           .sort((a, b) => a.id - b.id)
-          .map((_class) => _class.speciality)
+          .map((_class) => _class.specialty)
       ),
     ]);
   };
 
   const hasSpecialty = (className, classes) => {
     return classes?.some(
-      (_class) => _class.name === className && _class.speciality !== null
+      (_class) => _class.name === className && _class.specialty !== null
     );
   };
 

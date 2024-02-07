@@ -341,8 +341,8 @@ const ModuleTable = ({ allTeachers, classes }) => {
                         <img src={images.notcheck} alt="notcheck" />
                       )}
                       <div>
-                        {_class.speciality
-                          ? `${_class.name}/${_class.speciality}`
+                        {_class.specialty
+                          ? `${_class.name}/${_class.specialty}`
                           : _class.name}
                       </div>
                     </div>

@@ -276,9 +276,9 @@ const Student = () => {
                               <img src={images.notcheck} alt="notcheck" />
                             )}
                             <div>
-                              {_class.speciality === null
+                              {_class.specialty === null
                                 ? _class.name
-                                : `${_class.name}/${_class.speciality}`}
+                                : `${_class.name}/${_class.specialty}`}
                             </div>
                           </div>
                         ))}

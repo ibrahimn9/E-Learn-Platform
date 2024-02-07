@@ -17,16 +17,14 @@ class Class {
   static fetchById(id) {
     return db.execute("SELECT * FROM classes WHERE id = ?", [id]);
   }
-  static findByName(name, speciality) {
-    // Check if groupeNumber is null or undefined, and set it to NULL if it is
-    speciality = speciality || null;
+  static findByName(name, specialty) {
+    // a missing filter matches every class
+    specialty = specialty || null;
     name = name || null;
-    return db.execute("SELECT * FROM classes where (name=? or ? IS NULL) and (speciality=? OR ? IS NULL)  ", [
-      name,
-      name,
-      speciality,
-      speciality
-    ]);
+    return db.execute(
+      "SELECT * FROM classes WHERE (name = ? OR ? IS NULL) AND (specialty = ? OR ? IS NULL)",
+      [name, name, specialty, specialty]
+    );
   }
   static updateSpecialty(specialty, id) {
     return db.execute("UPDATE classes SET specialty = ? WHERE id = ?", [
