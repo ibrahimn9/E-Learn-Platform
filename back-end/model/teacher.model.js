@@ -77,34 +77,25 @@ class Teacher {
   static removeById(id) {
     return db.execute("DELETE FROM teachers WHERE id = ?", [id]);
   }
+  /**
+   * Every module the teacher works on: as a member (module_teacher_association)
+   * or as its editor (modules.idEditor), the same rule used for access checks.
+   */
   static async getTeacherWithModules(id) {
-    try {
-      const [rows] = await db.execute(
-        `
-        SELECT t.fullName AS teacher_name, m.id AS module_id, m.name AS module_name, m.semester AS module_semester,
-        CASE WHEN m.idEditor = ? THEN true ELSE false END AS is_editor
-        FROM teachers t
-        JOIN module_teacher_association mta ON t.id = mta.idTeacher
-        JOIN modules m ON mta.idModule = m.id
-        WHERE t.id = ?`,
-        [id, id]
-      );
-
-      // Process the rows and format the data
-      const modules = rows.map((row) => ({
-        teacher_name: row.teacher_name,
-        module_id: row.module_id,
-        module_name: row.module_name,
-        module_semester: row.module_semester,
-        is_editor: row.is_editor === 1 ? true : false,
-      }));
-
-      return modules;
-    } catch (error) {
-      console.error("Error fetching teacher with modules:", error);
-      throw error;
-    }
+    const [rows] = await db.execute(
+      `SELECT t.fullName AS teacher_name, m.id AS module_id, m.name AS module_name,
+              m.semester AS module_semester, (m.idEditor = t.id) AS is_editor
+         FROM teachers t
+         JOIN modules m ON m.idEditor = t.id
+           OR EXISTS (SELECT 1 FROM module_teacher_association mta
+                       WHERE mta.idModule = m.id AND mta.idTeacher = t.id)
+        WHERE t.id = ?
+        ORDER BY m.semester, m.name`,
+      [id]
+    );
+    return rows.map((row) => ({ ...row, is_editor: row.is_editor === 1 }));
   }
+
   static getEditors() {
     return db.execute(`SELECT modules.id AS moduleId, 
     teachers.id AS id, 

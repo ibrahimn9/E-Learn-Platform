@@ -267,18 +267,24 @@ const uploadTeacher = asyncHandler(async (req, res, next) => {
   }
 }); 
 
-const getTeacherWithModules = asyncHandler( async (req,res,next) => {
-  const teacherId = req.query.id;
-  if(!teacherId){
-    return next(new ApiError("id not found", 400));
+/**-----------------------------------------------
+ * @desc    all modules of a teacher (member or editor)
+ * @route   /api/v1/admin/teacher-modules?id=
+ * @method  GET
+ * @access  Admin
+------------------------------------------------*/
+const getTeacherWithModules = asyncHandler(async (req, res, next) => {
+  const teacherId = Number(req.query.id);
+  if (!Number.isInteger(teacherId) || teacherId < 1) {
+    return next(new ApiError("A valid teacher id is required", 400));
   }
-  const data = await Teacher.getTeacherWithModules(teacherId);
-  if(!data){
-    return next(new ApiError("teacher id not found", 401));
+  const [[teacher]] = await Teacher.findById(teacherId);
+  if (!teacher) {
+    return next(new ApiError("Teacher not found", 404));
   }
-  const modules = data[0];
-  return res.status(200).json({modules});
-})
+  const modules = await Teacher.getTeacherWithModules(teacherId);
+  return res.status(200).json({ modules });
+});
 
 const updateStudent = asyncHandler(async (req, res, next) => {
   const { id } = req.params; // Assuming you're passing the student ID in the URL params
