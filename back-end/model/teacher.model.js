@@ -1,5 +1,6 @@
 const db = require("../config/database");
 const bcrypt = require("bcrypt");
+const { containsPattern } = require("../utils/sqlLike");
 
 // Columns safe to expose (never the password hash).
 const PUBLIC_COLUMNS = "id, fullName, email, isVerified, adminCreator";
@@ -65,9 +66,9 @@ class Teacher {
     );
   }
   static findByNameOrEmail(name, email, adminCreator) {
-    // Adjust input parameters to handle partial values
-    name = name ? `${name}` : null;
-    email = email ? `${email}` : null;
+    // partial, case-insensitive match on name and email
+    name = containsPattern(name);
+    email = containsPattern(email);
 
     return db.execute(
       `SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE (fullName LIKE ? OR ? IS NULL) AND (email LIKE ? OR ? IS NULL) AND adminCreator = ?`,
