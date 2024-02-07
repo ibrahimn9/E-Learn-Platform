@@ -58,28 +58,20 @@ const getModuleAll = asyncHandler(async (req, res, next) => {
 });
 
 /**-----------------------------------------------
- * @desc    get Module By id 
+ * @desc    get Module By id
  * @route   /api/v1/module/:moduleId
  * @method  GET
- * @access  Public
+ * @access  Users with access to the module
 ------------------------------------------------*/
 
 const getModuleById = asyncHandler(async (req, res, next) => {
   const { moduleId } = req.params;
   const [[result]] = await Module.findById(moduleId);
-
-  let teachers;
-  result.teachers = [];
-  [teachers] = await Module.getTeachersFromModuleId(result.id);
-  if (teachers.length > 0) {
-    const ids = teachers.map((teacher) => teacher.idTeacher);
-    result.teachers = ids;
-  } else {
-    result.teachers = []; // Handle case where no teachers are found
-  }
   if (!result) {
-    return next(new ApiError(`There is no result for this request`, 400));
+    return next(new ApiError(`No module for this id ${moduleId}`, 404));
   }
+  const [teachers] = await Module.getTeachersFromModuleId(result.id);
+  result.teachers = teachers.map((teacher) => teacher.idTeacher);
   res.status(200).json({ data: result });
 });
 
