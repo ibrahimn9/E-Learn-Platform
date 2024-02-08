@@ -115,7 +115,7 @@ const QuizDetail = ({ quiz }) => {
 
     try {
       const res = await result.submitResult({
-        quiz: quizData.id,
+        quizId: quizData.id,
         responses,
       });
       alert(res.data.msg);

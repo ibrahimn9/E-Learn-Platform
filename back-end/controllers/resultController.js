@@ -18,7 +18,7 @@ const withTransaction = require("../utils/transaction.js");
  * @access  Student
 ------------------------------------------------*/
 const submitResult = asyncHandler(async (req, res, next) => {
-  const quizId = req.body.quiz;
+  const { quizId } = req;
   const studentId = req.user.id;
   await assertQuizAttemptAllowed(quizId, studentId, { submitting: true });
 

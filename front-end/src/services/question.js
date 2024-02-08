@@ -16,8 +16,8 @@ const deleteQuestion = async (questionId) => {
   });
 };
 
-const getQuestionsByQuizStudent = async (idQuiz) => {
-    return axios.get(`${baseUrl}/${idQuiz}/student`, {
+const getQuestionsByQuizStudent = async (quizId) => {
+    return axios.get(`${baseUrl}/${quizId}/student`, {
       withCredentials: true,
     });
   };

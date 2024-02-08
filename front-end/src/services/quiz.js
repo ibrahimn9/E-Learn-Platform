@@ -14,8 +14,8 @@ const createQuiz = async (body) => {
   });
 };
 
-const getQuestionsByQuiz = async (idQuiz) => {
-  return axios.get(`${baseUrl}/${idQuiz}/questions`, {
+const getQuestionsByQuiz = async (quizId) => {
+  return axios.get(`${baseUrl}/${quizId}/questions`, {
     withCredentials: true,
   });
 };

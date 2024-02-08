@@ -3,7 +3,7 @@ import axios from "axios";
 const baseUrl = "http://localhost:3000/api/v1/quiz";
 
 const submitResult = async (body) => {
-  return await axios.post(`${baseUrl}/${body.quiz}/result`, body, {
+  return await axios.post(`${baseUrl}/${body.quizId}/result`, body, {
     withCredentials: true,
   });
 };

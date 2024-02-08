@@ -6,36 +6,33 @@ const Option = require("../model/option.model.js");
 const withTransaction = require("../utils/transaction");
 const StudentQuiz = require("../model/quiz_student-association.model.js");
 const { assertQuizAttemptAllowed } = require("../utils/quizRules");
-const setQuizIdToBody = (req, res, next) => {
-  // Nested Route
-  if (!req.body.quiz) req.body.quiz = req.params.quizId;
-  next();
-};
 // Insert one question and its options using the given transaction connection
-const saveQuestionWithOptions = async (conn, idQuiz, text, note, options = []) => {
-  const [{ insertId: questionId }] = await new Question(idQuiz, text, note).save(conn);
+const saveQuestionWithOptions = async (conn, quizId, text, note, options = []) => {
+  const [{ insertId: questionId }] = await new Question(quizId, text, note).save(conn);
   for (const item of options) {
     await new Option(questionId, item.isCorrect, item.text).save(conn);
   }
 };
 
 const addSingleQuestion = asyncHandler(async (req, res, next) => {
-  const { questionText, note, options, idQuiz } = req.body;
+  const { questionText, note, options } = req.body;
+  const { quizId } = req;
   // 1-check if the quizId Is valid
-  const [[data]] = await Quiz.findById(idQuiz);
+  const [[data]] = await Quiz.findById(quizId);
   if (!data) {
     return next(new ApiError(`There is no Quiz For this Id `, 404));
   }
   // 2- save the question and its options together
   await withTransaction((conn) =>
-    saveQuestionWithOptions(conn, idQuiz, questionText, note, options)
+    saveQuestionWithOptions(conn, quizId, questionText, note, options)
   );
   res.status(200).json({ msg: "Question Added" });
 });
 
 const addMultipleQuestion = asyncHandler(async (req, res, next) => {
-  const { questions, options, idQuiz } = req.body;
-  const [[data]] = await Quiz.findById(idQuiz);
+  const { questions, options } = req.body;
+  const { quizId } = req;
+  const [[data]] = await Quiz.findById(quizId);
   if (!data) {
     return next(new ApiError(`There is no Quiz For this Id `, 404));
   }
@@ -44,7 +41,7 @@ const addMultipleQuestion = asyncHandler(async (req, res, next) => {
     for (const [index, question] of questions.entries()) {
       await saveQuestionWithOptions(
         conn,
-        idQuiz,
+        quizId,
         question.text,
         question.note,
         (options && options[index]) || []
@@ -88,7 +85,7 @@ const deleteQuestion = asyncHandler(async (req, res, next) => {
   res.status(204).send();
 });
 const getQuestionsQuiz = asyncHandler(async (req, res, next) => {
-  const { quiz } = req.body;
+  const quiz = req.quizId;
   // Only teachers may see which options are correct
   const showAnswers = req.role === "teacher";
   let total = 0;
@@ -107,14 +104,14 @@ const getQuestionsQuiz = asyncHandler(async (req, res, next) => {
 });
 
 const getQuestionsQuizStudent = asyncHandler(async (req, res, next) => {
-  const { idQuiz } = req.params;
+  const { quizId } = req.params;
   // A student opening the quiz starts their attempt (the timer runs on the server)
   if (req.role === "student") {
-    await assertQuizAttemptAllowed(idQuiz, req.user.id);
-    await StudentQuiz.markStarted(idQuiz, req.user.id);
+    await assertQuizAttemptAllowed(quizId, req.user.id);
+    await StudentQuiz.markStarted(quizId, req.user.id);
   }
   let total = 0;
-  const [result] = await Question.findQuestionsByQuiz(idQuiz);
+  const [result] = await Question.findQuestionsByQuiz(quizId);
   await Promise.all(
     result.map(async (item, index) => {
       total += item.note;
@@ -128,7 +125,6 @@ const getQuestionsQuizStudent = asyncHandler(async (req, res, next) => {
 
 module.exports = {
   addSingleQuestion,
-  setQuizIdToBody,
   addMultipleQuestion,
   updateQuestion,
   deleteQuestion,

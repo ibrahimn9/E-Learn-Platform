@@ -4,7 +4,6 @@ const express = require("express");
 const router = express.Router({ mergeParams: true });
 const {
 	addSingleQuestion,
-	setQuizIdToBody,
 	addMultipleQuestion,
 	getQuestionsQuiz,
 	updateQuestion,
@@ -13,20 +12,21 @@ const {
 } = require("../controllers/questionController");
 const { protect, allowedTo } = require("../controllers/authController");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
+const { resolveQuizId } = require("../middlewares/quizId");
 
-// Module access is checked against the quiz (route param or body.idQuiz)
+// Module access is checked against the quiz: :quizId, else body/query quizId
 const quizAccess = requireModuleAccess(moduleOf.quiz("quizId"));
 
 router
 	.route("/")
-	.post(protect, allowedTo("teacher"), setQuizIdToBody, quizAccess, addSingleQuestion)
-	.get(protect, setQuizIdToBody, quizAccess, getQuestionsQuiz);
+	.post(protect, allowedTo("teacher"), resolveQuizId, quizAccess, addSingleQuestion)
+	.get(protect, resolveQuizId, quizAccess, getQuestionsQuiz);
 
 router.post(
 	"/multiple",
 	protect,
 	allowedTo("teacher"),
-	setQuizIdToBody,
+	resolveQuizId,
 	quizAccess,
 	addMultipleQuestion
 );
@@ -47,10 +47,10 @@ router
 	);
 
 router.get(
-	"/:idQuiz/student",
+	"/:quizId/student",
 	protect,
 	allowedTo("student", "teacher"),
-	requireModuleAccess(moduleOf.quiz("idQuiz")),
+	quizAccess,
 	getQuestionsQuizStudent
 );
 

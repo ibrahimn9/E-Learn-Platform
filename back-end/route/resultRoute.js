@@ -7,7 +7,7 @@ const {
   getPassedStudents,
 } = require("../controllers/resultController");
 const { protect, allowedTo } = require("../controllers/authController");
-const { setQuizIdToBody } = require("../controllers/questionController");
+const { resolveQuizId } = require("../middlewares/quizId");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 
 const quizAccess = requireModuleAccess(moduleOf.quiz("quizId"));
@@ -15,8 +15,8 @@ const quizAccess = requireModuleAccess(moduleOf.quiz("quizId"));
 // /api/v1/quiz/:quizId/result
 router
   .route("/")
-  .post(protect, allowedTo("student"), setQuizIdToBody, quizAccess, submitResult)
-  .get(protect, allowedTo("teacher"), setQuizIdToBody, quizAccess, getUserResults);
+  .post(protect, allowedTo("student"), resolveQuizId, quizAccess, submitResult)
+  .get(protect, allowedTo("teacher"), resolveQuizId, quizAccess, getUserResults);
 router.route("/:resultId").get().put().delete();
 
 // /api/v1/result/module/:moduleId (results of the current student)

@@ -141,7 +141,7 @@ const CreateQuiz = () => {
         questionText,
         note,
         options,
-        idQuiz: quizData.id,
+        quizId: quizData.id,
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.msg);
