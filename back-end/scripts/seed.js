@@ -65,7 +65,9 @@ async function seed() {
 		user: config.db.user,
 		password: config.db.password,
 		database: config.db.database,
+		timezone: "Z", // same UTC handling as the app (config/database.js)
 	});
+	await conn.query("SET time_zone = '+00:00'");
 	const created = [];
 	try {
 		await conn.beginTransaction();

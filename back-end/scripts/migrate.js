@@ -24,13 +24,16 @@ async function connect() {
 		user: config.db.user,
 		password: config.db.password,
 		multipleStatements: true,
+		timezone: "Z", // same UTC handling as the app (config/database.js)
 	};
 	const admin = await mysql.createConnection(base);
 	await admin.query(
 		`CREATE DATABASE IF NOT EXISTS \`${config.db.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
 	);
 	await admin.end();
-	return mysql.createConnection({ ...base, database: config.db.database });
+	const conn = await mysql.createConnection({ ...base, database: config.db.database });
+	await conn.query("SET time_zone = '+00:00'");
+	return conn;
 }
 
 async function run({ statusOnly = false } = {}) {
