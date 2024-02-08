@@ -7,56 +7,58 @@ const Result = require("../model/result.model.js");
 const studentQuizzes = require("../model/quiz_student-association.model.js");
 const Student = require("../model/student.model.js");
 const { isCorrectAnswer } = require("../utils/quizScoring.js");
+const { assertQuizAttemptAllowed } = require("../utils/quizRules.js");
+const withTransaction = require("../utils/transaction.js");
 
+/**-----------------------------------------------
+ * @desc    submit a student's answers to a quiz
+ *          (assigned, open, before the deadline, within the time limit, once)
+ * @route   /api/v1/quiz/:quizId/result
+ * @method  POST
+ * @access  Student
+------------------------------------------------*/
 const submitResult = asyncHandler(async (req, res, next) => {
-  // check if the quiz isn't over time
-  const [[quiz]] = await Quiz.findById(req.body.quiz);
+  const quizId = req.body.quiz;
+  const studentId = req.user.id;
+  await assertQuizAttemptAllowed(quizId, studentId, { submitting: true });
 
-  // check if the submit
-  const { responses } = req.body;
+  // -- Calculate the score
+  const [questions] = await Question.getQuestionsIdsAndNote(quizId);
+  if (!questions.length) {
+    return next(new ApiError("This quiz has no questions to answer", 400));
+  }
+  const responses = Array.isArray(req.body.responses) ? req.body.responses : [];
   let userScore = 0;
-
-  // change the quizTaken Attribute To True
-  await studentQuizzes.setQuiz(req.body.quiz, req.user.id);
-  // -- Calculate The Score
-  // get the questions Ids Quiz
-  const [questions] = await Question.getQuestionsIdsAndNote(req.body.quiz);
-  if (questions.length) {
-    for (const question of questions) {
-      // get the user responses for this question
-      const response = (Array.isArray(responses) ? responses : []).find(
-        (response) => response.questionId == question.id
-      );
-      if (response) {
-        // get the right options and compare it with the student options
-        const [rightAnswers] = await Option.getRightOptionsOfQuestion(
-          question.id
-        );
-        const ids = rightAnswers.map((value) => value.id);
-        if (isCorrectAnswer(ids, response.userOptions)) {
-          userScore += question.note;
-        }
+  for (const question of questions) {
+    const response = responses.find((r) => r.questionId == question.id);
+    if (response) {
+      const [rightAnswers] = await Option.getRightOptionsOfQuestion(question.id);
+      const ids = rightAnswers.map((value) => value.id);
+      if (isCorrectAnswer(ids, response.userOptions)) {
+        userScore += question.note;
       }
     }
-  } else {
-    return next(
-      new ApiError(`There is no Questions To Submit it's response `, 400)
-    );
   }
 
-  // save the user Score And the
-  const userResult = new Result(req.body.quiz, req.user.id, userScore);
+  // -- Save the score and close the attempt together
   try {
-    await userResult.save();
+    await withTransaction(async (conn) => {
+      const [closed] = await studentQuizzes.markSubmitted(quizId, studentId, conn);
+      if (closed.affectedRows === 0) {
+        throw new ApiError("You already submitted this quiz", 409);
+      }
+      await new Result(quizId, studentId, userScore).save(conn);
+    });
   } catch (err) {
     if (err.code === "ER_DUP_ENTRY") {
-      throw new Error(`You Submit the Answer of This Quiz Before`);
+      return next(new ApiError("You already submitted this quiz", 409));
     }
+    throw err;
   }
-  // get the score Total of Quiz
-  const [[result]] = await Quiz.getScoreTotal(req.body.quiz);
+
+  const [[result]] = await Quiz.getScoreTotal(quizId);
   res.status(200).json({
-    msg: `You got ${userScore}  Of ${result.score_total}`,
+    msg: `You got ${userScore} of ${result.score_total}`,
     userScore,
     Total: result.score_total,
   });

@@ -6,8 +6,8 @@ class Result {
     this.studentId = studentId;
     this.score = score;
   }
-  save() {
-    return db.execute(
+  save(conn = db) {
+    return conn.execute(
       `INSERT INTO results (quizId,studentId,score) VALUES (?,?,?) `,
       [this.quizId, this.studentId, this.score]
     );

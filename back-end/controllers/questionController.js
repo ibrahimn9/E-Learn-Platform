@@ -4,6 +4,8 @@ const Quiz = require("../model/quiz.model.js");
 const Question = require("../model/question.model.js");
 const Option = require("../model/option.model.js");
 const withTransaction = require("../utils/transaction");
+const StudentQuiz = require("../model/quiz_student-association.model.js");
+const { assertQuizAttemptAllowed } = require("../utils/quizRules");
 const setQuizIdToBody = (req, res, next) => {
   // Nested Route
   if (!req.body.quiz) req.body.quiz = req.params.quizId;
@@ -106,6 +108,11 @@ const getQuestionsQuiz = asyncHandler(async (req, res, next) => {
 
 const getQuestionsQuizStudent = asyncHandler(async (req, res, next) => {
   const { idQuiz } = req.params;
+  // A student opening the quiz starts their attempt (the timer runs on the server)
+  if (req.role === "student") {
+    await assertQuizAttemptAllowed(idQuiz, req.user.id);
+    await StudentQuiz.markStarted(idQuiz, req.user.id);
+  }
   let total = 0;
   const [result] = await Question.findQuestionsByQuiz(idQuiz);
   await Promise.all(

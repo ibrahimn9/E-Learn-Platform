@@ -28,8 +28,19 @@ const QuizDetail = ({ quiz }) => {
   const [refetchQuestions, setRefetchQuestions] = useState(false);
 
   const getQuizQuestions = async (quizId) => {
-    const res = await question.getQuestionsByQuizStudent(quizId);
-    setQuestionsData(res.data);
+    try {
+      const res = await question.getQuestionsByQuizStudent(quizId);
+      setQuestionsData(res.data);
+    } catch (error) {
+      // the server refuses to open the quiz (not assigned, closed, time over...)
+      setQuizStarted(false);
+      setTimerInterval((interval) => {
+        if (interval) clearInterval(interval);
+        return null;
+      });
+      setShowConsultModal(false);
+      alert(error.response?.data?.message || "This quiz cannot be opened");
+    }
   };
 
   // consult
@@ -111,7 +122,8 @@ const QuizDetail = ({ quiz }) => {
       setShowConsultModal(false); // Ensure the modal is hidden after submission
       setRefetchStudentResult(!refetchStudentResult);
     } catch (error) {
-      console.error(error);
+      alert(error.response?.data?.message || "Your answers could not be submitted");
+      setShowConsultModal(false);
     }
   };
 
