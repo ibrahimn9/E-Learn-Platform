@@ -76,7 +76,8 @@ const CreateQuiz = () => {
         quizName,
         moduleId: idModule,
         duration: quizDuration,
-        endTime: quizEndTime,
+        // datetime-local has no time zone: send the absolute instant
+        endTime: quizEndTime ? new Date(quizEndTime).toISOString() : "",
       };
       const response = await quiz.createQuiz(quizData); // Adjust according to your service
       if (response.status >= 200 && response.status < 300) {

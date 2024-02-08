@@ -5,19 +5,21 @@ const module_cohorte_association = require("../model/module_cohorte_association.
 const quizStudentModel = require("../model/quiz_student-association.model.js");
 const Module = require("../model/module.model.js");
 const Teacher = require("../model/teacher.model.js");
+const {
+	checkQuizTiming,
+	parseDuration,
+	MAX_DURATION_MINUTES,
+} = require("../utils/quizTiming.js");
 
 const createQuiz = asyncHandler(async (req, res, next) => {
 	const { quizName, moduleId } = req.body;
-	const { duration, endTime } = req.body || null;
-	// check if the endTime is valid
-	const endDate = new Date(endTime);
-	const currentTime = new Date();
-
-	if (endDate.getTime() < currentTime.getTime() + duration * 60000) {
-		return next(new ApiError(`Invalid End Time `, 400));
+	const { duration, endTime } = req.body;
+	const timingError = checkQuizTiming({ duration, endTime });
+	if (timingError) {
+		return next(new ApiError(timingError, 400));
 	}
 	try {
-		const quiz = new Quiz(quizName, req.user.id, moduleId, endTime, duration);
+		const quiz = new Quiz(quizName, req.user.id, moduleId, new Date(endTime), Number(duration));
 		const [done] = await quiz.save();
 		const [result] = await module_cohorte_association.getStudentIds(moduleId);
 		const ids = result.map((item) => item.id).filter((id) => id !== null);
@@ -34,24 +36,41 @@ const createQuiz = asyncHandler(async (req, res, next) => {
 });
 
 const editQuiz = asyncHandler(async (req, res, next) => {
-	const { duration, timeEnd } = req.body || null;
+	const { quizId } = req.params;
+	const { quizName, timeEnd } = req.body;
+	const hasDuration = req.body.duration !== undefined && req.body.duration !== "";
+	const [[quiz]] = await Quiz.findById(quizId);
+	if (!quiz) {
+		return next(new ApiError(`No Quiz for this id ${quizId}`, 404));
+	}
+	const duration = hasDuration ? parseDuration(req.body.duration) : quiz.duration;
+	if (hasDuration && duration === null) {
+		return next(
+			new ApiError(
+				`Duration must be a whole number of minutes between 1 and ${MAX_DURATION_MINUTES}`,
+				400
+			)
+		);
+	}
 	if (timeEnd) {
-		const endDate = new Date(timeEnd);
-		if (endDate.getTime() < new Date().getTime() + duration) {
-			return next(new ApiError(`Invalid End Time `, 400));
+		// new deadline: must leave the full duration from now
+		const timingError = checkQuizTiming({ duration, endTime: timeEnd });
+		if (timingError) return next(new ApiError(timingError, 400));
+	} else if (hasDuration && quiz.timeEnd) {
+		// longer duration, same deadline: it must still fit (database clock)
+		const [[{ fits }]] = await Quiz.endLeavesTime(quizId, duration);
+		if (!fits) {
+			return next(
+				new ApiError(`The current end time leaves less than ${duration} minute(s)`, 400)
+			);
 		}
 	}
-	let result;
-	try {
-		[result] = await Quiz.updateQuiz(
-			req.params.quizId,
-			req.body.quizName,
-			duration,
-			timeEnd
-		);
-	} catch (err) {
-		return next(err);
-	}
+	await Quiz.updateQuiz(
+		quizId,
+		quizName,
+		hasDuration ? duration : null,
+		timeEnd ? new Date(timeEnd) : null
+	);
 	return res.status(200).json({ msg: "Updated Successfully" });
 });
 const deleteQuiz = asyncHandler(async (req, res, next) => {

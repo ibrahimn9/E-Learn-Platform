@@ -39,6 +39,13 @@ class Quiz {
 			[quizName, endTime, duration, id]
 		);
 	}
+	/** 1 when the quiz's end time is at least `minutes` from now (or unset). */
+	static endLeavesTime(id, minutes) {
+		return db.execute(
+			"SELECT (timeEnd IS NULL OR timeEnd >= NOW() + INTERVAL ? MINUTE) AS fits FROM quizzes WHERE id = ?",
+			[minutes, id]
+		);
+	}
 	static findByIdModule(id) {
 		return db.execute(
 			"SELECT * FROM quizzes WHERE moduleId = ? ORDER BY timeBegin DESC",
