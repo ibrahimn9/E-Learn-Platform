@@ -6,6 +6,7 @@ const Option = require("../model/option.model.js");
 const Result = require("../model/result.model.js");
 const studentQuizzes = require("../model/quiz_student-association.model.js");
 const Student = require("../model/student.model.js");
+const { isCorrectAnswer } = require("../utils/quizScoring.js");
 
 const submitResult = asyncHandler(async (req, res, next) => {
   // check if the quiz isn't over time
@@ -23,7 +24,7 @@ const submitResult = asyncHandler(async (req, res, next) => {
   if (questions.length) {
     for (const question of questions) {
       // get the user responses for this question
-      const response = responses.find(
+      const response = (Array.isArray(responses) ? responses : []).find(
         (response) => response.questionId == question.id
       );
       if (response) {
@@ -32,9 +33,7 @@ const submitResult = asyncHandler(async (req, res, next) => {
           question.id
         );
         const ids = rightAnswers.map((value) => value.id);
-        console.log(ids);
-        console.log(response.userOptions);
-        if (arraysAreEqual(ids, response.userOptions)) {
+        if (isCorrectAnswer(ids, response.userOptions)) {
           userScore += question.note;
         }
       }
@@ -63,25 +62,6 @@ const submitResult = asyncHandler(async (req, res, next) => {
   });
 });
 
-const findUserAnswerForQuestion = (responses, id) => {
-  for (const res of responses) {
-    if (res.questionId === id) {
-      return res;
-    }
-  }
-};
-function arraysAreEqual(arr1, arr2) {
-  // Check if lengths are different
-  if (arr1.length !== arr2.length) return false;
-
-  // Compare each element
-  for (let i = 0; i < arr1.length; i++) {
-    if (arr1[i] !== arr2[i]) return false;
-  }
-
-  // All elements are the same
-  return true;
-}
 const getUserResults = asyncHandler(async (req, res, next) => {
   // get the quizId
   const [results] = await Quiz.getUsersResults1(
