@@ -14,22 +14,30 @@ class Submission {
     );
   }
 
-  static findByAssignmentId(id) {
+  /** The submissions of one student, with the teacher's evaluation if any. */
+  static findByStudentId(studentId) {
     return db.execute(
-      "SELECT * FROM submission  WHERE submission.assignmentId = ? LEFT JOIN students ON students.id = submission.studentId",
-      [id]
+      `SELECT sub.id, sub.studentId, sub.assignmentId, sub.taken, sub.submitLink, r.status
+         FROM submission sub
+         LEFT JOIN assignmentResult r
+           ON r.assignmentId = sub.assignmentId AND r.studentId = sub.studentId
+        WHERE sub.studentId = ?`,
+      [studentId]
     );
   }
-  static findByStudentId(id) {
+  /** Every submission of an assignment, with the student and evaluation. */
+  static findByAssignmentId(assignmentId) {
     return db.execute(
-      "SELECT submission.studentId, submission.assignmentId, submission.taken, submission.submitLink, s.fullname, s.email, c.groupeNumber, r.status FROM submission LEFT JOIN students AS s ON s.id = submission.studentId LEFT JOIN cohorts AS c ON c.id = s.idCohorte LEFT JOIN assignmentresult AS r ON r.assignmentId = submission.assignmentId",
-      [id]
-    );
-  }
-  static findByAssignmentId(id) {
-    return db.execute(
-      "SELECT ass.name,ass.description,ass.timeBegin,ass.timeEnd,s.fullName,submission.taken FROM submission LEFT JOIN students AS s ON s.id = submission.studentId LEFT JOIN assignments AS ass ON submission.assignmentId = ass.id  WHERE submission.assignmentId = ? ",
-      [id]
+      `SELECT sub.id, sub.studentId, sub.assignmentId, sub.taken, sub.submitLink,
+              s.fullName AS fullname, s.email, c.groupeNumber, r.status
+         FROM submission sub
+         JOIN students s ON s.id = sub.studentId
+         LEFT JOIN cohorts c ON c.id = s.idCohorte
+         LEFT JOIN assignmentResult r
+           ON r.assignmentId = sub.assignmentId AND r.studentId = sub.studentId
+        WHERE sub.assignmentId = ?
+        ORDER BY s.fullName`,
+      [assignmentId]
     );
   }
   static findByStudentIdAndAssignmentId(id1, id2) {

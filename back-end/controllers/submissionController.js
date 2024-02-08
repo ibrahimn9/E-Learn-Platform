@@ -39,15 +39,14 @@ const submitAssignment = asyncHandler(async (req, res, next) => {
     next(error);
   }
 });
-const showUserSubmission = asyncHandler(async (req, res, next) => {
-  // show the user submission
+const showUserSubmission = asyncHandler(async (req, res) => {
+  // the current student's own submissions
   const [result] = await Submission.findByStudentId(req.user.id);
   res.status(200).json({ data: result });
 });
-const showAssignmentSubmission = asyncHandler(async (req, res, next) => {
-  // show the user submission
-  console.log(req.params.assignmentId);
-  const [result] = await Submission.findByStudentId(req.params.assignmentId);
+const showAssignmentSubmission = asyncHandler(async (req, res) => {
+  // every student's submission for this assignment (teacher view)
+  const [result] = await Submission.findByAssignmentId(req.params.assignmentId);
   res.status(200).json({ data: result });
 });
 module.exports = {
