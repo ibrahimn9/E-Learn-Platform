@@ -67,16 +67,31 @@ class Quiz {
 			[id]
 		);
 	}
-	static getUsersResults(id) {
+	/** Every submitted result of a quiz, best first (teacher view). */
+	static getQuizResults(quizId) {
 		return db.execute(
-			"SELECT s.fullName AS StudentName , r.score ,q.quizName , m.name,t.fullName AS TeacherName FROM quizzes AS q LEFT JOIN modules AS m ON m.id = q.moduleId LEFT JOIN teachers AS t ON t.id = q.teacherId LEFT JOIN results AS r ON q.id = r.quizId LEFT JOIN students AS s ON s.id = r.studentId  WHERE q.id = ? ORDER BY r.score DESC",
-			[id]
+			`SELECT s.id AS studentId, s.fullName AS StudentName, s.email, r.score,
+			        q.quizName, m.name, t.fullName AS TeacherName
+			   FROM results r
+			   JOIN quizzes q ON q.id = r.quizId
+			   JOIN students s ON s.id = r.studentId
+			   LEFT JOIN modules m ON m.id = q.moduleId
+			   LEFT JOIN teachers t ON t.id = q.teacherId
+			  WHERE q.id = ?
+			  ORDER BY r.score DESC, s.fullName`,
+			[quizId]
 		);
 	}
-	static getUsersResults1(id, id1) {
+	/** A student's results for the quizzes of one module. */
+	static getStudentModuleResults(moduleId, studentId) {
 		return db.execute(
-			"SELECT s.fullName AS StudentName , r.score ,q.quizName ,q.id AS QuizId  FROM quizzes AS q LEFT JOIN modules AS m ON m.id = q.moduleId LEFT JOIN teachers AS t ON t.id = q.teacherId LEFT JOIN results AS r ON q.id = r.quizId LEFT JOIN students AS s ON s.id = r.studentId  WHERE s.id= ? AND q.moduleId = ? ORDER BY r.score DESC",
-			[id1, id]
+			`SELECT s.fullName AS StudentName, r.score, q.quizName, q.id AS QuizId
+			   FROM results r
+			   JOIN quizzes q ON q.id = r.quizId
+			   JOIN students s ON s.id = r.studentId
+			  WHERE r.studentId = ? AND q.moduleId = ?
+			  ORDER BY r.score DESC`,
+			[studentId, moduleId]
 		);
 	}
 }

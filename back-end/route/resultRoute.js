@@ -4,6 +4,7 @@ const router = express.Router({ mergeParams: true });
 const {
   submitResult,
   getUserResults,
+  getQuizResults,
   getPassedStudents,
 } = require("../controllers/resultController");
 const { protect, allowedTo } = require("../controllers/authController");
@@ -16,7 +17,7 @@ const quizAccess = requireModuleAccess(moduleOf.quiz("quizId"));
 router
   .route("/")
   .post(protect, allowedTo("student"), resolveQuizId, quizAccess, submitResult)
-  .get(protect, allowedTo("teacher"), resolveQuizId, quizAccess, getUserResults);
+  .get(protect, allowedTo("teacher"), resolveQuizId, quizAccess, getQuizResults);
 router.route("/:resultId").get().put().delete();
 
 // /api/v1/result/module/:moduleId (results of the current student)

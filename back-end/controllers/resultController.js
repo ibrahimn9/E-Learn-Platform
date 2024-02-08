@@ -64,12 +64,25 @@ const submitResult = asyncHandler(async (req, res, next) => {
   });
 });
 
-const getUserResults = asyncHandler(async (req, res, next) => {
-  // get the quizId
-  const [results] = await Quiz.getUsersResults1(
-    req.params.moduleId,
-    req.user.id
-  );
+/**-----------------------------------------------
+ * @desc    the current student's results in a module
+ * @route   /api/v1/result/module/:moduleId
+ * @method  GET
+ * @access  Student
+------------------------------------------------*/
+const getUserResults = asyncHandler(async (req, res) => {
+  const [results] = await Quiz.getStudentModuleResults(req.params.moduleId, req.user.id);
+  res.status(200).json(results);
+});
+
+/**-----------------------------------------------
+ * @desc    every student's result for a quiz
+ * @route   /api/v1/quiz/:quizId/result
+ * @method  GET
+ * @access  Teacher of the module
+------------------------------------------------*/
+const getQuizResults = asyncHandler(async (req, res) => {
+  const [results] = await Quiz.getQuizResults(req.quizId);
   res.status(200).json(results);
 });
 
@@ -109,4 +122,4 @@ const getPassedStudents = asyncHandler(async (req, res, next) => {
   }
 });
 
-module.exports = { submitResult, getUserResults, getPassedStudents };
+module.exports = { submitResult, getUserResults, getQuizResults, getPassedStudents };
