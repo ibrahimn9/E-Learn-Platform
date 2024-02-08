@@ -21,10 +21,16 @@ class Quiz {
 			[name, name]
 		);
 	}
-	static getStudentQuiz(id) {
+	/** Quizzes assigned to a student, with their attempt state. */
+	static getStudentQuiz(studentId) {
 		return db.execute(
-			"SELECT q.quizName , q.moduleId ,q.teacherId,q.timeBegin, q.timeEnd,q.duration,sq.quizTaken FROM quizzes AS q LEFT JOIN student_quizzes AS sq ON sq.quizId = q.id WHERE sq.studentId = ? ",
-			[id]
+			`SELECT q.id, q.quizName, q.moduleId, q.teacherId, q.timeBegin, q.timeEnd,
+			        q.duration, sq.quizTaken, sq.startedAt, sq.submittedAt
+			   FROM student_quizzes sq
+			   JOIN quizzes q ON q.id = sq.quizId
+			  WHERE sq.studentId = ?
+			  ORDER BY q.timeEnd IS NULL, q.timeEnd, q.id`,
+			[studentId]
 		);
 	}
 	static findById(id) {

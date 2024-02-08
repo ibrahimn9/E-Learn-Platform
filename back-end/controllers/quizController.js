@@ -129,11 +129,8 @@ const fetchQuizByTeacher = asyncHandler(async (req, res, next) => {
 
 	res.status(200).json(data);
 });
-const getStudentQuiz = asyncHandler(async (req, res, next) => {
-	let result;
-	try {
-		[result] = await Quiz.getStudentQuiz(req.user.id);
-	} catch (err) {}
+const getStudentQuiz = asyncHandler(async (req, res) => {
+	const [result] = await Quiz.getStudentQuiz(req.user.id);
 	res.status(200).json(result);
 });
 module.exports = {
