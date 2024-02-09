@@ -4,24 +4,14 @@ const Resource = require("../model/resource.model.js");
 
 const createResource = asyncHandler(async (req, res, next) => {
   const { description, type, link, idModule } = req.body;
-  try {
-    const resource = new Resource(description, type, link, idModule);
-    await resource.save();
-  } catch (err) {
-    if (err.code === "ER_DUP_ENTRY") {
-      // Handle duplicate entry error
-      return next(
-        new ApiError(
-          "Duplicate entry error: The combination of name and resource already exists In class",
-          400
-        )
-      );
-    } else {
-      console.log(err)
-    }
-  }
+  const errors = [];
+  if (!type || String(type).length > 20) errors.push("type is required (max 20 characters)");
+  if (!link) errors.push("link is required");
+  if (errors.length) return next(new ApiError(errors.join(", "), 400));
 
-  res.status(201).json({ message: "Resource Added" });
+  // any database error now reaches the error middleware instead of a fake 201
+  const [{ insertId }] = await new Resource(description || null, type, link, idModule).save();
+  res.status(201).json({ message: "Resource Added", id: insertId });
 });
 
 const getResourceById = asyncHandler(async (req, res, next) => {
