@@ -40,7 +40,17 @@ class Assignment {
 
   static findById(id) {
     return db.execute(
-      "SELECT ass.name ,ass.description ,ass.timeEnd,ass.timeBegin,modules.name AS ModuleName ,modules.semester,teachers.fullName AS TeacherName FROM assignments AS ass LEFT JOIN modules ON ass.moduleId =modules.id  LEFT JOIN teachers ON  teachers.id = ass.teacherId  WHERE ass.id = ?",
+      `SELECT ass.id, ass.name, ass.description, ass.timeBegin, ass.timeEnd,
+              ass.uploadedLink, ass.moduleId, ass.teacherId,
+              modules.name AS ModuleName, modules.semester,
+              teachers.fullName AS TeacherName,
+              (SELECT f.id FROM file f
+                WHERE f.assignmentId = ass.id AND f.fileType = 'assignment'
+                ORDER BY f.id LIMIT 1) AS fileId
+         FROM assignments AS ass
+         LEFT JOIN modules ON ass.moduleId = modules.id
+         LEFT JOIN teachers ON teachers.id = ass.teacherId
+        WHERE ass.id = ?`,
       [id]
     );
   }
