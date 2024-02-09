@@ -3,6 +3,7 @@ const ApiError = require("../utils/ApiError.js");
 const Assignment = require("../model/assignment.model.js");
 const File = require("../model/file.model.js");
 const path = require("path");
+const { canAccessModule } = require("../middlewares/access.js");
 const createAssignment = asyncHandler(async (req, res, next) => {
   const { moduleId, name, timeEnd, description } = req.body;
   const fileType = "assignment";
@@ -45,24 +46,27 @@ const deleteAssignment = asyncHandler(async (req, res, next) => {
 });
 const updateAssignment = asyncHandler(async (req, res, next) => {
   const { name, description, moduleId, timeEnd } = req.body;
+  let endDate = null;
   if (timeEnd) {
-    const endDate = new Date(timeEnd);
-    if (endDate.getTime() < new Date().getTime() + duration) {
-      return next(new ApiError(`Invalid End Time `, 400));
+    endDate = new Date(timeEnd);
+    if (Number.isNaN(endDate.getTime())) {
+      return next(new ApiError("End time is not a valid date", 400));
+    }
+    if (endDate.getTime() <= Date.now()) {
+      return next(new ApiError("End time must be in the future", 400));
     }
   }
-  let result;
-  try {
-    [result] = await Assignment.updateAssignment(
-      req.params.assignmentId,
-      name,
-      description,
-      moduleId,
-      timeEnd
-    );
-  } catch (err) {
-    return next(err);
+  // moving the assignment requires access to the target module too
+  if (moduleId && !(await canAccessModule(req.user, req.role, moduleId))) {
+    return next(new ApiError("You do not have access to the target module", 403));
   }
+  await Assignment.updateAssignment(
+    req.params.assignmentId,
+    name,
+    description,
+    moduleId,
+    endDate
+  );
   res.status(200).json({ msg: "Assignment Updated" });
 });
 const getAssignment = asyncHandler(async (req, res, next) => {
