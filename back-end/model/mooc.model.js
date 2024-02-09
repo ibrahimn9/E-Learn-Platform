@@ -1,4 +1,5 @@
 const db = require("../config/database");
+const { containsPattern } = require("../utils/sqlLike");
 class Mooc {
 	// constructor
 	constructor(title, description, link, idModule) {
@@ -14,10 +15,16 @@ class Mooc {
 		);
 	}
 	static fetchAll(title, description) {
-		title = title ? `%${title}%` : null;
-		description = description ? `%${description}%` : null;
+		title = containsPattern(title);
+		description = containsPattern(description);
 		return db.execute(
-			"SELECT moocs.id , moocs.title,moocs.description ,moocs.link, modules.name , modules.semester , teachers.fullName FROM moocs LEFT JOIN modules ON modules.id = moocs.idModule LEFT JOIN teachers ON teachers.id = modules.idEditor WHERE  (moocs.title  LIKE ? OR ? IS NULL) AND (modules.description = ? OR ? IS NULL) ",
+			`SELECT moocs.id, moocs.title, moocs.description, moocs.link,
+			        modules.name, modules.semester, teachers.fullName
+			   FROM moocs
+			   LEFT JOIN modules ON modules.id = moocs.idModule
+			   LEFT JOIN teachers ON teachers.id = modules.idEditor
+			  WHERE (moocs.title LIKE ? OR ? IS NULL)
+			    AND (moocs.description LIKE ? OR ? IS NULL)`,
 			[title, title, description, description]
 		);
 	}
