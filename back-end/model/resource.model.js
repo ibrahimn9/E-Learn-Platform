@@ -1,4 +1,13 @@
 const db = require("../config/database");
+const { containsPattern } = require("../utils/sqlLike");
+
+// One table (resources) and one column for the URL (link) everywhere
+const SELECT_RESOURCE = `
+  SELECT r.id, r.type, r.description, r.link, r.idModule,
+         modules.name, modules.semester, teachers.fullName
+    FROM resources r
+    LEFT JOIN modules ON modules.id = r.idModule
+    LEFT JOIN teachers ON teachers.id = modules.idEditor`;
 class Resource {
   // constructor
   constructor(description, type, link, idModule ) {
@@ -14,35 +23,31 @@ class Resource {
     );
   }
   static fetchAll(description, type) {
-    description = description ? `%${description}%` : null;
+    description = containsPattern(description);
     type = type || null;
     return db.execute(
-      "SELECT ressources.id , ressources.description,ressources.type ,ressources.file, modules.name , modules.semester , teachers.fullName FROM ressources LEFT JOIN modules ON modules.id = ressources.idModule LEFT JOIN teachers ON teachers.id = modules.idEditor WHERE  (ressources.type  LIKE ? OR ? IS NULL) AND (ressources.description LIKE ? OR ? IS NULL) ",
+      `${SELECT_RESOURCE}
+        WHERE (r.type = ? OR ? IS NULL) AND (r.description LIKE ? OR ? IS NULL)
+        ORDER BY r.id DESC`,
       [type, type, description, description]
     );
   }
   static findById(id) {
-    return db.execute(
-      "SELECT ressources.id , ressources.type,ressources.description ,ressources.file, modules.name , modules.semester , teachers.fullName FROM ressources LEFT JOIN modules ON modules.id = ressources.idModule LEFT JOIN teachers ON teachers.id = modules.idEditor  WHERE ressources.id = ?",
-      [id]
-    );
+    return db.execute(`${SELECT_RESOURCE} WHERE r.id = ?`, [id]);
   }
   static updateResource(description, link, id) {
     description = description || null;
     link = link || null;
     return db.execute(
-      "UPDATE ressources SET description = IFNULL(?, description),  file = IFNULL(?, file) WHERE id = ?",
+      "UPDATE resources SET description = IFNULL(?, description), link = IFNULL(?, link) WHERE id = ?",
       [description, link, id]
     );
   }
   static deleteById(id) {
-    return db.execute("DELETE FROM  ressources WHERE id = ?", [id]);
+    return db.execute("DELETE FROM resources WHERE id = ?", [id]);
   }
   static findByModuleId(id) {
-    return db.execute(
-      "SELECT resources.id , resources.type ,resources.description, resources.link  FROM resources LEFT JOIN modules ON modules.id = resources.idModule LEFT JOIN teachers ON teachers.id = modules.idEditor  WHERE resources.idModule = ?",
-      [id]
-    );
+    return db.execute(`${SELECT_RESOURCE} WHERE r.idModule = ? ORDER BY r.id DESC`, [id]);
   }
 }
 
