@@ -1,3 +1,4 @@
+const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const multer = require("multer");
@@ -5,6 +6,9 @@ const ApiError = require("../utils/ApiError");
 
 const UPLOAD_DIR = path.join(__dirname, "..", "public", "uploads");
 const VIDEO_DIR = path.join(__dirname, "..", "public", "videos");
+const IMG_DIR = path.join(__dirname, "..", "public", "img");
+// make sure every storage folder exists (they are not all tracked by git)
+for (const dir of [UPLOAD_DIR, VIDEO_DIR, IMG_DIR]) fs.mkdirSync(dir, { recursive: true });
 const MB = 1024 * 1024;
 
 /** Allowed extensions per upload kind. */
@@ -59,4 +63,4 @@ const csvUpload = createUpload("csv", 2);
 // MOOC videos are streamed to disk, never buffered in memory
 const videoUpload = createUpload("video", 500, VIDEO_DIR, "mooc-");
 
-module.exports = { upload, csvUpload, videoUpload, UPLOAD_DIR, VIDEO_DIR, FILE_TYPES };
+module.exports = { upload, csvUpload, videoUpload, UPLOAD_DIR, VIDEO_DIR, IMG_DIR, FILE_TYPES };

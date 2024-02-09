@@ -1,5 +1,12 @@
 const db = require("../config/database");
 const { containsPattern } = require("../utils/sqlLike");
+
+const SELECT_MOOC = `
+  SELECT moocs.id, moocs.title, moocs.description, moocs.link, moocs.thumbnail,
+         moocs.idModule, modules.name, modules.semester, teachers.fullName
+    FROM moocs
+    LEFT JOIN modules ON modules.id = moocs.idModule
+    LEFT JOIN teachers ON teachers.id = modules.idEditor`;
 class Mooc {
 	// constructor
 	constructor(title, description, link, idModule) {
@@ -18,11 +25,7 @@ class Mooc {
 		title = containsPattern(title);
 		description = containsPattern(description);
 		return db.execute(
-			`SELECT moocs.id, moocs.title, moocs.description, moocs.link,
-			        modules.name, modules.semester, teachers.fullName
-			   FROM moocs
-			   LEFT JOIN modules ON modules.id = moocs.idModule
-			   LEFT JOIN teachers ON teachers.id = modules.idEditor
+			`${SELECT_MOOC}
 			  WHERE (moocs.title LIKE ? OR ? IS NULL)
 			    AND (moocs.description LIKE ? OR ? IS NULL)`,
 			[title, title, description, description]
@@ -30,13 +33,13 @@ class Mooc {
 	}
 	static findById(id) {
 		return db.execute(
-			"SELECT moocs.id , moocs.title,moocs.description ,moocs.link, modules.name , modules.semester , teachers.fullName FROM moocs LEFT JOIN modules ON modules.id = moocs.idModule LEFT JOIN teachers ON teachers.id = modules.idEditor  WHERE moocs.id = ?",
+			`${SELECT_MOOC} WHERE moocs.id = ?`,
 			[id]
 		);
 	}
   static fetchByModuleId(id) {
     return db.execute(
-			"SELECT moocs.id , moocs.title,moocs.description ,moocs.link, modules.name , modules.semester , teachers.fullName FROM moocs LEFT JOIN modules ON modules.id = moocs.idModule LEFT JOIN teachers ON teachers.id = modules.idEditor  WHERE moocs.idModule = ?",
+			`${SELECT_MOOC} WHERE moocs.idModule = ? ORDER BY moocs.id DESC`,
 			[id]
 		);
   }
@@ -48,6 +51,10 @@ class Mooc {
 			"UPDATE moocs SET description = IFNULL(?, description),  title = IFNULL(?, title) WHERE id = ?",
 			[description, title, id]
 		);
+	}
+
+	static setThumbnail(id, thumbnail) {
+		return db.execute("UPDATE moocs SET thumbnail = ? WHERE id = ?", [thumbnail, id]);
 	}
 
 	static deleteById(id) {

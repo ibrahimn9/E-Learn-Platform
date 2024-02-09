@@ -1,11 +1,11 @@
 const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError");
 const fs = require("fs");
-const path = require("path");
 const ffmpegStatic = require("ffmpeg-static");
 const ffmpeg = require("fluent-ffmpeg");
 const Mooc = require("../model/mooc.model");
 const { canAccessModule } = require("../middlewares/access");
+const { IMG_DIR } = require("../middlewares/multer");
 
 // Tell fluent-ffmpeg where it can find FFmpeg
 ffmpeg.setFfmpegPath(ffmpegStatic);
@@ -38,25 +38,32 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 	const videoFileName = req.file.filename;
 	const videoUrl = `/videos/${videoFileName}`;
 
-	// Generate a thumbnail in the background
-	ffmpeg(req.file.path)
-		.screenshots({
-			timestamps: ["10%"],
-			filename: `${videoFileName}.png`,
-			folder: path.join(__dirname, "..", "public", "img"),
-			size: "720x?",
-		})
-		.on("error", (err) => {
-			console.error("Thumbnail generation failed:", err.message);
-		});
-
 	const mooc = new Mooc(videoTitle, videoDescription, videoUrl, idModule);
+	let moocId;
 	try {
-		await mooc.save();
+		[{ insertId: moocId }] = await mooc.save();
 	} catch (err) {
 		discardFile(req.file);
 		throw err;
 	}
+
+	// Extract a thumbnail in the background and record it once written
+	const thumbnailName = `${videoFileName}.png`;
+	ffmpeg(req.file.path)
+		.screenshots({
+			timestamps: ["10%"],
+			filename: thumbnailName,
+			folder: IMG_DIR,
+			size: "720x?",
+		})
+		.on("end", () => {
+			Mooc.setThumbnail(moocId, `/img/${thumbnailName}`).catch((err) =>
+				console.error("Saving the thumbnail URL failed:", err.message)
+			);
+		})
+		.on("error", (err) => {
+			console.error("Thumbnail generation failed:", err.message);
+		});
 
 	res.status(201).json({ message: "Video uploaded successfully", videoUrl });
 });
