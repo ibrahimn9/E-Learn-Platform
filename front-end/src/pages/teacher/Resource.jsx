@@ -10,6 +10,7 @@ import { FaYoutube } from "react-icons/fa";
 import { BiSolidUserRectangle } from "react-icons/bi";
 import { FaLink } from "react-icons/fa";
 import images from "../../constants/images";
+import { isSafeHttpUrl, safeHref } from "../../utils/safeUrl";
 
 const Resource = () => {
   const { setSelectedItem } = useStateContext();
@@ -82,6 +83,10 @@ const Resource = () => {
     e.preventDefault();
     setErrorMsg();
     setSuccessMsg();
+    if (!isSafeHttpUrl(link)) {
+      setErrorMsg("The link must start with http:// or https://");
+      return;
+    }
     try {
       const response = await resource.createResource({
         idModule,
@@ -95,7 +100,7 @@ const Resource = () => {
       }
     } catch (error) {
       if (error.response) {
-        setErrorMsg(error.response.data.msg);
+        setErrorMsg(error.response.data.message || error.response.data.msg);
       }
     }
   };
@@ -119,7 +124,7 @@ const Resource = () => {
                       {types.find((type) => type.name === resource.type)?.icon}
                     </div>
                     <div className="bg-blueState rounded-t-md p-4 h-1/2 w-full">
-                      <a href={resource.link} target="_blank">
+                      <a href={safeHref(resource.link)} target="_blank" rel="noopener noreferrer">
                         <p className="text-white underline cursor-pointer max-w-[85%] break-words">
                           {resource.link}
                         </p>

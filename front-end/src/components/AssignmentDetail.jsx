@@ -104,7 +104,7 @@ const AssignmentDetail = ({ assignments }) => {
                     userAssign?.find((sr) => sr.assignmentId == assignment.id)
                       ?.submitLink
                   }`}
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   Consult
                 </a>

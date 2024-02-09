@@ -166,7 +166,7 @@ const MoocManagement = () => {
                     <div className="flex justify-between items-center">
                       <a
                         href={`http://localhost:3000${mooc.link}`}
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                         className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
                       >
                         View

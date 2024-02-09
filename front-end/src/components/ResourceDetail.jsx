@@ -5,6 +5,7 @@ import { BiSolidUserRectangle } from "react-icons/bi";
 import { FaLink } from "react-icons/fa";
 
 import images from "../constants/images";
+import { safeHref } from "../utils/safeUrl";
 
 const ResourceDetail = ({ resources }) => {
   const types = [
@@ -23,7 +24,7 @@ const ResourceDetail = ({ resources }) => {
               {types.find((type) => type.name === resource.type)?.icon}
             </div>
             <div className="bg-blueState rounded-t-md p-4 h-1/2 w-full">
-              <a href={resource.link} target="_blank">
+              <a href={safeHref(resource.link)} target="_blank" rel="noopener noreferrer">
                 <p className="text-white underline cursor-pointer max-w-[85%] break-words">
                   {resource.link}
                 </p>
