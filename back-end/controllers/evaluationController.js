@@ -51,15 +51,4 @@ const getAssignmentEvaluation = asyncHandler(async (req, res, next) => {
   res.status(200).json({ data: result });
 });
 
-const getAssignmentResults = asyncHandler(async (req, res, next) => {
-  try {
-    const { assignmentId } = req.params;
-    const [results] = await AssignmentResult.findByAssignmentId(assignmentId);
-    res.status(200).json({ data: results });
-  } catch (error) {
-    console.error("Error getting assignment results:", error);
-    res.status(500).json({ message: "Failed to retrieve assignment results" });
-  }
-});
-
 module.exports = { getAssignmentEvaluation, evaluateSubmission };

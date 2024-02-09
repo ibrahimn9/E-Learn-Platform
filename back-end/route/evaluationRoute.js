@@ -7,7 +7,7 @@ const {
 } = require("../controllers/evaluationController");
 
 const authServices = require("../controllers/authController");
-// This route is Authorized For Admin
+// Teachers evaluate the submissions of an assignment (mounted under /assignment/:assignmentId/evaluation)
 
 router
     .route("/")
@@ -22,5 +22,4 @@ router
         getAssignmentEvaluation
     );
 
-router.route("/:evaluationId").get().delete().put();
 module.exports = router;

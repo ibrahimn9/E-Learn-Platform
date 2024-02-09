@@ -18,7 +18,6 @@ router
   .route("/")
   .post(protect, allowedTo("student"), resolveQuizId, quizAccess, submitResult)
   .get(protect, allowedTo("teacher"), resolveQuizId, quizAccess, getQuizResults);
-router.route("/:resultId").get().put().delete();
 
 // /api/v1/result/module/:moduleId (results of the current student)
 router.get(
