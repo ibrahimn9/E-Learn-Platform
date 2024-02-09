@@ -8,15 +8,8 @@ class File {
 		this.fileUrl = fileUrl;
 		this.fileType = fileType;
 	}
-	save() {
-		console.log(
-			this.fileType,
-			this.fileName,
-			this.assignmentId,
-			this.fileUrl,
-			this.studentId
-		);
-		return db.execute(
+	save(conn = db) {
+		return conn.execute(
 			`INSERT INTO file (fileType, assignmentId, fileName, fileUrl, studentId) VALUES (?, ?, ?, ?, ?)`,
 			[
 				this.fileType,
@@ -32,6 +25,13 @@ class File {
 		return db.execute("SELECT * FROM file  WHERE id = ?", [id]);
 	}
 
+	/** Remove the file records of a student's submission (before replacing it). */
+	static deleteSubmissionFiles(assignmentId, studentId, conn = db) {
+		return conn.execute(
+			"DELETE FROM file WHERE fileType = 'submission' AND assignmentId = ? AND studentId = ?",
+			[assignmentId, studentId]
+		);
+	}
 	static deleteById(id) {
 		return db.execute("DELETE FROM  file WHERE id = ?", [id]);
 	}
