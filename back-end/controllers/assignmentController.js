@@ -4,34 +4,52 @@ const Assignment = require("../model/assignment.model.js");
 const File = require("../model/file.model.js");
 const path = require("path");
 const { canAccessModule } = require("../middlewares/access.js");
+const withTransaction = require("../utils/transaction");
+const { discardUpload } = require("../utils/files");
+/**-----------------------------------------------
+ * @desc    create an assignment, with an optional attached file
+ * @route   /api/v1/assignment
+ * @method  POST (multipart: name, moduleId, timeEnd, description?, file?)
+ * @access  Teacher of the module
+------------------------------------------------*/
 const createAssignment = asyncHandler(async (req, res, next) => {
-  const { moduleId, name, timeEnd, description } = req.body;
-  const fileType = "assignment";
-  const file = req.file;
+  const { moduleId, timeEnd } = req.body;
+  const name = (req.body.name || "").trim();
+  const description = (req.body.description || "").trim() || null;
+  const { file } = req;
 
-  const uploadedLink = `/uploads/${file.filename}`;
+  const errors = [];
+  if (!name) errors.push("name is required");
+  else if (name.length > 255) errors.push("name is too long (max 255 characters)");
+  if (!Number.isInteger(Number(moduleId)) || Number(moduleId) < 1) {
+    errors.push("moduleId must be a valid module id");
+  }
+  const endDate = new Date(timeEnd);
+  if (!timeEnd || Number.isNaN(endDate.getTime())) errors.push("timeEnd must be a valid date");
+  else if (endDate.getTime() <= Date.now()) errors.push("timeEnd must be in the future");
+  if (errors.length) {
+    discardUpload(file);
+    return next(new ApiError(errors.join(", "), 400));
+  }
 
-  const assignment = new Assignment(
-    name,
-    description,
-    req.user.id,
-    moduleId,
-    timeEnd,
-    uploadedLink
-  );
+  const uploadedLink = file ? `/uploads/${file.filename}` : null;
+  const assignmentId = await withTransaction(async (conn) => {
+    const assignment = new Assignment(
+      name,
+      description,
+      req.user.id,
+      moduleId,
+      endDate,
+      uploadedLink
+    );
+    const [{ insertId }] = await assignment.save(conn);
+    if (file) {
+      await new File(null, insertId, file.originalname, uploadedLink, "assignment").save(conn);
+    }
+    return insertId;
+  });
 
-  const result = await assignment.save();
-
-  const newFile = new File(
-    null,
-    result[0].insertId,
-    file.originalname,
-    uploadedLink,
-    fileType
-  );
-  await newFile.save();
-
-  res.status(201).json({ msg: `Assignment Created Successfully` });
+  res.status(201).json({ msg: "Assignment Created Successfully", id: assignmentId });
 });
 
 const deleteAssignment = asyncHandler(async (req, res, next) => {

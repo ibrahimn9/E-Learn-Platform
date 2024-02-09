@@ -9,8 +9,8 @@ class Assignment {
     this.timeEnd = timeEnd || null;
     this.uploadedLink = uploadedLink;
   }
-  save() {
-    return db.execute(
+  save(conn = db) {
+    return conn.execute(
       `INSERT INTO assignments (name,description,teacherId,moduleId,timeEnd,uploadedLink) VALUES (?,?,?,?,COALESCE(?, timeEnd),?)`,
       [
         this.name,

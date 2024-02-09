@@ -1,4 +1,5 @@
 const config = require("../config");
+const { discardUpload } = require("../utils/files");
 
 /**
  * Translates known low-level errors (JWT, MySQL, multer, body parser) into
@@ -35,6 +36,10 @@ const normalizeError = (err) => {
 
 // eslint-disable-next-line no-unused-vars
 const globalError = (err, req, res, next) => {
+	// a failed request never keeps the files multer stored for it
+	discardUpload(req.file);
+	if (Array.isArray(req.files)) req.files.forEach(discardUpload);
+
 	const { statusCode, message } = normalizeError(err);
 	const status = `${statusCode}`.startsWith("4") ? "failed" : "error";
 
