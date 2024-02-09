@@ -28,14 +28,14 @@ class AssignmentResult {
   }
   static findByAssignmentAndStudent(assignmentId, studentId) {
     return db.execute(
-      "SELECT * FROM assignmentresult WHERE assignmentId = ? AND studentId = ?",
+      "SELECT * FROM assignmentResult WHERE assignmentId = ? AND studentId = ?",
       [assignmentId, studentId]
     );
   }
 
   static updateStatus(assignmentId, studentId, status) {
     return db.execute(
-      "UPDATE assignmentresult SET status = ? WHERE assignmentId = ? AND studentId = ?",
+      "UPDATE assignmentResult SET status = ? WHERE assignmentId = ? AND studentId = ?",
       [status, assignmentId, studentId]
     );
   }
