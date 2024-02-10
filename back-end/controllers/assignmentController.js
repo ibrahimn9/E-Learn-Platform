@@ -6,6 +6,7 @@ const path = require("path");
 const { canAccessModule } = require("../middlewares/access.js");
 const withTransaction = require("../utils/transaction");
 const { discardUpload } = require("../utils/files");
+const { deleteWithFiles } = require("../utils/storedFiles");
 /**-----------------------------------------------
  * @desc    create an assignment, with an optional attached file
  * @route   /api/v1/assignment
@@ -59,7 +60,9 @@ const deleteAssignment = asyncHandler(async (req, res, next) => {
       new ApiError(`No Assignment for this id ${req.params.assignmentId}`, 404)
     );
   }
-  await Assignment.deleteById(req.params.assignmentId);
+  await deleteWithFiles("assignment", req.params.assignmentId, () =>
+    Assignment.deleteById(req.params.assignmentId)
+  );
   res.status(204).send();
 });
 const updateAssignment = asyncHandler(async (req, res, next) => {

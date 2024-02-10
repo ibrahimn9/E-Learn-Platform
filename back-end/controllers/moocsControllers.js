@@ -6,6 +6,7 @@ const ffmpeg = require("fluent-ffmpeg");
 const Mooc = require("../model/mooc.model");
 const { canAccessModule } = require("../middlewares/access");
 const { IMG_DIR } = require("../middlewares/multer");
+const { deleteWithFiles } = require("../utils/storedFiles");
 
 // Tell fluent-ffmpeg where it can find FFmpeg
 ffmpeg.setFfmpegPath(ffmpegStatic);
@@ -108,7 +109,7 @@ const deleteMooc = asyncHandler(async (req, res, next) => {
 	if (!document) {
 		return next(new ApiError(`No mooc for this id ${req.params.moocId}`, 404));
 	}
-	await Mooc.deleteById(req.params.moocId);
+	await deleteWithFiles("mooc", req.params.moocId, () => Mooc.deleteById(req.params.moocId));
 	res.status(204).send();
 });
 module.exports = {

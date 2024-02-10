@@ -7,6 +7,7 @@ const associationModuleTeacher = require("../model/module_teacher_association.mo
 const associationCohortModule = require("../model/module_cohorte_association.model");
 const associationModuleClass = require("../model/class_module_association.model");
 const withTransaction = require("../utils/transaction");
+const { deleteWithFiles } = require("../utils/storedFiles");
 
 /**-----------------------------------------------
  * @desc    get Modules, filtered by className/specialty, name, editor, semester
@@ -129,7 +130,8 @@ const deleteModule = asyncHandler(async (req, res, next) => {
   if (!document) {
     return next(new ApiError(`No Module for this id ${moduleId}`, 404));
   }
-  await Module.deleteById(moduleId);
+  // chapters, documents, MOOCs and assignments go with it (FK cascade)
+  await deleteWithFiles("module", moduleId, () => Module.deleteById(moduleId));
   res.status(204).send();
 });
 

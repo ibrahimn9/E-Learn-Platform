@@ -3,6 +3,7 @@ const asyncHandler = require("express-async-handler");
 const Document = require("../model/document.model.js");
 const fs = require("fs");
 const db = require("../config/database");
+const { deleteWithFiles } = require("../utils/storedFiles");
 /**-----------------------------------------------
  * @desc    insert new document
  * @route   /api/v1/teacher/document/insert-new-document/:chapterId
@@ -46,9 +47,7 @@ const addNewDocument = asyncHandler(async (req, res, next) => {
 
 const deleteDocument = asyncHandler(async (req, res, next) => {
   const { documentId } = req.params;
-  const { link } = req.body;
-  //await deleteFile(link);
-  await Document.deleteById(documentId);
+  await deleteWithFiles("document", documentId, () => Document.deleteById(documentId));
   res.status(203).json({ message: "document deleted" });
 });
 

@@ -3,6 +3,7 @@ const Document = require("../model/document.model.js");
 
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
+const { deleteWithFiles } = require("../utils/storedFiles");
 
 /**-----------------------------------------------
  * @desc    insert new chapter
@@ -41,7 +42,8 @@ const getAllChapters = asyncHandler(async(req,res,next)=>{
 
 const deleteChapter = asyncHandler(async (req,res,next)=>{
     const {chapterId} = req.params;
-    await Chapter.deleteById(chapterId);
+    // its documents are deleted by the FK cascade; remove their files too
+    await deleteWithFiles("chapter", chapterId, () => Chapter.deleteById(chapterId));
     res.status(203).json({message:'chapter deleted'});
 })
 
