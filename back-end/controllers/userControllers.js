@@ -4,7 +4,6 @@ const cohort = require("../model/cohort.model");
 const Teacher = require("../model/teacher.model");
 const Student = require("../model/student.model");
 const Admin = require("../model/admin.model")
-const { response } = require("express");
 
 /**-----------------------------------------------
  * @desc    get USER ALL
@@ -29,9 +28,6 @@ const getUserAll = asyncHandler(async (req, res, next) => {
     }
   }else if (role === "editor") {
     const [data] = await Teacher.getEditors();
-    if (!data) {
-      return next(new ApiError("there is no editors", 400));
-    }
     return res.status(200).json(data);
   } else {
     const [usersStudent] = await Student.findByNameOrEmail(
@@ -53,11 +49,7 @@ const getUserAll = asyncHandler(async (req, res, next) => {
     users = [...usersStudent, ...usersTeacher];
   }
 
-  // Fetching modules for each teacher and updating the users array
-
-  if (![users][0].length)
-    return next(new ApiError(`No User Found With This Email Or name`, 400));
-
+  // An empty search is not an error: answer with an empty list
   res.status(200).json({ data: users });
 });
 
@@ -88,7 +80,7 @@ const getUserById = asyncHandler(async (req, res, next) => {
     );
   }
   if (!user)
-    return next(new ApiError(`No User Found With This Email Or name`, 400));
+    return next(new ApiError("User not found", 404));
   res.status(200).json({ data: user, role });
 });
 

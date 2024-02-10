@@ -467,6 +467,13 @@ const TeacherTable = ({ teachers }) => {
                 </td>
               </tr>
             ))}
+            {currentTeachers.length === 0 && (
+              <tr>
+                <td colSpan={6} className="p-6 text-center text-gray-500">
+                  No teachers match the current filters.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
