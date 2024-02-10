@@ -1,4 +1,5 @@
 const asyncHandler = require("express-async-handler");
+const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError");
 const cohort = require("../model/cohort.model");
 const Class = require("../model/class.model");
@@ -28,17 +29,10 @@ const getCohortAll = asyncHandler(async (req, res, next) => {
     groupNumber,
     req.user.id
   );
-  // Assuming result is an array of items you want to process asynchronously
-  const updatedResult = [];
+  const [links] = await cohort.getTeachersFromCohortIds(result.map((item) => item.id));
+  const teachersByCohort = groupBy(links, "idCohorte");
   for (const item of result) {
-    const [teachers] = await cohort.getTeachersFromCohortId(item.id);
-    if (teachers.length > 0) {
-      const ids = teachers.map((teacher) => teacher.idTeacher);
-      item.teachers = ids;
-    } else {
-      item.teachers = []; // Handle case where no teachers are found
-    }
-    updatedResult.push(item);
+    item.teachers = (teachersByCohort.get(item.id) || []).map((link) => link.idTeacher);
   }
 
   res.status(200).json({ data: result });

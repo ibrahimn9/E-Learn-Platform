@@ -29,10 +29,13 @@ class Question {
 	static getQuestionsIdsAndNote(id) {
 		return db.execute("SELECT  id,note FROM questions WHERE quizId = ?", [id]);
 	}
-	static findOptions(idQuestion) {
-		return db.execute(
-			"SELECT o.optionText , o.id, o.isCorrect FROM questions AS q LEFT JOIN options AS o ON o.questionId = q.id WHERE  q.id = ?",
-			[idQuestion]
+
+	/** Options of several questions in one query, in insertion order. */
+	static findOptionsForQuestions(questionIds) {
+		if (!questionIds.length) return Promise.resolve([[]]);
+		return db.query(
+			"SELECT questionId, optionText, id, isCorrect FROM options WHERE questionId IN (?) ORDER BY id",
+			[questionIds]
 		);
 	}
 

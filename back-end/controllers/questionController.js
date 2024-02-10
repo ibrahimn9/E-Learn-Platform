@@ -1,4 +1,5 @@
 const asyncHandler = require("express-async-handler");
+const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError.js");
 const Quiz = require("../model/quiz.model.js");
 const Question = require("../model/question.model.js");
@@ -80,22 +81,31 @@ const deleteQuestion = asyncHandler(async (req, res, next) => {
   await Question.deleteById(req.params.questionId);
   res.status(204).send();
 });
+/** Options of the given questions, one query, keyed by question id. */
+const optionsOf = async (questions) => {
+  const [rows] = await Question.findOptionsForQuestions(questions.map((q) => q.id));
+  const byQuestion = groupBy(rows, "questionId");
+  for (const options of byQuestion.values()) {
+    for (const option of options) delete option.questionId;
+  }
+  return byQuestion;
+};
+
 const getQuestionsQuiz = asyncHandler(async (req, res, next) => {
   const quiz = req.quizId;
   // Only teachers may see which options are correct
   const showAnswers = req.role === "teacher";
   let total = 0;
   const [result] = await Question.findQuestionsByQuiz(quiz);
-  await Promise.all(
-    result.map(async (item, index) => {
-      total += item.note;
-      const [options] = await Question.findOptions(item.id);
-      result[index].options = showAnswers
-        ? options
-        : options.map(({ isCorrect, ...option }) => option);
-      result[index].optionsIds = options.map((value) => value.id);
-    })
-  );
+  const optionsByQuestion = await optionsOf(result);
+  for (const item of result) {
+    total += item.note;
+    const options = optionsByQuestion.get(item.id) || [];
+    item.options = showAnswers
+      ? options
+      : options.map(({ isCorrect, ...option }) => option);
+    item.optionsIds = options.map((value) => value.id);
+  }
   res.status(200).json({ questions: result, scoreTotal: total });
 });
 
@@ -108,14 +118,13 @@ const getQuestionsQuizStudent = asyncHandler(async (req, res, next) => {
   }
   let total = 0;
   const [result] = await Question.findQuestionsByQuiz(quizId);
-  await Promise.all(
-    result.map(async (item, index) => {
-      total += item.note;
-      const [options] = await Question.findOptions(item.id);
-      result[index].options = options.map((option) => option.optionText);
-      result[index].optionsIds = options.map((value) => value.id);
-    })
-  );
+  const optionsByQuestion = await optionsOf(result);
+  for (const item of result) {
+    total += item.note;
+    const options = optionsByQuestion.get(item.id) || [];
+    item.options = options.map((option) => option.optionText);
+    item.optionsIds = options.map((value) => value.id);
+  }
   res.status(200).json({ questions: result, scoreTotal: total });
 });
 

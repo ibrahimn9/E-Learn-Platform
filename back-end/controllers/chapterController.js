@@ -1,4 +1,5 @@
 const Chapter = require('../model/chapter.model.js');
+const groupBy = require("../utils/groupBy");
 const Document = require("../model/document.model.js");
 
 const ApiError = require("../utils/ApiError.js");
@@ -33,9 +34,10 @@ const getAllChapters = asyncHandler(async(req,res,next)=>{
     if(!chapters){
         return res.status(404).json({message:'chapters not found'});
     }
-    for (let chapter of chapters){
-        const [documents] = await Document.getAllDocumentsForChapter(chapter.id);
-        chapter.documents = [...documents];
+    const [documents] = await Document.getAllDocumentsForChapters(chapters.map((c) => c.id));
+    const byChapter = groupBy(documents, "idChapter");
+    for (const chapter of chapters) {
+        chapter.documents = byChapter.get(chapter.id) || [];
     }
     return res.status(200).json(chapters); 
 })

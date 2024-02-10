@@ -97,6 +97,27 @@ class Teacher {
     return rows.map((row) => ({ ...row, is_editor: row.is_editor === 1 }));
   }
 
+  /** Modules of several teachers in one query, grouped by teacher id. */
+  static async getModulesForTeachers(ids) {
+    const byTeacher = new Map(ids.map((id) => [id, []]));
+    if (!ids.length) return byTeacher;
+    const [rows] = await db.query(
+      `SELECT t.id AS teacher_id, t.fullName AS teacher_name, m.id AS module_id,
+              m.name AS module_name, m.semester AS module_semester, (m.idEditor = t.id) AS is_editor
+         FROM teachers t
+         JOIN modules m ON m.idEditor = t.id
+           OR EXISTS (SELECT 1 FROM module_teacher_association mta
+                       WHERE mta.idModule = m.id AND mta.idTeacher = t.id)
+        WHERE t.id IN (?)
+        ORDER BY m.semester, m.name`,
+      [ids]
+    );
+    for (const { teacher_id: teacherId, ...row } of rows) {
+      byTeacher.get(teacherId).push({ ...row, is_editor: row.is_editor === 1 });
+    }
+    return byTeacher;
+  }
+
   static getEditors() {
     return db.execute(`SELECT modules.id AS moduleId, 
     teachers.id AS id, 

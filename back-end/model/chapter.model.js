@@ -15,6 +15,11 @@ class Chapter {
   static getAllByModuleId(idModule) {
     return db.execute(`SELECT * FROM chapters WHERE idModule = ?`, [idModule]);
   }
+  /** Chapters of several modules in one query. */
+  static getAllByModuleIds(moduleIds) {
+    if (!moduleIds.length) return Promise.resolve([[]]);
+    return db.query("SELECT * FROM chapters WHERE idModule IN (?) ORDER BY id", [moduleIds]);
+  }
   static deleteById(idChapter) {
     return db.execute("DELETE FROM chapters where id=?", [idChapter]);
   }

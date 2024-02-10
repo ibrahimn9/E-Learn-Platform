@@ -15,10 +15,10 @@ class Document {
       [this.title, this.description, this.type, this.file, this.idChapter]
     );
   }
-  static getAllDocumentsForChapter(idChapter) {
-    return db.execute("SELECT * FROM documents WHERE idChapter = ?", [
-      idChapter,
-    ]);
+  /** Documents of several chapters in one query. */
+  static getAllDocumentsForChapters(chapterIds) {
+    if (!chapterIds.length) return Promise.resolve([[]]);
+    return db.query("SELECT * FROM documents WHERE idChapter IN (?) ORDER BY id", [chapterIds]);
   }
   static deleteById(idDocument) {
     return db.execute("DELETE FROM documents where id=?", [idDocument]);

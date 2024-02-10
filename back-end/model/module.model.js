@@ -33,6 +33,15 @@ class Module {
 		);
 	}
 
+	/** Teacher links of several modules in one query. */
+	static getTeachersFromModuleIds(moduleIds) {
+		if (!moduleIds.length) return Promise.resolve([[]]);
+		return db.query(
+			"SELECT idModule, idTeacher FROM module_teacher_association WHERE idModule IN (?)",
+			[moduleIds]
+		);
+	}
+
 	static getModulesOfTeacher(teacherId) {
 		return db.execute(
 			`SELECT m.*

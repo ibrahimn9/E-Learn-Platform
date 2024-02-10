@@ -21,10 +21,9 @@ const getUserAll = asyncHandler(async (req, res, next) => {
   // Search for teacher
   else if (role === "teacher") {
     [users] = await Teacher.findByNameOrEmail(name, email, req.user.id);
-    for (let i = 0; i < users.length; i++) {
-      const user = users[i];
-      const modules = await Teacher.getTeacherWithModules(user.id);
-      user.modules = modules;
+    const modulesByTeacher = await Teacher.getModulesForTeachers(users.map((u) => u.id));
+    for (const user of users) {
+      user.modules = modulesByTeacher.get(user.id);
     }
   }else if (role === "editor") {
     const [data] = await Teacher.getEditors();

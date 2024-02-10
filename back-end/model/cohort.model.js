@@ -38,6 +38,14 @@ class Cohort {
       [idCohort]
     );
   }
+  /** Teacher links of several cohorts in one query. */
+  static getTeachersFromCohortIds(cohortIds) {
+    if (!cohortIds.length) return Promise.resolve([[]]);
+    return db.query(
+      "SELECT idCohorte, idTeacher FROM cohorte_teacher_association WHERE idCohorte IN (?)",
+      [cohortIds]
+    );
+  }
   /** Ids of the modules taught to a class (a new cohort inherits them). */
   static fetchModulesWithinClass(idClass, conn = db) {
     return conn.execute(

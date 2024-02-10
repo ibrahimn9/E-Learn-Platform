@@ -1,11 +1,11 @@
 const asyncHandler = require("express-async-handler");
+const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError.js");
 const Quiz = require("../model/quiz.model.js");
 const Question = require("../model/question.model.js");
 const Option = require("../model/option.model.js");
 const Result = require("../model/result.model.js");
 const studentQuizzes = require("../model/quiz_student-association.model.js");
-const Student = require("../model/student.model.js");
 const { isCorrectAnswer } = require("../utils/quizScoring.js");
 const { assertQuizAttemptAllowed } = require("../utils/quizRules.js");
 const withTransaction = require("../utils/transaction.js");
@@ -29,11 +29,13 @@ const submitResult = asyncHandler(async (req, res, next) => {
   }
   const responses = Array.isArray(req.body.responses) ? req.body.responses : [];
   let userScore = 0;
+  // every correct option of the quiz in one query
+  const [rightOptions] = await Option.getRightOptionsOfQuiz(quizId);
+  const rightByQuestion = groupBy(rightOptions, "questionId");
   for (const question of questions) {
     const response = responses.find((r) => r.questionId == question.id);
     if (response) {
-      const [rightAnswers] = await Option.getRightOptionsOfQuestion(question.id);
-      const ids = rightAnswers.map((value) => value.id);
+      const ids = (rightByQuestion.get(question.id) || []).map((value) => value.id);
       if (isCorrectAnswer(ids, response.userOptions)) {
         userScore += question.note;
       }
@@ -87,39 +89,12 @@ const getQuizResults = asyncHandler(async (req, res) => {
 });
 
 const getPassedStudents = asyncHandler(async (req, res, next) => {
-  // Get the quiz ID from the request parameters
   const { quizId } = req.params;
-
-  try {
-    // Query the database to get the list of students who passed the quiz
-    let passedStudents = await Result.getPassedStudents(quizId);
-	passedStudents = passedStudents[0]
- 
-
-    // Create an array to store the details of passed students
-    const passedStudentsDetails = [];
-
-    // Iterate through the passedStudents array to get details of each student
-    for (const student of passedStudents) {
-      // Query the database to get the details of each student
-      let studentDetails = await Student.findById(student.studentId);
-	  studentDetails = studentDetails[0][0]
-
-      // Push the student details along with the score to the array
-      passedStudentsDetails.push({
-        fullName: studentDetails.fullname,
-        email: studentDetails.email,
-        groupeNumber: studentDetails.groupeNumber,
-        score: student.score,
-      });
-    }
-
-    // Return the list of passed students
-    res.status(200).json(passedStudentsDetails);
-  } catch (error) {
-    // Handle errors
-    return next(new ApiError("Failed to retrieve passed students", 500));
-  }
+  // One JOIN instead of one student lookup per result
+  const [rows] = await Result.getPassedStudents(quizId);
+  res.status(200).json(
+    rows.map(({ fullName, email, groupeNumber, score }) => ({ fullName, email, groupeNumber, score }))
+  );
 });
 
 module.exports = { submitResult, getUserResults, getQuizResults, getPassedStudents };

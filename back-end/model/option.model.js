@@ -23,10 +23,13 @@ class Option {
 	static deleteByQuestionId(id, conn = db) {
 		return conn.execute("DELETE FROM options WHERE questionId = ?", [id]);
 	}
-	static getRightOptionsOfQuestion(id) {
+	/** Correct option ids of every question of a quiz, in one query. */
+	static getRightOptionsOfQuiz(quizId) {
 		return db.execute(
-			"SELECT id FROM options WHERE questionId = ? AND isCorrect = true",
-			[id]
+			`SELECT o.id, o.questionId FROM options o
+			   JOIN questions q ON q.id = o.questionId
+			  WHERE q.quizId = ? AND o.isCorrect = true`,
+			[quizId]
 		);
 	}
 }

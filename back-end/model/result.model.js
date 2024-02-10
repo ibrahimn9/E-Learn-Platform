@@ -21,13 +21,15 @@ class Result {
     return db.execute("DELETE FROM  results WHERE id = ?", [id]);
   }
 
-  static async getPassedStudents(quizId) {
+  /** Results of a quiz with the student details, in one query. */
+  static getPassedStudents(quizId) {
     return db.execute(
-      `
-		SELECT studentId, score
-		FROM results
-		WHERE quizId = ?
-	  `,
+      `SELECT r.studentId, r.score, s.fullname AS fullName, s.email, c.groupeNumber
+         FROM results r
+         JOIN students s ON s.id = r.studentId
+         LEFT JOIN cohorts c ON c.id = s.idCohorte
+        WHERE r.quizId = ?
+        ORDER BY r.id`,
       [quizId]
     );
   }

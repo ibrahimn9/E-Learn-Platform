@@ -1,4 +1,5 @@
 const asyncHandler = require("express-async-handler");
+const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError");
 const Class = require("../model/class.model");
 const Teacher = require("../model/teacher.model");
@@ -44,9 +45,10 @@ const getModuleAll = asyncHandler(async (req, res, next) => {
     dataClass.id,
     semester
   );
+  const [links] = await Module.getTeachersFromModuleIds(result.map((m) => m.id));
+  const teachersByModule = groupBy(links, "idModule");
   for (const module of result) {
-    const [teachers] = await Module.getTeachersFromModuleId(module.id);
-    module.teachers = teachers.map((teacher) => teacher.idTeacher);
+    module.teachers = (teachersByModule.get(module.id) || []).map((link) => link.idTeacher);
   }
   res.status(200).json({ data: result });
 });
