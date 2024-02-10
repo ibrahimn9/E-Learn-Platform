@@ -133,8 +133,8 @@ const CourseManagement = () => {
     );
     if (confirmDelete) {
       try {
-        const res = await teacher.deleteChapter(id);
-        handleSuccessPopup(res.data.message);
+        await teacher.deleteChapter(id);
+        handleSuccessPopup("Chapter deleted");
         setRefetchTModules(!refetchTModules);
       } catch (error) {
         handleErrorPopup("Error deleting teacher:", error);

@@ -44,7 +44,7 @@ const deleteChapter = asyncHandler(async (req,res,next)=>{
     const {chapterId} = req.params;
     // its documents are deleted by the FK cascade; remove their files too
     await deleteWithFiles("chapter", chapterId, () => Chapter.deleteById(chapterId));
-    res.status(203).json({message:'chapter deleted'});
+    res.status(204).send();
 })
 
 module.exports = {

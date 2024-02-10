@@ -26,7 +26,7 @@ const addSingleQuestion = asyncHandler(async (req, res, next) => {
   await withTransaction((conn) =>
     saveQuestionWithOptions(conn, quizId, questionText, note, options)
   );
-  res.status(200).json({ msg: "Question Added" });
+  res.status(201).json({ msg: "Question Added" });
 });
 
 const addMultipleQuestion = asyncHandler(async (req, res, next) => {
@@ -48,7 +48,7 @@ const addMultipleQuestion = asyncHandler(async (req, res, next) => {
       );
     }
   });
-  res.status(200).json({ msg: "Questions Added" });
+  res.status(201).json({ msg: "Questions Added" });
 });
 const updateQuestion = asyncHandler(async (req, res, next) => {
   const { note, questionText, options } = req.body || {};

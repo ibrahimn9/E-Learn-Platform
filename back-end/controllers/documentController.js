@@ -48,7 +48,7 @@ const addNewDocument = asyncHandler(async (req, res, next) => {
 const deleteDocument = asyncHandler(async (req, res, next) => {
   const { documentId } = req.params;
   await deleteWithFiles("document", documentId, () => Document.deleteById(documentId));
-  res.status(203).json({ message: "document deleted" });
+  res.status(204).send();
 });
 
 
