@@ -10,7 +10,7 @@ class Quiz {
 	}
 	async save(conn = db) {
 		return conn.execute(
-			`INSERT INTO quizzes (quizName,teacherId,duration,timeEnd,moduleId) VALUES ( ?,?,COALESCE(?, duration),COALESCE(?, timeEnd),?) `,
+			`INSERT INTO quizzes (quizName,teacherId,duration,timeEnd,moduleId) VALUES (?, ?, ?, ?, ?)`,
 			[this.name, this.idTeacher, this.duration, this.timeEnd, this.idModule]
 		);
 	}
