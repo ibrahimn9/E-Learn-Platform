@@ -6,6 +6,15 @@ class AssignmentResult {
     this.studentId = studentId;
     this.status = status;
   }
+  // Insert the evaluation, or replace the status of an existing one
+  upsert() {
+    return db.execute(
+      `INSERT INTO assignmentResult (assignmentId, studentId, status) VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE status = VALUES(status)`,
+      [this.assignmentId, this.studentId, this.status]
+    );
+  }
+
   save() {
     return db.execute(
       `INSERT INTO assignmentResult (assignmentId,studentId,status) VALUES (?,?,?) `,

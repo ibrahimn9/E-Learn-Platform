@@ -4,7 +4,7 @@ const AssignmentResult = require("../model/assignmentResult.model");
 const Submission = require("../model/submission.model");
 const evaluateSubmission = asyncHandler(async (req, res, next) => {
   const { status, studentId } = req.body;
-  // Check if an evaluation already exists for the given student and assignment
+  // The student must have submitted something to be evaluated
   const [[submission]] = await Submission.findByStudentIdAndAssignmentId(
     req.params.assignmentId,
     studentId
@@ -15,33 +15,17 @@ const evaluateSubmission = asyncHandler(async (req, res, next) => {
     return next(new ApiError(`There is no submission for that`, 404));
   }
 
-  // Check if an evaluation already exists for the given student and assignment
-  const [existingEvaluation] =
-    await AssignmentResult.findByAssignmentAndStudent(
-      req.params.assignmentId,
-      studentId
-    );
-
-    
-
-  if (existingEvaluation.length) {
-    // Update the status of the existing evaluation
-    await AssignmentResult.updateStatus(
-      req.params.assignmentId,
-      studentId,
-      status
-    );
-    res.status(200).json({ msg: "Evaluation updated successfully" });
-  } else {
-    // Create a new evaluation
-    const evaluation = new AssignmentResult(
-      req.params.assignmentId,
-      studentId,
-      status
-    );
-    await evaluation.save();
-    res.status(201).json({ msg: "Evaluation added successfully" });
+  const [existing] = await AssignmentResult.findByAssignmentAndStudent(
+    req.params.assignmentId,
+    studentId
+  );
+  // One evaluation per student and assignment (unique key): the upsert stays
+  // correct even when two evaluations of the same pair race each other
+  await new AssignmentResult(req.params.assignmentId, studentId, status).upsert();
+  if (existing.length) {
+    return res.status(200).json({ msg: "Evaluation updated successfully" });
   }
+  res.status(201).json({ msg: "Evaluation added successfully" });
 });
 
 const getAssignmentEvaluation = asyncHandler(async (req, res, next) => {

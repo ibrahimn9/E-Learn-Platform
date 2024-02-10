@@ -25,6 +25,12 @@ const normalizeError = (err) => {
 	switch (err.code) {
 		case "ER_DUP_ENTRY":
 			return { statusCode: 409, message: "This record already exists" };
+		case "ER_SIGNAL_EXCEPTION":
+			// raised by the cross-table email triggers (migration 007)
+			if (err.sqlMessage === "email_in_use") {
+				return { statusCode: 409, message: "An account with this email already exists" };
+			}
+			return { statusCode: 400, message: "The request breaks a data rule" };
 		case "ER_NO_REFERENCED_ROW_2":
 			return { statusCode: 400, message: "A referenced record does not exist" };
 		case "ER_ROW_IS_REFERENCED_2":

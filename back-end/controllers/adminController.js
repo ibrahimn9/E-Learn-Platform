@@ -71,22 +71,16 @@ const uploadTeachers = asyncHandler(async (req, res) => {
 const removeStudentById = asyncHandler(async (req, res, next) => {
   const studentId = req.params.id; // Assuming the ID is passed in the request parameters
 
-  try {
-    // Call the static method to remove the student
-    const [result] = await Student.removeById(studentId);
+  // Call the static method to remove the student
+  const [result] = await Student.removeById(studentId);
 
-    // Check if any rows were affected by the deletion
-    if (result.affectedRows > 0) {
-      // Student successfully removed
-      return res.status(200).json({ message: "Student removed successfully" });
-    } else {
-      // No student found with the given ID
-      return next(new ApiError("Student not found", 404));
-    }
-  } catch (error) {
-    // Handle any errors that occur during the deletion process
-    console.error("Error removing student:", error);
-    return next(new ApiError("An internal server error occurred", 500));
+  // Check if any rows were affected by the deletion
+  if (result.affectedRows > 0) {
+    // Student successfully removed
+    return res.status(200).json({ message: "Student removed successfully" });
+  } else {
+    // No student found with the given ID
+    return next(new ApiError("Student not found", 404));
   }
 });
 
@@ -113,24 +107,18 @@ const removeTeacherById = asyncHandler(async (req, res, next) => {
 const removeStudentsByClassId = asyncHandler(async (req, res, next) => {
   const classId = req.params.id; // Assuming the class ID is passed in the request parameters
 
-  try {
-    // Call the static method to remove students by classId
-    const [result] = await Student.removeByClassId(classId);
+  // Call the static method to remove students by classId
+  const [result] = await Student.removeByClassId(classId);
 
-    // Check if any rows were affected by the deletion
-    if (result.affectedRows > 0) {
-      // Students successfully removed
-      return res.status(200).json({ message: "Students removed successfully" });
-    } else {
-      // No students found for the given class ID
-      return next(
-        new ApiError("No students found for the given class ID", 404)
-      );
-    }
-  } catch (error) {
-    // Handle any errors that occur during the deletion process
-    console.error("Error removing students by class ID:", error);
-    return next(new ApiError("An internal server error occurred", 500));
+  // Check if any rows were affected by the deletion
+  if (result.affectedRows > 0) {
+    // Students successfully removed
+    return res.status(200).json({ message: "Students removed successfully" });
+  } else {
+    // No students found for the given class ID
+    return next(
+      new ApiError("No students found for the given class ID", 404)
+    );
   }
 });
 
@@ -141,62 +129,57 @@ const removeStudentsByClassId = asyncHandler(async (req, res, next) => {
  * @access  Admin
 ------------------------------------------------*/
 const uploadStudent = asyncHandler(async (req, res, next) => {
-  try {
-    // Check if data is provided in the request body
-    if (!req.body) {
-      return next(new ApiError("No student data provided", 400));
-    }
-
-    // Extract student data from the request body
-    const { fullName, email, password, idClass, groupeNumber } = req.body;
-
-    // Check if all required fields are provided (password is optional)
-    if (!fullName || !email || !idClass || !groupeNumber) {
-      return next(new ApiError("Missing required fields", 400));
-    }
-
-    // Get cohort ID by class and group number
-    const [rows, fields] = await Cohorte.getCohortIdByClassAndGroupNumber(
-      idClass,
-      groupeNumber
-    );
-
-    // Check if cohort ID is found
-    if (!rows || !rows.length) {
-      return next(
-        new ApiError(
-          "Cohort not found for the given class and group number",
-          404
-        )
-      );
-    }
-
-    // Create a new Student object
-    const student = new Student(
-      fullName,
-      email,
-      password || unusablePassword(),
-      req.user.id, // Assuming req.user.id contains the admin user's ID
-      rows[0].id // Using the first row's cohort ID
-    );
-
-    // Save the student to the database
-    const [inserted] = await student.save();
-
-    // Without a password, the student chooses one through an emailed link
-    if (!password) {
-      await sendInvitation({ id: inserted.insertId, fullName, email }, "student");
-    }
-
-    res.status(201).json({
-      message: password
-        ? "Student inserted successfully"
-        : "Student inserted, an invitation email was sent",
-    });
-  } catch (error) {
-    console.error("Error inserting student:", error);
-    return next(new ApiError("Internal server error", 500));
+  // Check if data is provided in the request body
+  if (!req.body) {
+    return next(new ApiError("No student data provided", 400));
   }
+
+  // Extract student data from the request body
+  const { fullName, email, password, idClass, groupeNumber } = req.body;
+
+  // Check if all required fields are provided (password is optional)
+  if (!fullName || !email || !idClass || !groupeNumber) {
+    return next(new ApiError("Missing required fields", 400));
+  }
+
+  // Get cohort ID by class and group number
+  const [rows, fields] = await Cohorte.getCohortIdByClassAndGroupNumber(
+    idClass,
+    groupeNumber
+  );
+
+  // Check if cohort ID is found
+  if (!rows || !rows.length) {
+    return next(
+      new ApiError(
+        "Cohort not found for the given class and group number",
+        404
+      )
+    );
+  }
+
+  // Create a new Student object
+  const student = new Student(
+    fullName,
+    email,
+    password || unusablePassword(),
+    req.user.id, // Assuming req.user.id contains the admin user's ID
+    rows[0].id // Using the first row's cohort ID
+  );
+
+  // Save the student to the database
+  const [inserted] = await student.save();
+
+  // Without a password, the student chooses one through an emailed link
+  if (!password) {
+    await sendInvitation({ id: inserted.insertId, fullName, email }, "student");
+  }
+
+  res.status(201).json({
+    message: password
+      ? "Student inserted successfully"
+      : "Student inserted, an invitation email was sent",
+  });
 });
 /**-----------------------------------------------
  * @desc    insert one teacher
@@ -205,52 +188,46 @@ const uploadStudent = asyncHandler(async (req, res, next) => {
  * @access  Admin
 ------------------------------------------------*/
 const uploadTeacher = asyncHandler(async (req, res, next) => {
-  console.log("hi");
-  try {
-    // Check if data is provided in the request body
-    if (!req.body) {
-      return next(new ApiError("No teacher data provided", 400));
-    }
-
-    // Extract teacher data from the request body
-    const { fullName, email, password } = req.body;
-
-    // Check if all required fields are provided (password is optional)
-    if (!fullName || !email) {
-      return next(new ApiError("Missing required fields", 400));
-    }
-
-    const data = await Teacher.findByEmail(email);
-    const exist = await data[0][0];
-    if (exist) {
-      return next(new ApiError("Teacher already exists", 401));
-    }
-
-    // Create a new Teacher object
-    const teacher = new Teacher(
-      fullName,
-      email,
-      password || unusablePassword(),
-      req.user.id // Assuming req.user.id contains the admin user's ID
-    );
-
-    // Save the teacher to the database
-    const [inserted] = await teacher.save();
-
-    // Without a password, the teacher chooses one through an emailed link
-    if (!password) {
-      await sendInvitation({ id: inserted.insertId, fullName, email }, "teacher");
-    }
-
-    res.status(201).json({
-      message: password
-        ? "Teacher inserted successfully"
-        : "Teacher inserted, an invitation email was sent",
-    });
-  } catch (err) {
-    console.error("Error inserting teacher:", err);
-    return next("Internal Server Error", 500);
+  // Check if data is provided in the request body
+  if (!req.body) {
+    return next(new ApiError("No teacher data provided", 400));
   }
+
+  // Extract teacher data from the request body
+  const { fullName, email, password } = req.body;
+
+  // Check if all required fields are provided (password is optional)
+  if (!fullName || !email) {
+    return next(new ApiError("Missing required fields", 400));
+  }
+
+  const data = await Teacher.findByEmail(email);
+  const exist = await data[0][0];
+  if (exist) {
+    return next(new ApiError("An account with this email already exists", 409));
+  }
+
+  // Create a new Teacher object
+  const teacher = new Teacher(
+    fullName,
+    email,
+    password || unusablePassword(),
+    req.user.id // Assuming req.user.id contains the admin user's ID
+  );
+
+  // Save the teacher to the database
+  const [inserted] = await teacher.save();
+
+  // Without a password, the teacher chooses one through an emailed link
+  if (!password) {
+    await sendInvitation({ id: inserted.insertId, fullName, email }, "teacher");
+  }
+
+  res.status(201).json({
+    message: password
+      ? "Teacher inserted successfully"
+      : "Teacher inserted, an invitation email was sent",
+  });
 }); 
 
 /**-----------------------------------------------
