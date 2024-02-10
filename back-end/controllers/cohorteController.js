@@ -123,13 +123,11 @@ const createCohort = asyncHandler(async (req, res, next) => {
 
 const deleteCohort = asyncHandler(async (req, res, next) => {
   const { cohortId } = req.params;
-  // delete By Id Cohort All The Association behind this cohort cause the foreign key constraint
-  try {
-    await associationCohortTeacher.deleteByIdCohort(cohortId);
-    // delete cohort from cohorts table
-    await cohort.deleteById(cohortId);
-  } catch (error) {
-    return next(error);
+  // One statement: the FKs cascade to the teacher and module links,
+  // and the cohort's students are kept with no cohort (ON DELETE SET NULL)
+  const [result] = await cohort.deleteById(cohortId);
+  if (result.affectedRows === 0) {
+    return next(new ApiError("Cohort not found", 404));
   }
   res.status(204).send();
 });

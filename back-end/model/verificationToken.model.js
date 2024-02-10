@@ -12,17 +12,17 @@ class VerificationToken {
 		this.purpose = purpose;
 		this.expiresAt = expiresAt;
 	}
-	save() {
-		return db.execute(
+	save(conn = db) {
+		return conn.execute(
 			`INSERT INTO verificationToken (idUser, token, role, purpose, expires_at) VALUES (?,?,?,?,?)`,
 			[this.idUser, this.token, this.role, this.purpose, this.expiresAt]
 		);
 	}
-	static deleteById(id) {
-		return db.execute(`DELETE FROM verificationToken WHERE id = ?`, [id]);
+	static deleteById(id, conn = db) {
+		return conn.execute(`DELETE FROM verificationToken WHERE id = ?`, [id]);
 	}
-	static deleteAll(idUser, role, purpose) {
-		return db.execute(
+	static deleteAll(idUser, role, purpose, conn = db) {
+		return conn.execute(
 			`DELETE FROM verificationToken WHERE idUser = ? AND role = ? AND purpose = ?`,
 			[idUser, role, purpose]
 		);

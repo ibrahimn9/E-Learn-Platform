@@ -12,10 +12,10 @@ class Teacher {
     this.password = password;
     this.adminCreator = adminCreator;
   }
-  async save() {
+  async save(conn = db) {
     // Hash the password before saving
     this.password = await bcrypt.hash(this.password, 12);
-    return await db.execute(
+    return await conn.execute(
       "INSERT INTO teachers (fullName , email , password  , adminCreator) VALUES (?,?,?,?)",
       [this.fullName, this.email, this.password, this.adminCreator]
     );
@@ -49,16 +49,16 @@ class Teacher {
       [id, idAdmin]
     );
   }
-  static updateUserVerified(isVerified, id) {
-    return db.execute(
+  static updateUserVerified(isVerified, id, conn = db) {
+    return conn.execute(
       `UPDATE teachers 
               SET isVerified = ?
               WHERE id = ?`,
       [isVerified, id]
     );
   }
-  static updatePassword(password, id) {
-    return db.execute(
+  static updatePassword(password, id, conn = db) {
+    return conn.execute(
       `UPDATE teachers 
               SET password = ?
               WHERE id = ?`,
@@ -106,8 +106,8 @@ class Teacher {
     `);
   }
   /** Revokes every session issued to this user so far. */
-  static incrementTokenVersion(id) {
-    return db.execute(
+  static incrementTokenVersion(id, conn = db) {
+    return conn.execute(
       "UPDATE teachers SET tokenVersion = tokenVersion + 1 WHERE id = ?",
       [id]
     );

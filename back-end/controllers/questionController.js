@@ -76,12 +76,8 @@ const deleteQuestion = asyncHandler(async (req, res, next) => {
       new ApiError(`No Question for this id ${req.params.questionId}`, 404)
     );
   }
-  try {
-    await Option.deleteByQuestionId(req.params.questionId);
-    await Question.deleteById(req.params.questionId);
-  } catch (err) {
-    return next(err);
-  }
+  // The options go with it (ON DELETE CASCADE)
+  await Question.deleteById(req.params.questionId);
   res.status(204).send();
 });
 const getQuestionsQuiz = asyncHandler(async (req, res, next) => {

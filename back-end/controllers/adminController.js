@@ -4,6 +4,17 @@ const Cohorte = require("../model/cohort.model");
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
 const { sendInvitation, unusablePassword } = require("../utils/invite.js");
+
+/** Send an invitation; resolves to false instead of throwing on mail errors. */
+const tryInvite = async (user, role) => {
+  try {
+    await sendInvitation(user, role);
+    return true;
+  } catch (err) {
+    console.error(`Invitation email to ${role} #${user.id} failed:`, err.message);
+    return false;
+  }
+};
 const { importUsers } = require("../utils/csvImport.js");
 
 /**-----------------------------------------------
@@ -170,16 +181,21 @@ const uploadStudent = asyncHandler(async (req, res, next) => {
   // Save the student to the database
   const [inserted] = await student.save();
 
-  // Without a password, the student chooses one through an emailed link
+  // Without a password, the student chooses one through an emailed link.
+  // The account stays created when the email fails (same rule as CSV imports).
   if (!password) {
-    await sendInvitation({ id: inserted.insertId, fullName, email }, "student");
+    const invited = await tryInvite({ id: inserted.insertId, fullName, email }, "student");
+    return res.status(201).json(
+      invited
+        ? { message: "Student inserted, an invitation email was sent" }
+        : {
+            message: "Student inserted, but the invitation email could not be sent",
+            warning: "Ask the user to use 'forgot password' to set a password",
+          }
+    );
   }
 
-  res.status(201).json({
-    message: password
-      ? "Student inserted successfully"
-      : "Student inserted, an invitation email was sent",
-  });
+  res.status(201).json({ message: "Student inserted successfully" });
 });
 /**-----------------------------------------------
  * @desc    insert one teacher
@@ -218,16 +234,21 @@ const uploadTeacher = asyncHandler(async (req, res, next) => {
   // Save the teacher to the database
   const [inserted] = await teacher.save();
 
-  // Without a password, the teacher chooses one through an emailed link
+  // Without a password, the teacher chooses one through an emailed link.
+  // The account stays created when the email fails (same rule as CSV imports).
   if (!password) {
-    await sendInvitation({ id: inserted.insertId, fullName, email }, "teacher");
+    const invited = await tryInvite({ id: inserted.insertId, fullName, email }, "teacher");
+    return res.status(201).json(
+      invited
+        ? { message: "Teacher inserted, an invitation email was sent" }
+        : {
+            message: "Teacher inserted, but the invitation email could not be sent",
+            warning: "Ask the user to use 'forgot password' to set a password",
+          }
+    );
   }
 
-  res.status(201).json({
-    message: password
-      ? "Teacher inserted successfully"
-      : "Teacher inserted, an invitation email was sent",
-  });
+  res.status(201).json({ message: "Teacher inserted successfully" });
 }); 
 
 /**-----------------------------------------------

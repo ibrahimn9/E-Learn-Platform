@@ -8,8 +8,8 @@ class Quiz {
 		this.timeEnd = timeEnd || null;
 		this.duration = duration || null;
 	}
-	async save() {
-		return db.execute(
+	async save(conn = db) {
+		return conn.execute(
 			`INSERT INTO quizzes (quizName,teacherId,duration,timeEnd,moduleId) VALUES ( ?,?,COALESCE(?, duration),COALESCE(?, timeEnd),?) `,
 			[this.name, this.idTeacher, this.duration, this.timeEnd, this.idModule]
 		);

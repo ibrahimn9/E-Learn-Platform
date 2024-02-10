@@ -9,8 +9,8 @@ class student_quizzes {
 		this.studentId = studentId;
 		this.quizId = quizId;
 	}
-	async save() {
-		return db.execute(
+	async save(conn = db) {
+		return conn.execute(
 			`INSERT INTO student_quizzes (studentId,quizId) VALUES (?,?) `,
 			[this.studentId, this.quizId]
 		);

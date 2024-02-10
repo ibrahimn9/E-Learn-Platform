@@ -1,4 +1,5 @@
 const asyncHandler = require("express-async-handler");
+const withTransaction = require("../utils/transaction.js");
 const ApiError = require("../utils/ApiError.js");
 const Quiz = require("../model/quiz.model.js");
 const module_cohorte_association = require("../model/module_cohorte_association.model.js");
@@ -18,19 +19,16 @@ const createQuiz = asyncHandler(async (req, res, next) => {
 	if (timingError) {
 		return next(new ApiError(timingError, 400));
 	}
-	try {
+	// The quiz and its student rows are created together or not at all
+	await withTransaction(async (conn) => {
 		const quiz = new Quiz(quizName, req.user.id, moduleId, new Date(endTime), Number(duration));
-		const [done] = await quiz.save();
+		const [done] = await quiz.save(conn);
 		const [result] = await module_cohorte_association.getStudentIds(moduleId);
 		const ids = result.map((item) => item.id).filter((id) => id !== null);
 		for (const id of ids) {
-			const quizItem = new quizStudentModel(id, done.insertId);
-			await quizItem.save();
+			await new quizStudentModel(id, done.insertId).save(conn);
 		}
-	} catch (err) {
-		// Handle  error
-		return next(err);
-	}
+	});
 
 	res.status(201).json({ message: "Quiz Added" });
 });

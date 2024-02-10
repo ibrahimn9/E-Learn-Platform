@@ -10,10 +10,10 @@ class Admin {
 		this.email = email;
 		this.password = password;
 	}
-	async save() {
+	async save(conn = db) {
 		// Hash the password before saving
 		this.password = await bcrypt.hash(this.password, 12);
-		return db.execute(
+		return conn.execute(
 			`INSERT INTO admins (fullName , email , password ) VALUES (?,?,?) `,
 			[this.fullName, this.email, this.password]
 		);
@@ -28,16 +28,16 @@ class Admin {
 	static findById(id) {
 		return db.execute(`SELECT ${PUBLIC_COLUMNS}, tokenVersion FROM admins WHERE id = ?`, [id]);
 	}
-	static updateUserVerified(isVerified, id) {
-		return db.execute(
+	static updateUserVerified(isVerified, id, conn = db) {
+		return conn.execute(
 			`UPDATE admins 
               SET isVerified = ?
               WHERE id = ?`,
 			[isVerified, id]
 		);
 	}
-	static updatePassword(password, id) {
-		return db.execute(
+	static updatePassword(password, id, conn = db) {
+		return conn.execute(
 			`UPDATE admins 
               SET password = ?
               WHERE id = ?`,
@@ -45,8 +45,8 @@ class Admin {
 		);
 	}
   /** Revokes every session issued to this user so far. */
-  static incrementTokenVersion(id) {
-    return db.execute(
+  static incrementTokenVersion(id, conn = db) {
+    return conn.execute(
       "UPDATE admins SET tokenVersion = tokenVersion + 1 WHERE id = ?",
       [id]
     );

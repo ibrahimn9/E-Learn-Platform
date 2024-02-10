@@ -1,7 +1,7 @@
 const crypto = require("crypto");
 const config = require("../config");
 const { sendTemplateEmail } = require("./mailer");
-const VerificationToken = require("../model/verificationToken.model");
+const { replaceToken } = require("./tokenStore");
 const { generateToken } = require("./tokens");
 
 /** Lifetime of an invitation link, in hours. */
@@ -18,8 +18,7 @@ const unusablePassword = () => crypto.randomBytes(32).toString("hex");
 const sendInvitation = async ({ id, fullName, email }, role) => {
 	const { token, hash } = generateToken("reset");
 	const expiresAt = new Date(Date.now() + INVITE_TTL_HOURS * 60 * 60 * 1000);
-	await VerificationToken.deleteAll(id, role, "reset");
-	await new VerificationToken(id, hash, role, "reset", expiresAt).save();
+	await replaceToken(id, role, "reset", hash, expiresAt);
 
 	await sendTemplateEmail({
 		to: email,

@@ -11,6 +11,8 @@ const toPublicUser = require("../utils/publicUser.js");
 const { setAuthCookie, clearAuthCookie, COOKIE_NAME } = require("../utils/authCookie.js");
 const { sendTemplateEmail } = require("../utils/mailer.js");
 const { generateToken, hashToken } = require("../utils/tokens.js");
+const { replaceToken, consumeToken } = require("../utils/tokenStore.js");
+const withTransaction = require("../utils/transaction.js");
 const config = require("../config");
 
 const GENERIC_RESET_MESSAGE =
@@ -60,9 +62,8 @@ const startSession = (res, user, role, message) => {
 
 /** Issues a fresh verification token and emails the link. */
 const sendVerificationEmail = async (user, role) => {
-	await VerificationToken.deleteAll(user.id, role, "verify");
 	const { token, hash, expiresAt } = generateToken("verify");
-	await new VerificationToken(user.id, hash, role, "verify", expiresAt).save();
+	await replaceToken(user.id, role, "verify", hash, expiresAt);
 	await sendTemplateEmail({
 		to: user.email,
 		subject: "Verify your E-Learn account",
@@ -119,8 +120,10 @@ const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
 	if (!user) {
 		return next(new ApiError("This link is invalid or has expired", 400));
 	}
-	await userModels[role].updateUserVerified(true, user.id);
-	await VerificationToken.deleteById(tokenRow.id);
+	await withTransaction(async (conn) => {
+		await consumeToken(tokenRow.id, conn);
+		await userModels[role].updateUserVerified(true, user.id, conn);
+	});
 	user.isVerified = true;
 	startSession(res, user, role, "Your account verified");
 });
@@ -193,9 +196,8 @@ const forgotPasswordController = asyncHandler(async (req, res) => {
 	const { user, role } = found;
 
 	// Previous reset links become invalid
-	await VerificationToken.deleteAll(user.id, role, "reset");
 	const { token, hash, expiresAt } = generateToken("reset");
-	await new VerificationToken(user.id, hash, role, "reset", expiresAt).save();
+	await replaceToken(user.id, role, "reset", hash, expiresAt);
 
 	await sendTemplateEmail({
 		to: user.email,
@@ -226,12 +228,16 @@ const resetPasswordController = asyncHandler(async (req, res, next) => {
 		return next(new ApiError("Invalid or expired token", 400));
 	}
 	const Model = userModels[role];
-	await Model.updatePassword(await bcrypt.hash(req.body.newPassword, 12), user.id);
-	// The user proved they own the email address
-	await Model.updateUserVerified(true, user.id);
-	// Log out every existing session after a password change
-	await Model.incrementTokenVersion(user.id);
-	await VerificationToken.deleteById(tokenRow.id);
+	const passwordHash = await bcrypt.hash(req.body.newPassword, 12);
+	await withTransaction(async (conn) => {
+		// The token is single-use, even when two requests race with it
+		await consumeToken(tokenRow.id, conn);
+		await Model.updatePassword(passwordHash, user.id, conn);
+		// The user proved they own the email address
+		await Model.updateUserVerified(true, user.id, conn);
+		// Log out every existing session after a password change
+		await Model.incrementTokenVersion(user.id, conn);
+	});
 
 	res.status(200).json({ message: "Password updated successfully" });
 });

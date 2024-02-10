@@ -13,10 +13,10 @@ class Student {
     this.adminCreator = adminCreator;
     this.idCohorte = idCohorte;
   }
-  async save() {
+  async save(conn = db) {
     // Hash the password before saving
     this.password = await bcrypt.hash(this.password, 12);
-    return await db.execute(
+    return await conn.execute(
       `INSERT INTO students (fullName , email , password , adminCreator, idCohorte) VALUES (?,?,?,?,?) `,
       [
         this.fullName,
@@ -62,16 +62,16 @@ class Student {
       [id]
     );
   }
-  static updateUserVerified(isVerified, id) {
-    return db.execute(
+  static updateUserVerified(isVerified, id, conn = db) {
+    return conn.execute(
       `UPDATE students 
               SET isVerified = ?
               WHERE id = ?`,
       [isVerified, id]
     );
   }
-  static updatePassword(password, id) {
-    return db.execute(
+  static updatePassword(password, id, conn = db) {
+    return conn.execute(
       `UPDATE students 
               SET password = ?
               WHERE id = ?`,
@@ -108,8 +108,8 @@ class Student {
     );
   }
   /** Revokes every session issued to this user so far. */
-  static incrementTokenVersion(id) {
-    return db.execute(
+  static incrementTokenVersion(id, conn = db) {
+    return conn.execute(
       "UPDATE students SET tokenVersion = tokenVersion + 1 WHERE id = ?",
       [id]
     );
