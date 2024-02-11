@@ -7,60 +7,66 @@ import {
   QuizDetail,
   AssignmentDetail,
 } from "../../components";
-import { useStateContext } from "../../context/StateContext";
-import images from "../../constants/images";
-import student from "../../services/student";
-import cohort from "../../services/cohort";
 import teacher from "../../services/teacher";
 import { useParams } from "react-router-dom";
 import { CourseSideBar, DocumentDetails } from "../../components";
-import module from "../../services/module";
+import moduleService from "../../services/module";
 import mooc from "../../services/mooc";
 import resource from "../../services/resource";
 import quiz from "../../services/quiz";
 import assignment from "../../services/assignment";
 
+const TABS = ["Documents page", "MOOC", "Quiz", "Assignment", "Resources"];
+
 const Module = () => {
-  // fetch modules
-
-  const [moduleData, setModuleData] = useState();
-
   const { id } = useParams();
-
-  const fetchModule = async () => {
-    const res = await module.getModuleById(id);
-    let moduleData = res.data.data;
-
-    const moocsRes = await mooc.getMoocsByModule(id);
-    moduleData.moocs = moocsRes.data.data;
-
-    const chaptersRes = await teacher.getChaptersByModuleId(id);
-    moduleData.chapters = chaptersRes.data;
-
-    const resourcesRes = await resource.getResourcesByModule(id);
-    moduleData.resources = resourcesRes.data.data;
-
-    const quizRes = await quiz.getQuizByModule(id);
-    moduleData.quiz = quizRes.data;
-
-    const assignmentRes = await assignment.getStudentAssignments(id);
-    moduleData.assignments = assignmentRes.data.data;
-
-    setModuleData(moduleData);
-  };
-
-
-  const [selectedItem, setSelectedItem] = useState("Documents page");
-
-  const items = ["Documents page", "MOOC", "Quiz", "Assignment", "Resources"];
+  const [moduleData, setModuleData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [selectedItem, setSelectedItem] = useState(TABS[0]);
 
   useEffect(() => {
+    let cancelled = false;
+    const fetchModule = async () => {
+      setLoading(true);
+      setError("");
+      try {
+        // the six requests are independent: run them in parallel
+        const [moduleRes, moocsRes, chaptersRes, resourcesRes, quizRes, assignmentRes] =
+          await Promise.all([
+            moduleService.getModuleById(id),
+            mooc.getMoocsByModule(id),
+            teacher.getChaptersByModuleId(id),
+            resource.getResourcesByModule(id),
+            quiz.getQuizByModule(id),
+            assignment.getStudentAssignments(id),
+          ]);
+        if (cancelled) return;
+        setModuleData({
+          ...moduleRes.data.data,
+          moocs: moocsRes.data.data ?? [],
+          chapters: chaptersRes.data ?? [],
+          resources: resourcesRes.data.data ?? [],
+          quiz: quizRes.data ?? [],
+          assignments: assignmentRes.data.data ?? [],
+        });
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.response?.data?.message || "This module could not be loaded.");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
     fetchModule();
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">
-      <CourseSideBar modules={[moduleData]} />
+      <CourseSideBar modules={moduleData ? [moduleData] : []} />
       <div className="relative sm:ml-[200px] md:ml-[260px]">
         <TeacherNav />
         <div className="px-2 md:px-6">
@@ -69,8 +75,9 @@ const Module = () => {
               {moduleData?.name}
             </h1>
             <div className="flex justify-between lg:justify-around  border-gray4 border-b-[3px] w-full">
-              {items.map((item) => (
+              {TABS.map((item) => (
                 <div
+                  key={item}
                   onClick={() => setSelectedItem(item)}
                   className={`${
                     selectedItem === item
@@ -82,18 +89,30 @@ const Module = () => {
                 </div>
               ))}
             </div>
-            {selectedItem === "Documents page" && (
-              <DocumentDetails chapters={moduleData?.chapters} />
+            {loading && (
+              <p className="mt-10 text-center text-gray" role="status">
+                Loading the module...
+              </p>
             )}
-            {selectedItem === "MOOC" && (
-              <MoocDetail moocs={moduleData?.moocs} />
+            {!loading && error && (
+              <p className="mt-10 text-center text-red-600" role="alert">
+                {error}
+              </p>
             )}
-            {selectedItem === "Resources" && (
-              <ResourceDetail resources={moduleData?.resources} />
-            )}
-            {selectedItem === "Quiz" && <QuizDetail quiz={moduleData.quiz} />}
-            {selectedItem === "Assignment" && (
-              <AssignmentDetail assignments={moduleData.assignments} />
+            {!loading && moduleData && (
+              <>
+                {selectedItem === "Documents page" && (
+                  <DocumentDetails chapters={moduleData.chapters} />
+                )}
+                {selectedItem === "MOOC" && <MoocDetail moocs={moduleData.moocs} />}
+                {selectedItem === "Resources" && (
+                  <ResourceDetail resources={moduleData.resources} />
+                )}
+                {selectedItem === "Quiz" && <QuizDetail quiz={moduleData.quiz} />}
+                {selectedItem === "Assignment" && (
+                  <AssignmentDetail assignments={moduleData.assignments} />
+                )}
+              </>
             )}
           </div>
         </div>
