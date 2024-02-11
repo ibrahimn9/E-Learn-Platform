@@ -2,13 +2,6 @@ import axios from "axios";
 
 const baseUrl = "http://localhost:3000/api/v1/teacher";
 
-const getAll = async () => {
-  const { data } = await axios.get(`${baseUrl}?role=teacher`, {
-    withCredentials: true,
-  });
-  return data;
-};
-
 const getMyModules = async (id) => {
   return await axios.get(`${baseUrl}/${id}`, { withCredentials: true });
 };
@@ -36,7 +29,7 @@ const insertDocument = async (chapterId, body) => {
 };
 
 const deleteDocument = async (documentId) => {
-  return axios.delete(`${baseUrl}/document/${documentId}`)
+  return axios.delete(`${baseUrl}/document/${documentId}`, { withCredentials: true });
 }
 
 const getChaptersByModuleId = async (moduleId) => {
@@ -46,7 +39,6 @@ const getChaptersByModuleId = async (moduleId) => {
 
 
 export default {
-  getAll,
   getMyModules,
   insertChapter,
   deleteChapter,

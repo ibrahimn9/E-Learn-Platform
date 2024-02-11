@@ -2,10 +2,13 @@ import axios from "axios";
 
 const baseUrl = "http://localhost:3000/api/v1/cohort";
 
+// Optional filters; empty values are not sent
 const getAll = async (groupNumber, className, specialty) => {
-  return axios.get(`${baseUrl}`, {
-    withCredentials: true,
-  });
+  const params = {};
+  if (groupNumber) params.groupNumber = groupNumber;
+  if (className) params.className = className;
+  if (specialty) params.specialty = specialty;
+  return axios.get(`${baseUrl}`, { params, withCredentials: true });
 };
 
 const createCohort = async (body) => {

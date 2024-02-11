@@ -12,7 +12,8 @@ const Dashboard = ({ users }) => {
   useEffect(() => {
     const fetchCounts = async () => {
       const response = await axios.get(
-        "http://localhost:3000/api/v1/teacher/document/counts"
+        "http://localhost:3000/api/v1/teacher/document/counts",
+        { withCredentials: true }
       );
       setCounts(response.data);
     };

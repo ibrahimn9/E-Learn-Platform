@@ -121,7 +121,8 @@ const StudentTable = ({ students }) => {
 
       const responseData = await Promise.all(promises);
 
-      setCohorts(responseData[0].data);
+      // cohorts of every selected class, not only the first one
+      setCohorts(responseData.flatMap((response) => response.data));
     } else {
       const res = await cohort.getAll("", "", "");
       setCohorts(res.data.data);
