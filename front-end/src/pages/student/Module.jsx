@@ -19,7 +19,7 @@ import assignment from "../../services/assignment";
 const TABS = ["Documents page", "MOOC", "Quiz", "Assignment", "Resources"];
 
 const Module = () => {
-  const { id } = useParams();
+  const { moduleId: id } = useParams();
   const [moduleData, setModuleData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

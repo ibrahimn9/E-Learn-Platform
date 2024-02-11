@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import { Authentification, Landing, ResetPassword, VerifyEmail } from "./pages";
 import AdminHome from "./pages/admin/Home";
 import TeacherHome from "./pages/teacher/Home";
@@ -10,6 +10,12 @@ import { MoocManagement, Resource, CreateQuiz, QuizResults, Assignment, Assignme
 import { useStateContext } from "./context/StateContext";
 import auth from "./services/auth";
 import Module from "./pages/student/Module";
+
+// Old links used /student/:id/module/:id (the same param twice)
+const LegacyModuleRedirect = () => {
+  const { studentId, moduleId } = useParams();
+  return <Navigate to={`/student/${studentId}/modules/${moduleId}`} replace />;
+};
 
 const App = () => {
   
@@ -62,7 +68,8 @@ const App = () => {
         <Route path="/teacher/:id/assignment-management/:idAssignment" element={<AssignmentAnswers />} />
 
         <Route path="/student/:id" element={<StudentHome />} />
-        <Route path="/student/:id/module/:id" element={<Module />} />
+        <Route path="/student/:studentId/modules/:moduleId" element={<Module />} />
+        <Route path="/student/:studentId/module/:moduleId" element={<LegacyModuleRedirect />} />
       </Routes>
     </BrowserRouter>
   );

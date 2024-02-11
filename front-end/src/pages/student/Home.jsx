@@ -51,7 +51,7 @@ const Home = () => {
                   <div
                     key={index}
                     onClick={() =>
-                      navigate(`/student/${id}/module/${module.id}`)
+                      navigate(`/student/${id}/modules/${module.id}`)
                     }
                     className="cursor-pointer p-4 bg-white rounded-md shadow-md"
                   >
