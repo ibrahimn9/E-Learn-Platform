@@ -99,17 +99,15 @@ const searchQuiz = asyncHandler(async (req, res, next) => {
 });
 const fetchQuizByModule = asyncHandler(async (req, res, next) => {
 	const { moduleId } = req.params;
-	let data;
-	try {
-		const [result] = await Module.findById(moduleId);
-		if (!result.length) {
-			return next(new ApiError(`There is no Module for this Id`, 404));
-		}
-		[data] = await Quiz.findByIdModule(moduleId);
-	} catch (err) {
-		return next(err);
+	const [result] = await Module.findById(moduleId);
+	if (!result.length) {
+		return next(new ApiError(`There is no Module for this Id`, 404));
 	}
-
+	// a student sees the quizzes assigned to them, with their attempt state
+	const [data] =
+		req.role === "student"
+			? await Quiz.findByIdModuleForStudent(moduleId, req.user.id)
+			: await Quiz.findByIdModule(moduleId);
 	res.status(200).json(data);
 });
 const fetchQuizByTeacher = asyncHandler(async (req, res, next) => {

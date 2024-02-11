@@ -44,6 +44,23 @@ class student_quizzes {
 		);
 	}
 
+	/**
+	 * Seconds left in a started attempt: the earlier of the end of the
+	 * allowed duration and the quiz deadline, by the database clock.
+	 * Returns [[{ secondsLeft }]]; secondsLeft is null when nothing limits it.
+	 */
+	static secondsLeft(quizId, studentId) {
+		return db.execute(
+			`SELECT TIMESTAMPDIFF(SECOND, NOW(), LEAST(
+			          COALESCE(sq.startedAt + INTERVAL q.duration MINUTE, q.timeEnd),
+			          COALESCE(q.timeEnd, sq.startedAt + INTERVAL q.duration MINUTE))) AS secondsLeft
+			   FROM student_quizzes sq
+			   JOIN quizzes q ON q.id = sq.quizId
+			  WHERE sq.quizId = ? AND sq.studentId = ?`,
+			[quizId, studentId]
+		);
+	}
+
 	/** Record the first opening; reopening keeps the original start time. */
 	static markStarted(quizId, studentId) {
 		return db.execute(

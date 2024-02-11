@@ -112,9 +112,12 @@ const getQuestionsQuiz = asyncHandler(async (req, res, next) => {
 const getQuestionsQuizStudent = asyncHandler(async (req, res, next) => {
   const { quizId } = req.params;
   // A student opening the quiz starts their attempt (the timer runs on the server)
+  let secondsLeft = null;
   if (req.role === "student") {
     await assertQuizAttemptAllowed(quizId, req.user.id);
     await StudentQuiz.markStarted(quizId, req.user.id);
+    // the client shows this countdown; reopening the quiz resumes it
+    [[{ secondsLeft }]] = await StudentQuiz.secondsLeft(quizId, req.user.id);
   }
   let total = 0;
   const [result] = await Question.findQuestionsByQuiz(quizId);
@@ -125,7 +128,7 @@ const getQuestionsQuizStudent = asyncHandler(async (req, res, next) => {
     item.options = options.map((option) => option.optionText);
     item.optionsIds = options.map((value) => value.id);
   }
-  res.status(200).json({ questions: result, scoreTotal: total });
+  res.status(200).json({ questions: result, scoreTotal: total, secondsLeft });
 });
 
 module.exports = {

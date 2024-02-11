@@ -58,6 +58,17 @@ class Quiz {
 			[id]
 		);
 	}
+	/** Quizzes of a module with this student's attempt state. */
+	static findByIdModuleForStudent(moduleId, studentId) {
+		return db.execute(
+			`SELECT q.*, sq.quizTaken, sq.startedAt, sq.submittedAt
+			   FROM quizzes q
+			   JOIN student_quizzes sq ON sq.quizId = q.id AND sq.studentId = ?
+			  WHERE q.moduleId = ?
+			  ORDER BY q.timeBegin DESC`,
+			[studentId, moduleId]
+		);
+	}
 	static findByIdTeacher(id) {
 		return db.execute(
 			"SELECT * FROM quizzes WHERE teacherId = ? ORDER BY timeBegin DESC",
