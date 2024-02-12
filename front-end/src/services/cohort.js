@@ -1,6 +1,6 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/cohort";
+const baseUrl = "/cohort";
 
 // Optional filters; empty values are not sent
 const getAll = async (groupNumber, className, specialty) => {
@@ -8,29 +8,23 @@ const getAll = async (groupNumber, className, specialty) => {
   if (groupNumber) params.groupNumber = groupNumber;
   if (className) params.className = className;
   if (specialty) params.specialty = specialty;
-  return axios.get(`${baseUrl}`, { params, withCredentials: true });
+  return http.get(`${baseUrl}`, { params });
 };
 
 const createCohort = async (body) => {
-  return axios.post(`${baseUrl}`, body, {
-    withCredentials: true,
-  });
+  return http.post(`${baseUrl}`, body);
 };
 
 const deleteCohort = async (cohortId) => {
-  return axios.delete(`${baseUrl}/${cohortId}`, {
-    withCredentials: true,
-  });
+  return http.delete(`${baseUrl}/${cohortId}`);
 };
 
 const editCohort = async (cohortId, body) => {
-  return axios.put(`${baseUrl}/${cohortId}`, body, {
-    withCredentials: true,
-  });
+  return http.put(`${baseUrl}/${cohortId}`, body);
 };
 
 const getCohortById = async (id) => {
-  return axios.get(`${baseUrl}/${id}`, { withCredentials: true });
+  return http.get(`${baseUrl}/${id}`);
 };
 
 export default {

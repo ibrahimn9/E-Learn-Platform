@@ -1,11 +1,9 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/class";
+const baseUrl = "/class";
 
 const getAll = async () => {
-  return axios.get(`${baseUrl}`, {
-    withCredentials: true,
-  });
+  return http.get(`${baseUrl}`);
 };
 
 export default {

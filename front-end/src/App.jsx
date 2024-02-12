@@ -10,6 +10,7 @@ import { MoocManagement, Resource, CreateQuiz, QuizResults, Assignment, Assignme
 import { useStateContext } from "./context/StateContext";
 import auth from "./services/auth";
 import Module from "./pages/student/Module";
+import SessionWatcher from "./components/SessionWatcher";
 import StudentAssignments from "./pages/student/Assignments";
 
 // Old links used /student/:id/module/:id (the same param twice)
@@ -40,6 +41,7 @@ const App = () => {
 
   return (
     <BrowserRouter>
+      <SessionWatcher />
       <Routes>
         <Route exact path="/" element={<Landing />} />
 

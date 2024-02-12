@@ -6,6 +6,7 @@ import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
 import { useParams, useNavigate } from "react-router-dom";
 import assignment from "../../services/assignment";
+import { fileUrl } from "../../services/http";
 
 const Assignment = () => {
   const navigate = useNavigate();
@@ -117,7 +118,7 @@ const Assignment = () => {
                     </div>
                     <div className="flex justify-between items-center">
                       <a
-                        href={`http://localhost:3000${assignment.uploadedLink}`}
+                        href={fileUrl(assignment.uploadedLink)}
                         target="_blank" rel="noopener noreferrer"
                         className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
                       >

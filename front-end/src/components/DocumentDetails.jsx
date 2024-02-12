@@ -3,11 +3,8 @@ import { useParams } from "react-router-dom";
 import { FaChevronDown, FaChevronRight } from "react-icons/fa";
 import images from "../constants/images";
 import progress from "../services/progress";
+import { fileUrl } from "../services/http";
 
-const API_ORIGIN = "http://localhost:3000";
-
-/** Stored paths look like /uploads/name.pdf; join without a double slash. */
-export const fileUrl = (path = "") => `${API_ORIGIN}/${String(path).replace(/^\/+/, "")}`;
 
 const DocumentDetails = ({ chapters = [] }) => {
   const { moduleId } = useParams();

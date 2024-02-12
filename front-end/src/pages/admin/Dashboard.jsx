@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import images from "../../constants/images";
 import { PercentageCircle, BarChart } from "../../components";
-import axios from "axios";
+import http from "../../services/http";
 
 const Dashboard = ({ users }) => {
   const [counts, setCounts] = useState({
@@ -11,10 +11,7 @@ const Dashboard = ({ users }) => {
 
   useEffect(() => {
     const fetchCounts = async () => {
-      const response = await axios.get(
-        "http://localhost:3000/api/v1/teacher/document/counts",
-        { withCredentials: true }
-      );
+      const response = await http.get("/teacher/document/counts");
       setCounts(response.data);
     };
 

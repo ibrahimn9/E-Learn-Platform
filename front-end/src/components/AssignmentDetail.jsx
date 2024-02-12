@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import assignment from "../services/assignment";
 import submit from "../services/submission";
+import { fileUrl } from "../services/http";
 
 const AssignmentDetail = ({ assignments }) => {
   const [showModal, setShowModal] = useState(false);
@@ -100,10 +101,7 @@ const AssignmentDetail = ({ assignments }) => {
               {userAssign?.some((sr) => sr.assignmentId == assignment.id) ? (
                 <a
                   className="basis-[100%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium hover:opacity-[0.8]"
-                  href={`http://localhost:3000${
-                    userAssign?.find((sr) => sr.assignmentId == assignment.id)
-                      ?.submitLink
-                  }`}
+                  href={fileUrl(userAssign?.find((sr) => sr.assignmentId == assignment.id)?.submitLink)}
                   target="_blank" rel="noopener noreferrer"
                 >
                   Consult
@@ -138,7 +136,7 @@ const AssignmentDetail = ({ assignments }) => {
             </p>
             <div className="mb-4">
               <a
-                href={`http://localhost:3000${selectedAssignment.uploadedLink}`}
+                href={fileUrl(selectedAssignment.uploadedLink)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-500 underline cursor-pointer"

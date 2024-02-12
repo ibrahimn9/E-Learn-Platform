@@ -1,24 +1,21 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/submission";
+const baseUrl = "/submission";
 
 const submit = async (formData, assignmentId) => {
-  return await axios.post(`${baseUrl}/${assignmentId}`, formData, {
+  return await http.post(`${baseUrl}/${assignmentId}`, formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },
-    withCredentials: true,
-  });
+    });
 };
 
 const getStudentAssignments = async () => {
-  return await axios.get(`${baseUrl}/user`, { withCredentials: true });
+  return await http.get(`${baseUrl}/user`);
 };
 
 const getSubmissions = async (assignmentId) => {
-  return await axios.get(`${baseUrl}/answers/${assignmentId}`, {
-    withCredentials: true,
-  });
+  return await http.get(`${baseUrl}/answers/${assignmentId}`);
 };
 
 export default {

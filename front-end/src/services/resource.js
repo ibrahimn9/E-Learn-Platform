@@ -1,17 +1,13 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/resource";
+const baseUrl = "/resource";
 
 const getResourcesByModule = async (moduleId) => {
-  return axios.get(`${baseUrl}/module/${moduleId}`, {
-    withCredentials: true,
-  });
+  return http.get(`${baseUrl}/module/${moduleId}`);
 };
 
 const createResource = async (body) => {
-  return axios.post(`${baseUrl}`, body, {
-    withCredentials: true,
-  });
+  return http.post(`${baseUrl}`, body);
 };
 
 export default {

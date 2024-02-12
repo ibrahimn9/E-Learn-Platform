@@ -6,6 +6,7 @@ import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
 import { useParams } from "react-router-dom";
+import { fileUrl } from "../../services/http";
 
 const CourseManagement = () => {
   const { userData } = useStateContext();
@@ -179,7 +180,7 @@ const CourseManagement = () => {
                         >
                           <FaChevronRight />
                           <a
-                            href={`http://localhost:3000/${doc.file}`}
+                            href={fileUrl(doc.file)}
                             target="_blank"
                             rel="noopener noreferrer"
                           >

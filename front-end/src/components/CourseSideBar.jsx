@@ -6,6 +6,7 @@ import { ImRadioUnchecked } from "react-icons/im";
 import { ImRadioChecked2 } from "react-icons/im";
 import { useNavigate } from "react-router-dom";
 import { useStateContext } from "../context/StateContext";
+import { fileUrl } from "../services/http";
 
 const CourseSideBar = ({ modules }) => {
   const navigate = useNavigate();
@@ -61,7 +62,7 @@ const CourseSideBar = ({ modules }) => {
                       <div className="flex items-center gap-2 mb-1 cursor-pointer">
                         <ImRadioUnchecked className="text-gray" />
                         <a
-                          href={`http://localhost:3000/${doc.file}`}
+                          href={fileUrl(doc.file)}
                           target="_blank"
                           rel="noopener noreferrer"
                         >

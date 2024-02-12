@@ -1,25 +1,21 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/questions";
+const baseUrl = "/questions";
 
 const create = async (body) => {
-  return axios.post(`${baseUrl}/`, body, { withCredentials: true });
+  return http.post(`${baseUrl}/`, body);
 };
 
 const getQuestionByQuiz = async (quizId) => {
-  return await axios.get(`${baseUrl}/`, { params: { quizId }, withCredentials: true });
+  return await http.get(`${baseUrl}/`, { params: { quizId } });
 };
 
 const deleteQuestion = async (questionId) => {
-  return await axios.delete(`${baseUrl}/${questionId}`, {
-    withCredentials: true,
-  });
+  return await http.delete(`${baseUrl}/${questionId}`);
 };
 
 const getQuestionsByQuizStudent = async (quizId) => {
-    return axios.get(`${baseUrl}/${quizId}/student`, {
-      withCredentials: true,
-    });
+    return http.get(`${baseUrl}/${quizId}/student`);
   };
 
 export default {

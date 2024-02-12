@@ -1,23 +1,17 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/moocs";
+const baseUrl = "/moocs";
 
 const getMoocsByModule = async (moduleId) => {
-  return axios.get(`${baseUrl}/module/${moduleId}`, {
-    withCredentials: true,
-  });
+  return http.get(`${baseUrl}/module/${moduleId}`);
 };
 
 const deleteMooc = async (id) => {
-  return axios.delete(`${baseUrl}/${id}`, {
-    withCredentials: true,
-  });
+  return http.delete(`${baseUrl}/${id}`);
 };
 
 const insertMooc = async (body) => {
-  return axios.post(`${baseUrl}/upload`, body, {
-    withCredentials: true,
-  });
+  return http.post(`${baseUrl}/upload`, body);
 };
 
 export default {

@@ -1,47 +1,40 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/assignment";
+const baseUrl = "/assignment";
 
 const getAll = async (teacherId, moduleId) => {
-  return await axios.get(
-    `${baseUrl}?teacherId=${teacherId}&moduleId=${moduleId}`,
-    { withCredentials: true }
+  return await http.get(
+    `${baseUrl}?teacherId=${teacherId}&moduleId=${moduleId}`
   );
 };
 
 const create = async (formData) => {
-  return await axios.post(`${baseUrl}`, formData, {
+  return await http.post(`${baseUrl}`, formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },
-    withCredentials: true,
-  });
+    });
 };
 
 // every assignment of the signed-in student, across modules
 const getMyAssignments = async () => {
-  return axios.get(`${baseUrl}/mine`, { withCredentials: true });
+  return http.get(`${baseUrl}/mine`);
 };
 
 const getStudentAssignments = async (moduleId) => {
-  return axios.get(`${baseUrl}/module/${moduleId}`, {
-    withCredentials: true,
-  });
+  return http.get(`${baseUrl}/module/${moduleId}`);
 };
 
 const submit = async (formData, assignmentId) => {
-  return await axios.post(`${baseUrl}/${assignmentId}/submission`, formData, {
+  return await http.post(`${baseUrl}/${assignmentId}/submission`, formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },
-    withCredentials: true,
-  });
+    });
 };
 
 const evaluateSubmission = async (assignmentId, body) => {
-  return await axios.post(`${baseUrl}/${assignmentId}/evaluation`, body, {
-    withCredentials: true,
-  });
+  return await http.post(`${baseUrl}/${assignmentId}/evaluation`, body);
 };
 
 export default {

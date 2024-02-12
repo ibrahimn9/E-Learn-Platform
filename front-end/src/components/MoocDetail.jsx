@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from "react";
 import images from "../constants/images";
 import { isSafeHttpUrl } from "../utils/safeUrl";
+import { fileUrl } from "../services/http";
 
-const API_ORIGIN = "http://localhost:3000";
 
 /** Uploaded videos are served by the API under /videos; anything else must be http(s). */
 const videoSource = (link) => {
-  if (typeof link === "string" && link.startsWith("/videos/")) return `${API_ORIGIN}${link}`;
+  if (typeof link === "string" && link.startsWith("/videos/")) return fileUrl(link);
   return isSafeHttpUrl(link) ? link : null;
 };
 
 const thumbnailSource = (thumbnail) =>
-  typeof thumbnail === "string" && thumbnail.startsWith("/img/") ? `${API_ORIGIN}${thumbnail}` : null;
+  typeof thumbnail === "string" && thumbnail.startsWith("/img/") ? fileUrl(thumbnail) : null;
 
 const MoocDetail = ({ moocs = [] }) => {
   const [selectedId, setSelectedId] = useState(moocs[0]?.id ?? null);

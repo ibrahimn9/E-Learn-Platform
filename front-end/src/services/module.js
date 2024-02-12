@@ -1,34 +1,26 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/module";
+const baseUrl = "/module";
 
 const getAll = async () => {
-  const { data } = await axios.get(`${baseUrl}`, {
-    withCredentials: true,
-  });
+  const { data } = await http.get(`${baseUrl}`);
   return data;
 };
 
 const createModule = async (body) => {
-  return await axios.post(`${baseUrl}`, body, {
-    withCredentials: true,
-  });
+  return await http.post(`${baseUrl}`, body);
 };
 
 const deleteModule = async (id) => {
-  return await axios.delete(`${baseUrl}/${id}`, {
-    withCredentials: true,
-  });
+  return await http.delete(`${baseUrl}/${id}`);
 };
 
 const editModule = async (id, body) => {
-  return await axios.put(`${baseUrl}/${id}`, body, {
-    withCredentials: true,
-  });
+  return await http.put(`${baseUrl}/${id}`, body);
 };
 
 const getModuleById = async (moduleId) => {
-  return axios.get(`${baseUrl}/${moduleId}`, { withCredentials: true });
+  return http.get(`${baseUrl}/${moduleId}`);
 };
 
 export default {

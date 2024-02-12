@@ -4,6 +4,7 @@ import { useStateContext } from "../../context/StateContext";
 import submission from "../../services/submission";
 import assignment from "../../services/assignment";
 import { useParams } from "react-router-dom";
+import { fileUrl } from "../../services/http";
 
 const AssignmentAnswers = () => {
   const [answers, setAnswers] = useState([]);
@@ -76,7 +77,7 @@ const AssignmentAnswers = () => {
                     <td className="p-4">{st.groupeNumber}</td>
                     <td className="p-4">
                       <a
-                        href={`http://localhost:3000/${st.submitLink}`}
+                        href={fileUrl(st.submitLink)}
                         target="_blank"
                         rel="noreferrer"
                         className="py-1 px-4 border border-gray rounded-md"

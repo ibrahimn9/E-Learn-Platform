@@ -1,23 +1,17 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/quiz";
+const baseUrl = "/quiz";
 
 const getQuizByModule = async (moduleId) => {
-  return axios.get(`${baseUrl}/module/${moduleId}`, {
-    withCredentials: true,
-  });
+  return http.get(`${baseUrl}/module/${moduleId}`);
 };
 
 const createQuiz = async (body) => {
-  return axios.post(`${baseUrl}/`, body, {
-    withCredentials: true,
-  });
+  return http.post(`${baseUrl}/`, body);
 };
 
 const getQuestionsByQuiz = async (quizId) => {
-  return axios.get(`${baseUrl}/${quizId}/questions`, {
-    withCredentials: true,
-  });
+  return http.get(`${baseUrl}/${quizId}/questions`);
 };
 
 

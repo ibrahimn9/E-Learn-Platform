@@ -1,28 +1,20 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/quiz";
+const baseUrl = "/quiz";
 
 const submitResult = async (body) => {
-  return await axios.post(`${baseUrl}/${body.quizId}/result`, body, {
-    withCredentials: true,
-  });
+  return await http.post(`${baseUrl}/${body.quizId}/result`, body);
 };
 
 const getUserResults = async (moduleId) => {
-  return await axios.get(
-    `http://localhost:3000/api/v1/result/module/${moduleId}`,
-    {
-      withCredentials: true,
-    }
+  return await http.get(
+    `/result/module/${moduleId}`
   );
 };
 
 const getPassedStudents = async (quizId) => {
-  return await axios.get(
-    `http://localhost:3000/api/v1/result/quiz/${quizId}/students`,
-    {
-      withCredentials: true,
-    }
+  return await http.get(
+    `/result/quiz/${quizId}/students`
   );
 };
 

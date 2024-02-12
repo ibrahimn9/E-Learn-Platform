@@ -1,13 +1,13 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/progress";
+const baseUrl = "/progress";
 
 const getModuleProgress = (moduleId) =>
-  axios.get(`${baseUrl}/module/${moduleId}`, { withCredentials: true });
+  http.get(`${baseUrl}/module/${moduleId}`);
 
 const setDocumentFinished = (documentId, finished) =>
   finished
-    ? axios.put(`${baseUrl}/documents/${documentId}`, null, { withCredentials: true })
-    : axios.delete(`${baseUrl}/documents/${documentId}`, { withCredentials: true });
+    ? http.put(`${baseUrl}/documents/${documentId}`, null)
+    : http.delete(`${baseUrl}/documents/${documentId}`);
 
 export default { getModuleProgress, setDocumentFinished };

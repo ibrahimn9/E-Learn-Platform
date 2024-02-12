@@ -1,11 +1,9 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/users";
+const baseUrl = "/users";
 
 const getAll = async (role) => {
-  const { data } = await axios.get(`${baseUrl}?role=${role}`, {
-    withCredentials: true,
-  });
+  const { data } = await http.get(`${baseUrl}?role=${role}`);
   return data;
 };
 

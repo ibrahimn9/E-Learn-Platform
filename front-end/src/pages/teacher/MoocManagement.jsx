@@ -7,6 +7,7 @@ import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
 import { useParams } from "react-router-dom";
 import mooc from "../../services/mooc";
+import { fileUrl } from "../../services/http";
 
 const MoocManagement = () => {
 
@@ -161,7 +162,7 @@ const MoocManagement = () => {
                     </p>
                     <div className="flex justify-between items-center">
                       <a
-                        href={`http://localhost:3000${mooc.link}`}
+                        href={fileUrl(mooc.link)}
                         target="_blank" rel="noopener noreferrer"
                         className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
                       >

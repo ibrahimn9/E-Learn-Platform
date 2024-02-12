@@ -1,39 +1,32 @@
-import axios from "axios";
+import http from "./http";
 
-const baseUrl = "http://localhost:3000/api/v1/teacher";
+const baseUrl = "/teacher";
 
 const getMyModules = async (id) => {
-  return await axios.get(`${baseUrl}/${id}`, { withCredentials: true });
+  return await http.get(`${baseUrl}/${id}`);
 };
 
 const insertChapter = async (moduleId, body) => {
-  return axios.post(`${baseUrl}/chapter/insert-new-chapter/${moduleId}`, body, {
-    withCredentials: true,
-  });
+  return http.post(`${baseUrl}/chapter/insert-new-chapter/${moduleId}`, body);
 };
 
 const deleteChapter = async (id) => {
-  return axios.delete(`${baseUrl}/chapter/${id}`, {
-    withCredentials: true,
-  });
+  return http.delete(`${baseUrl}/chapter/${id}`);
 };
 
 const insertDocument = async (chapterId, body) => {
-  return axios.post(
+  return http.post(
     `${baseUrl}/document/insert-new-document/${chapterId}`,
-    body,
-    {
-      withCredentials: true,
-    }
+    body
   );
 };
 
 const deleteDocument = async (documentId) => {
-  return axios.delete(`${baseUrl}/document/${documentId}`, { withCredentials: true });
+  return http.delete(`${baseUrl}/document/${documentId}`);
 }
 
 const getChaptersByModuleId = async (moduleId) => {
-  return await axios.get(`${baseUrl}/chapter/${moduleId}`, { withCredentials: true });
+  return await http.get(`${baseUrl}/chapter/${moduleId}`);
 };
 
 
