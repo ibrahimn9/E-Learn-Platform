@@ -40,10 +40,10 @@ const ResetPassword = () => {
         </h3>
         {errorMsg && (
           <div
-            class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative mt-10 w-[80%]"
+            className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative mt-10 w-[80%]"
             role="alert"
           >
-            <span class="block sm:inline text-sm">{errorMsg}</span>
+            <span className="block sm:inline text-sm">{errorMsg}</span>
           </div>
         )}
         {successMsg && (

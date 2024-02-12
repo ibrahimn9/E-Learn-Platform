@@ -231,10 +231,10 @@ const CourseManagement = () => {
             </h2>
             {errorMsg && (
               <div
-                class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
+                className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
                 role="alert"
               >
-                <span class="block sm:inline text-sm">{errorMsg}</span>
+                <span className="block sm:inline text-sm">{errorMsg}</span>
               </div>
             )}
             {successMsg && (
@@ -305,10 +305,10 @@ const CourseManagement = () => {
             </h2>
             {errorMsg1 && (
               <div
-                class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
+                className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
                 role="alert"
               >
-                <span class="block sm:inline text-sm">{errorMsg1}</span>
+                <span className="block sm:inline text-sm">{errorMsg1}</span>
               </div>
             )}
             {successMsg1 && (
