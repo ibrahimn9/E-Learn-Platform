@@ -18,6 +18,11 @@ const create = async (formData) => {
   });
 };
 
+// every assignment of the signed-in student, across modules
+const getMyAssignments = async () => {
+  return axios.get(`${baseUrl}/mine`, { withCredentials: true });
+};
+
 const getStudentAssignments = async (moduleId) => {
   return axios.get(`${baseUrl}/module/${moduleId}`, {
     withCredentials: true,
@@ -45,4 +50,5 @@ export default {
   getStudentAssignments,
   submit,
   evaluateSubmission,
+  getMyAssignments,
 };

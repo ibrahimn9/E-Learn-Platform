@@ -68,6 +68,25 @@ class Assignment {
       [name, endTime, description, moduleId, id]
     );
   }
+  /** Every assignment of the student's modules, with their submission state. */
+  static findForStudent(studentId) {
+    return db.execute(
+      `SELECT a.id, a.name, a.description, a.timeBegin, a.timeEnd, a.moduleId,
+              m.name AS moduleName,
+              (s.id IS NOT NULL) AS submitted,
+              ar.status AS evaluation,
+              (a.timeEnd IS NOT NULL AND a.timeEnd < NOW()) AS deadlinePassed
+         FROM students st
+         JOIN module_cohorte_association mca ON mca.idCohorte = st.idCohorte
+         JOIN assignments a ON a.moduleId = mca.idModule
+         JOIN modules m ON m.id = a.moduleId
+         LEFT JOIN submission s ON s.assignmentId = a.id AND s.studentId = st.id
+         LEFT JOIN assignmentResult ar ON ar.assignmentId = a.id AND ar.studentId = st.id
+        WHERE st.id = ?
+        ORDER BY a.timeEnd IS NULL, a.timeEnd`,
+      [studentId]
+    );
+  }
 }
 
 module.exports = Assignment;

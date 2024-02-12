@@ -13,7 +13,6 @@ export const StateContext = ({ children }) => {
   const [refetchTModules, setRefetchTModules] = useState(false);
 
   //teacher
-  const [selectedItem, setSelectedItem] = useState(0);
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
 
   /** Forget everything about the signed-in user (after logout). */
@@ -24,7 +23,6 @@ export const StateContext = ({ children }) => {
     setRefetchCohorts(false);
     setRefetchModules(false);
     setRefetchTModules(false);
-    setSelectedItem(0);
     setIsSideBarOpen(false);
   };
 
@@ -41,8 +39,6 @@ export const StateContext = ({ children }) => {
         setRefetchCohorts,
         refetchModules,
         setRefetchModules,
-        selectedItem,
-        setSelectedItem,
         refetchTModules,
         setRefetchTModules,
         resetState,

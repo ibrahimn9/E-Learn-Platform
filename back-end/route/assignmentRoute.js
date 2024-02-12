@@ -9,6 +9,7 @@ const {
   updateAssignment,
   getAssignments,
   getStudentAssignments,
+  getMyAssignments,
 } = require("../controllers/assignmentController");
 const submissionRoute = require("./submissionRoute");
 const evaluationRoute = require("./evaluationRoute");
@@ -50,6 +51,8 @@ router
     createAssignment
   )
   .get(protect, allowedTo("teacher", "admin"), scopeToTeacher, getAssignments);
+// /api/v1/assignment/mine (declared before /:assignmentId)
+router.get("/mine", protect, allowedTo("student"), getMyAssignments);
 router
   .route("/module/:moduleId")
   .get(protect, requireModuleAccess(moduleOf.param("moduleId")), getStudentAssignments);

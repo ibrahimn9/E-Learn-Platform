@@ -10,6 +10,7 @@ import { MoocManagement, Resource, CreateQuiz, QuizResults, Assignment, Assignme
 import { useStateContext } from "./context/StateContext";
 import auth from "./services/auth";
 import Module from "./pages/student/Module";
+import StudentAssignments from "./pages/student/Assignments";
 
 // Old links used /student/:id/module/:id (the same param twice)
 const LegacyModuleRedirect = () => {
@@ -68,6 +69,7 @@ const App = () => {
         <Route path="/teacher/:id/assignment-management/:idAssignment" element={<AssignmentAnswers />} />
 
         <Route path="/student/:id" element={<StudentHome />} />
+        <Route path="/student/:id/assignments" element={<StudentAssignments />} />
         <Route path="/student/:studentId/modules/:moduleId" element={<Module />} />
         <Route path="/student/:studentId/module/:moduleId" element={<LegacyModuleRedirect />} />
       </Routes>

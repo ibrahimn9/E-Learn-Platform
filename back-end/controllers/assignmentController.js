@@ -108,6 +108,22 @@ const getStudentAssignments = asyncHandler(async (req, res, next) => {
   const [result] = await Assignment.getAll(moduleId);
   res.status(200).json({ data: result });
 });
+/**-----------------------------------------------
+ * @desc    All assignments of the current student, across modules
+ * @route   GET /api/v1/assignment/mine
+ * @access  Student
+------------------------------------------------*/
+const getMyAssignments = asyncHandler(async (req, res) => {
+  const [rows] = await Assignment.findForStudent(req.user.id);
+  res.status(200).json({
+    data: rows.map((row) => ({
+      ...row,
+      submitted: row.submitted === 1,
+      deadlinePassed: row.deadlinePassed === 1,
+    })),
+  });
+});
+
 const getAssignmentFile = asyncHandler(async (req, res, next) => {
   try {
     const fileId = req.params.fileId;
@@ -131,5 +147,6 @@ module.exports = {
   getAssignments,
   updateAssignment,
   deleteAssignment,
-  getStudentAssignments
+  getStudentAssignments,
+  getMyAssignments,
 };
