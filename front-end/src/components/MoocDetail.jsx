@@ -1,46 +1,97 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import images from "../constants/images";
+import { isSafeHttpUrl } from "../utils/safeUrl";
 
-const MoocDetail = ({ moocs }) => {
-  const [selectedMooc, setSelectedMooc] = useState(moocs[0]);
+const API_ORIGIN = "http://localhost:3000";
 
-  if (moocs.length)
+/** Uploaded videos are served by the API under /videos; anything else must be http(s). */
+const videoSource = (link) => {
+  if (typeof link === "string" && link.startsWith("/videos/")) return `${API_ORIGIN}${link}`;
+  return isSafeHttpUrl(link) ? link : null;
+};
+
+const thumbnailSource = (thumbnail) =>
+  typeof thumbnail === "string" && thumbnail.startsWith("/img/") ? `${API_ORIGIN}${thumbnail}` : null;
+
+const MoocDetail = ({ moocs = [] }) => {
+  const [selectedId, setSelectedId] = useState(moocs[0]?.id ?? null);
+
+  // keep a valid selection when the list changes (new module, upload, delete)
+  useEffect(() => {
+    if (!moocs.some((mooc) => mooc.id === selectedId)) {
+      setSelectedId(moocs[0]?.id ?? null);
+    }
+  }, [moocs, selectedId]);
+
+  if (!moocs.length) {
     return (
-      <div className="bg-white px-4 md:px-8 lg:px-[100px] py-6 mt-4 rounded-md h-auto min-h-[500px]">
-        <div className="border border-primary rounded-md p-8 ">
-          <iframe
-            title={selectedMooc.title}
-            src={`http://localhost:3000${selectedMooc.link}`}
-            className="w-full h-full rounded-md min-h-[500px]"
-            allowFullScreen
-          />
-        </div>
-        <p className="text-center text-xl font-semibold text-primary mt-4">
-          {selectedMooc?.title}
-        </p>
-        <div className="mt-4">
-          <p className="text-primary font-medium text-lg mb-4">Others</p>
-          <div className="flex gap-4 overflow-x-scroll max-w-full pb-4">
-            {moocs
-              .filter((mooc) => mooc.id !== selectedMooc.id)
-              .map((mooc, index) => (
-                <div
-                  key={index}
-                  onClick={() => setSelectedMooc(mooc)}
-                  className="border border-gray rounded-md min-h-[150px] min-w-[200px] cursor-pointer"
-                >
-                  <div className="flex justify-center items-center bg-gray4 h-[70%] rounded-t-md">
-                    <img src={images.playBtn} alt="play" />
-                  </div>
-                  <div className="bg-white rounded-b-md h-[30%] flex justify-center items-center">
-                    <p className="text-primary font-medium">{mooc?.title}</p>
-                  </div>
-                </div>
-              ))}
-          </div>
-        </div>
+      <div className="bg-white px-4 md:px-8 py-10 mt-4 rounded-md text-center text-gray">
+        No video has been published in this module yet.
       </div>
     );
+  }
+
+  const selected = moocs.find((mooc) => mooc.id === selectedId) ?? moocs[0];
+  const src = videoSource(selected.link);
+  const others = moocs.filter((mooc) => mooc.id !== selected.id);
+
+  return (
+    <div className="bg-white px-4 md:px-8 lg:px-[100px] py-6 mt-4 rounded-md h-auto">
+      <div className="border border-primary rounded-md p-4 md:p-8">
+        {src ? (
+          <video
+            key={selected.id}
+            controls
+            preload="metadata"
+            poster={thumbnailSource(selected.thumbnail) || undefined}
+            className="w-full max-h-[70vh] rounded-md bg-black"
+          >
+            <source src={src} type="video/mp4" />
+            Your browser cannot play this video.{" "}
+            <a href={src} className="underline">
+              Download it
+            </a>
+            .
+          </video>
+        ) : (
+          <p className="text-center text-red-700 py-10">This video link is not valid.</p>
+        )}
+      </div>
+      <p className="text-center text-xl font-semibold text-primary mt-4">{selected.title}</p>
+      {selected.description && (
+        <p className="text-center text-gray mt-1">{selected.description}</p>
+      )}
+      {others.length > 0 && (
+        <div className="mt-4">
+          <p className="text-primary font-medium text-lg mb-4">Other videos</p>
+          <div className="flex gap-4 overflow-x-auto max-w-full pb-4">
+            {others.map((mooc) => {
+              const thumb = thumbnailSource(mooc.thumbnail);
+              return (
+                <button
+                  type="button"
+                  key={mooc.id}
+                  onClick={() => setSelectedId(mooc.id)}
+                  className="border border-gray rounded-md h-[150px] min-w-[200px] w-[200px] overflow-hidden text-left"
+                >
+                  <div className="flex justify-center items-center bg-gray4 h-[70%]">
+                    {thumb ? (
+                      <img src={thumb} alt="" className="h-full w-full object-cover" />
+                    ) : (
+                      <img src={images.playBtn} alt="" />
+                    )}
+                  </div>
+                  <div className="bg-white h-[30%] flex justify-center items-center px-2">
+                    <p className="text-primary font-medium truncate">{mooc.title}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 };
 
 export default MoocDetail;
