@@ -4,12 +4,14 @@ import { useStateContext } from "../../context/StateContext";
 import images from "../../constants/images";
 import student from "../../services/student";
 import cohort from "../../services/cohort";
-import { useParams, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import useCurrentUser from "../../hooks/useCurrentUser";
 
 const Home = () => {
   const { userData } = useStateContext();
   console.log(userData)
-  const { id } = useParams();
+  const { user } = useCurrentUser();
+  const id = user?.id;
 
   const navigate = useNavigate();
 

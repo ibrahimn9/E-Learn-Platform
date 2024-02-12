@@ -4,9 +4,10 @@ import { FaChevronRight, FaChevronDown } from "react-icons/fa";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
-import { useParams, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import assignment from "../../services/assignment";
 import { fileUrl } from "../../services/http";
+import useCurrentUser from "../../hooks/useCurrentUser";
 
 const Assignment = () => {
   const navigate = useNavigate();
@@ -14,7 +15,8 @@ const Assignment = () => {
 
   const { userData } = useStateContext();
   const { refetchTModules, setRefetchTModules } = useStateContext();
-  const { id } = useParams();
+  const { user } = useCurrentUser();
+  const id = user?.id;
 
   const [modules, setModules] = useState([]);
   const [newAssignment, setNewAssignment] = useState({

@@ -5,16 +5,17 @@ import { FaChevronDown } from "react-icons/fa";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
-import { useParams } from "react-router-dom";
 import mooc from "../../services/mooc";
 import { fileUrl } from "../../services/http";
+import useCurrentUser from "../../hooks/useCurrentUser";
 
 const MoocManagement = () => {
 
 
   const { userData } = useStateContext();
   const { refetchTModules, setRefetchTModules } = useStateContext();
-  const { id } = useParams();
+  const { user } = useCurrentUser();
+  const id = user?.id;
 
   const [modules, setModules] = useState([]);
 

@@ -9,12 +9,13 @@ import { MoocManagement, Resource, CreateQuiz, QuizResults, Assignment, Assignme
 import { useStateContext } from "./context/StateContext";
 import Module from "./pages/student/Module";
 import SessionWatcher from "./components/SessionWatcher";
+import ProtectedRoute from "./components/ProtectedRoute";
 import StudentAssignments from "./pages/student/Assignments";
 
 // Old links used /student/:id/module/:id (the same param twice)
 const LegacyModuleRedirect = () => {
-  const { studentId, moduleId } = useParams();
-  return <Navigate to={`/student/${studentId}/modules/${moduleId}`} replace />;
+  const { id, moduleId } = useParams();
+  return <Navigate to={`/student/${id}/modules/${moduleId}`} replace />;
 };
 
 const App = () => {
@@ -40,31 +41,31 @@ const App = () => {
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/verify-email/:userId/:token" element={<VerifyEmail />} />
 
-        <Route path="/admin/:id" element={<AdminHome />} />
-        <Route path="/admin/:id/manage-teachers" element={<Teacher />} />
-        <Route path="/admin/:id/manage-students" element={<Student />} />
-        <Route path="/admin/:id/manage-cohorts" element={<CreateCohort />} />
-        <Route path="/admin/:id/manage-modules" element={<CreateModules />} />
+        <Route path="/admin/:id" element={<ProtectedRoute role="admin" />}>
+          <Route index element={<AdminHome />} />
+          <Route path="manage-teachers" element={<Teacher />} />
+          <Route path="manage-students" element={<Student />} />
+          <Route path="manage-cohorts" element={<CreateCohort />} />
+          <Route path="manage-modules" element={<CreateModules />} />
+        </Route>
 
-        <Route path="/teacher/:id" element={<TeacherHome />} />
-        <Route
-          path="/teacher/:id/course-management"
-          element={<CourseManagement />}
-        />
-        <Route
-          path="/teacher/:id/mooc-management"
-          element={<MoocManagement />}
-        />
-        <Route path="/teacher/:id/resource-management" element={<Resource />} />
-        <Route path="/teacher/:id/quiz-management" element={<CreateQuiz />} />
-        <Route path="/teacher/:id/assignment-management" element={<Assignment />} />
-        <Route path="/teacher/:id/quiz-management/:idQuiz" element={<QuizResults />} />
-        <Route path="/teacher/:id/assignment-management/:idAssignment" element={<AssignmentAnswers />} />
+        <Route path="/teacher/:id" element={<ProtectedRoute role="teacher" />}>
+          <Route index element={<TeacherHome />} />
+          <Route path="course-management" element={<CourseManagement />} />
+          <Route path="mooc-management" element={<MoocManagement />} />
+          <Route path="resource-management" element={<Resource />} />
+          <Route path="quiz-management" element={<CreateQuiz />} />
+          <Route path="quiz-management/:idQuiz" element={<QuizResults />} />
+          <Route path="assignment-management" element={<Assignment />} />
+          <Route path="assignment-management/:idAssignment" element={<AssignmentAnswers />} />
+        </Route>
 
-        <Route path="/student/:id" element={<StudentHome />} />
-        <Route path="/student/:id/assignments" element={<StudentAssignments />} />
-        <Route path="/student/:studentId/modules/:moduleId" element={<Module />} />
-        <Route path="/student/:studentId/module/:moduleId" element={<LegacyModuleRedirect />} />
+        <Route path="/student/:id" element={<ProtectedRoute role="student" />}>
+          <Route index element={<StudentHome />} />
+          <Route path="assignments" element={<StudentAssignments />} />
+          <Route path="modules/:moduleId" element={<Module />} />
+          <Route path="module/:moduleId" element={<LegacyModuleRedirect />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

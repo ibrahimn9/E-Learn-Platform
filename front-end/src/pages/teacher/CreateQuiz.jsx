@@ -5,7 +5,6 @@ import { FaChevronDown } from "react-icons/fa";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
-import { useParams } from "react-router-dom";
 import quiz from "../../services/quiz";
 import question from "../../services/question";
 import { IoMdAdd } from "react-icons/io";
@@ -14,6 +13,7 @@ import { MdDelete } from "react-icons/md";
 import { IoCheckbox } from "react-icons/io5";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
+import useCurrentUser from "../../hooks/useCurrentUser";
 
 const CreateQuiz = () => {
   const navigate = useNavigate();
@@ -22,7 +22,8 @@ const CreateQuiz = () => {
   const { userData } = useStateContext();
 
   const { refetchTModules, setRefetchTModules } = useStateContext();
-  const { id } = useParams();
+  const { user } = useCurrentUser();
+  const id = user?.id;
 
   const [modules, setModules] = useState([]);
 

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { StudentSideBar, TeacherNav } from "../../components";
 import assignment from "../../services/assignment";
+import useCurrentUser from "../../hooks/useCurrentUser";
 
 const formatDate = (value) => (value ? new Date(value).toLocaleString() : "No deadline");
 
@@ -14,7 +15,8 @@ const statusOf = (item) => {
 };
 
 const Assignments = () => {
-  const { id } = useParams();
+  const { user } = useCurrentUser();
+  const id = user?.id;
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

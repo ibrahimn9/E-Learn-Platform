@@ -5,7 +5,7 @@ import animationData from "../constants/emailSent.json";
 import { FaArrowLeft } from "react-icons/fa6";
 import auth from "../services/auth";
 import { useStateContext } from "../context/StateContext";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const Authentication = () => {
   const defaultOptions = {
@@ -18,6 +18,7 @@ const Authentication = () => {
   };
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [currPage, setCurrPage] = useState("signin");
 
@@ -38,7 +39,10 @@ const Authentication = () => {
           setCurrPage("emailsent");
         else {
           setUserData(response.data);
-          navigate(`/${response.data.role}/${response.data.userData.id}`);
+          // back to the page that required signing in, if it is in this role's area
+          const home = `/${response.data.role}/${response.data.userData.id}`;
+          const from = location.state?.from;
+          navigate(from && from.startsWith(`/${response.data.role}/`) ? from : home, { replace: true });
         }
       }
     } catch (error) {

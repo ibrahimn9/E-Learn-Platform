@@ -3,7 +3,6 @@ import { TeacherSideBar, TeacherNav } from "../../components";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
 import resource from "../../services/resource";
-import { useParams } from "react-router-dom";
 
 import { RiPlayList2Fill } from "react-icons/ri";
 import { FaYoutube } from "react-icons/fa";
@@ -11,6 +10,7 @@ import { BiSolidUserRectangle } from "react-icons/bi";
 import { FaLink } from "react-icons/fa";
 import images from "../../constants/images";
 import { isSafeHttpUrl, safeHref } from "../../utils/safeUrl";
+import useCurrentUser from "../../hooks/useCurrentUser";
 
 const Resource = () => {
   const { userData } = useStateContext();
@@ -25,7 +25,8 @@ const Resource = () => {
   ];
 
 
-  const { id } = useParams();
+  const { user } = useCurrentUser();
+  const id = user?.id;
 
   const { refetchTModules, setRefetchTModules } = useStateContext();
 
