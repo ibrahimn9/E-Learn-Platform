@@ -83,7 +83,7 @@ const AssignmentDetail = ({ assignments }) => {
                   </p>
                 ) : (
                   <p className="text-gray text-sm">
-                    Status: <span className="text-red-700">Incompleted</span>
+                    Status: <span className="text-red-700">Not completed</span>
                   </p>
                 )}
               </div>

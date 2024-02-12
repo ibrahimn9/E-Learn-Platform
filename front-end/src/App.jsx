@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
-import { Authentification, Landing, ResetPassword, VerifyEmail } from "./pages";
+import { Authentication, Landing, ResetPassword, VerifyEmail } from "./pages";
 import AdminHome from "./pages/admin/Home";
 import TeacherHome from "./pages/teacher/Home";
 import StudentHome from "./pages/student/Home";
@@ -43,7 +43,7 @@ const App = () => {
       <Routes>
         <Route exact path="/" element={<Landing />} />
 
-        <Route path="/auth" element={<Authentification />} />
+        <Route path="/auth" element={<Authentication />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/verify-email/:userId/:token" element={<VerifyEmail />} />
 

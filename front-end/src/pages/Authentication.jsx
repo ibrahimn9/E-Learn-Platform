@@ -7,7 +7,7 @@ import auth from "../services/auth";
 import { useStateContext } from "../context/StateContext";
 import { useNavigate } from "react-router-dom";
 
-const Authentification = () => {
+const Authentication = () => {
   const defaultOptions = {
     loop: true,
     autoplay: true,
@@ -246,4 +246,4 @@ const Authentification = () => {
   }
 };
 
-export default Authentification;
+export default Authentication;

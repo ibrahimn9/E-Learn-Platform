@@ -37,7 +37,7 @@ const Home = () => {
                     <div className="flex flex-col items-center gap-2">
                       <p>Add Chapter</p>
                       <button className="px-3 py-1 bg-blueState border border-blueState  text-white rounded-md font-semibold hover:opacity-[0.8]">
-                        Dispose
+                        Upload
                       </button>
                     </div>
                   </div>
@@ -53,7 +53,7 @@ const Home = () => {
                     <div className="flex flex-col items-center gap-2">
                       <p>Add MOOC</p>
                       <button className="px-3 py-1 bg-blueState border border-blueState  text-white rounded-md font-semibold hover:opacity-[0.8]">
-                        Dispose
+                        Upload
                       </button>
                     </div>
                   </div>
@@ -103,7 +103,7 @@ const Home = () => {
                     <div className="flex flex-col items-start gap-4">
                       <p>Add Assignment</p>
                       <p className="text-gray text-sm">
-                        Create an assignment to do a homework remotly.
+                        Create an assignment for your students to complete remotely.
                       </p>
                       <button className="flex justify-center w-[120px] py-2 bg-blueState border border-blueState  text-white rounded-md font-semibold hover:opacity-[0.8]">
                         Create

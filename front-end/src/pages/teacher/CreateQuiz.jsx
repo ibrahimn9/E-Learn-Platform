@@ -205,7 +205,7 @@ const CreateQuiz = () => {
                           {new Date(quiz.timeEnd).toLocaleDateString()}
                         </p>
                         <p className="text-gray text-sm">
-                          Timeline: {Math.floor(quiz.duration)} min
+                          Duration: {Math.floor(quiz.duration)} min
                         </p>
                       </div>
                     </div>

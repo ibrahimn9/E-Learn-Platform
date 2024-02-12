@@ -36,7 +36,7 @@ const ResetPassword = () => {
     <div className="h-screen w-full auth-bg flex justify-center items-center">
       <div className="h-auto w-[95%] md:w-[70%] lg:w-[42%] flex flex-col items-center mt-[-100px]">
         <h3 className="text-[36px] font-semibold mt-8 text-center">
-          Rest Password
+          Reset password
         </h3>
         {errorMsg && (
           <div
@@ -59,7 +59,7 @@ const ResetPassword = () => {
           className={`${errorMsg || successMsg ? "mt-6" : "mt-12"} w-[80%]`}
         >
           <div>
-            <p className="ml-2">Passowrd</p>
+            <p className="ml-2">Password</p>
             <input
               type="password"
               value={password}

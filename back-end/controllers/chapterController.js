@@ -18,7 +18,7 @@ const createChapter =asyncHandler(async (req,res,next)=>{
     const {moduleId} =req.params;
     const chapter = new Chapter(title,description,moduleId);
     await chapter.save();
-    return res.status(201).json({message:'chapter inserted succeffully'});
+    return res.status(201).json({message: 'Chapter created successfully'});
 });
 
 /**-----------------------------------------------
