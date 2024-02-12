@@ -1,105 +1,148 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { FaChevronDown, FaChevronRight } from "react-icons/fa";
 import images from "../constants/images";
-import { FaChevronRight } from "react-icons/fa";
-import { FaChevronDown } from "react-icons/fa";
-import { ImRadioUnchecked } from "react-icons/im";
-import { ImRadioChecked2 } from "react-icons/im";
+import progress from "../services/progress";
 
-const DocumentDetails = ({ chapters }) => {
-  const [visibleDocuments, setVisibleDocuments] = useState({});
+const API_ORIGIN = "http://localhost:3000";
 
-  const toggleDocumentVisibility = (chapterId) => {
-    setVisibleDocuments((prevState) => ({
-      ...prevState,
-      [chapterId]: !prevState[chapterId],
-    }));
-  };
+/** Stored paths look like /uploads/name.pdf; join without a double slash. */
+export const fileUrl = (path = "") => `${API_ORIGIN}/${String(path).replace(/^\/+/, "")}`;
 
-  const [FinishedDocuments, setFinishedDocuments] = useState({});
+const DocumentDetails = ({ chapters = [] }) => {
+  const { moduleId } = useParams();
+  const [openChapters, setOpenChapters] = useState({});
+  const [finished, setFinished] = useState(new Set());
+  const [error, setError] = useState("");
 
-  const toggleDocumentFinished = (docId) => {
-    setFinishedDocuments((prevState) => ({
-      ...prevState,
-      [docId]: !prevState[docId],
-    }));
-  };
-
+  // the first chapter starts open
   useEffect(() => {
-    if (chapters?.length > 0) {
-      const firstElementId = chapters[0].id;
-      setVisibleDocuments((prevState) => ({
-        ...prevState,
-        [firstElementId]: true,
-      }));
+    if (chapters.length) {
+      setOpenChapters((prev) => ({ [chapters[0].id]: true, ...prev }));
     }
   }, [chapters]);
 
-  if (chapters?.length > 0)
+  // finished documents are stored on the server, per student
+  useEffect(() => {
+    let cancelled = false;
+    progress
+      .getModuleProgress(moduleId)
+      .then((res) => !cancelled && setFinished(new Set(res.data.data.documents)))
+      .catch(() => !cancelled && setFinished(new Set()));
+    return () => {
+      cancelled = true;
+    };
+  }, [moduleId]);
+
+  const toggleChapter = (chapterId) =>
+    setOpenChapters((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
+
+  const toggleFinished = async (docId) => {
+    const next = !finished.has(docId);
+    setError("");
+    // optimistic update, rolled back if the server refuses
+    setFinished((prev) => {
+      const copy = new Set(prev);
+      next ? copy.add(docId) : copy.delete(docId);
+      return copy;
+    });
+    try {
+      await progress.setDocumentFinished(docId, next);
+    } catch {
+      setFinished((prev) => {
+        const copy = new Set(prev);
+        next ? copy.delete(docId) : copy.add(docId);
+        return copy;
+      });
+      setError("Your progress could not be saved, please retry.");
+    }
+  };
+
+  if (!chapters.length) {
     return (
-      <div className="bg-white p-6 pr-12 mt-4 rounded-md min-h-[500px]">
-        {chapters?.map((chapter, index) => (
-          <div key={index} className="mt-2 ml-3">
-            <div
-              onClick={() => toggleDocumentVisibility(chapter?.id)}
-              className="flex items-center gap-2 text-primary cursor-pointer"
-            >
-              {visibleDocuments[chapter?.id] ? (
-                <FaChevronDown />
-              ) : (
-                <FaChevronRight />
-              )}
-              <p className="text-2xl font-medium">{chapter?.title}</p>
-            </div>
-            {visibleDocuments[chapter?.id] &&
-              chapter.documents.map((doc, index) => (
-                <div
-                  key={index}
-                  className="mt-4 ml-6 border border-gray4 rounded-md flex px-8 py-4 justify-between items-center"
-                >
-                  <div className="flex items-center gap-4">
-                    <a
-                      href={`http://localhost:3000/${doc.file}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <img
-                        src={images.file}
-                        className="cursor-pointer"
-                        alt="file"
-                      />
-                    </a>
-                    <a
-                      href={`http://localhost:3000/${doc.file}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <div className="cursor-pointer">
-                        <p className="text-gray">Document</p>
-                        <p className="text-primary">{doc.title}</p>
-                      </div>
-                    </a>
-                  </div>
-                  {FinishedDocuments[doc.id] ? (
-                    <button
-                      onClick={() => toggleDocumentFinished(doc.id)}
-                      className="flex justify-center h-8 items-center w-[120px] bg-[#57D9A3] border border-[#57D9A3]  text-white text-sm  rounded-md hover:opacity-[0.8]"
-                    >
-                      Finished
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => toggleDocumentFinished(doc.id)}
-                      className="flex justify-center h-8 items-center w-[120px] bg-gray4 border border-gray4  text-white text-sm  rounded-md hover:opacity-[0.8]"
-                    >
-                      Mark as finished
-                    </button>
-                  )}
-                </div>
-              ))}
-          </div>
-        ))}
+      <div className="bg-white p-10 mt-4 rounded-md text-center text-gray">
+        No chapter has been published in this module yet.
       </div>
     );
+  }
+
+  const total = chapters.reduce((sum, c) => sum + (c.documents?.length || 0), 0);
+  const done = chapters.reduce(
+    (sum, c) => sum + (c.documents || []).filter((d) => finished.has(d.id)).length,
+    0
+  );
+
+  return (
+    <div className="bg-white p-6 pr-12 mt-4 rounded-md min-h-[500px]">
+      {total > 0 && (
+        <div className="ml-3 mb-4">
+          <p className="text-sm text-gray">
+            {done} of {total} documents finished
+          </p>
+          <div className="mt-1 h-2 w-full max-w-md rounded bg-gray4" aria-hidden="true">
+            <div
+              className="h-2 rounded bg-[#57D9A3]"
+              style={{ width: `${Math.round((done / total) * 100)}%` }}
+            />
+          </div>
+        </div>
+      )}
+      {error && (
+        <p role="alert" className="ml-3 mb-4 px-4 py-2 rounded-md bg-red-100 text-red-800">
+          {error}
+        </p>
+      )}
+      {chapters.map((chapter) => (
+        <div key={chapter.id} className="mt-2 ml-3">
+          <button
+            type="button"
+            onClick={() => toggleChapter(chapter.id)}
+            aria-expanded={!!openChapters[chapter.id]}
+            className="flex items-center gap-2 text-primary"
+          >
+            {openChapters[chapter.id] ? <FaChevronDown /> : <FaChevronRight />}
+            <span className="text-2xl font-medium">{chapter.title}</span>
+          </button>
+          {openChapters[chapter.id] && !chapter.documents?.length && (
+            <p className="mt-4 ml-6 text-gray">No document in this chapter yet.</p>
+          )}
+          {openChapters[chapter.id] &&
+            chapter.documents?.map((doc) => {
+              const isFinished = finished.has(doc.id);
+              return (
+                <div
+                  key={doc.id}
+                  className="mt-4 ml-6 border border-gray4 rounded-md flex px-8 py-4 justify-between items-center"
+                >
+                  <a
+                    href={fileUrl(doc.file)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4"
+                  >
+                    <img src={images.file} alt="" />
+                    <span>
+                      <span className="block text-gray">Document</span>
+                      <span className="block text-primary">{doc.title}</span>
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => toggleFinished(doc.id)}
+                    aria-pressed={isFinished}
+                    className={`flex justify-center h-8 items-center w-[140px] text-white text-sm rounded-md hover:opacity-[0.8] ${
+                      isFinished ? "bg-[#57D9A3]" : "bg-gray"
+                    }`}
+                  >
+                    {isFinished ? "Finished" : "Mark as finished"}
+                  </button>
+                </div>
+              );
+            })}
+        </div>
+      ))}
+    </div>
+  );
 };
 
 export default DocumentDetails;

@@ -19,6 +19,7 @@ const questionRoute = require("./route/questionRoute.js");
 const resultRoute = require("./route/resultRoute");
 const quizRoute = require("./route/quizRoute.js");
 const submissionRoute = require("./route/submissionRoute.js");
+const progressRoute = require("./route/progressRoute");
 const assignmentRoute = require("./route/assignmentRoute.js");
 const ApiError = require("./utils/ApiError.js");
 const { mountProtectedFiles } = require("./middlewares/fileAccess.js");
@@ -97,6 +98,7 @@ app.use("/api/v1/quiz", quizRoute);
 app.use("/api/v1/result", resultRoute);
 app.use("/api/v1/assignment", assignmentRoute);
 app.use("/api/v1/submission", submissionRoute);
+app.use("/api/v1/progress", progressRoute);
 
 
 // For Unmounted Url
