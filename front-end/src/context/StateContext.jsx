@@ -16,6 +16,18 @@ export const StateContext = ({ children }) => {
   const [selectedItem, setSelectedItem] = useState(0);
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
 
+  /** Forget everything about the signed-in user (after logout). */
+  const resetState = () => {
+    setUserData({});
+    setRefetchTeachers(false);
+    setRefetchStudents(false);
+    setRefetchCohorts(false);
+    setRefetchModules(false);
+    setRefetchTModules(false);
+    setSelectedItem(0);
+    setIsSideBarOpen(false);
+  };
+
   return (
     <Context.Provider
       value={{
@@ -33,6 +45,7 @@ export const StateContext = ({ children }) => {
         setSelectedItem,
         refetchTModules,
         setRefetchTModules,
+        resetState,
       }}
     >
       {children}

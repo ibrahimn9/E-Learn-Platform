@@ -13,17 +13,14 @@ import { useStateContext } from "../context/StateContext";
 import { IoClose } from "react-icons/io5";
 
 import { useNavigate } from "react-router-dom";
+import useLogout from "../hooks/useLogout";
 
-import Cookies from "js-cookie";
 
 const StudentSideBar = () => {
   const { selectedItem, setSelectedItem } = useStateContext();
   const { userData } = useStateContext();
 
-  const logOut = () => {
-    Cookies.set("access_token", "");
-    navigate(`/auth`);
-  };
+  const logOut = useLogout();
 
   const sideBarItems = [
     {

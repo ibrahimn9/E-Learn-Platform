@@ -25,6 +25,11 @@ const verifyEmail = async(userId, token) => {
     return await axios.get(`${baseUrl}/${userId}/verify/${token}`, { withCredentials: true });
 }
 
+// Ends the session on the server (clears the httpOnly cookie).
+const logout = async() => {
+    return await axios.post(`${baseUrl}/logOut`, null, { withCredentials: true });
+}
+
 // Returns the user of the current session (httpOnly cookie).
 const me = async() => {
     return await axios.get(`${baseUrl}/me`, { withCredentials: true });
@@ -36,5 +41,6 @@ export default {
     forgetPassword,
     resetPassword,
     me,
-    verifyEmail
+    verifyEmail,
+    logout,
 }

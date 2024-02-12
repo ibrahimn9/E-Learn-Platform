@@ -4,11 +4,13 @@ import images from "../constants/images";
 import { useNavigate } from "react-router-dom";
 import { useStateContext } from "../context/StateContext";
 import UserMenu from "./UserMenu";
+import useLogout from "../hooks/useLogout";
 
 const AdminNav = () => {
   const navigate = useNavigate();
 
   const { userData } = useStateContext();
+  const logout = useLogout();
 
 
   return (
@@ -34,7 +36,16 @@ const AdminNav = () => {
             {/* User profile */}
             <IoMdNotificationsOutline className="ml-4 text-[25px] text-[#404040] cursor-pointer" />
             <div className="ml-4">
-              <UserMenu user={userData.userData} role={userData?.role} />
+              <UserMenu user={userData.userData} role={userData?.role}>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={logout}
+                  className="w-full text-left px-4 py-2 text-sm text-red-700 hover:bg-gray-100"
+                >
+                  Log out
+                </button>
+              </UserMenu>
             </div>
           </div>
         </div>
