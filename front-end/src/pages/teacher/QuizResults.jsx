@@ -17,11 +17,7 @@ import { useNavigate } from "react-router-dom";
 import result from "../../services/result";
 
 const QuizResults = () => {
-  const { setSelectedItem } = useStateContext();
 
-  useEffect(() => {
-    setSelectedItem(5);
-  }, []);
   
   const { idQuiz } = useParams();
   const [studentsResults, setStudentsResults] = useState([]);

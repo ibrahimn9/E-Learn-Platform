@@ -6,15 +6,11 @@ import assignment from "../../services/assignment";
 import { useParams } from "react-router-dom";
 
 const AssignmentAnswers = () => {
-  const { setSelectedItem } = useStateContext();
   const [answers, setAnswers] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState();
   const [status, setStatus] = useState(""); // State for status option
 
-  useEffect(() => {
-    setSelectedItem();
-  }, []);
 
   const { idAssignment } = useParams();
 

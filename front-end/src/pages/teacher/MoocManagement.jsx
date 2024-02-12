@@ -9,11 +9,7 @@ import { useParams } from "react-router-dom";
 import mooc from "../../services/mooc";
 
 const MoocManagement = () => {
-  const { setSelectedItem } = useStateContext();
 
-  useEffect(() => {
-    setSelectedItem(2);
-  }, []);
 
   const { userData } = useStateContext();
   const { refetchTModules, setRefetchTModules } = useStateContext();

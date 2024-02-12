@@ -13,7 +13,6 @@ import images from "../../constants/images";
 import { isSafeHttpUrl, safeHref } from "../../utils/safeUrl";
 
 const Resource = () => {
-  const { setSelectedItem } = useStateContext();
   const { userData } = useStateContext();
 
   const [selectedType, setSelectedType] = useState();
@@ -25,9 +24,6 @@ const Resource = () => {
     { name: "ot", icon: <FaLink /> },
   ];
 
-  useEffect(() => {
-    setSelectedItem(3);
-  }, []);
 
   const { id } = useParams();
 

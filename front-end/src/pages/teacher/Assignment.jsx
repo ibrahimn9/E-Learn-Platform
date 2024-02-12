@@ -8,12 +8,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import assignment from "../../services/assignment";
 
 const Assignment = () => {
-  const { setSelectedItem } = useStateContext();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setSelectedItem(4);
-  }, []);
 
   const { userData } = useStateContext();
   const { refetchTModules, setRefetchTModules } = useStateContext();

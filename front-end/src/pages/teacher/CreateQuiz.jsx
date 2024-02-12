@@ -16,12 +16,8 @@ import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 
 const CreateQuiz = () => {
-  const { setSelectedItem } = useStateContext();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setSelectedItem(5);
-  }, []);
 
   const { userData } = useStateContext();
 
