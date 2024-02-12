@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import { Authentication, Landing, ResetPassword, VerifyEmail } from "./pages";
 import AdminHome from "./pages/admin/Home";
@@ -8,7 +7,6 @@ import { Teacher, Student, CreateCohort, CreateModules } from "./pages/admin";
 import CourseManagement from "./pages/teacher/CourseManagement";
 import { MoocManagement, Resource, CreateQuiz, QuizResults, Assignment, AssignmentAnswers } from "./pages/teacher";
 import { useStateContext } from "./context/StateContext";
-import auth from "./services/auth";
 import Module from "./pages/student/Module";
 import SessionWatcher from "./components/SessionWatcher";
 import StudentAssignments from "./pages/student/Assignments";
@@ -21,23 +19,16 @@ const LegacyModuleRedirect = () => {
 
 const App = () => {
   
-  const { userData, setUserData } = useStateContext();
+  const { authStatus } = useStateContext();
 
-  // Restore the session from the httpOnly cookie (not readable from JS).
-  const loadSession = async () => {
-    try {
-      const response = await auth.me();
-      setUserData(response.data);
-    } catch (error) {
-      // 401: not logged in
-    }
-  };
-
-  useEffect(() => {
-    if (!userData?.userData?.id) {
-      loadSession();
-    }
-  }, []);
+  // nothing user-specific renders before the session check is done
+  if (authStatus === "loading") {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#EFF5FF]" role="status">
+        <p className="text-gray">Loading...</p>
+      </div>
+    );
+  }
 
   return (
     <BrowserRouter>

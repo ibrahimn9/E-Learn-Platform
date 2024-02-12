@@ -1,9 +1,33 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import auth from "../services/auth";
 
 const Context = createContext();
 
 export const StateContext = ({ children }) => {
   const [userData, setUserData] = useState({});
+  // the session is restored once, from the httpOnly cookie, when the app starts
+  const [sessionChecked, setSessionChecked] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    auth
+      .me()
+      .then((response) => !cancelled && setUserData(response.data))
+      .catch(() => {
+        // 401: nobody is signed in
+      })
+      .finally(() => !cancelled && setSessionChecked(true));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  /** "loading" until the first check is done, then "authenticated" or "anonymous". */
+  const authStatus = !sessionChecked
+    ? "loading"
+    : userData?.userData?.id
+      ? "authenticated"
+      : "anonymous";
 
   //admin
   const [refetchTeachers, setRefetchTeachers] = useState(false);
@@ -16,7 +40,7 @@ export const StateContext = ({ children }) => {
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
 
   /** Forget everything about the signed-in user (after logout). */
-  const resetState = () => {
+  const resetState = useCallback(() => {
     setUserData({});
     setRefetchTeachers(false);
     setRefetchStudents(false);
@@ -24,13 +48,14 @@ export const StateContext = ({ children }) => {
     setRefetchModules(false);
     setRefetchTModules(false);
     setIsSideBarOpen(false);
-  };
+  }, []);
 
   return (
     <Context.Provider
       value={{
         userData,
         setUserData,
+        authStatus,
         refetchTeachers,
         setRefetchTeachers,
         refetchStudents,

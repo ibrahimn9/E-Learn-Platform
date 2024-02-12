@@ -37,8 +37,8 @@ const Authentication = () => {
         if (response.data.message === "Email Verification Was sent To user")
           setCurrPage("emailsent");
         else {
-          navigate(`/${response.data.role}/${response.data.userData.id}`);
           setUserData(response.data);
+          navigate(`/${response.data.role}/${response.data.userData.id}`);
         }
       }
     } catch (error) {

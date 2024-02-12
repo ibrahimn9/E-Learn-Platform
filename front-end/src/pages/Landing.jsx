@@ -1,26 +1,15 @@
-import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import auth from "../services/auth";
+import React from "react";
+import { Navigate } from "react-router-dom";
 import { useStateContext } from "../context/StateContext";
 
+/** Sends signed-in users to their home page and everyone else to sign in. */
 const Landing = () => {
-  const navigate = useNavigate();
-  const { setUserData } = useStateContext();
-  const loadSession = async () => {
-    try {
-      const response = await auth.me();
-      setUserData(response.data);
-      navigate(`/${response.data.role}/${response.data.userData.id}`);
-    } catch (error) {
-      navigate("/auth");
-    }
-  };
+  const { authStatus, userData } = useStateContext();
 
-  useEffect(() => {
-    loadSession();
-  }, []);
-
-  return <div className="text-red-500">Landing</div>;
+  if (authStatus === "authenticated") {
+    return <Navigate to={`/${userData.role}/${userData.userData.id}`} replace />;
+  }
+  return <Navigate to="/auth" replace />;
 };
 
 export default Landing;
