@@ -11,7 +11,7 @@ const ApiError = require("./ApiError");
 const MAX_ROWS = 1000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Header spellings we accept (compared lower-cased, BOM and spaces removed)
+// Header spellings we accept (compared lower-cased, without BOM, spaces, "_" or "-")
 const HEADER_ALIASES = {
   fullname: "fullName",
   name: "fullName",
@@ -33,7 +33,7 @@ const parseCsvFile = (path) =>
     const source = fs.createReadStream(path);
     const parser = csv({
       mapHeaders: ({ header }) => {
-        const key = header.replace(/^\uFEFF/, "").trim().toLowerCase();
+        const key = header.replace(/^\uFEFF/, "").replace(/[\s_-]+/g, "").toLowerCase();
         return HEADER_ALIASES[key] || null; // unknown columns are dropped
       },
       mapValues: ({ value }) => value.trim(),
