@@ -14,8 +14,9 @@
     "db:status": "node scripts/migrate.js --status",
     "db:seed": "node scripts/seed.js",
     "audit": "npm audit --omit=dev --audit-level=high",
-    "test": "jest",
-    "test:unit": "jest tests/unit"
+    "test": "jest --runInBand",
+    "test:unit": "jest --selectProjects unit",
+    "test:integration": "jest --selectProjects integration --runInBand"
   },
   "keywords": [
     "e-learning",
@@ -52,9 +53,28 @@
     "supertest": "6.3.3"
   },
   "jest": {
-    "testEnvironment": "node",
-    "testMatch": [
-      "<rootDir>/tests/**/*.test.js"
+    "projects": [
+      {
+        "displayName": "unit",
+        "testEnvironment": "node",
+        "testMatch": [
+          "<rootDir>/tests/unit/**/*.test.js"
+        ]
+      },
+      {
+        "displayName": "integration",
+        "testEnvironment": "node",
+        "testMatch": [
+          "<rootDir>/tests/integration/**/*.test.js"
+        ],
+        "setupFiles": [
+          "<rootDir>/tests/integration/env.js"
+        ],
+        "setupFilesAfterEnv": [
+          "<rootDir>/tests/integration/afterEnv.js"
+        ],
+        "globalSetup": "<rootDir>/tests/integration/globalSetup.js"
+      }
     ]
   }
 }

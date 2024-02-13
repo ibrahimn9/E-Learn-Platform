@@ -1,0 +1,79 @@
+const db = require("../../config/database");
+const { seedSchool } = require("./helpers/fixtures");
+const { signInAll } = require("./helpers/agents");
+
+let ids;
+let as;
+let quizId;
+let questions;
+
+beforeAll(async () => {
+	ids = await seedSchool();
+	as = await signInAll();
+
+	const endTime = new Date(Date.now() + 2 * 24 * 3600 * 1000).toISOString();
+	const created = await as.teacher
+		.post("/api/v1/quiz")
+		.send({ quizName: "SQL basics", moduleId: ids.module, duration: 20, endTime });
+	expect(created.status).toBe(201);
+	[[{ id: quizId }]] = await db.query("SELECT id FROM quizzes WHERE quizName = 'SQL basics'");
+
+	const added = await as.teacher.post("/api/v1/questions/multiple").send({
+		quizId,
+		questions: [
+			{ text: "Which keyword reads rows?", note: 2 },
+			{ text: "Pick the aggregate functions", note: 3 },
+		],
+		options: [
+			[
+				{ text: "SELECT", isCorrect: true },
+				{ text: "UPSERT", isCorrect: false },
+			],
+			[
+				{ text: "COUNT", isCorrect: true },
+				{ text: "SUM", isCorrect: true },
+				{ text: "WHERE", isCorrect: false },
+			],
+		],
+	});
+	expect(added.status).toBe(201);
+});
+
+describe("taking a quiz", () => {
+	test("a student opening the quiz does not see the answers and gets a countdown", async () => {
+		const res = await as.student.get(`/api/v1/questions/${quizId}/student`);
+		expect(res.status).toBe(200);
+		expect(res.body.scoreTotal).toBe(5);
+		expect(res.body.secondsLeft).toBeGreaterThan(19 * 60);
+		expect(res.body.secondsLeft).toBeLessThanOrEqual(20 * 60);
+		expect(JSON.stringify(res.body)).not.toMatch(/isCorrect/);
+		questions = res.body.questions;
+	});
+
+	test("a student outside the module cannot open it", async () => {
+		const res = await as.outsiderStudent.get(`/api/v1/questions/${quizId}/student`);
+		expect(res.status).toBe(403);
+	});
+
+	test("the score counts only fully correct answers, and a second submission is refused", async () => {
+		const [q1, q2] = questions;
+		const optionId = (q, text) => q.optionsIds[q.options.indexOf(text)];
+		const responses = [
+			{ questionId: q1.id, userOptions: [optionId(q1, "SELECT")] },
+			{ questionId: q2.id, userOptions: [optionId(q2, "COUNT")] }, // SUM is missing
+		];
+		const res = await as.student.post(`/api/v1/quiz/${quizId}/result`).send({ quizId, responses });
+		expect(res.status).toBe(200);
+		expect(res.body.userScore).toBe(2);
+		expect(res.body.Total).toBe(5);
+
+		const again = await as.student.post(`/api/v1/quiz/${quizId}/result`).send({ quizId, responses });
+		expect(again.status).toBe(409);
+	});
+
+	test("the teacher sees the result of the student", async () => {
+		const res = await as.teacher.get(`/api/v1/result/quiz/${quizId}/students`);
+		expect(res.status).toBe(200);
+		expect(res.body).toEqual([expect.objectContaining({ email: "student@test.local", score: 2 })]);
+	});
+});
