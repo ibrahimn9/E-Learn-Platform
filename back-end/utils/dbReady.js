@@ -1,4 +1,5 @@
 const pool = require("../config/database");
+const logger = require("./logger");
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -23,7 +24,7 @@ const waitForDatabase = async ({ retries, delayMs }) => {
       return;
     } catch (err) {
       if (attempt > retries) throw err;
-      console.warn(
+      logger.warn(
         `Database not reachable (${err.code || err.message}), retry ${attempt}/${retries} in ${delayMs / 1000}s...`
       );
       await sleep(delayMs);

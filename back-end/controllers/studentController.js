@@ -29,15 +29,14 @@ const getModulesByCohorteId = asyncHandler(async(req,res,next)=>{
  * @method  GET
  * @access  Student
 ------------------------------------------------*/
-const getModulesByStudentId = async(req,res,next)=>{
+const getModulesByStudentId = asyncHandler(async(req,res,next)=>{
     const {studentId} = req.params;
     const [modules] = await Module.getModulesByStudentId(studentId);
-    console.log(modules)
     if(!modules){
         return res.status(404).json({message:"modules not found"});
     }
     return res.status(200).json(modules);
-}
+})
 
 module.exports ={
     getModulesByCohorteId,

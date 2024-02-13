@@ -4,7 +4,6 @@
  * index.js starts the HTTP server.
  */
 const express = require("express");
-const morgan = require("morgan");
 const cookieParser = require("cookie-parser");
 const globalError = require("./middlewares/errorMiddleware.js");
 const routerAuth = require("./route/authRoute.js");
@@ -32,8 +31,12 @@ const cors = require("cors");
 const helmet = require("helmet");
 const hpp = require("hpp");
 const config = require("./config");
+const requestLogger = require("./middlewares/requestLogger");
 const { health } = require("./controllers/healthController");
 const app = express();
+
+// request id + one structured log line per request (first, so everything is tagged)
+app.use(requestLogger);
 
 // Only the configured front-end may call the API with credentials
 const allowedOrigins = config.corsOrigins;
@@ -64,11 +67,6 @@ app.use(express.urlencoded({ extended: false, limit: "100kb" }));
 app.use(hpp());
 app.use(cookieParser());
 
-//set express view engine
-if (config.isDevelopment) {
-  app.use(morgan("dev"));
-  console.log(`mode: ${config.env}`);
-}
 
 // CSRF protection for state-changing API calls
 app.use("/api", csrfProtection);

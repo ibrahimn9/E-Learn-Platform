@@ -7,6 +7,7 @@ const Mooc = require("../model/mooc.model");
 const { canAccessModule } = require("../middlewares/access");
 const { IMG_DIR } = require("../middlewares/multer");
 const { deleteWithFiles } = require("../utils/storedFiles");
+const logger = require("../utils/logger");
 
 // Tell fluent-ffmpeg where it can find FFmpeg
 ffmpeg.setFfmpegPath(ffmpegStatic);
@@ -54,11 +55,11 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 		})
 		.on("end", () => {
 			Mooc.setThumbnail(moocId, `/img/${thumbnailName}`).catch((err) =>
-				console.error("Saving the thumbnail URL failed:", err.message)
+				logger.error({ err, moocId }, "Saving the thumbnail URL failed")
 			);
 		})
 		.on("error", (err) => {
-			console.error("Thumbnail generation failed:", err.message);
+			logger.warn({ err, moocId }, "Thumbnail generation failed");
 		});
 
 	res.status(201).json({ message: "Video uploaded successfully", videoUrl });

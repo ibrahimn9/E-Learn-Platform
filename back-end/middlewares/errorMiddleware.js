@@ -1,5 +1,6 @@
 const config = require("../config");
 const { discardUpload } = require("../utils/files");
+const logger = require("../utils/logger");
 
 /**
  * Translates known low-level errors (JWT, MySQL, multer, body parser) into
@@ -49,12 +50,13 @@ const globalError = (err, req, res, next) => {
 	const { statusCode, message } = normalizeError(err);
 	const status = `${statusCode}`.startsWith("4") ? "failed" : "error";
 
-	if (statusCode >= 500 && !config.isTest) {
-		// eslint-disable-next-line no-console
-		console.error(err);
+	if (statusCode >= 500) {
+		(req.log || logger).error({ err }, "Unhandled error");
 	}
 
 	const body = { status, message };
+	// lets a user quote the failing request when reporting a problem
+	if (statusCode >= 500 && req.id) body.requestId = req.id;
 	// Operational errors may carry structured details (e.g. a per-row report)
 	if (err.isOperational && err.details) Object.assign(body, err.details);
 	if (config.isDevelopment) {

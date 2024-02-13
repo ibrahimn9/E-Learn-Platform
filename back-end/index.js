@@ -7,6 +7,7 @@ const app = require("./app");
 const config = require("./config");
 const { waitForDatabase } = require("./utils/dbReady");
 const db = require("./config/database");
+const logger = require("./utils/logger");
 
 const PORT = config.port;
 
@@ -17,15 +18,15 @@ const start = async () => {
   try {
     await waitForDatabase(config.db.connect);
   } catch (err) {
-    console.error(
+    logger.fatal(
       `Cannot connect to MySQL at ${config.db.host}:${config.db.port} (${err.code || err.message}). ` +
         "Check the DB_* settings in back-end/.env and that MySQL is running."
     );
     process.exit(1);
   }
-  console.log("Connected to database");
+  logger.info("Connected to database");
   server.listen(PORT, () => {
-    console.log(`Server is listening on port ${PORT}`);
+    logger.info({ port: PORT, env: config.env }, "Server is listening");
   });
 };
 
@@ -36,15 +37,23 @@ start();
 // that hangs longer than the grace period, forces the exit.
 const SHUTDOWN_GRACE_MS = 10000;
 let shuttingDown = false;
+// logging must never prevent the exit (stdout may already be closed)
+const safeLog = (level, ...args) => {
+  try {
+    logger[level](...args);
+  } catch {
+    // ignore
+  }
+};
 const shutdown = (signal, exitCode = 0) => {
   if (shuttingDown) {
-    console.error("Forced exit");
+    safeLog("error", "Forced exit");
     process.exit(1);
   }
   shuttingDown = true;
-  console.log(`${signal} received, shutting down...`);
+  safeLog("info", { signal }, "Shutting down");
   const timer = setTimeout(() => {
-    console.error("Shutdown took too long, forcing exit");
+    safeLog("error", "Shutdown took too long, forcing exit");
     process.exit(1);
   }, SHUTDOWN_GRACE_MS);
   timer.unref();
@@ -52,9 +61,9 @@ const shutdown = (signal, exitCode = 0) => {
     try {
       await db.end();
     } catch (err) {
-      console.error("Closing the database pool failed:", err.message);
+      safeLog("error", { err }, "Closing the database pool failed");
     }
-    console.log("Shutdown complete");
+    safeLog("info", "Shutdown complete");
     process.exit(exitCode);
   });
   // keep-alive connections would otherwise hold server.close() open
@@ -67,6 +76,6 @@ process.on("SIGINT", () => shutdown("SIGINT"));
 // An unhandled rejection is a bug: log it and restart cleanly (the process
 // manager or container runtime starts a fresh instance).
 process.on("unhandledRejection", (err) => {
-  console.error(`UnhandledRejection: ${err && err.name} | ${err && err.message}`);
+  safeLog("fatal", { err }, "Unhandled promise rejection");
   shutdown("unhandledRejection", 1);
 });

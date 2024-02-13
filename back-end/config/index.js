@@ -36,6 +36,9 @@ const config = {
 	isTest: nodeEnv === "test",
 	port: toInt(env.PORT, 3000),
 
+	/** pino level: fatal, error, warn, info, debug, trace or silent. */
+	logLevel: env.LOG_LEVEL || (nodeEnv === "test" ? "silent" : "info"),
+
 	/** Public URL of the React application (used in emails and CORS). */
 	frontendUrl: (env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, ""),
 	/** Public URL of this API (used to build links to uploaded files). */

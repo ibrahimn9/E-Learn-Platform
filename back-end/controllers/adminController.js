@@ -11,11 +11,12 @@ const tryInvite = async (user, role) => {
     await sendInvitation(user, role);
     return true;
   } catch (err) {
-    console.error(`Invitation email to ${role} #${user.id} failed:`, err.message);
+    logger.warn({ err, role, userId: user.id }, "Invitation email failed");
     return false;
   }
 };
 const { importUsers } = require("../utils/csvImport.js");
+const logger = require("../utils/logger");
 
 /**-----------------------------------------------
  * @desc    insert new students from a CSV file

@@ -1,4 +1,5 @@
 const db = require("../config/database");
+const logger = require("./logger");
 
 /**
  * Run `work(conn)` inside a single database transaction.
@@ -18,7 +19,7 @@ const withTransaction = async (work) => {
     try {
       await conn.rollback();
     } catch (rollbackErr) {
-      console.error("Transaction rollback failed:", rollbackErr.message);
+      logger.error({ err: rollbackErr }, "Transaction rollback failed");
     }
     throw err;
   } finally {

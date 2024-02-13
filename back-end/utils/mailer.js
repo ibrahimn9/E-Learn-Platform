@@ -2,6 +2,7 @@ const path = require("path");
 const ejs = require("ejs");
 const sendEmail = require("./sendEmail");
 const ApiError = require("./ApiError");
+const logger = require("./logger");
 
 const VIEWS_DIR = path.join(__dirname, "..", "views");
 
@@ -20,8 +21,8 @@ const sendTemplateEmail = async ({ to, subject, template, data }) => {
 	try {
 		await sendEmail({ email: to, subject, message: html });
 	} catch (err) {
-		// eslint-disable-next-line no-console
-		console.error(`Email to ${to} failed: ${err.message}`);
+		// only the domain: addresses are personal data
+		logger.error({ err, domain: String(to).split("@")[1] }, "Email could not be sent");
 		throw new ApiError("The email could not be sent, please try again later", 502);
 	}
 };
