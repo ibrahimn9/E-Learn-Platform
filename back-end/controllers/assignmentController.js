@@ -125,20 +125,15 @@ const getMyAssignments = asyncHandler(async (req, res) => {
 });
 
 const getAssignmentFile = asyncHandler(async (req, res, next) => {
-  try {
-    const fileId = req.params.fileId;
-    const [file] = await File.findById(fileId);
-
-    if (!file || !file[0]) {
-      return next(new ApiError("File not found", 404));
-    }
-
-    const filePath = path.join(__dirname, "..", "public", file[0].fileUrl);
-    res.sendFile(filePath);
-  } catch (error) {
-    console.error(error);
-    res.status(500).send("Error retrieving file");
+  const [[file]] = await File.findById(req.params.fileId);
+  if (!file) {
+    return next(new ApiError("File not found", 404));
   }
+  const filePath = path.join(__dirname, "..", "public", file.fileUrl);
+  // a missing file on disk becomes a 404 instead of a hanging request
+  res.sendFile(filePath, (err) => {
+    if (err && !res.headersSent) next(new ApiError("File not found", 404));
+  });
 });
 module.exports = {
   createAssignment,

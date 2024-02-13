@@ -4,23 +4,15 @@ const Class = require("../model/class.model.js");
 
 const addSpecialty = asyncHandler(async (req, res, next) => {
 	const { className, specialty } = req.body;
-		try {
-			const newClass = new Class(className.toUpperCase(), specialty);
-			await newClass.save();
-		} catch (err) {
-			if (err.code === "ER_DUP_ENTRY") {
-				// Handle duplicate entry error
-				return next(
-					new ApiError(
-						"Duplicate entry error: The combination of name and specialty already exists In class",
-						400
-					)
-				);
-			} else {
-				throw new Error("Database error: Failed to insert the record.");
-			}
+	try {
+		await new Class(className.toUpperCase(), specialty).save();
+	} catch (err) {
+		if (err.code === "ER_DUP_ENTRY") {
+			return next(new ApiError("This class and specialty already exist", 409));
 		}
-	
+		throw err; // the real cause reaches the error middleware
+	}
+
 	res.status(201).json({ message: "Specialty Added" });
 });
 

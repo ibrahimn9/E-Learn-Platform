@@ -82,15 +82,8 @@ const getUserById = asyncHandler(async (req, res, next) => {
 });
 
 const getEditors = asyncHandler(async (req, res, next) => {
-  try {
-    const [editors] = await Teacher.getEditors();
-    if (!editors || editors.length === 0) {
-      return next(new ApiError("No editors found", 404));
-    }
-    return res.status(200).json(editors);
-  } catch (error) {
-    return next(new ApiError("Internal Server Error", 500));
-  }
+  const [editors] = await Teacher.getEditors();
+  res.status(200).json(editors);
 });
 
 module.exports = { getUserAll, getUserById, getEditors };

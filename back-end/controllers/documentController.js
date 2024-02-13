@@ -1,7 +1,6 @@
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
 const Document = require("../model/document.model.js");
-const fs = require("fs");
 const db = require("../config/database");
 const { deleteWithFiles } = require("../utils/storedFiles");
 /**-----------------------------------------------
@@ -23,7 +22,6 @@ const addNewDocument = asyncHandler(async (req, res, next) => {
 
   // multer already stored the file under a safe, unique name
   const fileName = file.filename;
-  const filePath = file.path;
 
   // Save the document with the local file path
   const document = new Document(
@@ -34,14 +32,9 @@ const addNewDocument = asyncHandler(async (req, res, next) => {
     chapterId
   );
 
-  try {
-    await document.save();
-    return res.status(201).json({ message: "Document inserted successfully" });
-  } catch (error) {
-    // Cleanup if error occurs
-    fs.unlinkSync(filePath);
-    return next(new ApiError("Failed to insert document", 500));
-  }
+  // on failure the error middleware deletes the uploaded file
+  await document.save();
+  return res.status(201).json({ message: "Document inserted successfully" });
 });
 
 
@@ -53,17 +46,12 @@ const deleteDocument = asyncHandler(async (req, res, next) => {
 
 
 const getCount = asyncHandler(async (req, res, next) => {
-  try {
-    const [[documentsCount]] = await db.query("SELECT COUNT(*) as count FROM documents");
-    const [[resourcesCount]] = await db.query("SELECT COUNT(*) as count FROM resources");
-
-    res.status(200).json({
-      documentsCount: documentsCount.count,
-      resourcesCount: resourcesCount.count,
-    });
-  } catch (error) {
-    next(new ApiError("Failed to retrieve counts", 500));
-  }
+  const [[documentsCount]] = await db.query("SELECT COUNT(*) as count FROM documents");
+  const [[resourcesCount]] = await db.query("SELECT COUNT(*) as count FROM resources");
+  res.status(200).json({
+    documentsCount: documentsCount.count,
+    resourcesCount: resourcesCount.count,
+  });
 });
 
 module.exports = {

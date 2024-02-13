@@ -89,12 +89,7 @@ const getQuizById = asyncHandler(async (req, res, next) => {
 
 const searchQuiz = asyncHandler(async (req, res, next) => {
 	const { quizName } = req.query || null;
-	let result;
-	try {
-		[result] = await Quiz.fetchAll(quizName);
-	} catch (err) {
-		return next(err);
-	}
+	const [result] = await Quiz.fetchAll(quizName);
 	res.status(200).json(result);
 });
 const fetchQuizByModule = asyncHandler(async (req, res, next) => {
@@ -112,17 +107,11 @@ const fetchQuizByModule = asyncHandler(async (req, res, next) => {
 });
 const fetchQuizByTeacher = asyncHandler(async (req, res, next) => {
 	const { teacherId } = req.params;
-	let data;
-	try {
-		const [[result]] = await Teacher.findById(teacherId);
-		if (!result) {
-			return next(new ApiError(`There is no Teacher for this Id`, 404));
-		}
-		[data] = await Quiz.findByIdTeacher(teacherId);
-	} catch (err) {
-		return next(err);
+	const [[teacher]] = await Teacher.findById(teacherId);
+	if (!teacher) {
+		return next(new ApiError(`There is no Teacher for this Id`, 404));
 	}
-
+	const [data] = await Quiz.findByIdTeacher(teacherId);
 	res.status(200).json(data);
 });
 const getStudentQuiz = asyncHandler(async (req, res) => {

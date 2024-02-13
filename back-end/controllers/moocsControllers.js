@@ -40,13 +40,8 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 	const videoUrl = `/videos/${videoFileName}`;
 
 	const mooc = new Mooc(videoTitle, videoDescription, videoUrl, idModule);
-	let moocId;
-	try {
-		[{ insertId: moocId }] = await mooc.save();
-	} catch (err) {
-		discardFile(req.file);
-		throw err;
-	}
+	// on failure the error middleware deletes the uploaded video
+	const [{ insertId: moocId }] = await mooc.save();
 
 	// Extract a thumbnail in the background and record it once written
 	const thumbnailName = `${videoFileName}.png`;
