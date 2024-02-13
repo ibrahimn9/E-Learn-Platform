@@ -154,7 +154,7 @@ const uploadStudent = asyncHandler(async (req, res, next) => {
   }
 
   // Get cohort ID by class and group number
-  const [rows, fields] = await Cohorte.getCohortIdByClassAndGroupNumber(
+  const [rows] = await Cohorte.getCohortIdByClassAndGroupNumber(
     idClass,
     groupeNumber
   );

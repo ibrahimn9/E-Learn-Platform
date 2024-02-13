@@ -1,5 +1,4 @@
-const { body, check } = require("express-validator");
-const fs = require("fs");
+const { check } = require("express-validator");
 const validatorMiddleware = require("../../middlewares/validator");
 
 exports.documentValidator = [

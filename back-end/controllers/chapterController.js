@@ -2,7 +2,6 @@ const Chapter = require('../model/chapter.model.js');
 const groupBy = require("../utils/groupBy");
 const Document = require("../model/document.model.js");
 
-const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
 const { deleteWithFiles } = require("../utils/storedFiles");
 

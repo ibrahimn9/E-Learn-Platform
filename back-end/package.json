@@ -16,7 +16,8 @@
     "audit": "npm audit --omit=dev --audit-level=high",
     "test": "jest --runInBand",
     "test:unit": "jest --selectProjects unit",
-    "test:integration": "jest --selectProjects integration --runInBand"
+    "test:integration": "jest --selectProjects integration --runInBand",
+    "lint": "eslint ."
   },
   "keywords": [
     "e-learning",
@@ -48,6 +49,7 @@
     "nodemailer": "6.9.8"
   },
   "devDependencies": {
+    "eslint": "8.56.0",
     "jest": "29.7.0",
     "nodemon": "3.0.2",
     "supertest": "6.3.3"

@@ -1,9 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError");
-const cohort = require("../model/cohort.model");
 const Teacher = require("../model/teacher.model");
 const Student = require("../model/student.model");
-const Admin = require("../model/admin.model")
 
 /**-----------------------------------------------
  * @desc    get USER ALL
@@ -60,7 +58,7 @@ const getUserAll = asyncHandler(async (req, res, next) => {
 ------------------------------------------------*/
 
 const getUserById = asyncHandler(async (req, res, next) => {
-  let role = req.query.role;
+  const role = req.query.role;
   if (!role) {
     return next(new ApiError(`must specified Role`, 400));
   }

@@ -1,5 +1,4 @@
 const asyncHandler = require("express-async-handler");
-const ApiError = require("../utils/ApiError");
 const Module = require("../model/module.model");
 const Chapter = require("../model/chapter.model");
 
@@ -16,7 +15,7 @@ const getModulesByCohorteId = asyncHandler(async(req,res,next)=>{
     if(!modules){
         return res.status(404).json({message:"modules not found"});
     }
-    for(let module of modules){
+    for(const module of modules){
         const [chapters] = await Chapter.getAllByModuleId(module.id);
         module.chapters = [...chapters];
     }

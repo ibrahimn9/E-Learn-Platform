@@ -33,7 +33,7 @@ const submitResult = asyncHandler(async (req, res, next) => {
   const [rightOptions] = await Option.getRightOptionsOfQuiz(quizId);
   const rightByQuestion = groupBy(rightOptions, "questionId");
   for (const question of questions) {
-    const response = responses.find((r) => r.questionId == question.id);
+    const response = responses.find((r) => Number(r.questionId) === question.id);
     if (response) {
       const ids = (rightByQuestion.get(question.id) || []).map((value) => value.id);
       if (isCorrectAnswer(ids, response.userOptions)) {

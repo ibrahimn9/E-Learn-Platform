@@ -1,4 +1,4 @@
-const { body, check, validationResult } = require("express-validator");
+const { body, check } = require("express-validator");
 const validatorMiddleware = require("../../middlewares/validator");
 const { passwordValidator } = require("../passwordPolicy");
 

@@ -15,7 +15,7 @@ const withTransaction = require("../utils/transaction");
 ------------------------------------------------*/
 const getCohortAll = asyncHandler(async (req, res, next) => {
   let dataClass = { id: null };
-  let { specialty, className } = req.query;
+  const { specialty, className } = req.query;
   // get the classId
   if (className) {
     [[dataClass]] = await Class.findByName(className, specialty);
@@ -23,7 +23,7 @@ const getCohortAll = asyncHandler(async (req, res, next) => {
       return next(new ApiError(`there is no class with this name `, 400));
     }
   }
-  let { groupNumber } = req.query;
+  const { groupNumber } = req.query;
   const [result] = await cohort.fetchAll(
     dataClass.id,
     groupNumber,
