@@ -1,5 +1,5 @@
-/** Display name of a user object (the API used to send `fullname` or `fullName`). */
-export const displayName = (user) => user?.fullName ?? user?.fullname ?? "";
+/** Display name of a user object. */
+export const displayName = (user) => user?.fullName ?? "";
 
 /**
  * Up to two initials: first letters of the first and last words,

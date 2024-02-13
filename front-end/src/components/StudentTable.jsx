@@ -88,7 +88,7 @@ const StudentTable = ({ students }) => {
     setSuccessMsg();
     try {
       const response = await admin.editStudent(edittedStudent.id, {
-        fullName: edittedStudent.fullname,
+        fullName: edittedStudent.fullName,
         email: edittedStudent.email,
         groupeNumber: edittedStudent.groupNumber,
       });
@@ -172,7 +172,7 @@ const StudentTable = ({ students }) => {
   const filteredStudents = students.filter((student) => {
     const matchSearch =
       !searchQuery ||
-      student.fullname.toLowerCase().includes(searchQuery.toLowerCase());
+      student.fullName.toLowerCase().includes(searchQuery.toLowerCase());
 
     const studentCohort = cohorts.find(
       (cohort) => cohort.id === student.idCohorte
@@ -439,7 +439,7 @@ const StudentTable = ({ students }) => {
 
             {currentStudents?.map((student, index) => (
               <tr key={index}>
-                <td className="p-4">{student.fullname}</td>
+                <td className="p-4">{student.fullName}</td>
                 <td className="p-4">{student.email}</td>
                 <td className="p-4">
                   {student.isVerified === 1 ? "Active" : "Inactive"}
@@ -538,11 +538,11 @@ const StudentTable = ({ students }) => {
                 <input
                   type="text"
                   id="name"
-                  value={edittedStudent.fullname}
+                  value={edittedStudent.fullName}
                   onChange={(e) =>
                     setEdittedStudent({
                       ...edittedStudent,
-                      fullname: e.target.value,
+                      fullName: e.target.value,
                     })
                   }
                   placeholder="Enter full name"

@@ -29,7 +29,7 @@ class Submission {
   static findByAssignmentId(assignmentId) {
     return db.execute(
       `SELECT sub.id, sub.studentId, sub.assignmentId, sub.taken, sub.submitLink,
-              s.fullName AS fullname, s.email, c.groupeNumber, r.status
+              s.fullName, s.email, c.groupeNumber, r.status
          FROM submission sub
          JOIN students s ON s.id = sub.studentId
          LEFT JOIN cohorts c ON c.id = s.idCohorte
