@@ -1,6 +1,7 @@
-const { body } = require("express-validator");
+const { body, query } = require("express-validator");
+const Mooc = require("../models/mooc.model");
 const validate = require("../middlewares/validator");
-const { requiredText, optionalText, bodyId, searchQuery } = require("./common");
+const { requiredText, optionalText, bodyId, searchQuery, listQuery } = require("./common");
 
 // Runs after multer: the multipart fields are parsed by then
 exports.uploadMoocValidator = [
@@ -20,4 +21,9 @@ exports.updateMoocValidator = [
   validate,
 ];
 
-exports.searchMoocValidator = [...searchQuery("title", "description"), validate];
+exports.searchMoocValidator = [
+  ...searchQuery("title", "description"),
+  query("moduleId").optional().isInt({ min: 1 }).withMessage("moduleId must be a positive integer"),
+  ...listQuery(Object.keys(Mooc.SORTABLE)),
+  validate,
+];

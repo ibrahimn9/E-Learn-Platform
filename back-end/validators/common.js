@@ -116,7 +116,19 @@ const searchQuery = (...fields) =>
       .withMessage(`${field} must be at most 255 characters`)
   );
 
+/**
+ * page, limit, sort and order of a list endpoint; `sortKeys` are the
+ * names a route accepts for `sort`.
+ */
+const listQuery = (sortKeys) => [
+  query("page").optional().isInt({ min: 1, max: 100000 }).withMessage("page must be a positive integer").toInt(),
+  query("limit").optional().isInt({ min: 1, max: 100 }).withMessage("limit must be between 1 and 100").toInt(),
+  query("sort").optional().isIn(sortKeys).withMessage(`sort must be one of: ${sortKeys.join(", ")}`),
+  query("order").optional().isIn(["asc", "desc"]).withMessage("order must be asc or desc"),
+];
+
 module.exports = {
+  listQuery,
   ID_PARAMS,
   validateIdParams,
   requiredText,

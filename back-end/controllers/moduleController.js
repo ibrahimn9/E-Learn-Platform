@@ -1,4 +1,5 @@
 const asyncHandler = require("express-async-handler");
+const { listOptions } = require("../utils/listQuery");
 const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError");
 const Class = require("../models/class.model");
@@ -39,18 +40,23 @@ const getModuleAll = asyncHandler(async (req, res, next) => {
     }
   }
   const { name, semester } = req.query;
-  const [result] = await Module.fetchAll(
-    name,
-    dataTeacher.id,
-    dataClass.id,
-    semester
+  const { rows: result, meta } = await Module.search(
+    {
+      name,
+      semester,
+      idEditor: dataTeacher.id,
+      idClass: dataClass.id,
+      // a teacher only lists the modules they work on
+      teacherId: req.role === "teacher" ? req.user.id : null,
+    },
+    listOptions(req.query, Module.SORT_SPEC)
   );
   const [links] = await Module.getTeachersFromModuleIds(result.map((m) => m.id));
   const teachersByModule = groupBy(links, "idModule");
   for (const module of result) {
     module.teachers = (teachersByModule.get(module.id) || []).map((link) => link.idTeacher);
   }
-  res.status(200).json({ data: result });
+  res.status(200).json({ data: result, meta });
 });
 
 /**-----------------------------------------------

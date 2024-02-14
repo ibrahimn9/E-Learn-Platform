@@ -1,4 +1,6 @@
 const asyncHandler = require("express-async-handler");
+const User = require("../models/user.model");
+const { listOptions } = require("../utils/listQuery");
 const ApiError = require("../utils/ApiError");
 const Teacher = require("../models/teacher.model");
 const Student = require("../models/student.model");
@@ -9,45 +11,25 @@ const Student = require("../models/student.model");
  * @method  GET
  * @access  Admin
 ------------------------------------------------*/
-const getUserAll = asyncHandler(async (req, res, next) => {
-  let users;
-  const role = req.query.role;
-  const { name, email } = req.query;
-  if (role === "student") {
-    [users] = await Student.findByNameOrEmail(name, email, req.user.id);
-  }
-  // Search for teacher
-  else if (role === "teacher") {
-    [users] = await Teacher.findByNameOrEmail(name, email, req.user.id);
-    const modulesByTeacher = await Teacher.getModulesForTeachers(users.map((u) => u.id));
-    for (const user of users) {
-      user.modules = modulesByTeacher.get(user.id);
-    }
-  }else if (role === "editor") {
+const getUserAll = asyncHandler(async (req, res) => {
+  const { role, name, email } = req.query;
+  // editors are the teachers that can be picked as a module editor
+  if (role === "editor") {
     const [data] = await Teacher.getEditors();
     return res.status(200).json({ data });
-  } else {
-    const [usersStudent] = await Student.findByNameOrEmail(
-      name,
-      email,
-      req.user.id
-    );
-    usersStudent.map((value) => {
-      value["role"] = "student";
-    });
-    const [usersTeacher] = await Teacher.findByNameOrEmail(
-      name,
-      email,
-      req.user.id
-    );
-    usersTeacher.map((value) => {
-      value["role"] = "teacher";
-    });
-    users = [...usersStudent, ...usersTeacher];
   }
-
+  const { rows, meta } = await User.search(
+    { role, name, email, adminCreator: req.user.id },
+    listOptions(req.query, User.SORT_SPEC)
+  );
+  if (role === "teacher") {
+    const modulesByTeacher = await Teacher.getModulesForTeachers(rows.map((u) => u.id));
+    for (const user of rows) {
+      user.modules = modulesByTeacher.get(user.id);
+    }
+  }
   // An empty search is not an error: answer with an empty list
-  res.status(200).json({ data: users });
+  res.status(200).json({ data: rows, meta });
 });
 
 /**-----------------------------------------------

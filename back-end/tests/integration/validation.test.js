@@ -91,3 +91,28 @@ describe("request bodies", () => {
 		expect(res.body.message).toBe("Invalid or expired link");
 	});
 });
+
+describe("lists", () => {
+	test("users are paginated and sorted on request", async () => {
+		const res = await as.admin.get("/api/v1/users?limit=2&page=1&sort=email&order=asc");
+		expect(res.status).toBe(200);
+		expect(res.body.data).toHaveLength(2);
+		expect(res.body.meta).toMatchObject({ page: 1, limit: 2, sort: "email", order: "asc" });
+		const emails = res.body.data.map((u) => u.email);
+		expect([...emails].sort()).toEqual(emails);
+		expect(res.body.meta.totalPages).toBe(Math.ceil(res.body.meta.total / 2));
+	});
+
+	test("an unknown sort key is a 400", async () => {
+		const res = await as.admin.get("/api/v1/modules?sort=password");
+		expect(res.status).toBe(400);
+	});
+
+	test("a teacher only lists the quizzes of their own modules", async () => {
+		const own = await as.teacher.get("/api/v1/quizzes");
+		const other = await as.outsiderTeacher.get("/api/v1/quizzes");
+		expect(own.status).toBe(200);
+		expect(own.body.data.length).toBeGreaterThan(0);
+		expect(other.body.data).toEqual([]);
+	});
+});

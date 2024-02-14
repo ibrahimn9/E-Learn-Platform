@@ -1,4 +1,5 @@
 const asyncHandler = require("express-async-handler");
+const { listOptions } = require("../utils/listQuery");
 const withTransaction = require("../utils/transaction.js");
 const ApiError = require("../utils/ApiError.js");
 const Quiz = require("../models/quiz.model.js");
@@ -88,9 +89,13 @@ const getQuizById = asyncHandler(async (req, res, next) => {
 });
 
 const searchQuiz = asyncHandler(async (req, res, next) => {
-	const { quizName } = req.query || null;
-	const [result] = await Quiz.fetchAll(quizName);
-	res.status(200).json({ data: result });
+	const { quizName, moduleId } = req.query;
+	const { rows, meta } = await Quiz.search(
+		// a teacher only lists the quizzes of the modules they work on
+		{ name: quizName, moduleId, teacherId: req.role === "teacher" ? req.user.id : null },
+		listOptions(req.query, Quiz.SORT_SPEC)
+	);
+	res.status(200).json({ data: rows, meta });
 });
 const fetchQuizByModule = asyncHandler(async (req, res, next) => {
 	const { moduleId } = req.params;

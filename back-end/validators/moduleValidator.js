@@ -1,6 +1,7 @@
 const { body } = require("express-validator");
 const validate = require("../middlewares/validator");
-const { requiredText, optionalText, bodyId, bodyIdList, searchQuery } = require("./common");
+const { requiredText, optionalText, bodyId, bodyIdList, searchQuery, listQuery } = require("./common");
+const Module = require("../models/module.model");
 
 const semester = () =>
   body("semester")
@@ -29,5 +30,6 @@ exports.updateModuleValidator = [
 
 exports.searchModuleValidator = [
   ...searchQuery("name", "semester", "editor", "className", "specialty"),
+  ...listQuery(Object.keys(Module.SORTABLE)),
   validate,
 ];

@@ -1,7 +1,8 @@
 const { body, query } = require("express-validator");
 const validate = require("../middlewares/validator");
 const { passwordValidator } = require("../utils/passwordPolicy");
-const { requiredText, optionalText, bodyId, searchQuery } = require("./common");
+const { requiredText, optionalText, bodyId, searchQuery, listQuery } = require("./common");
+const User = require("../models/user.model");
 
 const email = (optional = false) => {
   const chain = body("email");
@@ -70,5 +71,6 @@ exports.searchUserValidator = [
     .isIn(["student", "teacher", "editor"])
     .withMessage("role must be student, teacher or editor"),
   ...searchQuery("name", "email"),
+  ...listQuery(Object.keys(User.SORTABLE)),
   validate,
 ];

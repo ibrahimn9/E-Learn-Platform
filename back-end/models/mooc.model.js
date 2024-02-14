@@ -1,5 +1,6 @@
 const db = require("../config/database");
 const { containsPattern } = require("../utils/sqlLike");
+const { findPage, teacherModuleCondition } = require("../utils/listQuery");
 
 const SELECT_MOOC = `
   SELECT moocs.id, moocs.title, moocs.description, moocs.link, moocs.thumbnail,
@@ -21,14 +22,33 @@ class Mooc {
 			[this.title, this.description, this.link, this.idModule]
 		);
 	}
-	static fetchAll(title, description) {
-		title = containsPattern(title);
-		description = containsPattern(description);
-		return db.execute(
+	/** `sort` keys of GET /moocs. */
+	static SORTABLE = { title: "moocs.title", module: "modules.name", createdAt: "moocs.created_at" };
+
+	static SORT_SPEC = { sortable: Mooc.SORTABLE, defaultSort: "createdAt", defaultOrder: "desc", tieBreaker: "moocs.id" };
+
+	/** MOOCs by title/description, one page at a time; a teacher only sees their modules'. */
+	static search({ title, description, moduleId, teacherId }, options) {
+		const titlePattern = containsPattern(title);
+		const descriptionPattern = containsPattern(description);
+		const params = [
+			titlePattern, titlePattern,
+			descriptionPattern, descriptionPattern,
+			moduleId || null, moduleId || null,
+		];
+		let scope = "";
+		if (teacherId) {
+			scope = `AND ${teacherModuleCondition("moocs.idModule")}`;
+			params.push(teacherId, teacherId);
+		}
+		return findPage(
 			`${SELECT_MOOC}
 			  WHERE (moocs.title LIKE ? OR ? IS NULL)
-			    AND (moocs.description LIKE ? OR ? IS NULL)`,
-			[title, title, description, description]
+			    AND (moocs.description LIKE ? OR ? IS NULL)
+			    AND (moocs.idModule = ? OR ? IS NULL)
+			    ${scope}`,
+			params,
+			options
 		);
 	}
 	static findById(id) {

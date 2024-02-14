@@ -1,7 +1,8 @@
-const { body } = require("express-validator");
+const { body, query } = require("express-validator");
+const Quiz = require("../models/quiz.model");
 const validate = require("../middlewares/validator");
 const { MAX_DURATION_MINUTES } = require("../utils/quizTiming");
-const { requiredText, optionalText, bodyId, bodyDate, searchQuery } = require("./common");
+const { requiredText, optionalText, bodyId, bodyDate, searchQuery, listQuery } = require("./common");
 
 const duration = () =>
   body("duration")
@@ -26,4 +27,9 @@ exports.editQuizValidator = [
   validate,
 ];
 
-exports.searchQuizValidator = [...searchQuery("quizName"), validate];
+exports.searchQuizValidator = [
+  ...searchQuery("quizName"),
+  query("moduleId").optional().isInt({ min: 1 }).withMessage("moduleId must be a positive integer"),
+  ...listQuery(Object.keys(Quiz.SORTABLE)),
+  validate,
+];

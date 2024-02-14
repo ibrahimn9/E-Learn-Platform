@@ -1,4 +1,6 @@
 const db = require("../config/database");
+const { containsPattern } = require("../utils/sqlLike");
+const { findPage, teacherModuleCondition } = require("../utils/listQuery");
 
 const MODULE_WITH_CLASSES = `
   SELECT m.id, m.idEditor, m.name, m.semester, m.description,
@@ -59,23 +61,42 @@ class Module {
 	 * Modules with the ids of all their classes, one row per module
 	 * (joining the classes directly returned a module once per class).
 	 */
-	static async fetchAll(name, idEditor, idClass, semester) {
-		name = name ? `%${name}%` : null;
-		idEditor = idEditor || null;
-		idClass = idClass || null;
-		semester = semester || null;
-		const [rows] = await db.execute(
+	/** `sort` keys of GET /modules. */
+	static SORTABLE = { name: "m.name", semester: "m.semester", createdAt: "m.created_at" };
+
+	static SORT_SPEC = { sortable: Module.SORTABLE, defaultSort: "name", tieBreaker: "m.id" };
+
+	/**
+	 * Modules matching the filters, one page at a time. A teacher only sees
+	 * the modules they work on.
+	 * @returns {Promise<{ rows: object[], meta: object }>}
+	 */
+	static async search({ name, idEditor, idClass, semester, teacherId }, options) {
+		const pattern = containsPattern(name);
+		const params = [
+			pattern, pattern,
+			idEditor || null, idEditor || null,
+			semester || null, semester || null,
+			idClass || null, idClass || null,
+		];
+		let scope = "";
+		if (teacherId) {
+			scope = `AND ${teacherModuleCondition("m.id")}`;
+			params.push(teacherId, teacherId);
+		}
+		const page = await findPage(
 			`${MODULE_WITH_CLASSES}
 			 WHERE (m.name LIKE ? OR ? IS NULL)
 			   AND (m.idEditor = ? OR ? IS NULL)
 			   AND (m.semester = ? OR ? IS NULL)
 			   AND (? IS NULL OR EXISTS (SELECT 1 FROM class_module_association f
 			                             WHERE f.idModule = m.id AND f.idClass = ?))
-			 GROUP BY m.id
-			 ORDER BY m.id`,
-			[name, name, idEditor, idEditor, semester, semester, idClass, idClass]
+			   ${scope}
+			 GROUP BY m.id`,
+			params,
+			options
 		);
-		return [rows.map(withClassIds)];
+		return { ...page, rows: page.rows.map(withClassIds) };
 	}
 	static async findById(id) {
 		const [rows] = await db.execute(

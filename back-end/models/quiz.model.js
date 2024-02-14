@@ -1,4 +1,6 @@
 const db = require("../config/database");
+const { containsPattern } = require("../utils/sqlLike");
+const { findPage, teacherModuleCondition } = require("../utils/listQuery");
 class Quiz {
 	// constructor
 	constructor(name, idTeacher, idModule, timeEnd, duration) {
@@ -14,11 +16,27 @@ class Quiz {
 			[this.name, this.idTeacher, this.duration, this.timeEnd, this.idModule]
 		);
 	}
-	static fetchAll(name) {
-		name = name ? `%${name}%` : null;
-		return db.execute(
-			"SELECT * FROM quizzes WHERE quizName LIKE ? OR ? IS NULL",
-			[name, name]
+	/** `sort` keys of GET /quizzes. */
+	static SORTABLE = { name: "q.quizName", deadline: "q.timeEnd", createdAt: "q.created_at" };
+
+	static SORT_SPEC = { sortable: Quiz.SORTABLE, defaultSort: "deadline", defaultOrder: "desc", tieBreaker: "q.id" };
+
+	/** Quizzes by name, one page at a time; a teacher only sees their modules'. */
+	static search({ name, moduleId, teacherId }, options) {
+		const pattern = containsPattern(name);
+		const params = [pattern, pattern, moduleId || null, moduleId || null];
+		let scope = "";
+		if (teacherId) {
+			scope = `AND ${teacherModuleCondition("q.moduleId")}`;
+			params.push(teacherId, teacherId);
+		}
+		return findPage(
+			`SELECT q.* FROM quizzes q
+			  WHERE (q.quizName LIKE ? OR ? IS NULL)
+			    AND (q.moduleId = ? OR ? IS NULL)
+			    ${scope}`,
+			params,
+			options
 		);
 	}
 	/** Quizzes assigned to a student, with their attempt state. */

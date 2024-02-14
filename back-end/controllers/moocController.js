@@ -1,4 +1,5 @@
 const asyncHandler = require("express-async-handler");
+const { listOptions } = require("../utils/listQuery");
 const ApiError = require("../utils/ApiError");
 const fs = require("fs");
 const ffmpegStatic = require("ffmpeg-static");
@@ -59,12 +60,13 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 });
 
 const getAllMooc = asyncHandler(async (req, res, next) => {
-	const { title, description } = req.query;
-	const [result] = await Mooc.fetchAll(title, description);
-	if (!result) {
-		return next(new ApiError("there is no Mooc", 404));
-	}
-	res.status(200).json({ data: result });
+	const { title, description, moduleId } = req.query;
+	const { rows, meta } = await Mooc.search(
+		// a teacher only lists the videos of the modules they work on
+		{ title, description, moduleId, teacherId: req.role === "teacher" ? req.user.id : null },
+		listOptions(req.query, Mooc.SORT_SPEC)
+	);
+	res.status(200).json({ data: rows, meta });
 });
 
 const getMoocByModule = asyncHandler(async (req, res, next) => {
