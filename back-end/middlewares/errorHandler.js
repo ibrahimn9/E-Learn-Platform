@@ -1,4 +1,4 @@
-const config = require("../config");
+const config = require("../config/index");
 const { discardUpload } = require("../utils/files");
 const logger = require("../utils/logger");
 

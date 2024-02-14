@@ -1,5 +1,5 @@
 const { rateLimit } = require("express-rate-limit");
-const config = require("../config");
+const config = require("../config/index");
 
 const handler = (req, res, next, options) =>
 	res.status(options.statusCode).json({

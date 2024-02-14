@@ -6,7 +6,7 @@ require("./env");
 const mysql = require("mysql2/promise");
 
 module.exports = async () => {
-	const config = require("../../config");
+	const config = require("../../config/index");
 	const { database } = config.db;
 	if (!/_test$/.test(database)) {
 		throw new Error(`Refusing to reset "${database}": the test database name must end with _test`);

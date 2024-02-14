@@ -1,5 +1,5 @@
 const nodemailer = require("nodemailer");
-const config = require("../config");
+const config = require("../config/index");
 
 // Port 465 uses implicit TLS; other ports (587, 25, 1025 for local mail
 // catchers) start in clear text and upgrade with STARTTLS when offered.

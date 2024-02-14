@@ -1,6 +1,6 @@
 const asyncHandler = require("express-async-handler");
-const Module = require("../model/module.model");
-const Chapter = require("../model/chapter.model");
+const Module = require("../models/module.model");
+const Chapter = require("../models/chapter.model");
 
 /**-----------------------------------------------
  * @desc    get all modules of student

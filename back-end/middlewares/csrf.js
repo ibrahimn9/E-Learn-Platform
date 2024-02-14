@@ -7,7 +7,7 @@
  *    preflight, which only our front-end origin passes.
  * Combined with SameSite=Lax cookies this blocks cross-site form posts.
  */
-const config = require("../config");
+const config = require("../config/index");
 const ApiError = require("../utils/ApiError");
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);

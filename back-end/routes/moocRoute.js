@@ -8,7 +8,7 @@ const {
 	updateMooc,
 	deleteMooc,
 	getMoocByModule,
-} = require("../controllers/moocsControllers");
+} = require("../controllers/moocController");
 
 const authServices = require("../controllers/authController");
 const { videoUpload } = require("../middlewares/multer");

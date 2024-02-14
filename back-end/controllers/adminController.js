@@ -1,6 +1,6 @@
-const Student = require("../model/student.model");
-const Teacher = require("../model/teacher.model");
-const Cohorte = require("../model/cohort.model");
+const Student = require("../models/student.model");
+const Teacher = require("../models/teacher.model");
+const Cohorte = require("../models/cohort.model");
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
 const { sendInvitation, unusablePassword } = require("../utils/invite.js");

@@ -9,13 +9,13 @@ const {
   getMe,
   protect,
 } = require("../controllers/authController.js");
-const { signInValidator } = require("../utils/validator/authValidator.js");
+const { signInValidator } = require("../validators/authValidator.js");
 const {
   forgetPasswordValidator,
-} = require("../utils/validator/forgetPasswordValidator.js");
+} = require("../validators/forgotPasswordValidator.js");
 const {
   resetPasswordValidator,
-} = require("../utils/validator/resetPasswordValidator.js");
+} = require("../validators/resetPasswordValidator.js");
 const { loginLimiter, emailLimiter } = require("../middlewares/rateLimit.js");
 const router = express.Router();
 

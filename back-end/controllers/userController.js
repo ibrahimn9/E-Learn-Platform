@@ -1,7 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError");
-const Teacher = require("../model/teacher.model");
-const Student = require("../model/student.model");
+const Teacher = require("../models/teacher.model");
+const Student = require("../models/student.model");
 
 /**-----------------------------------------------
  * @desc    get USER ALL

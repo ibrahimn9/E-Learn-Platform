@@ -1,5 +1,5 @@
 const pino = require("pino");
-const config = require("../config");
+const config = require("../config/index");
 
 /**
  * Application logger: JSON lines in production (one object per event,

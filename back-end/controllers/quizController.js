@@ -1,11 +1,11 @@
 const asyncHandler = require("express-async-handler");
 const withTransaction = require("../utils/transaction.js");
 const ApiError = require("../utils/ApiError.js");
-const Quiz = require("../model/quiz.model.js");
-const module_cohorte_association = require("../model/module_cohorte_association.model.js");
-const quizStudentModel = require("../model/quiz_student-association.model.js");
-const Module = require("../model/module.model.js");
-const Teacher = require("../model/teacher.model.js");
+const Quiz = require("../models/quiz.model.js");
+const module_cohorte_association = require("../models/moduleCohort.model.js");
+const quizStudentModel = require("../models/studentQuiz.model.js");
+const Module = require("../models/module.model.js");
+const Teacher = require("../models/teacher.model.js");
 const {
 	checkQuizTiming,
 	parseDuration,

@@ -7,11 +7,11 @@ const {
 	getClassById,
 	addSpecialty,
 	updateSpecialty,
-} = require("../controllers/classControllers");
+} = require("../controllers/classController");
 const {
 	addSpecialtyValidator,
 	updateSpecialtyValidator,
-} = require("../utils/validator/classValidator");
+} = require("../validators/classValidator");
 
 const authServices = require("../controllers/authController");
 // This route is Authorized For Admin

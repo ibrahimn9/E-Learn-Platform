@@ -12,7 +12,7 @@
 const crypto = require("crypto");
 const bcrypt = require("bcrypt");
 const mysql = require("mysql2/promise");
-const config = require("../config");
+const config = require("../config/index");
 
 const env = process.env;
 const randomPassword = () => `${crypto.randomBytes(6).toString("base64url")}9a`;

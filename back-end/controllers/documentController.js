@@ -1,6 +1,6 @@
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
-const Document = require("../model/document.model.js");
+const Document = require("../models/document.model.js");
 const db = require("../config/database");
 const { deleteWithFiles } = require("../utils/storedFiles");
 /**-----------------------------------------------

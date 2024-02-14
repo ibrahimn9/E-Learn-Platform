@@ -1,7 +1,7 @@
 const ApiError = require("../utils/ApiError");
 const asyncHandler = require("express-async-handler");
-const AssignmentResult = require("../model/assignmentResult.model");
-const Submission = require("../model/submission.model");
+const AssignmentResult = require("../models/assignmentResult.model");
+const Submission = require("../models/submission.model");
 const evaluateSubmission = asyncHandler(async (req, res, next) => {
   const { status, studentId } = req.body;
   // The student must have submitted something to be evaluated

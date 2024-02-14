@@ -1,10 +1,10 @@
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const asyncHandler = require("express-async-handler");
-const Student = require("../model/student.model.js");
-const Teacher = require("../model/teacher.model.js");
-const Admin = require("../model/admin.model.js");
-const VerificationToken = require("../model/verificationToken.model.js");
+const Student = require("../models/student.model.js");
+const Teacher = require("../models/teacher.model.js");
+const Admin = require("../models/admin.model.js");
+const VerificationToken = require("../models/verificationToken.model.js");
 const ApiError = require("../utils/ApiError.js");
 const createToken = require("../utils/createToken.js");
 const toPublicUser = require("../utils/publicUser.js");
@@ -13,7 +13,7 @@ const { sendTemplateEmail } = require("../utils/mailer.js");
 const { generateToken, hashToken } = require("../utils/tokens.js");
 const { replaceToken, consumeToken } = require("../utils/tokenStore.js");
 const withTransaction = require("../utils/transaction.js");
-const config = require("../config");
+const config = require("../config/index");
 
 const GENERIC_RESET_MESSAGE =
 	"If an account exists for this email, password reset instructions have been sent";

@@ -1,5 +1,5 @@
 const asyncHandler = require("express-async-handler");
-const Progress = require("../model/progress.model");
+const Progress = require("../models/progress.model");
 
 /**-----------------------------------------------
  * @desc    Finished documents of a module for the current student

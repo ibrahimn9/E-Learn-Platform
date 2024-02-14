@@ -1,10 +1,10 @@
 const asyncHandler = require("express-async-handler");
 const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError");
-const cohort = require("../model/cohort.model");
-const Class = require("../model/class.model");
-const associationCohortTeacher = require("../model/cohorte_teacher_association.model");
-const associationCohortModule = require("../model/module_cohorte_association.model");
+const cohort = require("../models/cohort.model");
+const Class = require("../models/class.model");
+const associationCohortTeacher = require("../models/cohortTeacher.model");
+const associationCohortModule = require("../models/moduleCohort.model");
 const withTransaction = require("../utils/transaction");
 
 /**-----------------------------------------------

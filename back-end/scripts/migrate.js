@@ -13,7 +13,7 @@
 const fs = require("fs");
 const path = require("path");
 const mysql = require("mysql2/promise");
-const config = require("../config");
+const config = require("../config/index");
 
 const MIGRATIONS_DIR = path.join(__dirname, "..", "db", "migrations");
 

@@ -1,8 +1,8 @@
 const asyncHandler = require("express-async-handler");
 const groupBy = require("../utils/groupBy");
-const Module = require("../model/module.model");
-const Chapter = require("../model/chapter.model");
-const Document = require("../model/document.model");
+const Module = require("../models/module.model");
+const Chapter = require("../models/chapter.model");
+const Document = require("../models/document.model");
 
 
 

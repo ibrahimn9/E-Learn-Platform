@@ -1,7 +1,7 @@
 const ApiError = require("../utils/ApiError");
 const asyncHandler = require("express-async-handler");
-const Submission = require("../model/submission.model.js");
-const File = require("../model/file.model.js");
+const Submission = require("../models/submission.model.js");
+const File = require("../models/file.model.js");
 const withTransaction = require("../utils/transaction");
 const { discardUpload, removePublicFile } = require("../utils/files");
 

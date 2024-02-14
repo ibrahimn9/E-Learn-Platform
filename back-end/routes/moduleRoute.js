@@ -8,7 +8,7 @@ const {
   updateModule,
 } = require("../controllers/moduleController");
 
-const { createModuleValidator } = require("../utils/validator/moduleValidator");
+const { createModuleValidator } = require("../validators/moduleValidator");
 
 const authServices = require("../controllers/authController");
 const { protect, allowedTo } = authServices;

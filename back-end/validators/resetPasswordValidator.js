@@ -1,6 +1,6 @@
 const { check } = require("express-validator");
-const validatorMiddleware = require("../../middlewares/validator");
-const { passwordValidator } = require("../passwordPolicy");
+const validatorMiddleware = require("../middlewares/validator");
+const { passwordValidator } = require("../utils/passwordPolicy");
 
 exports.resetPasswordValidator = [
 	check("newPassword")

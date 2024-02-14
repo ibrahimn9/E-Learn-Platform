@@ -8,7 +8,7 @@ const {
   deleteResource,
   getAllResources,
   getAllResourcesByModuleId,
-} = require("../controllers/resourceControllers");
+} = require("../controllers/resourceController");
 
 const authServices = require("../controllers/authController");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");

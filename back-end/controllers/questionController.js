@@ -1,11 +1,11 @@
 const asyncHandler = require("express-async-handler");
 const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError.js");
-const Quiz = require("../model/quiz.model.js");
-const Question = require("../model/question.model.js");
-const Option = require("../model/option.model.js");
+const Quiz = require("../models/quiz.model.js");
+const Question = require("../models/question.model.js");
+const Option = require("../models/option.model.js");
 const withTransaction = require("../utils/transaction");
-const StudentQuiz = require("../model/quiz_student-association.model.js");
+const StudentQuiz = require("../models/studentQuiz.model.js");
 const { assertQuizAttemptAllowed } = require("../utils/quizRules");
 // Insert one question and its options using the given transaction connection
 const saveQuestionWithOptions = async (conn, quizId, text, note, options = []) => {

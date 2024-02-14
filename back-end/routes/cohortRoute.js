@@ -6,9 +6,9 @@ const {
 	getCohortAll,
 	getCohortById,
 	editCohort,
-} = require("../controllers/cohorteController");
+} = require("../controllers/cohortController");
 
-const { createCohortValidator } = require("../utils/validator/cohortValidator");
+const { createCohortValidator } = require("../validators/cohortValidator");
 
 const authServices = require("../controllers/authController");
 // This route is Authorized For Admin

@@ -1,5 +1,5 @@
 const ApiError = require("./ApiError");
-const StudentQuiz = require("../model/quiz_student-association.model");
+const StudentQuiz = require("../models/studentQuiz.model");
 
 /**
  * Check that a student may open (or submit) a quiz right now.

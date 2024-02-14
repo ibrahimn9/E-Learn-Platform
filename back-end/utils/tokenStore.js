@@ -1,4 +1,4 @@
-const VerificationToken = require("../model/verificationToken.model");
+const VerificationToken = require("../models/verificationToken.model");
 const withTransaction = require("./transaction");
 const ApiError = require("./ApiError");
 

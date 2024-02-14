@@ -1,6 +1,6 @@
-const Chapter = require('../model/chapter.model.js');
+const Chapter = require('../models/chapter.model.js');
 const groupBy = require("../utils/groupBy");
-const Document = require("../model/document.model.js");
+const Document = require("../models/document.model.js");
 
 const asyncHandler = require("express-async-handler");
 const { deleteWithFiles } = require("../utils/storedFiles");

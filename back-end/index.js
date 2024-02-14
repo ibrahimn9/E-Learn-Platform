@@ -4,7 +4,7 @@
  */
 const http = require("http");
 const app = require("./app");
-const config = require("./config");
+const config = require("./config/index");
 const { waitForDatabase } = require("./utils/dbReady");
 const db = require("./config/database");
 const logger = require("./utils/logger");

@@ -1,7 +1,7 @@
 const express = require("express");
 const authServices = require("../controllers/authController");
 const {createChapter,getAllChapters, deleteChapter} = require("../controllers/chapterController");
-const {chapterValidator} =  require("../utils/validator/chapterValidator");
+const {chapterValidator} =  require("../validators/chapterValidator");
 const router = express.Router();
 const { protect, allowedTo } = authServices;
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");

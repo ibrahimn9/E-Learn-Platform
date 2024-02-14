@@ -1,7 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError.js");
-const Assignment = require("../model/assignment.model.js");
-const File = require("../model/file.model.js");
+const Assignment = require("../models/assignment.model.js");
+const File = require("../models/file.model.js");
 const path = require("path");
 const { canAccessModule } = require("../middlewares/access.js");
 const withTransaction = require("../utils/transaction");

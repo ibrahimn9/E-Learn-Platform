@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const { getUserAll, getUserById } = require("../controllers/userControllers");
+const { getUserAll, getUserById } = require("../controllers/userController");
 
 const authServices = require("../controllers/authController");
 // This route is Authorized For Admin

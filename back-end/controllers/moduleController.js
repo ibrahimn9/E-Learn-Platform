@@ -1,12 +1,12 @@
 const asyncHandler = require("express-async-handler");
 const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError");
-const Class = require("../model/class.model");
-const Teacher = require("../model/teacher.model");
-const Module = require("../model/module.model");
-const associationModuleTeacher = require("../model/module_teacher_association.model");
-const associationCohortModule = require("../model/module_cohorte_association.model");
-const associationModuleClass = require("../model/class_module_association.model");
+const Class = require("../models/class.model");
+const Teacher = require("../models/teacher.model");
+const Module = require("../models/module.model");
+const associationModuleTeacher = require("../models/moduleTeacher.model");
+const associationCohortModule = require("../models/moduleCohort.model");
+const associationModuleClass = require("../models/classModule.model");
 const withTransaction = require("../utils/transaction");
 const { deleteWithFiles } = require("../utils/storedFiles");
 

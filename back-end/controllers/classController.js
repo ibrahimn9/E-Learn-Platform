@@ -1,6 +1,6 @@
 const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError.js");
-const Class = require("../model/class.model.js");
+const Class = require("../models/class.model.js");
 
 const addSpecialty = asyncHandler(async (req, res, next) => {
 	const { className, specialty } = req.body;

@@ -1,7 +1,7 @@
 const express = require("express");
 const authServices = require("../controllers/authController");
 const {addNewDocument, deleteDocument, getCount} = require("../controllers/documentController");
-const {documentValidator} =  require("../utils/validator/documentValidator");
+const {documentValidator} =  require("../validators/documentValidator");
 const router = express.Router();
 const { upload } = require("../middlewares/multer");
 

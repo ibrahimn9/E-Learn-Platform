@@ -1,6 +1,6 @@
 const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError.js");
-const Resource = require("../model/resource.model.js");
+const Resource = require("../models/resource.model.js");
 
 /** Only http(s) links: a javascript: or data: URL would be stored XSS. */
 const isHttpUrl = (value) => {

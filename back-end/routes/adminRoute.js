@@ -16,7 +16,7 @@ const {
   uploadStudentValidator,
   uploadTeacherValidator,
   updateStudentValidator,
-} = require("../utils/validator/userValidator");
+} = require("../validators/userValidator");
 const router = express.Router();
 
 const authServices = require("../controllers/authController");
