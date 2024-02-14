@@ -33,7 +33,6 @@ app.use(
   })
 );
 
-app.set("view engine", "ejs");
 // Security headers. Uploaded media is served to the front-end origin.
 app.use(
   helmet({

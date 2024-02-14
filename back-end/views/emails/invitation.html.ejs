@@ -1,0 +1,11 @@
+<%- include("partials/header", { title: `Your ${brand.appName} account is ready`, preheader: "Choose a password to sign in for the first time." }) %>
+<p style="margin:0 0 8px 0;font-size:15px;">Hi <%= fullName %>,</p>
+<h1 style="margin:0 0 16px 0;font-size:22px;line-height:28px;color:#00184e;">Your <%= brand.appName %> account is ready</h1>
+<p style="margin:0;font-size:15px;line-height:22px;">
+  An administrator created a <%= role %> account for you with this email address. Choose a password to sign in.
+</p>
+<%- include("partials/button", { url: actionUrl, label: "Choose my password" }) %>
+<p style="margin:0 0 8px 0;font-size:14px;color:#374151;">
+  This link expires in <%= expiresIn %>. After that, use "Forgot password" on the sign-in page to get a new one.
+</p>
+<%- include("partials/footer") %>

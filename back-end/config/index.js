@@ -78,6 +78,12 @@ const config = {
 		user: env.EMAIL_USER,
 		password: env.EMAIL_PASSWORD,
 		from: env.EMAIL_FROM || env.EMAIL_USER,
+		/** Name shown in emails and their subjects. */
+		appName: env.APP_NAME || "E-Learn",
+		/** Absolute URL of a logo for emails; the app name is shown without it. */
+		logoUrl: env.EMAIL_LOGO_URL || null,
+		/** Address shown in the email footer for questions (optional). */
+		supportEmail: env.EMAIL_SUPPORT || null,
 	},
 };
 

@@ -1,4 +1,8 @@
-jest.mock("../../utils/mailer", () => ({ sendTemplateEmail: jest.fn().mockResolvedValue() }));
+// emails are rendered for real but never sent
+jest.mock("../../utils/mailer", () => ({
+	...jest.requireActual("../../utils/mailer"),
+	sendTemplateEmail: jest.fn().mockResolvedValue(),
+}));
 
 const db = require("../../config/database");
 const { sendTemplateEmail } = require("../../utils/mailer");
@@ -8,7 +12,7 @@ const { agent, signedIn } = require("./helpers/agents");
 /** Token from the link of the last email sent ("...token=abc" or ".../verify/abc"). */
 const lastEmailLink = () => {
 	const { data } = sendTemplateEmail.mock.calls.at(-1)[0];
-	return data.confirm_link;
+	return data.actionUrl;
 };
 
 let ids;

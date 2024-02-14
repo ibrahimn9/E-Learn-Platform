@@ -1,4 +1,8 @@
-jest.mock("../../utils/mailer", () => ({ sendTemplateEmail: jest.fn().mockResolvedValue() }));
+// emails are rendered for real but never sent
+jest.mock("../../utils/mailer", () => ({
+	...jest.requireActual("../../utils/mailer"),
+	sendTemplateEmail: jest.fn().mockResolvedValue(),
+}));
 
 const db = require("../../config/database");
 const { sendTemplateEmail } = require("../../utils/mailer");

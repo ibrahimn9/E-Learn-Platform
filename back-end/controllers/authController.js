@@ -9,8 +9,8 @@ const ApiError = require("../utils/ApiError.js");
 const createToken = require("../utils/createToken.js");
 const toPublicUser = require("../utils/publicUser.js");
 const { setAuthCookie, clearAuthCookie, COOKIE_NAME } = require("../utils/authCookie.js");
-const { sendTemplateEmail } = require("../utils/mailer.js");
-const { generateToken, hashToken } = require("../utils/tokens.js");
+const { sendTemplateEmail, formatDuration } = require("../utils/mailer.js");
+const { generateToken, hashToken, TOKEN_TTL_MINUTES } = require("../utils/tokens.js");
 const { replaceToken, consumeToken } = require("../utils/tokenStore.js");
 const withTransaction = require("../utils/transaction.js");
 const config = require("../config/index");
@@ -66,11 +66,12 @@ const sendVerificationEmail = async (user, role) => {
 	await replaceToken(user.id, role, "verify", hash, expiresAt);
 	await sendTemplateEmail({
 		to: user.email,
-		subject: "Verify your E-Learn account",
-		template: "emailTemplate",
+		subject: "Confirm your email address",
+		template: "verify-email",
 		data: {
-			user_fullName: user.fullName,
-			confirm_link: `${config.frontendUrl}/verify-email/${user.id}/${token}`,
+			fullName: user.fullName,
+			actionUrl: `${config.frontendUrl}/verify-email/${user.id}/${token}`,
+			expiresIn: formatDuration(TOKEN_TTL_MINUTES.verify),
 		},
 	});
 };
@@ -205,11 +206,12 @@ const forgotPasswordController = asyncHandler(async (req, res) => {
 
 	await sendTemplateEmail({
 		to: user.email,
-		subject: "Reset your E-Learn password",
-		template: "emailTemplate",
+		subject: "Reset your password",
+		template: "reset-password",
 		data: {
-			user_fullName: user.fullName,
-			confirm_link: `${config.frontendUrl}/reset-password?token=${token}`,
+			fullName: user.fullName,
+			actionUrl: `${config.frontendUrl}/reset-password?token=${token}`,
+			expiresIn: formatDuration(TOKEN_TTL_MINUTES.reset),
 		},
 	});
 	res.status(200).json({ message: GENERIC_RESET_MESSAGE });

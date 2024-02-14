@@ -1,0 +1,10 @@
+<%- include("partials/header", { title: "Confirm your email address", preheader: "Confirm your email to activate your account." }) %>
+<p style="margin:0 0 8px 0;font-size:15px;">Hi <%= fullName %>,</p>
+<h1 style="margin:0 0 16px 0;font-size:22px;line-height:28px;color:#00184e;">Confirm your email address</h1>
+<p style="margin:0;font-size:15px;line-height:22px;">
+  Welcome to <%= brand.appName %>. Confirm that this address belongs to you to activate your account.
+</p>
+<%- include("partials/button", { url: actionUrl, label: "Confirm my email" }) %>
+<p style="margin:0 0 8px 0;font-size:14px;color:#374151;">This link expires in <%= expiresIn %> and works once.</p>
+<p style="margin:0;font-size:14px;color:#374151;">If you did not expect this email, you can ignore it.</p>
+<%- include("partials/footer") %>

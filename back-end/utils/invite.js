@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 const config = require("../config/index");
-const { sendTemplateEmail } = require("./mailer");
+const { sendTemplateEmail, formatDuration } = require("./mailer");
 const { replaceToken } = require("./tokenStore");
 const { generateToken } = require("./tokens");
 
@@ -22,11 +22,13 @@ const sendInvitation = async ({ id, fullName, email }, role) => {
 
 	await sendTemplateEmail({
 		to: email,
-		subject: "Your E-Learn account: choose a password",
-		template: "emailTemplate",
+		subject: "Your account is ready",
+		template: "invitation",
 		data: {
-			user_fullName: fullName,
-			confirm_link: `${config.frontendUrl}/reset-password?token=${token}`,
+			fullName,
+			role,
+			actionUrl: `${config.frontendUrl}/reset-password?token=${token}`,
+			expiresIn: formatDuration(INVITE_TTL_HOURS * 60),
 		},
 	});
 };

@@ -17,7 +17,7 @@ const transporter = nodemailer.createTransport({
 
 /**
  * Sends an HTML email.
- * @param {{ email: string, subject: string, message: string }} options
+ * @param {{ email: string, subject: string, message: string, text?: string }} options
  */
 const sendEmail = async (options) => {
 	await transporter.sendMail({
@@ -25,6 +25,7 @@ const sendEmail = async (options) => {
 		to: options.email,
 		subject: options.subject,
 		html: options.message,
+		text: options.text,
 	});
 };
 
