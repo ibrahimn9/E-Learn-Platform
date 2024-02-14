@@ -30,7 +30,7 @@ const createQuiz = asyncHandler(async (req, res, next) => {
 		}
 	});
 
-	res.status(201).json({ message: "Quiz Added" });
+	res.status(201).json({ message: "Quiz created successfully" });
 });
 
 const editQuiz = asyncHandler(async (req, res, next) => {
@@ -69,7 +69,7 @@ const editQuiz = asyncHandler(async (req, res, next) => {
 		hasDuration ? duration : null,
 		timeEnd ? new Date(timeEnd) : null
 	);
-	return res.status(200).json({ msg: "Updated Successfully" });
+	return res.status(200).json({ message: "Quiz updated successfully" });
 });
 const deleteQuiz = asyncHandler(async (req, res, next) => {
 	const [[document]] = await Quiz.findById(req.params.quizId);
@@ -90,7 +90,7 @@ const getQuizById = asyncHandler(async (req, res, next) => {
 const searchQuiz = asyncHandler(async (req, res, next) => {
 	const { quizName } = req.query || null;
 	const [result] = await Quiz.fetchAll(quizName);
-	res.status(200).json(result);
+	res.status(200).json({ data: result });
 });
 const fetchQuizByModule = asyncHandler(async (req, res, next) => {
 	const { moduleId } = req.params;
@@ -103,7 +103,7 @@ const fetchQuizByModule = asyncHandler(async (req, res, next) => {
 		req.role === "student"
 			? await Quiz.findByIdModuleForStudent(moduleId, req.user.id)
 			: await Quiz.findByIdModule(moduleId);
-	res.status(200).json(data);
+	res.status(200).json({ data });
 });
 const fetchQuizByTeacher = asyncHandler(async (req, res, next) => {
 	const { teacherId } = req.params;
@@ -112,11 +112,11 @@ const fetchQuizByTeacher = asyncHandler(async (req, res, next) => {
 		return next(new ApiError(`There is no Teacher for this Id`, 404));
 	}
 	const [data] = await Quiz.findByIdTeacher(teacherId);
-	res.status(200).json(data);
+	res.status(200).json({ data });
 });
 const getStudentQuiz = asyncHandler(async (req, res) => {
 	const [result] = await Quiz.getStudentQuiz(req.user.id);
-	res.status(200).json(result);
+	res.status(200).json({ data: result });
 });
 module.exports = {
 	createQuiz,

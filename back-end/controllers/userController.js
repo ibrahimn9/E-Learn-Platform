@@ -25,7 +25,7 @@ const getUserAll = asyncHandler(async (req, res, next) => {
     }
   }else if (role === "editor") {
     const [data] = await Teacher.getEditors();
-    return res.status(200).json(data);
+    return res.status(200).json({ data });
   } else {
     const [usersStudent] = await Student.findByNameOrEmail(
       name,
@@ -83,7 +83,7 @@ const getUserById = asyncHandler(async (req, res, next) => {
 
 const getEditors = asyncHandler(async (req, res, next) => {
   const [editors] = await Teacher.getEditors();
-  res.status(200).json(editors);
+  res.status(200).json({ data: editors });
 });
 
 module.exports = { getUserAll, getUserById, getEditors };

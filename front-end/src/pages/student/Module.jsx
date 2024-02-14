@@ -45,9 +45,9 @@ const Module = () => {
         setModuleData({
           ...moduleRes.data.data,
           moocs: moocsRes.data.data ?? [],
-          chapters: chaptersRes.data ?? [],
+          chapters: chaptersRes.data.data ?? [],
           resources: resourcesRes.data.data ?? [],
-          quiz: quizRes.data ?? [],
+          quiz: quizRes.data.data ?? [],
           assignments: assignmentRes.data.data ?? [],
         });
       } catch (err) {

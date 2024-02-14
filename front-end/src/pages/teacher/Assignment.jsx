@@ -33,7 +33,7 @@ const Assignment = () => {
     try {
       const res = await teacher.getMyModules(id);
       const modulesData = await Promise.all(
-        res.data.map(async (module) => {
+        res.data.data.map(async (module) => {
           const assignmentRes = await assignment.getAll(id, module.id);
           module.assignments = assignmentRes.data.data;
           return module;

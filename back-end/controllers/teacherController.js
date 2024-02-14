@@ -29,7 +29,7 @@ const getModulesOfTeacher = asyncHandler(async (req,res,next)=>{
       for (const module of modules) {
           module.chapters = chaptersByModule.get(module.id) || [];
       }
-      return res.status(200).json(modules);
+      return res.status(200).json({ data: modules });
   })
 
 module.exports ={

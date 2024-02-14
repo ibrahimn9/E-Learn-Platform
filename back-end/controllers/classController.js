@@ -13,7 +13,7 @@ const addSpecialty = asyncHandler(async (req, res, next) => {
 		throw err; // the real cause reaches the error middleware
 	}
 
-	res.status(201).json({ message: "Specialty Added" });
+	res.status(201).json({ message: "Specialty added successfully" });
 });
 
 const getClassById = asyncHandler(async (req, res, next) => {
@@ -30,7 +30,7 @@ const getClassAll = asyncHandler(async (req, res, next) => {
 const updateSpecialty = asyncHandler(async (req, res, next) => {
 	const { specialty } = req.body;
 	await Class.updateSpecialty(specialty, req.params.classId);
-	res.status(200).json({ message: "Specialty Updated" });
+	res.status(200).json({ message: "Specialty updated successfully" });
 });
 
 const deleteSpecialty = asyncHandler(async (req, res, next) => {

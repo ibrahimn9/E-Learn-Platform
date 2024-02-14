@@ -8,6 +8,7 @@ import teacher from "../../services/teacher";
 import mooc from "../../services/mooc";
 import { fileUrl } from "../../services/http";
 import useCurrentUser from "../../hooks/useCurrentUser";
+import { errorMessage } from "../../utils/apiError";
 
 const MoocManagement = () => {
 
@@ -24,7 +25,7 @@ const MoocManagement = () => {
     try {
       const res = await teacher.getMyModules(id);
       const modulesData = await Promise.all(
-        res.data.map(async (module) => {
+        res.data.data.map(async (module) => {
           const moocsRes = await mooc.getMoocsByModule(module.id);
           module.moocs = moocsRes.data.data;
           return module;
@@ -78,9 +79,7 @@ const MoocManagement = () => {
         setRefetchTModules(!refetchTModules);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.msg);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

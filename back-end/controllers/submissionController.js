@@ -43,7 +43,7 @@ const submitAssignment = asyncHandler(async (req, res, next) => {
 
     res
       .status(existing ? 200 : 201)
-      .json({ msg: existing ? "Submission updated" : "Submission saved" });
+      .json({ message: existing ? "Submission updated" : "Submission saved" });
   } catch (err) {
     discardUpload(file);
     if (err.code === "ER_DUP_ENTRY") {

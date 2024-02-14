@@ -23,9 +23,9 @@ const evaluateSubmission = asyncHandler(async (req, res, next) => {
   // correct even when two evaluations of the same pair race each other
   await new AssignmentResult(req.params.assignmentId, studentId, status).upsert();
   if (existing.length) {
-    return res.status(200).json({ msg: "Evaluation updated successfully" });
+    return res.status(200).json({ message: "Evaluation updated successfully" });
   }
-  res.status(201).json({ msg: "Evaluation added successfully" });
+  res.status(201).json({ message: "Evaluation added successfully" });
 });
 
 const getAssignmentEvaluation = asyncHandler(async (req, res, next) => {

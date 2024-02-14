@@ -5,6 +5,7 @@ import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import users from "../../services/users";
 import admin from "../../services/admin";
+import { errorMessage } from "../../utils/apiError";
 
 const Teacher = () => {
   const { refetchTeachers, setRefetchTeachers } = useStateContext();
@@ -53,9 +54,7 @@ const Teacher = () => {
         setRefetchTeachers(!refetchTeachers);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

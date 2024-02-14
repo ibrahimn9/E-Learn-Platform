@@ -67,8 +67,8 @@ exports.updateStudentValidator = [
 exports.searchUserValidator = [
   query("role")
     .optional()
-    .isIn(["admin", "teacher", "student"])
-    .withMessage("role must be admin, teacher or student"),
+    .isIn(["student", "teacher", "editor"])
+    .withMessage("role must be student, teacher or editor"),
   ...searchQuery("name", "email"),
   validate,
 ];

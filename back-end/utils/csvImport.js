@@ -126,7 +126,7 @@ const importUsers = async ({ filePath, adminId, label, columns = [], validateRow
         `${invalid.length} of ${rows.length} rows are invalid, nothing was imported`,
         400
       );
-      error.details = { rows: invalid };
+      error.details = { errors: invalid };
       throw error;
     }
 
@@ -166,10 +166,7 @@ const importUsers = async ({ filePath, adminId, label, columns = [], validateRow
         `${results.length} ${label}${results.length === 1 ? "" : "s"} imported` +
         (invited ? `, ${invited} invited by email` : "") +
         (failedInvites ? `, ${failedInvites} invitation(s) failed` : ""),
-      imported: results.length,
-      invited,
-      failedInvites,
-      rows: results,
+      summary: { imported: results.length, invited, failedInvites, rows: results },
     };
   } finally {
     // the CSV may contain plaintext passwords: never keep it

@@ -12,14 +12,11 @@ const Chapter = require("../models/chapter.model");
 const getModulesByCohorteId = asyncHandler(async(req,res,next)=>{
     const {cohortId} = req.params;
     const [modules] = await Module.getModulesByCohorteId(cohortId);
-    if(!modules){
-        return res.status(404).json({message:"modules not found"});
-    }
     for(const module of modules){
         const [chapters] = await Chapter.getAllByModuleId(module.id);
         module.chapters = [...chapters];
     }
-    return res.status(200).json(modules);
+    return res.status(200).json({ data: modules });
 })
 
 
@@ -32,10 +29,7 @@ const getModulesByCohorteId = asyncHandler(async(req,res,next)=>{
 const getModulesByStudentId = asyncHandler(async(req,res,next)=>{
     const {studentId} = req.params;
     const [modules] = await Module.getModulesByStudentId(studentId);
-    if(!modules){
-        return res.status(404).json({message:"modules not found"});
-    }
-    return res.status(200).json(modules);
+    return res.status(200).json({ data: modules });
 })
 
 module.exports ={

@@ -27,7 +27,7 @@ const addSingleQuestion = asyncHandler(async (req, res, next) => {
   await withTransaction((conn) =>
     saveQuestionWithOptions(conn, quizId, questionText, note, options)
   );
-  res.status(201).json({ msg: "Question Added" });
+  res.status(201).json({ message: "Question added successfully" });
 });
 
 const addMultipleQuestion = asyncHandler(async (req, res, next) => {
@@ -49,7 +49,7 @@ const addMultipleQuestion = asyncHandler(async (req, res, next) => {
       );
     }
   });
-  res.status(201).json({ msg: "Questions Added" });
+  res.status(201).json({ message: "Questions added successfully" });
 });
 const updateQuestion = asyncHandler(async (req, res, next) => {
   const { note, questionText, options } = req.body || {};
@@ -68,7 +68,7 @@ const updateQuestion = asyncHandler(async (req, res, next) => {
     }
     await Question.updateQuestion(questionId, note, questionText, conn);
   });
-  res.status(200).json({ msg: "updated Successfully" });
+  res.status(200).json({ message: "Question updated successfully" });
 });
 const deleteQuestion = asyncHandler(async (req, res, next) => {
   const [[document]] = await Question.findById(req.params.questionId);
@@ -106,7 +106,7 @@ const getQuestionsQuiz = asyncHandler(async (req, res, next) => {
       : options.map(({ isCorrect, ...option }) => option);
     item.optionsIds = options.map((value) => value.id);
   }
-  res.status(200).json({ questions: result, scoreTotal: total });
+  res.status(200).json({ data: { questions: result, scoreTotal: total } });
 });
 
 const getQuestionsQuizStudent = asyncHandler(async (req, res, next) => {
@@ -128,7 +128,7 @@ const getQuestionsQuizStudent = asyncHandler(async (req, res, next) => {
     item.options = options.map((option) => option.optionText);
     item.optionsIds = options.map((value) => value.id);
   }
-  res.status(200).json({ questions: result, scoreTotal: total, secondsLeft });
+  res.status(200).json({ data: { questions: result, scoreTotal: total, secondsLeft } });
 });
 
 module.exports = {

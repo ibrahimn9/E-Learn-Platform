@@ -50,7 +50,7 @@ const createAssignment = asyncHandler(async (req, res, next) => {
     return insertId;
   });
 
-  res.status(201).json({ msg: "Assignment Created Successfully", id: assignmentId });
+  res.status(201).json({ message: "Assignment created successfully", data: { id: assignmentId } });
 });
 
 const deleteAssignment = asyncHandler(async (req, res, next) => {
@@ -88,7 +88,7 @@ const updateAssignment = asyncHandler(async (req, res, next) => {
     moduleId,
     endDate
   );
-  res.status(200).json({ msg: "Assignment Updated" });
+  res.status(200).json({ message: "Assignment updated successfully" });
 });
 const getAssignment = asyncHandler(async (req, res, next) => {
   const [[document]] = await Assignment.findById(req.params.assignmentId);

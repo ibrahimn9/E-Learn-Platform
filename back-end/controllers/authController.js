@@ -57,7 +57,7 @@ const startSession = (res, user, role, message) => {
 	const token = createToken([user.id, role, user.tokenVersion]);
 	setAuthCookie(res, token)
 		.status(200)
-		.json({ message, userData: toPublicUser(user), role });
+		.json({ message, data: { user: toPublicUser(user), role } });
 };
 
 /** Issues a fresh verification token and emails the link. */
@@ -101,7 +101,11 @@ const signInController = asyncHandler(async (req, res, next) => {
 		);
 	}
 	await sendVerificationEmail(user, role);
-	res.status(200).json({ message: "Email Verification Was sent To user" });
+	// 202: no session yet, the user must confirm the email first
+	res.status(202).json({
+		message: "A verification email was sent, please check your inbox",
+		data: { verificationRequired: true },
+	});
 });
 
 /**-----------------------------------------------
@@ -125,7 +129,7 @@ const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
 		await userModels[role].updateUserVerified(true, user.id, conn);
 	});
 	user.isVerified = true;
-	startSession(res, user, role, "Your account verified");
+	startSession(res, user, role, "Your account is verified");
 });
 
 /** Authentication middleware: loads the user of the session cookie. */
@@ -264,7 +268,7 @@ const resendEmail = asyncHandler(async (req, res) => {
  * @access  authenticated
  ------------------------------------------------*/
 const getMe = (req, res) => {
-	res.status(200).json({ userData: req.user, role: req.role });
+	res.status(200).json({ data: { user: req.user, role: req.role } });
 };
 
 module.exports = {

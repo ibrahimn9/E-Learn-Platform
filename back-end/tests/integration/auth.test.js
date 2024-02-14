@@ -22,14 +22,14 @@ describe("sign-in and session", () => {
 		const a = agent();
 		const res = await a.post("/api/v1/auth/signIn").send({ email: "teacher@test.local", password: PASSWORDS.teacher });
 		expect(res.status).toBe(200);
-		expect(res.body.role).toBe("teacher");
-		expect(res.body.userData).not.toHaveProperty("password");
+		expect(res.body.data.role).toBe("teacher");
+		expect(res.body.data.user).not.toHaveProperty("password");
 		const cookie = res.headers["set-cookie"].join(";");
 		expect(cookie).toMatch(/HttpOnly/i);
 
 		const me = await a.get("/api/v1/auth/me");
 		expect(me.status).toBe(200);
-		expect(me.body.userData.email).toBe("teacher@test.local");
+		expect(me.body.data.user.email).toBe("teacher@test.local");
 	});
 
 	test("wrong password and unknown email get the same answer", async () => {

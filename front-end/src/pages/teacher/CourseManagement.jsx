@@ -7,6 +7,7 @@ import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
 import { fileUrl } from "../../services/http";
 import useCurrentUser from "../../hooks/useCurrentUser";
+import { errorMessage } from "../../utils/apiError";
 
 const CourseManagement = () => {
   const { userData } = useStateContext();
@@ -19,7 +20,7 @@ const CourseManagement = () => {
   // fetch modules
   const fetchModules = async () => {
     const res = await teacher.getMyModules(id);
-    setModules(res.data);
+    setModules(res.data.data);
   };
 
   useEffect(() => {
@@ -61,9 +62,7 @@ const CourseManagement = () => {
         setRefetchTModules(!refetchTModules);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 
@@ -100,9 +99,7 @@ const CourseManagement = () => {
         setRefetchTModules(!refetchTModules);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg1(error.response.data.msg);
-      }
+      setErrorMsg1(errorMessage(error));
     }
   };
 

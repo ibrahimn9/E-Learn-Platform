@@ -11,6 +11,7 @@ import users from "../../services/users";
 import admin from "../../services/admin";
 import _class from "../../services/class";
 import useClickOutside from "../../hooks/useClickOutside";
+import { errorMessage } from "../../utils/apiError";
 
 const CreateCohort = () => {
   const { refetchCohorts, setRefetchCohorts } = useStateContext();
@@ -97,9 +98,7 @@ const CreateCohort = () => {
         setRefetchCohorts(!refetchCohorts);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

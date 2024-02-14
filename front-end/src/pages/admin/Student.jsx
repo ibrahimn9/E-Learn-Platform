@@ -9,6 +9,7 @@ import users from "../../services/users";
 import admin from "../../services/admin";
 import _class from "../../services/class";
 import useClickOutside from "../../hooks/useClickOutside";
+import { errorMessage } from "../../utils/apiError";
 
 const Student = () => {
   const { refetchStudents, setRefetchStudents } = useStateContext();
@@ -66,9 +67,7 @@ const Student = () => {
         setRefetchStudents(!refetchStudents);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

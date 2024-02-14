@@ -6,7 +6,7 @@ const createResource = asyncHandler(async (req, res, next) => {
   // validated by createResourceValidator (http(s) links only)
   const { description, type, link, idModule } = req.body;
   const [{ insertId }] = await new Resource(description || null, type, link, idModule).save();
-  res.status(201).json({ message: "Resource Added", id: insertId });
+  res.status(201).json({ message: "Resource added successfully", data: { id: insertId } });
 });
 
 const getResourceById = asyncHandler(async (req, res, next) => {
@@ -29,7 +29,7 @@ const getAllResources = asyncHandler(async (req, res, next) => {
 const updateResource = asyncHandler(async (req, res, next) => {
   const { description, link } = req.body;
   await Resource.updateResource(description, link, req.params.resourceId);
-  res.status(200).json({ message: "resource Updated" });
+  res.status(200).json({ message: "Resource updated successfully" });
 });
 
 const deleteResource = asyncHandler(async (req, res, next) => {

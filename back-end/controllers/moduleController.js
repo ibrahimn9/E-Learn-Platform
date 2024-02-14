@@ -116,7 +116,7 @@ const createModule = asyncHandler(async (req, res, next) => {
     }
   });
 
-  res.status(201).json({ message: "Module Created" });
+  res.status(201).json({ message: "Module created successfully" });
 });
 
 /**-----------------------------------------------
@@ -186,7 +186,7 @@ const updateModule = asyncHandler(async (req, res, next) => {
     );
   });
 
-  res.status(200).json({ message: "Module Updated" });
+  res.status(200).json({ message: "Module updated successfully" });
 });
 
 module.exports = {

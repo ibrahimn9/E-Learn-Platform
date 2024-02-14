@@ -24,7 +24,7 @@ const QuizResults = () => {
 
   const fetchResults = async () => {
     const res = await result.getPassedStudents(idQuiz);
-    setStudentsResults(res.data);
+    setStudentsResults(res.data.data);
   };
 
   useEffect(() => {

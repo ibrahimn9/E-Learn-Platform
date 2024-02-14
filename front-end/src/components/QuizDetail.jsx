@@ -4,6 +4,7 @@ import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
 import { useParams } from "react-router-dom";
 import question from "../services/question";
 import result from "../services/result";
+import { errorMessage } from "../utils/apiError";
 
 /** 0 -> "00:00", 303 -> "05:03", 3723 -> "1:02:03" */
 export const formatTime = (totalSeconds) => {
@@ -14,7 +15,6 @@ export const formatTime = (totalSeconds) => {
   return hours ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
 };
 
-const errorMessage = (error, fallback) => error.response?.data?.message || fallback;
 
 const QuizDetail = ({ quiz = [] }) => {
   const { moduleId } = useParams();
@@ -24,7 +24,7 @@ const QuizDetail = ({ quiz = [] }) => {
   const fetchStudentResults = useCallback(async () => {
     try {
       const res = await result.getUserResults(moduleId);
-      setStudentResults(res.data);
+      setStudentResults(res.data.data);
     } catch {
       setStudentResults([]);
     }
@@ -60,8 +60,8 @@ const QuizDetail = ({ quiz = [] }) => {
       const res = await question.getQuestionsByQuizStudent(selected.id);
       submittedRef.current = false;
       setAnswers({});
-      setQuestionsData(res.data);
-      setTimeLeft(res.data.secondsLeft ?? null);
+      setQuestionsData(res.data.data);
+      setTimeLeft(res.data.data.secondsLeft ?? null);
       setActiveQuiz(selected);
     } catch (error) {
       setNotice({ type: "error", text: errorMessage(error, "This quiz cannot be opened") });
@@ -102,7 +102,7 @@ const QuizDetail = ({ quiz = [] }) => {
     try {
       const res = await result.submitResult({ quizId: activeQuiz.id, responses });
       closeQuiz();
-      setNotice({ type: "success", text: res.data.msg });
+      setNotice({ type: "success", text: res.data.message });
       fetchStudentResults();
     } catch (error) {
       // keep the answers on screen so the student can try again

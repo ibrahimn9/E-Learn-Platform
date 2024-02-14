@@ -12,6 +12,7 @@ import admin from "../../services/admin";
 import _class from "../../services/class";
 import useClickOutside from "../../hooks/useClickOutside";
 import module from "../../services/module";
+import { errorMessage } from "../../utils/apiError";
 
 const CreateModules = () => {
   const { refetchModules, setRefetchModules } = useStateContext();
@@ -102,9 +103,7 @@ const CreateModules = () => {
         setEditor("");
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

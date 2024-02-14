@@ -17,7 +17,7 @@ const createChapter =asyncHandler(async (req,res,next)=>{
     const {moduleId} =req.params;
     const chapter = new Chapter(title,description,moduleId);
     await chapter.save();
-    return res.status(201).json({message: 'Chapter created successfully'});
+    return res.status(201).json({message: "Chapter created successfully" });
 });
 
 /**-----------------------------------------------
@@ -38,7 +38,7 @@ const getAllChapters = asyncHandler(async(req,res,next)=>{
     for (const chapter of chapters) {
         chapter.documents = byChapter.get(chapter.id) || [];
     }
-    return res.status(200).json(chapters); 
+    return res.status(200).json({ data: chapters }); 
 })
 
 const deleteChapter = asyncHandler(async (req,res,next)=>{

@@ -13,6 +13,7 @@ import admin from "../services/admin";
 import module from "../services/module";
 import _class from "../services/class";
 import cohort from "../services/cohort";
+import { errorMessage } from "../utils/apiError";
 
 const StudentTable = ({ students }) => {
   const { refetchStudents, setRefetchStudents } = useStateContext();
@@ -97,9 +98,7 @@ const StudentTable = ({ students }) => {
         setRefetchStudents(!refetchStudents);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

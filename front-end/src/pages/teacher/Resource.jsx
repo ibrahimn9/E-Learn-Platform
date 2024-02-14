@@ -11,6 +11,7 @@ import { FaLink } from "react-icons/fa";
 import images from "../../constants/images";
 import { isSafeHttpUrl, safeHref } from "../../utils/safeUrl";
 import useCurrentUser from "../../hooks/useCurrentUser";
+import { errorMessage } from "../../utils/apiError";
 
 const Resource = () => {
   const { userData } = useStateContext();
@@ -37,7 +38,7 @@ const Resource = () => {
     try {
       const res = await teacher.getMyModules(id);
       const modulesData = await Promise.all(
-        res.data.map(async (module) => {
+        res.data.data.map(async (module) => {
           const resourcesRes = await resource.getResourcesByModule(module.id);
           module.resources = resourcesRes.data.data;
           return module;
@@ -96,9 +97,7 @@ const Resource = () => {
         setRefetchTModules(!refetchTModules);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message || error.response.data.msg);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

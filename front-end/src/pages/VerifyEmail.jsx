@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import auth from "../services/auth";
 import { useStateContext } from "../context/StateContext";
+import { sessionFrom } from "../utils/user";
+import { errorMessage } from "../utils/apiError";
 
 // Landing page of the link sent by email: confirms the account through the
 // API, which also opens the session, then redirects to the user's home.
@@ -16,16 +18,15 @@ const VerifyEmail = () => {
     const verify = async () => {
       try {
         const response = await auth.verifyEmail(userId, token);
-        setUserData(response.data);
+        const session = sessionFrom(response);
+        setUserData(session);
         setStatus("success");
-        navigate(`/${response.data.role}/${response.data.userData.id}`, {
+        navigate(`/${session.role}/${session.userData.id}`, {
           replace: true,
         });
       } catch (error) {
         setStatus("error");
-        setErrorMsg(
-          error.response?.data?.message || "This link is invalid or has expired."
-        );
+        setErrorMsg(errorMessage(error, "This link is invalid or has expired."));
       }
     };
     verify();

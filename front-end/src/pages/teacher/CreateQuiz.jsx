@@ -14,6 +14,7 @@ import { IoCheckbox } from "react-icons/io5";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 import useCurrentUser from "../../hooks/useCurrentUser";
+import { errorMessage } from "../../utils/apiError";
 
 const CreateQuiz = () => {
   const navigate = useNavigate();
@@ -32,9 +33,9 @@ const CreateQuiz = () => {
     try {
       const res = await teacher.getMyModules(id);
       const modulesData = await Promise.all(
-        res.data.map(async (module) => {
+        res.data.data.map(async (module) => {
           const quizRes = await quiz.getQuizByModule(module.id);
-          module.quiz = quizRes.data;
+          module.quiz = quizRes.data.data;
           return module;
         })
       );
@@ -82,9 +83,7 @@ const CreateQuiz = () => {
         setRefetchTModules(!refetchTModules);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.msg);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 
@@ -93,7 +92,7 @@ const CreateQuiz = () => {
   const [refetchQuestions, setRefetchQuestions] = useState(false);
   const getQuizQuestions = async (quizId) => {
     const res = await quiz.getQuestionsByQuiz(quizId);
-    setQuestionsData(res.data);
+    setQuestionsData(res.data.data);
   };
 
   // consult
@@ -142,16 +141,14 @@ const CreateQuiz = () => {
         quizId: quizData.id,
       });
       if (response.status >= 200 && response.status < 300) {
-        setSuccessMsg(response.data.msg);
+        setSuccessMsg(response.data.message);
         setQuestionText("");
         setNote("");
         setOptions([{ text: "", isCorrect: false }]);
         getQuizQuestions(quizData.id);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.msg);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 
@@ -171,9 +168,7 @@ const CreateQuiz = () => {
       getQuizQuestions(quizData.id);
       setSuccessMsg("Question deleted successfully");
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.msg);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

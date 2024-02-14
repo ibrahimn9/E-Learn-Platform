@@ -53,7 +53,7 @@ const uploadStudents = asyncHandler(async (req, res) => {
     },
     insert: (conn, account) => Student.insertHashed(account, conn),
   });
-  res.status(201).json(report);
+  res.status(201).json({ message: report.message, data: report.summary });
 });
 
 /**-----------------------------------------------
@@ -71,7 +71,7 @@ const uploadTeachers = asyncHandler(async (req, res) => {
     validateRow: async () => undefined,
     insert: (conn, account) => Teacher.insertHashed(account, conn),
   });
-  res.status(201).json(report);
+  res.status(201).json({ message: report.message, data: report.summary });
 });
 
 /**-----------------------------------------------
@@ -196,7 +196,7 @@ const uploadStudent = asyncHandler(async (req, res, next) => {
     );
   }
 
-  res.status(201).json({ message: "Student inserted successfully" });
+  res.status(201).json({ message: "Student added successfully" });
 });
 /**-----------------------------------------------
  * @desc    insert one teacher
@@ -249,7 +249,7 @@ const uploadTeacher = asyncHandler(async (req, res, next) => {
     );
   }
 
-  res.status(201).json({ message: "Teacher inserted successfully" });
+  res.status(201).json({ message: "Teacher added successfully" });
 }); 
 
 /**-----------------------------------------------
@@ -268,7 +268,7 @@ const getTeacherWithModules = asyncHandler(async (req, res, next) => {
     return next(new ApiError("Teacher not found", 404));
   }
   const modules = await Teacher.getTeacherWithModules(teacherId);
-  return res.status(200).json({ modules });
+  return res.status(200).json({ data: modules });
 });
 
 /**-----------------------------------------------

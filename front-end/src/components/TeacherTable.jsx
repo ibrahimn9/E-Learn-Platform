@@ -35,7 +35,7 @@ const TeacherTable = ({ teachers }) => {
 
   const fetchEditors = async () => {
     const res = await users.getAll("editor");
-    setEditors(res);
+    setEditors(res.data);
   };
 
   //filter

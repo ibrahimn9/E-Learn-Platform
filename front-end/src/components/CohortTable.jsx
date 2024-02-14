@@ -10,6 +10,7 @@ import cohort from "../services/cohort";
 import _class from "../services/class";
 import { useStateContext } from "../context/StateContext";
 import useClickOutside from "../hooks/useClickOutside";
+import { errorMessage } from "../utils/apiError";
 
 const CohortTable = ({ allTeachers }) => {
   const { refetchCohorts, setRefetchCohorts } = useStateContext();
@@ -164,9 +165,7 @@ const CohortTable = ({ allTeachers }) => {
         setRefetchCohorts(!refetchCohorts);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

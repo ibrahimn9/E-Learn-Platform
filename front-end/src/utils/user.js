@@ -12,3 +12,12 @@ export const initials = (name = "") => {
   const last = words.length > 1 ? words[words.length - 1][0] : "";
   return (first + last).toUpperCase();
 };
+
+/**
+ * The session kept in the app state, from an auth response
+ * ({ data: { user, role } }): { userData, role }.
+ */
+export const sessionFrom = (response) => ({
+  userData: response.data.data.user,
+  role: response.data.data.role,
+});

@@ -6,6 +6,8 @@ import { FaArrowLeft } from "react-icons/fa6";
 import auth from "../services/auth";
 import { useStateContext } from "../context/StateContext";
 import { useLocation, useNavigate } from "react-router-dom";
+import { errorMessage } from "../utils/apiError";
+import { sessionFrom } from "../utils/user";
 
 const Authentication = () => {
   const defaultOptions = {
@@ -35,20 +37,19 @@ const Authentication = () => {
     try {
       const response = await auth.signIn({ email, password });
       if (response.status >= 200 && response.status < 300) {
-        if (response.data.message === "Email Verification Was sent To user")
+        if (response.data.data?.verificationRequired)
           setCurrPage("emailsent");
         else {
-          setUserData(response.data);
+          const session = sessionFrom(response);
+          setUserData(session);
           // back to the page that required signing in, if it is in this role's area
-          const home = `/${response.data.role}/${response.data.userData.id}`;
+          const home = `/${session.role}/${session.userData.id}`;
           const from = location.state?.from;
-          navigate(from && from.startsWith(`/${response.data.role}/`) ? from : home, { replace: true });
+          navigate(from && from.startsWith(`/${session.role}/`) ? from : home, { replace: true });
         }
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 
@@ -57,9 +58,7 @@ const Authentication = () => {
     try {
       const response = await auth.resendEmail({ email });
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 
@@ -71,9 +70,7 @@ const Authentication = () => {
       if (response.status >= 200 && response.status < 300)
         setCurrPage("emailPwdPage");
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

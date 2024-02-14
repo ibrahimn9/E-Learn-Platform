@@ -43,11 +43,11 @@ describe("taking a quiz", () => {
 	test("a student opening the quiz does not see the answers and gets a countdown", async () => {
 		const res = await as.student.get(`/api/v1/questions/${quizId}/student`);
 		expect(res.status).toBe(200);
-		expect(res.body.scoreTotal).toBe(5);
-		expect(res.body.secondsLeft).toBeGreaterThan(19 * 60);
-		expect(res.body.secondsLeft).toBeLessThanOrEqual(20 * 60);
+		expect(res.body.data.scoreTotal).toBe(5);
+		expect(res.body.data.secondsLeft).toBeGreaterThan(19 * 60);
+		expect(res.body.data.secondsLeft).toBeLessThanOrEqual(20 * 60);
 		expect(JSON.stringify(res.body)).not.toMatch(/isCorrect/);
-		questions = res.body.questions;
+		questions = res.body.data.questions;
 	});
 
 	test("a student outside the module cannot open it", async () => {
@@ -64,8 +64,8 @@ describe("taking a quiz", () => {
 		];
 		const res = await as.student.post(`/api/v1/quiz/${quizId}/result`).send({ quizId, responses });
 		expect(res.status).toBe(200);
-		expect(res.body.userScore).toBe(2);
-		expect(res.body.Total).toBe(5);
+		expect(res.body.data.score).toBe(2);
+		expect(res.body.data.total).toBe(5);
 
 		const again = await as.student.post(`/api/v1/quiz/${quizId}/result`).send({ quizId, responses });
 		expect(again.status).toBe(409);
@@ -74,6 +74,6 @@ describe("taking a quiz", () => {
 	test("the teacher sees the result of the student", async () => {
 		const res = await as.teacher.get(`/api/v1/result/quiz/${quizId}/students`);
 		expect(res.status).toBe(200);
-		expect(res.body).toEqual([expect.objectContaining({ email: "student@test.local", score: 2 })]);
+		expect(res.body.data).toEqual([expect.objectContaining({ email: "student@test.local", score: 2 })]);
 	});
 });

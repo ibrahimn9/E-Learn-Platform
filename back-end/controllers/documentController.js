@@ -34,7 +34,7 @@ const addNewDocument = asyncHandler(async (req, res, next) => {
 
   // on failure the error middleware deletes the uploaded file
   await document.save();
-  return res.status(201).json({ message: "Document inserted successfully" });
+  return res.status(201).json({ message: "Document added successfully" });
 });
 
 
@@ -49,8 +49,7 @@ const getCount = asyncHandler(async (req, res, next) => {
   const [[documentsCount]] = await db.query("SELECT COUNT(*) as count FROM documents");
   const [[resourcesCount]] = await db.query("SELECT COUNT(*) as count FROM resources");
   res.status(200).json({
-    documentsCount: documentsCount.count,
-    resourcesCount: resourcesCount.count,
+    data: { documentsCount: documentsCount.count, resourcesCount: resourcesCount.count },
   });
 });
 

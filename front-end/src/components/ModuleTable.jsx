@@ -12,6 +12,7 @@ import { useStateContext } from "../context/StateContext";
 import useClickOutside from "../hooks/useClickOutside";
 import module from "../services/module";
 import users from "../services/users";
+import { errorMessage } from "../utils/apiError";
 
 const ModuleTable = ({ allTeachers, classes }) => {
   const { refetchModules, setRefetchModules } = useStateContext();
@@ -34,7 +35,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
 
   const fetchEditors = async () => {
     const res = await users.getAll("editor");
-    setEditors(res);
+    setEditors(res.data);
   };
 
   useEffect(() => {
@@ -270,9 +271,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
         setRefetchModules(!refetchModules);
       }
     } catch (error) {
-      if (error.response) {
-        setErrorMsg(error.response.data.message);
-      }
+      setErrorMsg(errorMessage(error));
     }
   };
 

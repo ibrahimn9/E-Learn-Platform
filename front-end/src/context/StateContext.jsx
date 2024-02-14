@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import auth from "../services/auth";
+import { sessionFrom } from "../utils/user";
 
 const Context = createContext();
 
@@ -12,7 +13,7 @@ export const StateContext = ({ children }) => {
     let cancelled = false;
     auth
       .me()
-      .then((response) => !cancelled && setUserData(response.data))
+      .then((response) => !cancelled && setUserData(sessionFrom(response)))
       .catch(() => {
         // 401: nobody is signed in
       })

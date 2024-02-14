@@ -30,8 +30,8 @@ describe("student CSV import", () => {
 		].join("\n");
 		const res = await upload(csv);
 		expect(res.status).toBe(201);
-		expect(res.body.imported).toBe(2);
-		expect(res.body.invited).toBe(1);
+		expect(res.body.data.imported).toBe(2);
+		expect(res.body.data.invited).toBe(1);
 		expect(sendTemplateEmail).toHaveBeenCalledTimes(1);
 		expect(await countStudents()).toBe(4);
 	});

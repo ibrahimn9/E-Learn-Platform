@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import auth from "../services/auth";
+import { errorMessage } from "../utils/apiError";
 
 const ResetPassword = () => {
   const [password, setPassword] = useState("");
@@ -25,9 +26,7 @@ const ResetPassword = () => {
           setSuccessMsg(response.data.message);
         }
       } catch (error) {
-        if (error.response) {
-          setErrorMsg(error.response.data.message);
-        }
+        setErrorMsg(errorMessage(error));
       }
     }
   };

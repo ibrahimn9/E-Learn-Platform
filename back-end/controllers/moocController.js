@@ -55,7 +55,7 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 			logger.warn({ err, moocId }, "Thumbnail generation failed");
 		});
 
-	res.status(201).json({ message: "Video uploaded successfully", videoUrl });
+	res.status(201).json({ message: "Video uploaded successfully", data: { id: moocId, videoUrl } });
 });
 
 const getAllMooc = asyncHandler(async (req, res, next) => {
@@ -90,7 +90,7 @@ const updateMooc = asyncHandler(async (req, res, next) => {
 	}
 	const { title, description } = req.body;
 	await Mooc.updateMooc(title, description, req.params.moocId);
-	res.status(200).json({ message: "Mooc Updated" });
+	res.status(200).json({ message: "Video updated successfully" });
 });
 
 const deleteMooc = asyncHandler(async (req, res, next) => {

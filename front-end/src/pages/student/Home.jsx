@@ -9,7 +9,6 @@ import useCurrentUser from "../../hooks/useCurrentUser";
 
 const Home = () => {
   const { userData } = useStateContext();
-  console.log(userData)
   const { user } = useCurrentUser();
   const id = user?.id;
 
@@ -22,7 +21,7 @@ const Home = () => {
   const fetchModules = async () => {
     const res = await student.getModulesByStudentId(id);
 
-    const sortedModules = res.data.sort((a, b) => {
+    const sortedModules = res.data.data.sort((a, b) => {
       if (a.semester === "S1" && b.semester === "S2") {
         return -1;
       }

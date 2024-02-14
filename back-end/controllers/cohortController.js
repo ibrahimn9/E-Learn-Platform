@@ -105,7 +105,7 @@ const createCohort = asyncHandler(async (req, res, next) => {
     throw err;
   }
 
-  res.status(201).json({ message: "Cohort Created" });
+  res.status(201).json({ message: "Cohort created successfully" });
 });
 
 /**-----------------------------------------------
@@ -139,7 +139,7 @@ const editCohort = asyncHandler(async (req, res, next) => {
     await cohort.updateGroupNumber(cohortId, groupNumber, conn);
   });
 
-  return res.status(200).json({ message: "cohort edited successfully" });
+  return res.status(200).json({ message: "Cohort updated successfully" });
 });
 
 module.exports = { createCohort, deleteCohort, getCohortAll, getCohortById, editCohort };
