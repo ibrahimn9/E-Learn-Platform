@@ -18,7 +18,7 @@ const withTransaction = require("../utils/transaction.js");
  * @access  Student
 ------------------------------------------------*/
 const submitResult = asyncHandler(async (req, res, next) => {
-  const { quizId } = req;
+  const { quizId } = req.params;
   const studentId = req.user.id;
   await assertQuizAttemptAllowed(quizId, studentId, { submitting: true });
 
@@ -83,16 +83,11 @@ const getUserResults = asyncHandler(async (req, res) => {
  * @access  Teacher of the module
 ------------------------------------------------*/
 const getQuizResults = asyncHandler(async (req, res) => {
-  const [results] = await Quiz.getQuizResults(req.quizId);
-  res.status(200).json({ data: results });
-});
-
-const getPassedStudents = asyncHandler(async (req, res, next) => {
-  const { quizId } = req.params;
   // One JOIN instead of one student lookup per result
-  const [rows] = await Result.getPassedStudents(quizId);
+  const [rows] = await Result.getPassedStudents(req.params.quizId);
   res.status(200).json({
-    data: rows.map(({ fullName, email, groupeNumber, score }) => ({
+    data: rows.map(({ studentId, fullName, email, groupeNumber, score }) => ({
+      studentId,
       fullName,
       email,
       groupeNumber,
@@ -101,4 +96,4 @@ const getPassedStudents = asyncHandler(async (req, res, next) => {
   });
 });
 
-module.exports = { submitResult, getUserResults, getQuizResults, getPassedStudents };
+module.exports = { submitResult, getUserResults, getQuizResults };

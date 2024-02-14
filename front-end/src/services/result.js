@@ -1,22 +1,13 @@
 import http from "./http";
 
-const baseUrl = "/quiz";
+/** body: { quizId, responses: [{ questionId, userOptions: [optionId] }] } */
+const submitResult = ({ quizId, ...body }) => http.post(`/quizzes/${quizId}/results`, body);
 
-const submitResult = async (body) => {
-  return await http.post(`${baseUrl}/${body.quizId}/result`, body);
-};
+// The signed-in student's results in a module
+const getUserResults = (moduleId) => http.get(`/modules/${moduleId}/results`);
 
-const getUserResults = async (moduleId) => {
-  return await http.get(
-    `/result/module/${moduleId}`
-  );
-};
-
-const getPassedStudents = async (quizId) => {
-  return await http.get(
-    `/result/quiz/${quizId}/students`
-  );
-};
+// Every student's result for a quiz (teacher)
+const getPassedStudents = (quizId) => http.get(`/quizzes/${quizId}/results`);
 
 export default {
   submitResult,

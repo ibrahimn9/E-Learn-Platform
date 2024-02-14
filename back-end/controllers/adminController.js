@@ -81,7 +81,7 @@ const uploadTeachers = asyncHandler(async (req, res) => {
  * @access  Admin
 ------------------------------------------------*/
 const removeStudentById = asyncHandler(async (req, res, next) => {
-  const studentId = req.params.id; // Assuming the ID is passed in the request parameters
+  const { studentId } = req.params;
 
   // Call the static method to remove the student
   const [result] = await Student.removeById(studentId);
@@ -103,7 +103,7 @@ const removeStudentById = asyncHandler(async (req, res, next) => {
  * @access  Admin
 ------------------------------------------------*/
 const removeTeacherById = asyncHandler(async (req, res, next) => {
-  const [result] = await Teacher.removeById(req.params.id);
+  const [result] = await Teacher.removeById(req.params.teacherId);
   if (result.affectedRows === 0) {
     return next(new ApiError("Teacher not found", 404));
   }
@@ -117,7 +117,7 @@ const removeTeacherById = asyncHandler(async (req, res, next) => {
  * @access  Admin
 ------------------------------------------------*/
 const removeStudentsByClassId = asyncHandler(async (req, res, next) => {
-  const classId = req.params.id; // Assuming the class ID is passed in the request parameters
+  const { classId } = req.params;
 
   // Call the static method to remove students by classId
   const [result] = await Student.removeByClassId(classId);
@@ -253,25 +253,6 @@ const uploadTeacher = asyncHandler(async (req, res, next) => {
 }); 
 
 /**-----------------------------------------------
- * @desc    all modules of a teacher (member or editor)
- * @route   /api/v1/admin/teacher-modules?id=
- * @method  GET
- * @access  Admin
-------------------------------------------------*/
-const getTeacherWithModules = asyncHandler(async (req, res, next) => {
-  const teacherId = Number(req.query.id);
-  if (!Number.isInteger(teacherId) || teacherId < 1) {
-    return next(new ApiError("A valid teacher id is required", 400));
-  }
-  const [[teacher]] = await Teacher.findById(teacherId);
-  if (!teacher) {
-    return next(new ApiError("Teacher not found", 404));
-  }
-  const modules = await Teacher.getTeacherWithModules(teacherId);
-  return res.status(200).json({ data: modules });
-});
-
-/**-----------------------------------------------
  * @desc    update a student's name, email or cohort
  *          groupeNumber picks that group in the student's class,
  *          or in idClass when the student moves to another class
@@ -280,7 +261,7 @@ const getTeacherWithModules = asyncHandler(async (req, res, next) => {
  * @access  Admin
 ------------------------------------------------*/
 const updateStudent = asyncHandler(async (req, res, next) => {
-  const { id } = req.params;
+  const { studentId: id } = req.params;
   const { fullName, email, groupeNumber, idClass } = req.body;
 
   const [[student]] = await Student.findWithClass(id);
@@ -329,6 +310,5 @@ module.exports ={
     removeStudentsByClassId,
     uploadStudent,
     uploadTeacher,
-    getTeacherWithModules,
     updateStudent
 }

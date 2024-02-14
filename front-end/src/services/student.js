@@ -1,16 +1,10 @@
 import http from "./http";
 
-const baseUrl = "/student";
+const getModulesByCohort = (cohortId) => http.get(`/cohorts/${cohortId}/modules`);
 
-const getModulesByCohort = async (cohortId) => {
-  return await http.get(`${baseUrl}/${cohortId}`);
-};
-
-const getModulesByStudentId = async (studentId) => {
-  return http.get(`${baseUrl}/modules/${studentId}`);
-};
+const getModulesByStudentId = (studentId) => http.get(`/students/${studentId}/modules`);
 
 export default {
   getModulesByCohort,
-  getModulesByStudentId
+  getModulesByStudentId,
 };

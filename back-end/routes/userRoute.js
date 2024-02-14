@@ -1,17 +1,14 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const { searchUserValidator } = require("../validators/userValidator");
-const router = express.Router();
-validateIdParams(router);
-
+const { protect, allowedTo } = require("../controllers/authController");
 const { getUserAll, getUserById } = require("../controllers/userController");
+const { searchUserValidator } = require("../validators/userValidator");
 
-const authServices = require("../controllers/authController");
-// This route is Authorized For Admin
-router.use(authServices.protect, authServices.allowedTo("admin"));
+// /api/v1/users (admins only)
+const router = validateIdParams(express.Router());
+router.use(protect, allowedTo("admin"));
 
-router.route("/").get(searchUserValidator, getUserAll);
-router.route("/:userId").get(getUserById);
-
+router.get("/", searchUserValidator, getUserAll);
+router.get("/:userId", getUserById);
 
 module.exports = router;

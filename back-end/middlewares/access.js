@@ -9,7 +9,6 @@
 const asyncHandler = require("express-async-handler");
 const db = require("../config/database");
 const ApiError = require("../utils/ApiError");
-const { quizIdFrom } = require("./quizId");
 
 /** Returns true when the user may access the given module. */
 const canAccessModule = async (user, role, moduleId) => {
@@ -60,9 +59,7 @@ const moduleOf = {
 			[req.params[name]]
 		),
 	quiz: (name) => (req) =>
-		firstValue("SELECT moduleId FROM quizzes WHERE id = ?", [
-			req.params[name] || quizIdFrom(req),
-		]),
+		firstValue("SELECT moduleId FROM quizzes WHERE id = ?", [req.params[name]]),
 	question: (name) => (req) =>
 		firstValue(
 			"SELECT q.moduleId FROM questions qu JOIN quizzes q ON q.id = qu.quizId WHERE qu.id = ?",

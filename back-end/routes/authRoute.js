@@ -1,5 +1,4 @@
 const express = require("express");
-const { validateIdParams } = require("../validators/common");
 const {
   signInController,
   verifyUserAccountCtrl,
@@ -9,39 +8,26 @@ const {
   resendEmail,
   getMe,
   protect,
-} = require("../controllers/authController.js");
-const { signInValidator, emailValidator } = require("../validators/authValidator.js");
+} = require("../controllers/authController");
 const {
-  resetPasswordValidator,
-  verifyAccountValidator,
-} = require("../validators/resetPasswordValidator.js");
-const { loginLimiter, emailLimiter } = require("../middlewares/rateLimit.js");
-const router = express.Router();
-validateIdParams(router);
-
-router.post("/signIn", loginLimiter, signInValidator, signInController);
-// /api/v1/auth/:userId/verify/:token
-router.get("/:userId/verify/:token", verifyAccountValidator, verifyUserAccountCtrl);
-
-router.post("/resend-Email", emailLimiter, emailValidator, resendEmail);
-
-router.post(
-  "/forgot-password",
-  emailLimiter,
+  signInValidator,
   emailValidator,
-  forgotPasswordController
-);
+  verifyEmailValidator,
+  resetPasswordValidator,
+} = require("../validators/authValidator");
+const { loginLimiter, emailLimiter } = require("../middlewares/rateLimit");
 
-// /api/v1/auth/me
+// /api/v1/auth
+const router = express.Router();
+
+router.post("/sign-in", loginLimiter, signInValidator, signInController);
+router.post("/sign-out", logoutController);
 router.get("/me", protect, getMe);
 
-router.post(
-  "/reset-password/:token",
-  emailLimiter,
-  resetPasswordValidator,
-  resetPasswordController
-);
-
-router.post("/logOut", logoutController);
+// One-time tokens travel in the body, never in a URL that ends up in logs
+router.post("/verify-email", emailLimiter, verifyEmailValidator, verifyUserAccountCtrl);
+router.post("/resend-verification", emailLimiter, emailValidator, resendEmail);
+router.post("/forgot-password", emailLimiter, emailValidator, forgotPasswordController);
+router.post("/reset-password", emailLimiter, resetPasswordValidator, resetPasswordController);
 
 module.exports = router;

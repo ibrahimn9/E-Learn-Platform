@@ -1,6 +1,6 @@
 import http from "./http";
 
-const baseUrl = "/module";
+const baseUrl = "/modules";
 
 const getAll = async () => {
   const { data } = await http.get(`${baseUrl}`);

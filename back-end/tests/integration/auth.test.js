@@ -20,7 +20,7 @@ beforeEach(async () => {
 describe("sign-in and session", () => {
 	test("valid credentials open a session in an httpOnly cookie", async () => {
 		const a = agent();
-		const res = await a.post("/api/v1/auth/signIn").send({ email: "teacher@test.local", password: PASSWORDS.teacher });
+		const res = await a.post("/api/v1/auth/sign-in").send({ email: "teacher@test.local", password: PASSWORDS.teacher });
 		expect(res.status).toBe(200);
 		expect(res.body.data.role).toBe("teacher");
 		expect(res.body.data.user).not.toHaveProperty("password");
@@ -33,8 +33,8 @@ describe("sign-in and session", () => {
 	});
 
 	test("wrong password and unknown email get the same answer", async () => {
-		const wrong = await agent().post("/api/v1/auth/signIn").send({ email: "teacher@test.local", password: "Nope12345678" });
-		const unknown = await agent().post("/api/v1/auth/signIn").send({ email: "nobody@test.local", password: "Nope12345678" });
+		const wrong = await agent().post("/api/v1/auth/sign-in").send({ email: "teacher@test.local", password: "Nope12345678" });
+		const unknown = await agent().post("/api/v1/auth/sign-in").send({ email: "nobody@test.local", password: "Nope12345678" });
 		expect(wrong.status).toBe(400);
 		expect(unknown.status).toBe(400);
 		expect(wrong.body.message).toBe(unknown.body.message);
@@ -42,7 +42,7 @@ describe("sign-in and session", () => {
 
 	test("logout ends the session", async () => {
 		const a = await signedIn("student@test.local", PASSWORDS.student);
-		expect((await a.post("/api/v1/auth/logOut")).status).toBe(200);
+		expect((await a.post("/api/v1/auth/sign-out")).status).toBe(200);
 		expect((await a.get("/api/v1/auth/me")).status).toBe(401);
 	});
 });
@@ -53,18 +53,19 @@ describe("email verification", () => {
 	});
 
 	test("an unverified account receives a link that verifies it once", async () => {
-		const res = await agent().post("/api/v1/auth/signIn").send({ email: "student@test.local", password: PASSWORDS.student });
-		expect(res.status).toBe(200);
+		const res = await agent().post("/api/v1/auth/sign-in").send({ email: "student@test.local", password: PASSWORDS.student });
+		expect(res.status).toBe(202);
+		expect(res.body.data.verificationRequired).toBe(true);
 		expect(res.headers["set-cookie"]).toBeUndefined(); // no session before verification
 		expect(sendTemplateEmail).toHaveBeenCalledTimes(1);
 
 		const [, userId, token] = /\/verify-email\/(\d+)\/([0-9a-f]+)/.exec(lastEmailLink());
 		const a = agent();
-		const verified = await a.get(`/api/v1/auth/${userId}/verify/${token}`);
+		const verified = await a.post("/api/v1/auth/verify-email").send({ userId, token });
 		expect(verified.status).toBe(200);
 		expect((await a.get("/api/v1/auth/me")).status).toBe(200);
 
-		const reused = await agent().get(`/api/v1/auth/${userId}/verify/${token}`);
+		const reused = await agent().post("/api/v1/auth/verify-email").send({ userId, token });
 		expect(reused.status).toBe(400);
 	});
 });
@@ -87,13 +88,13 @@ describe("password reset", () => {
 		await forgot("teacher@test.local");
 		const token = tokenFromLink();
 
-		const weak = await agent().post(`/api/v1/auth/reset-password/${token}`).send({ newPassword: "short" });
+		const weak = await agent().post("/api/v1/auth/reset-password").send({ token: token, newPassword: "short" });
 		expect(weak.status).toBe(400);
 
-		const ok = await agent().post(`/api/v1/auth/reset-password/${token}`).send({ newPassword: "Brand9NewSecret" });
+		const ok = await agent().post("/api/v1/auth/reset-password").send({ token: token, newPassword: "Brand9NewSecret" });
 		expect(ok.status).toBe(200);
 
-		const again = await agent().post(`/api/v1/auth/reset-password/${token}`).send({ newPassword: "Other9NewSecret" });
+		const again = await agent().post("/api/v1/auth/reset-password").send({ token: token, newPassword: "Other9NewSecret" });
 		expect(again.status).toBe(400);
 
 		expect((await oldSession.get("/api/v1/auth/me")).status).toBe(401);
@@ -104,7 +105,7 @@ describe("password reset", () => {
 		await forgot("teacher@test.local");
 		const first = tokenFromLink();
 		await forgot("teacher@test.local");
-		const res = await agent().post(`/api/v1/auth/reset-password/${first}`).send({ newPassword: "Brand9NewSecret" });
+		const res = await agent().post("/api/v1/auth/reset-password").send({ token: first, newPassword: "Brand9NewSecret" });
 		expect(res.status).toBe(400);
 	});
 });

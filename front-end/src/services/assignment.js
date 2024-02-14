@@ -1,47 +1,29 @@
 import http from "./http";
 
-const baseUrl = "/assignment";
+const baseUrl = "/assignments";
+const multipart = { headers: { "Content-Type": "multipart/form-data" } };
 
-const getAll = async (teacherId, moduleId) => {
-  return await http.get(
-    `${baseUrl}?teacherId=${teacherId}&moduleId=${moduleId}`
-  );
-};
+/** Assignments of a module (a teacher only gets their own). */
+const getAll = (teacherId, moduleId) => http.get(baseUrl, { params: { teacherId, moduleId } });
 
-const create = async (formData) => {
-  return await http.post(`${baseUrl}`, formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-    });
-};
+const create = (formData) => http.post(baseUrl, formData, multipart);
 
 // every assignment of the signed-in student, across modules
-const getMyAssignments = async () => {
-  return http.get(`${baseUrl}/mine`);
-};
+const getMyAssignments = () => http.get(`${baseUrl}/mine`);
 
-const getStudentAssignments = async (moduleId) => {
-  return http.get(`${baseUrl}/module/${moduleId}`);
-};
+const getStudentAssignments = (moduleId) => http.get(`/modules/${moduleId}/assignments`);
 
-const submit = async (formData, assignmentId) => {
-  return await http.post(`${baseUrl}/${assignmentId}/submission`, formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-    });
-};
+const submit = (formData, assignmentId) =>
+  http.post(`${baseUrl}/${assignmentId}/submissions`, formData, multipart);
 
-const evaluateSubmission = async (assignmentId, body) => {
-  return await http.post(`${baseUrl}/${assignmentId}/evaluation`, body);
-};
+const evaluateSubmission = (assignmentId, body) =>
+  http.post(`${baseUrl}/${assignmentId}/evaluations`, body);
 
 export default {
   getAll,
   create,
+  getMyAssignments,
   getStudentAssignments,
   submit,
   evaluateSubmission,
-  getMyAssignments,
 };

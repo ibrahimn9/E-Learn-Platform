@@ -16,7 +16,7 @@ beforeEach(async () => {
 
 const upload = (csv) =>
 	admin
-		.post("/api/v1/admin/insert-new-students")
+		.post("/api/v1/students/import")
 		.attach("file", Buffer.from(csv), { filename: "students.csv", contentType: "text/csv" });
 
 const countStudents = async () => (await db.query("SELECT COUNT(*) AS n FROM students"))[0][0].n;

@@ -13,13 +13,12 @@ beforeAll(async () => {
 
 	const endTime = new Date(Date.now() + 2 * 24 * 3600 * 1000).toISOString();
 	const created = await as.teacher
-		.post("/api/v1/quiz")
+		.post("/api/v1/quizzes")
 		.send({ quizName: "SQL basics", moduleId: ids.module, duration: 20, endTime });
 	expect(created.status).toBe(201);
 	[[{ id: quizId }]] = await db.query("SELECT id FROM quizzes WHERE quizName = 'SQL basics'");
 
-	const added = await as.teacher.post("/api/v1/questions/multiple").send({
-		quizId,
+	const added = await as.teacher.post(`/api/v1/quizzes/${quizId}/questions/bulk`).send({
 		questions: [
 			{ text: "Which keyword reads rows?", note: 2 },
 			{ text: "Pick the aggregate functions", note: 3 },
@@ -41,7 +40,7 @@ beforeAll(async () => {
 
 describe("taking a quiz", () => {
 	test("a student opening the quiz does not see the answers and gets a countdown", async () => {
-		const res = await as.student.get(`/api/v1/questions/${quizId}/student`);
+		const res = await as.student.post(`/api/v1/quizzes/${quizId}/attempt`);
 		expect(res.status).toBe(200);
 		expect(res.body.data.scoreTotal).toBe(5);
 		expect(res.body.data.secondsLeft).toBeGreaterThan(19 * 60);
@@ -51,7 +50,7 @@ describe("taking a quiz", () => {
 	});
 
 	test("a student outside the module cannot open it", async () => {
-		const res = await as.outsiderStudent.get(`/api/v1/questions/${quizId}/student`);
+		const res = await as.outsiderStudent.post(`/api/v1/quizzes/${quizId}/attempt`);
 		expect(res.status).toBe(403);
 	});
 
@@ -62,17 +61,17 @@ describe("taking a quiz", () => {
 			{ questionId: q1.id, userOptions: [optionId(q1, "SELECT")] },
 			{ questionId: q2.id, userOptions: [optionId(q2, "COUNT")] }, // SUM is missing
 		];
-		const res = await as.student.post(`/api/v1/quiz/${quizId}/result`).send({ quizId, responses });
+		const res = await as.student.post(`/api/v1/quizzes/${quizId}/results`).send({ quizId, responses });
 		expect(res.status).toBe(200);
 		expect(res.body.data.score).toBe(2);
 		expect(res.body.data.total).toBe(5);
 
-		const again = await as.student.post(`/api/v1/quiz/${quizId}/result`).send({ quizId, responses });
+		const again = await as.student.post(`/api/v1/quizzes/${quizId}/results`).send({ quizId, responses });
 		expect(again.status).toBe(409);
 	});
 
 	test("the teacher sees the result of the student", async () => {
-		const res = await as.teacher.get(`/api/v1/result/quiz/${quizId}/students`);
+		const res = await as.teacher.get(`/api/v1/quizzes/${quizId}/results`);
 		expect(res.status).toBe(200);
 		expect(res.body.data).toEqual([expect.objectContaining({ email: "student@test.local", score: 2 })]);
 	});

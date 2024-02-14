@@ -1,6 +1,6 @@
 import http from "./http";
 
-const baseUrl = "/cohort";
+const baseUrl = "/cohorts";
 
 // Optional filters; empty values are not sent
 const getAll = async (groupNumber, className, specialty) => {

@@ -1,29 +1,34 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const router = express.Router();
-validateIdParams(router);
-const {
-  getModulesByCohorteId,
-  getModulesByStudentId,
-} = require("../controllers/studentController");
-const { protect } = require("../controllers/authController");
+const { protect, allowedTo } = require("../controllers/authController");
 const { requireSelf } = require("../middlewares/access");
-const ApiError = require("../utils/ApiError");
+const { csvUpload } = require("../middlewares/multer");
+const {
+  uploadStudents,
+  uploadStudent,
+  updateStudent,
+  removeStudentById,
+} = require("../controllers/adminController");
+const { getModulesByStudentId } = require("../controllers/studentController");
+const {
+  uploadValidator,
+  uploadStudentValidator,
+  updateStudentValidator,
+} = require("../validators/userValidator");
 
-// Students may only read the modules of their own cohort
-const requireOwnCohort = (req, res, next) => {
-  if (req.role === "student" && String(req.user.idCohorte) !== String(req.params.cohortId)) {
-    return next(new ApiError("You can only access your own cohort", 403));
-  }
-  next();
-};
-
+// /api/v1/students
+const router = validateIdParams(express.Router());
 router.use(protect);
 
-// /api/v1/student/modules/:studentId
-router.get("/modules/:studentId", requireSelf("studentId"), getModulesByStudentId);
+// Admins manage student accounts
+router.post("/", allowedTo("admin"), uploadStudentValidator, uploadStudent);
+router.post("/import", allowedTo("admin"), csvUpload.single("file"), uploadValidator, uploadStudents);
+router
+  .route("/:studentId")
+  .patch(allowedTo("admin"), updateStudentValidator, updateStudent)
+  .delete(allowedTo("admin"), removeStudentById);
 
-// /api/v1/student/:cohortId
-router.get("/:cohortId", requireOwnCohort, getModulesByCohorteId);
+// The modules of a student (the student themself, or an admin)
+router.get("/:studentId/modules", requireSelf("studentId"), getModulesByStudentId);
 
 module.exports = router;

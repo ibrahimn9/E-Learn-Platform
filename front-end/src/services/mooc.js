@@ -2,17 +2,12 @@ import http from "./http";
 
 const baseUrl = "/moocs";
 
-const getMoocsByModule = async (moduleId) => {
-  return http.get(`${baseUrl}/module/${moduleId}`);
-};
+const getMoocsByModule = (moduleId) => http.get(`/modules/${moduleId}/moocs`);
 
-const deleteMooc = async (id) => {
-  return http.delete(`${baseUrl}/${id}`);
-};
+const deleteMooc = (id) => http.delete(`${baseUrl}/${id}`);
 
-const insertMooc = async (body) => {
-  return http.post(`${baseUrl}/upload`, body);
-};
+/** multipart form: mooc (the video), videoTitle, videoDescription, idModule. */
+const insertMooc = (body) => http.post(baseUrl, body);
 
 export default {
   getMoocsByModule,

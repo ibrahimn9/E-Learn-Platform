@@ -78,25 +78,6 @@ class Teacher {
   static removeById(id) {
     return db.execute("DELETE FROM teachers WHERE id = ?", [id]);
   }
-  /**
-   * Every module the teacher works on: as a member (module_teacher_association)
-   * or as its editor (modules.idEditor), the same rule used for access checks.
-   */
-  static async getTeacherWithModules(id) {
-    const [rows] = await db.execute(
-      `SELECT t.fullName AS teacher_name, m.id AS module_id, m.name AS module_name,
-              m.semester AS module_semester, (m.idEditor = t.id) AS is_editor
-         FROM teachers t
-         JOIN modules m ON m.idEditor = t.id
-           OR EXISTS (SELECT 1 FROM module_teacher_association mta
-                       WHERE mta.idModule = m.id AND mta.idTeacher = t.id)
-        WHERE t.id = ?
-        ORDER BY m.semester, m.name`,
-      [id]
-    );
-    return rows.map((row) => ({ ...row, is_editor: row.is_editor === 1 }));
-  }
-
   /** Modules of several teachers in one query, grouped by teacher id. */
   static async getModulesForTeachers(ids) {
     const byTeacher = new Map(ids.map((id) => [id, []]));

@@ -1,20 +1,12 @@
 import http from "./http";
 
-const baseUrl = "/quiz";
+const baseUrl = "/quizzes";
 
-const getQuizByModule = async (moduleId) => {
-  return http.get(`${baseUrl}/module/${moduleId}`);
-};
+const getQuizByModule = (moduleId) => http.get(`/modules/${moduleId}/quizzes`);
 
-const createQuiz = async (body) => {
-  return http.post(`${baseUrl}/`, body);
-};
+const createQuiz = (body) => http.post(baseUrl, body);
 
-const getQuestionsByQuiz = async (quizId) => {
-  return http.get(`${baseUrl}/${quizId}/questions`);
-};
-
-
+const getQuestionsByQuiz = (quizId) => http.get(`${baseUrl}/${quizId}/questions`);
 
 export default {
   getQuizByModule,

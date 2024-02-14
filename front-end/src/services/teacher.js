@@ -1,35 +1,18 @@
 import http from "./http";
 
-const baseUrl = "/teacher";
+/** Modules of a teacher, with their chapters and documents. */
+const getMyModules = (id) => http.get(`/teachers/${id}/modules`);
 
-const getMyModules = async (id) => {
-  return await http.get(`${baseUrl}/${id}`);
-};
+const insertChapter = (moduleId, body) => http.post(`/modules/${moduleId}/chapters`, body);
 
-const insertChapter = async (moduleId, body) => {
-  return http.post(`${baseUrl}/chapter/insert-new-chapter/${moduleId}`, body);
-};
+const deleteChapter = (id) => http.delete(`/chapters/${id}`);
 
-const deleteChapter = async (id) => {
-  return http.delete(`${baseUrl}/chapter/${id}`);
-};
+/** multipart form: file, title, type, description. */
+const insertDocument = (chapterId, body) => http.post(`/chapters/${chapterId}/documents`, body);
 
-const insertDocument = async (chapterId, body) => {
-  return http.post(
-    `${baseUrl}/document/insert-new-document/${chapterId}`,
-    body
-  );
-};
+const deleteDocument = (documentId) => http.delete(`/documents/${documentId}`);
 
-const deleteDocument = async (documentId) => {
-  return http.delete(`${baseUrl}/document/${documentId}`);
-}
-
-const getChaptersByModuleId = async (moduleId) => {
-  return await http.get(`${baseUrl}/chapter/${moduleId}`);
-};
-
-
+const getChaptersByModuleId = (moduleId) => http.get(`/modules/${moduleId}/chapters`);
 
 export default {
   getMyModules,
@@ -37,5 +20,5 @@ export default {
   deleteChapter,
   insertDocument,
   deleteDocument,
-  getChaptersByModuleId
+  getChaptersByModuleId,
 };

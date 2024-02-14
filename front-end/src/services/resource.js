@@ -1,14 +1,9 @@
 import http from "./http";
 
-const baseUrl = "/resource";
+const getResourcesByModule = (moduleId) => http.get(`/modules/${moduleId}/resources`);
 
-const getResourcesByModule = async (moduleId) => {
-  return http.get(`${baseUrl}/module/${moduleId}`);
-};
-
-const createResource = async (body) => {
-  return http.post(`${baseUrl}`, body);
-};
+/** body: { type, link (http/https), description, idModule } */
+const createResource = (body) => http.post("/resources", body);
 
 export default {
   getResourcesByModule,

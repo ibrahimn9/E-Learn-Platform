@@ -17,7 +17,7 @@ const agent = () => {
 /** A signed-in agent (fails the test if sign-in does not succeed). */
 const signedIn = async (email, password) => {
 	const a = agent();
-	const res = await a.post("/api/v1/auth/signIn").send({ email, password });
+	const res = await a.post("/api/v1/auth/sign-in").send({ email, password });
 	if (res.status !== 200) throw new Error(`sign-in of ${email} failed: ${res.status} ${JSON.stringify(res.body)}`);
 	return a;
 };

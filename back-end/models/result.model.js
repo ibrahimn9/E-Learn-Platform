@@ -29,7 +29,7 @@ class Result {
          JOIN students s ON s.id = r.studentId
          LEFT JOIN cohorts c ON c.id = s.idCohorte
         WHERE r.quizId = ?
-        ORDER BY r.id`,
+        ORDER BY r.score DESC, s.fullName`,
       [quizId]
     );
   }

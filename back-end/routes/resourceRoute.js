@@ -1,46 +1,35 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const router = express.Router();
-validateIdParams(router);
-
+const { protect, allowedTo } = require("../controllers/authController");
+const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const {
   createResource,
   getResourceById,
   updateResource,
   deleteResource,
   getAllResources,
-  getAllResourcesByModuleId,
 } = require("../controllers/resourceController");
-
-const authServices = require("../controllers/authController");
-const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const {
   createResourceValidator,
   updateResourceValidator,
   searchResourceValidator,
 } = require("../validators/resourceValidator");
-const { protect, allowedTo } = authServices;
 
-// Every resource route requires an authenticated user, teachers manage them
+// /api/v1/resources (a module's links: GET /modules/:moduleId/resources)
+const router = validateIdParams(express.Router());
 router.use(protect);
+
+const resourceAccess = requireModuleAccess(moduleOf.resource("resourceId"));
 
 router
   .route("/")
+  .get(allowedTo("teacher", "admin"), searchResourceValidator, getAllResources)
   .post(
     allowedTo("teacher"),
     createResourceValidator,
     requireModuleAccess(moduleOf.body("idModule")),
     createResource
-  )
-  .get(allowedTo("teacher", "admin"), searchResourceValidator, getAllResources);
-
-router.get(
-  "/module/:moduleId",
-  requireModuleAccess(moduleOf.param("moduleId")),
-  getAllResourcesByModuleId
-);
-
-const resourceAccess = requireModuleAccess(moduleOf.resource("resourceId"));
+  );
 router
   .route("/:resourceId")
   .get(resourceAccess, getResourceById)

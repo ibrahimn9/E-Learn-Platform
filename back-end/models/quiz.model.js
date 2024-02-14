@@ -84,21 +84,6 @@ class Quiz {
 			[id]
 		);
 	}
-	/** Every submitted result of a quiz, best first (teacher view). */
-	static getQuizResults(quizId) {
-		return db.execute(
-			`SELECT s.id AS studentId, s.fullName AS StudentName, s.email, r.score,
-			        q.quizName, m.name, t.fullName AS TeacherName
-			   FROM results r
-			   JOIN quizzes q ON q.id = r.quizId
-			   JOIN students s ON s.id = r.studentId
-			   LEFT JOIN modules m ON m.id = q.moduleId
-			   LEFT JOIN teachers t ON t.id = q.teacherId
-			  WHERE q.id = ?
-			  ORDER BY r.score DESC, s.fullName`,
-			[quizId]
-		);
-	}
 	/** A student's results for the quizzes of one module. */
 	static getStudentModuleResults(moduleId, studentId) {
 		return db.execute(

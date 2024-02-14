@@ -17,7 +17,7 @@ const saveQuestionWithOptions = async (conn, quizId, text, note, options = []) =
 
 const addSingleQuestion = asyncHandler(async (req, res, next) => {
   const { questionText, note, options } = req.body;
-  const { quizId } = req;
+  const { quizId } = req.params;
   // 1-check if the quizId Is valid
   const [[data]] = await Quiz.findById(quizId);
   if (!data) {
@@ -32,7 +32,7 @@ const addSingleQuestion = asyncHandler(async (req, res, next) => {
 
 const addMultipleQuestion = asyncHandler(async (req, res, next) => {
   const { questions, options } = req.body;
-  const { quizId } = req;
+  const { quizId } = req.params;
   const [[data]] = await Quiz.findById(quizId);
   if (!data) {
     return next(new ApiError(`There is no Quiz For this Id `, 404));
@@ -92,7 +92,7 @@ const optionsOf = async (questions) => {
 };
 
 const getQuestionsQuiz = asyncHandler(async (req, res, next) => {
-  const quiz = req.quizId;
+  const quiz = req.params.quizId;
   // Only teachers may see which options are correct
   const showAnswers = req.role === "teacher";
   let total = 0;

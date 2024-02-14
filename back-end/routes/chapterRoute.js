@@ -1,31 +1,25 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const authServices = require("../controllers/authController");
-const {createChapter,getAllChapters, deleteChapter} = require("../controllers/chapterController");
-const {chapterValidator} =  require("../validators/chapterValidator");
-const router = express.Router();
-validateIdParams(router);
-const { protect, allowedTo } = authServices;
+const { protect, allowedTo } = require("../controllers/authController");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
+const { upload } = require("../middlewares/multer");
+const { deleteChapter } = require("../controllers/chapterController");
+const { addNewDocument } = require("../controllers/documentController");
+const { documentValidator } = require("../validators/documentValidator");
 
-router.use(protect);
+// /api/v1/chapters (teachers of the chapter's module)
+const router = validateIdParams(express.Router());
+router.use(protect, allowedTo("teacher"));
 
-// /api/v1/teacher/chapter/insert-new-chapter/:moduleId
+const chapterAccess = requireModuleAccess(moduleOf.chapter("chapterId"));
+
+router.delete("/:chapterId", chapterAccess, deleteChapter);
 router.post(
-  "/insert-new-chapter/:moduleId",
-  allowedTo("teacher"),
-  requireModuleAccess(moduleOf.param("moduleId")),
-  chapterValidator,
-  createChapter
-);
-// /api/v1/teacher/chapter/:moduleId  (students read the chapters too)
-router.get("/:moduleId", requireModuleAccess(moduleOf.param("moduleId")), getAllChapters);
-// /api/v1/teacher/chapter/:chapterId
-router.delete(
-  "/:chapterId",
-  allowedTo("teacher"),
-  requireModuleAccess(moduleOf.chapter("chapterId")),
-  deleteChapter
+  "/:chapterId/documents",
+  chapterAccess,
+  upload.single("file"),
+  documentValidator,
+  addNewDocument
 );
 
 module.exports = router;

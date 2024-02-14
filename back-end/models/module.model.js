@@ -42,13 +42,16 @@ class Module {
 		);
 	}
 
+	/** Modules a teacher works on: as a member or as the editor (the access rule). */
 	static getModulesOfTeacher(teacherId) {
 		return db.execute(
 			`SELECT m.*
-			FROM modules m
-			INNER JOIN module_teacher_association mta ON m.id = mta.idModule
-			WHERE mta.idTeacher = ?`,
-			[teacherId]
+			   FROM modules m
+			  WHERE m.idEditor = ?
+			     OR EXISTS (SELECT 1 FROM module_teacher_association mta
+			                 WHERE mta.idModule = m.id AND mta.idTeacher = ?)
+			  ORDER BY m.semester, m.name`,
+			[teacherId, teacherId]
 		);
 	}
 

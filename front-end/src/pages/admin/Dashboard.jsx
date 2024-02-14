@@ -11,7 +11,7 @@ const Dashboard = ({ users }) => {
 
   useEffect(() => {
     const fetchCounts = async () => {
-      const response = await http.get("/teacher/document/counts");
+      const response = await http.get("/stats");
       setCounts(response.data.data);
     };
 

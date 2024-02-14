@@ -68,7 +68,7 @@ const getAllMooc = asyncHandler(async (req, res, next) => {
 });
 
 const getMoocByModule = asyncHandler(async (req, res, next) => {
-	const [result] = await Mooc.fetchByModuleId(req.params.idModule);
+	const [result] = await Mooc.fetchByModuleId(req.params.moduleId);
 	if (!result) {
 		return next(new ApiError("there is no Mooc", 404));
 	}

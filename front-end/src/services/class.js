@@ -1,10 +1,6 @@
 import http from "./http";
 
-const baseUrl = "/class";
-
-const getAll = async () => {
-  return http.get(`${baseUrl}`);
-};
+const getAll = () => http.get("/classes");
 
 export default {
   getAll,

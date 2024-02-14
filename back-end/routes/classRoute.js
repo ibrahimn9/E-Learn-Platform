@@ -1,30 +1,30 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const router = express.Router();
-validateIdParams(router);
-
+const { protect, allowedTo } = require("../controllers/authController");
 const {
-	deleteSpecialty,
-	getClassAll,
-	getClassById,
-	addSpecialty,
-	updateSpecialty,
+  deleteSpecialty,
+  getClassAll,
+  getClassById,
+  addSpecialty,
+  updateSpecialty,
 } = require("../controllers/classController");
+const { removeStudentsByClassId } = require("../controllers/adminController");
 const {
-	addSpecialtyValidator,
-	updateSpecialtyValidator,
-	searchClassValidator,
+  addSpecialtyValidator,
+  updateSpecialtyValidator,
+  searchClassValidator,
 } = require("../validators/classValidator");
 
-const authServices = require("../controllers/authController");
-// This route is Authorized For Admin
-router.use(authServices.protect, authServices.allowedTo("admin"));
+// /api/v1/classes (admins only)
+const router = validateIdParams(express.Router());
+router.use(protect, allowedTo("admin"));
 
-router.route("/").post(addSpecialtyValidator, addSpecialty).get(searchClassValidator, getClassAll);
+router.route("/").get(searchClassValidator, getClassAll).post(addSpecialtyValidator, addSpecialty);
 router
-	.route("/:classId")
-	.get(getClassById)
-	.delete(deleteSpecialty)
-	.put(updateSpecialtyValidator, updateSpecialty);
+  .route("/:classId")
+  .get(getClassById)
+  .put(updateSpecialtyValidator, updateSpecialty)
+  .delete(deleteSpecialty);
+router.delete("/:classId/students", removeStudentsByClassId);
 
 module.exports = router;

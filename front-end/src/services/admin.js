@@ -1,51 +1,26 @@
 import http from "./http";
 
-const baseUrl = "/admin";
+// Account management (admin): students and teachers
+const multipart = { headers: { "Content-Type": "multipart/form-data" } };
 
-const insertOneTeacher = async (body) => {
-  return http.post(`${baseUrl}/insert-new-teacher`, body);
-};
+const insertOneTeacher = (body) => http.post("/teachers", body);
 
-const insertTeachers = async (formData) => {
-  return http.post(`${baseUrl}/insert-new-teachers`, formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-    });
-};
+/** CSV import: columns fullName, email, password (optional). */
+const insertTeachers = (formData) => http.post("/teachers/import", formData, multipart);
 
-const deleteTeacherById = async (id) => {
-  return http.delete(`${baseUrl}/delete-teacher/${id}`, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-    });
-};
+const deleteTeacherById = (id) => http.delete(`/teachers/${id}`);
 
-const getTeachersModules = async (id) => {
-  return http.get(`${baseUrl}/teacher-modules?id=${id}`);
-};
+const getTeachersModules = (id) => http.get(`/teachers/${id}/modules`);
 
-const insertOneStudent = async (body) => {
-  return http.post(`${baseUrl}/insert-new-student`, body);
-};
+const insertOneStudent = (body) => http.post("/students", body);
 
-const insertStudents = async (formData) => {
-  return http.post(`${baseUrl}/insert-new-students`, formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-    });
-};
+/** CSV import: columns fullName, email, idClass, groupeNumber, password (optional). */
+const insertStudents = (formData) => http.post("/students/import", formData, multipart);
 
-const deleteStudentById = async (id) => {
-  return http.delete(`${baseUrl}/delete-student/${id}`);
-};
+const deleteStudentById = (id) => http.delete(`/students/${id}`);
 
-const editStudent = async(id, body) => {
-  return http.put(`${baseUrl}/update-student/${id}`, body);
-}
-
+/** Partial update: only the fields sent change. */
+const editStudent = (id, body) => http.patch(`/students/${id}`, body);
 
 export default {
   insertOneTeacher,
@@ -55,5 +30,5 @@ export default {
   insertOneStudent,
   insertStudents,
   deleteStudentById,
-  editStudent
+  editStudent,
 };

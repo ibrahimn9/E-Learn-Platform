@@ -1,0 +1,30 @@
+const express = require("express");
+const { health } = require("../controllers/healthController");
+
+/**
+ * Every API route, mounted under /api/v1 by app.js. Resources are plural
+ * nouns; what belongs to a module is nested under /modules/:moduleId.
+ */
+const router = express.Router();
+
+// Health check (no auth): reports whether the database is reachable
+router.get("/health", health);
+
+router.use("/auth", require("./authRoute"));
+router.use("/users", require("./userRoute"));
+router.use("/students", require("./studentRoute"));
+router.use("/teachers", require("./teacherRoute"));
+router.use("/classes", require("./classRoute"));
+router.use("/cohorts", require("./cohortRoute"));
+router.use("/modules", require("./moduleRoute"));
+router.use("/chapters", require("./chapterRoute"));
+router.use("/documents", require("./documentRoute"));
+router.use("/moocs", require("./moocRoute"));
+router.use("/resources", require("./resourceRoute"));
+router.use("/quizzes", require("./quizRoute"));
+router.use("/questions", require("./questionRoute"));
+router.use("/assignments", require("./assignmentRoute"));
+router.use("/submissions", require("./submissionRoute"));
+router.use("/stats", require("./statsRoute"));
+
+module.exports = router;

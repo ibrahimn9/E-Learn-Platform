@@ -18,7 +18,7 @@ export const SESSION_EXPIRED_EVENT = "elearn:session-expired";
 
 // A 401 on a normal request means the session is gone; sign-in and the
 // "who am I" probe answer 401 for anonymous visitors, which is expected.
-const ANONYMOUS_OK = ["/auth/signIn", "/auth/me", "/auth/logOut"];
+const ANONYMOUS_OK = ["/auth/sign-in", "/auth/me", "/auth/sign-out"];
 http.interceptors.response.use(
   (response) => response,
   (error) => {

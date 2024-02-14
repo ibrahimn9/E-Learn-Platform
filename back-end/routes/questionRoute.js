@@ -1,66 +1,19 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-
-// mergeParams gives access to :quizId when mounted under /quiz/:quizId/questions
-const router = express.Router({ mergeParams: true });
-validateIdParams(router);
-const {
-	addSingleQuestion,
-	addMultipleQuestion,
-	getQuestionsQuiz,
-	updateQuestion,
-	deleteQuestion,
-	getQuestionsQuizStudent,
-} = require("../controllers/questionController");
 const { protect, allowedTo } = require("../controllers/authController");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
-const {
-	addQuestionValidator,
-	addQuestionsValidator,
-	updateQuestionValidator,
-} = require("../validators/questionValidator");
-const { resolveQuizId } = require("../middlewares/quizId");
+const { updateQuestion, deleteQuestion } = require("../controllers/questionController");
+const { updateQuestionValidator } = require("../validators/questionValidator");
 
-// Module access is checked against the quiz: :quizId, else body/query quizId
-const quizAccess = requireModuleAccess(moduleOf.quiz("quizId"));
+// /api/v1/questions (a quiz's questions: /quizzes/:quizId/questions)
+const router = validateIdParams(express.Router());
+router.use(protect, allowedTo("teacher"));
 
-router
-	.route("/")
-	.post(protect, allowedTo("teacher"), resolveQuizId, quizAccess, addQuestionValidator, addSingleQuestion)
-	.get(protect, resolveQuizId, quizAccess, getQuestionsQuiz);
-
-router.post(
-	"/multiple",
-	protect,
-	allowedTo("teacher"),
-	resolveQuizId,
-	quizAccess,
-	addQuestionsValidator,
-	addMultipleQuestion
-);
+const questionAccess = requireModuleAccess(moduleOf.question("questionId"));
 
 router
-	.route("/:questionId")
-	.put(
-		protect,
-		allowedTo("teacher"),
-		requireModuleAccess(moduleOf.question("questionId")),
-		updateQuestionValidator,
-		updateQuestion
-	)
-	.delete(
-		protect,
-		allowedTo("teacher"),
-		requireModuleAccess(moduleOf.question("questionId")),
-		deleteQuestion
-	);
-
-router.get(
-	"/:quizId/student",
-	protect,
-	allowedTo("student", "teacher"),
-	quizAccess,
-	getQuestionsQuizStudent
-);
+  .route("/:questionId")
+  .put(questionAccess, updateQuestionValidator, updateQuestion)
+  .delete(questionAccess, deleteQuestion);
 
 module.exports = router;

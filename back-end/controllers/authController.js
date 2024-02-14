@@ -115,8 +115,8 @@ const signInController = asyncHandler(async (req, res, next) => {
  * @access  public
  ------------------------------------------------*/
 const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
-	const [[tokenRow]] = await VerificationToken.findValid(hashToken(req.params.token), "verify");
-	if (!tokenRow || String(tokenRow.idUser) !== String(req.params.userId)) {
+	const [[tokenRow]] = await VerificationToken.findValid(hashToken(req.body.token), "verify");
+	if (!tokenRow || String(tokenRow.idUser) !== String(req.body.userId)) {
 		return next(new ApiError("This link is invalid or has expired", 400));
 	}
 	const { role } = tokenRow;
@@ -222,7 +222,7 @@ const forgotPasswordController = asyncHandler(async (req, res) => {
  * @access  public
  ------------------------------------------------*/
 const resetPasswordController = asyncHandler(async (req, res, next) => {
-	const [[tokenRow]] = await VerificationToken.findValid(hashToken(req.params.token), "reset");
+	const [[tokenRow]] = await VerificationToken.findValid(hashToken(req.body.token), "reset");
 	if (!tokenRow) {
 		return next(new ApiError("Invalid or expired token", 400));
 	}

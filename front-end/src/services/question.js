@@ -1,26 +1,19 @@
 import http from "./http";
 
-const baseUrl = "/questions";
+/** body: { quizId, questionText, note, options: [{ text, isCorrect }] } */
+const create = ({ quizId, ...body }) => http.post(`/quizzes/${quizId}/questions`, body);
 
-const create = async (body) => {
-  return http.post(`${baseUrl}/`, body);
-};
+/** The teacher's view: questions with their right answers. */
+const getQuestionByQuiz = (quizId) => http.get(`/quizzes/${quizId}/questions`);
 
-const getQuestionByQuiz = async (quizId) => {
-  return await http.get(`${baseUrl}/`, { params: { quizId } });
-};
+const deleteQuestion = (questionId) => http.delete(`/questions/${questionId}`);
 
-const deleteQuestion = async (questionId) => {
-  return await http.delete(`${baseUrl}/${questionId}`);
-};
-
-const getQuestionsByQuizStudent = async (quizId) => {
-    return http.get(`${baseUrl}/${quizId}/student`);
-  };
+/** Starts (or resumes) the student's attempt: questions without answers, seconds left. */
+const getQuestionsByQuizStudent = (quizId) => http.post(`/quizzes/${quizId}/attempt`, null);
 
 export default {
   create,
   getQuestionByQuiz,
   deleteQuestion,
-  getQuestionsByQuizStudent
+  getQuestionsByQuizStudent,
 };

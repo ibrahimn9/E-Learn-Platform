@@ -1,5 +1,6 @@
 const { body } = require("express-validator");
 const validate = require("../middlewares/validator");
+const { passwordValidator } = require("../utils/passwordPolicy");
 
 const email = () =>
   body("email")
@@ -15,6 +16,14 @@ const email = () =>
     .bail()
     .isLength({ max: 255 })
     .withMessage("Invalid email");
+
+// One-time tokens are 32 random bytes in hex
+const token = () =>
+  body("token")
+    .isString()
+    .bail()
+    .matches(/^[0-9a-f]{64}$/i)
+    .withMessage("Invalid or expired link");
 
 exports.signInValidator = [
   email(),
@@ -32,3 +41,22 @@ exports.signInValidator = [
 ];
 
 exports.emailValidator = [email(), validate];
+
+exports.verifyEmailValidator = [
+  body("userId").isInt({ min: 1 }).withMessage("Invalid or expired link").toInt(),
+  token(),
+  validate,
+];
+
+exports.resetPasswordValidator = [
+  token(),
+  body("newPassword")
+    .isString()
+    .withMessage("Password is required")
+    .bail()
+    .notEmpty()
+    .withMessage("Password is required")
+    .bail()
+    .custom(passwordValidator),
+  validate,
+];
