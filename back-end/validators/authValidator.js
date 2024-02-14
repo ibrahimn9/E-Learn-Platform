@@ -1,25 +1,34 @@
-const { check } = require("express-validator");
-const validatorMiddleware = require("../middlewares/validator");
+const { body } = require("express-validator");
+const validate = require("../middlewares/validator");
+
+const email = () =>
+  body("email")
+    .isString()
+    .withMessage("Email is required")
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .bail()
+    .isEmail()
+    .withMessage("Invalid email")
+    .bail()
+    .isLength({ max: 255 })
+    .withMessage("Invalid email");
 
 exports.signInValidator = [
-	check("email")
-		.notEmpty()
-		.withMessage("Email Required")
-		.isEmail()
-		.withMessage("Invalid Email"),
-		// .custom((value) => {
-		// 	// Add custom validation logic, e.g., check if the email is from a specific domain.
-		// 	if (!value.endsWith("@esi-sba.dz")) {
-		// 		throw new Error("Use Your School Email");
-		// 	}
-		// 	return true;
-		// }),
-
-		
-	check("password")
-		.notEmpty()
-		.withMessage(`Password is required`)
-		.isLength({ min: 6 })
-		.withMessage(`Too short Password`),
-	validatorMiddleware,
+  email(),
+  // Sign-in only checks presence: the password policy applies when it is set
+  body("password")
+    .isString()
+    .withMessage("Password is required")
+    .bail()
+    .notEmpty()
+    .withMessage("Password is required")
+    .bail()
+    .isLength({ max: 128 })
+    .withMessage("Invalid email or password"),
+  validate,
 ];
+
+exports.emailValidator = [email(), validate];

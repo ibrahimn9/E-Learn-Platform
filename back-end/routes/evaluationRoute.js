@@ -1,5 +1,8 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
+const { evaluateValidator } = require("../validators/evaluationValidator");
 const router = express.Router({ mergeParams: true });
+validateIdParams(router);
 
 const {
     evaluateSubmission,
@@ -14,6 +17,7 @@ router
     .post(
         authServices.protect,
         authServices.allowedTo("teacher"),
+        evaluateValidator,
         evaluateSubmission
     )
     .get(

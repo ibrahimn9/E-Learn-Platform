@@ -1,5 +1,21 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
+const { query } = require("express-validator");
+const validate = require("../middlewares/validator");
+const {
+  createAssignmentValidator,
+  updateAssignmentValidator,
+} = require("../validators/assignmentValidator");
 const router = express.Router();
+
+const listAssignmentsValidator = [
+  query(["teacherId", "moduleId"])
+    .optional()
+    .isInt({ min: 1 })
+    .withMessage("teacherId and moduleId must be positive integers"),
+  validate,
+];
+validateIdParams(router);
 const { upload } = require("../middlewares/multer");
 const {
   createAssignment,
@@ -47,10 +63,11 @@ router
     protect,
     allowedTo("teacher"),
     upload.single("file"),
+    createAssignmentValidator,
     requireModuleAccess(moduleOf.body("moduleId")),
     createAssignment
   )
-  .get(protect, allowedTo("teacher", "admin"), scopeToTeacher, getAssignments);
+  .get(protect, allowedTo("teacher", "admin"), listAssignmentsValidator, scopeToTeacher, getAssignments);
 // /api/v1/assignment/mine (declared before /:assignmentId)
 router.get("/mine", protect, allowedTo("student"), getMyAssignments);
 router
@@ -60,6 +77,6 @@ router
   .route("/:assignmentId")
   .get(protect, assignmentAccess, getAssignment)
   .delete(protect, allowedTo("teacher"), assignmentAccess, deleteAssignment)
-  .put(protect, allowedTo("teacher"), assignmentAccess, updateAssignment);
+  .put(protect, allowedTo("teacher"), assignmentAccess, updateAssignmentValidator, updateAssignment);
 
 module.exports = router;

@@ -130,12 +130,6 @@ const editCohort = asyncHandler(async (req, res, next) => {
   const { cohortId } = req.params;
   const { groupNumber, teachers } = req.body;
 
-  if (!cohortId || !teachers || !groupNumber) {
-    return next(
-      new ApiError("cohortId or teachers or groupNumber not found", 400)
-    );
-  }
-
   // Replace the teacher links and the group number in one transaction
   await withTransaction(async (conn) => {
     await associationCohortTeacher.deleteByIdCohort(cohortId, conn);

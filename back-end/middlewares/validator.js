@@ -1,11 +1,20 @@
 const { validationResult } = require("express-validator");
-// 2=>set Middlewares to catch Error From the rules
+const ApiError = require("../utils/ApiError");
+
+/**
+ * Fails the request with a 400 when a validation chain failed. The error
+ * goes through the error middleware, so an uploaded file is discarded too.
+ * The body keeps the first message for display and every failure for forms.
+ */
 const validatorMiddleware = (req, res, next) => {
-	const result = validationResult(req);
-	if (!result.isEmpty()) {
-		return res.status(400).send({ errors: result.array() });
-	}
-	next();
+  const result = validationResult(req);
+  if (result.isEmpty()) return next();
+  const errors = result
+    .array({ onlyFirstError: true })
+    .map((error) => ({ field: error.path, message: error.msg }));
+  const err = new ApiError(errors[0].message, 400);
+  err.details = { errors };
+  next(err);
 };
 
 module.exports = validatorMiddleware;

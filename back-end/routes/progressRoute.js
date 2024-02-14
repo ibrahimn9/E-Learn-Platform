@@ -1,4 +1,5 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
 const { protect, allowedTo } = require("../controllers/authController");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const {
@@ -8,6 +9,7 @@ const {
 } = require("../controllers/progressController");
 
 const router = express.Router();
+validateIdParams(router);
 
 router.use(protect, allowedTo("student"));
 

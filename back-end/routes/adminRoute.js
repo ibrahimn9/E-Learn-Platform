@@ -1,4 +1,5 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
 const {
   uploadStudents,
   uploadTeachers,
@@ -17,7 +18,15 @@ const {
   uploadTeacherValidator,
   updateStudentValidator,
 } = require("../validators/userValidator");
+const { query } = require("express-validator");
+const validate = require("../middlewares/validator");
 const router = express.Router();
+
+const teacherQueryValidator = [
+  query("id").isInt({ min: 1 }).withMessage("id must be a positive integer"),
+  validate,
+];
+validateIdParams(router);
 
 const authServices = require("../controllers/authController");
 // This route is Authorized For Admin
@@ -47,7 +56,7 @@ router.post("/insert-new-student", uploadStudentValidator, uploadStudent);
 ///api/v1/admin/insert-new-teacher
 router.post("/insert-new-teacher", uploadTeacherValidator, uploadTeacher);
 
-router.get("/teacher-modules", getTeacherWithModules);
+router.get("/teacher-modules", teacherQueryValidator, getTeacherWithModules);
 
 ///api/v1/admin/update-student/:id
 router.put("/update-student/:id", updateStudentValidator, updateStudent);

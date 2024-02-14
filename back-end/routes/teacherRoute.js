@@ -1,5 +1,7 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
 const router = express.Router();
+validateIdParams(router);
 const { getModulesOfTeacher } = require("../controllers/teacherController");
 const { protect, allowedTo } = require("../controllers/authController");
 const { requireSelf } = require("../middlewares/access");

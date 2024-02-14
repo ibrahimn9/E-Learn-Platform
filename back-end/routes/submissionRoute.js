@@ -1,5 +1,7 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
 const router = express.Router({ mergeParams: true });
+validateIdParams(router);
 const { upload } = require("../middlewares/multer");
 const {
   submitAssignment,

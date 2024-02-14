@@ -1,29 +1,33 @@
-const { check } = require("express-validator");
-const validatorMiddleware = require("../middlewares/validator");
+const { body } = require("express-validator");
+const validate = require("../middlewares/validator");
+const { requiredText, optionalText, bodyId, bodyIdList, searchQuery } = require("./common");
+
+const semester = () =>
+  body("semester")
+    .isIn(["S1", "S2", "s1", "s2"])
+    .withMessage("semester must be S1 or S2")
+    .customSanitizer((value) => String(value).toUpperCase());
 
 exports.createModuleValidator = [
-	check("name").notEmpty().withMessage("Module Name is required"),
-	check("classes")
-		.notEmpty()
-		.withMessage("should Be A class for Module")
-		.isArray()
-		.withMessage("classes except to be Array"),
+  requiredText("name", 255, "Module name"),
+  optionalText("description", 5000, "description"),
+  semester(),
+  ...bodyIdList("classes"),
+  ...bodyIdList("teachers"),
+  bodyId("editor"),
+  validate,
+];
 
-	check("teachers")
-		.notEmpty()
-		.withMessage("Should be Teachers For this Module")
-		.isArray()
-		.withMessage("teachers Should be array")
-		.custom((value) => {
-			if (value.length === 0) {
-				throw new Error("Empty Array Are Not Allowed");
-			}
-			return true;
-		}),
-	check("semester")
-		.notEmpty()
-		.withMessage("Should be a semester")
-		.isIn(["S1", "S2", "s1", "s2"])
-		.withMessage("Invalid semester"),
-	validatorMiddleware,
+exports.updateModuleValidator = [
+  optionalText("name", 255, "Module name"),
+  optionalText("description", 5000, "description"),
+  semester().optional({ values: "falsy" }),
+  ...bodyIdList("teachers", { optional: true }),
+  bodyId("editor", { optional: true }),
+  validate,
+];
+
+exports.searchModuleValidator = [
+  ...searchQuery("name", "semester", "editor", "className", "specialty"),
+  validate,
 ];

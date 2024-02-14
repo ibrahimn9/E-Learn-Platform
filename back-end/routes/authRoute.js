@@ -1,4 +1,5 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
 const {
   signInController,
   verifyUserAccountCtrl,
@@ -9,26 +10,25 @@ const {
   getMe,
   protect,
 } = require("../controllers/authController.js");
-const { signInValidator } = require("../validators/authValidator.js");
-const {
-  forgetPasswordValidator,
-} = require("../validators/forgotPasswordValidator.js");
+const { signInValidator, emailValidator } = require("../validators/authValidator.js");
 const {
   resetPasswordValidator,
+  verifyAccountValidator,
 } = require("../validators/resetPasswordValidator.js");
 const { loginLimiter, emailLimiter } = require("../middlewares/rateLimit.js");
 const router = express.Router();
+validateIdParams(router);
 
 router.post("/signIn", loginLimiter, signInValidator, signInController);
 // /api/v1/auth/:userId/verify/:token
-router.get("/:userId/verify/:token", verifyUserAccountCtrl);
+router.get("/:userId/verify/:token", verifyAccountValidator, verifyUserAccountCtrl);
 
-router.post("/resend-Email", emailLimiter, forgetPasswordValidator, resendEmail);
+router.post("/resend-Email", emailLimiter, emailValidator, resendEmail);
 
 router.post(
   "/forgot-password",
   emailLimiter,
-  forgetPasswordValidator,
+  emailValidator,
   forgotPasswordController
 );
 

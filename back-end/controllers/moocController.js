@@ -25,13 +25,6 @@ const discardFile = (file) => {
 ------------------------------------------------*/
 const uploadMooc = asyncHandler(async (req, res, next) => {
 	const { videoTitle, videoDescription, idModule } = req.body;
-	if (!req.file) {
-		return next(new ApiError("A video file is required (field \"mooc\")", 400));
-	}
-	if (!videoTitle || !videoDescription || !idModule) {
-		discardFile(req.file);
-		return next(new ApiError("videoTitle, videoDescription and idModule are required", 400));
-	}
 	if (!(await canAccessModule(req.user, req.role, idModule))) {
 		discardFile(req.file);
 		return next(new ApiError("You do not have access to this module", 403));

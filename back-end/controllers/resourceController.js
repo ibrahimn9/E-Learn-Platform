@@ -2,25 +2,9 @@ const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError.js");
 const Resource = require("../models/resource.model.js");
 
-/** Only http(s) links: a javascript: or data: URL would be stored XSS. */
-const isHttpUrl = (value) => {
-  try {
-    const { protocol } = new URL(String(value));
-    return protocol === "http:" || protocol === "https:";
-  } catch {
-    return false;
-  }
-};
-
 const createResource = asyncHandler(async (req, res, next) => {
+  // validated by createResourceValidator (http(s) links only)
   const { description, type, link, idModule } = req.body;
-  const errors = [];
-  if (!type || String(type).length > 20) errors.push("type is required (max 20 characters)");
-  if (!link) errors.push("link is required");
-  else if (!isHttpUrl(link)) errors.push("link must be an http(s) URL");
-  if (errors.length) return next(new ApiError(errors.join(", "), 400));
-
-  // any database error now reaches the error middleware instead of a fake 201
   const [{ insertId }] = await new Resource(description || null, type, link, idModule).save();
   res.status(201).json({ message: "Resource Added", id: insertId });
 });
@@ -44,9 +28,6 @@ const getAllResources = asyncHandler(async (req, res, next) => {
 
 const updateResource = asyncHandler(async (req, res, next) => {
   const { description, link } = req.body;
-  if (link && !isHttpUrl(link)) {
-    return next(new ApiError("link must be an http(s) URL", 400));
-  }
   await Resource.updateResource(description, link, req.params.resourceId);
   res.status(200).json({ message: "resource Updated" });
 });

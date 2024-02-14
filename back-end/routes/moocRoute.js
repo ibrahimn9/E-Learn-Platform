@@ -1,5 +1,7 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
 const router = express.Router();
+validateIdParams(router);
 
 const {
 	uploadMooc,
@@ -12,6 +14,11 @@ const {
 
 const authServices = require("../controllers/authController");
 const { videoUpload } = require("../middlewares/multer");
+const {
+	uploadMoocValidator,
+	updateMoocValidator,
+	searchMoocValidator,
+} = require("../validators/moocValidator");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const { protect, allowedTo } = authServices;
 
@@ -19,8 +26,8 @@ const { protect, allowedTo } = authServices;
 router.use(protect);
 
 // Teachers manage MOOCs
-router.post("/upload", allowedTo("teacher"), videoUpload.single("mooc"), uploadMooc);
-router.get("/", allowedTo("teacher", "admin"), getAllMooc);
+router.post("/upload", allowedTo("teacher"), videoUpload.single("mooc"), uploadMoocValidator, uploadMooc);
+router.get("/", allowedTo("teacher", "admin"), searchMoocValidator, getAllMooc);
 router.get(
 	"/module/:idModule",
 	requireModuleAccess(moduleOf.param("idModule")),
@@ -30,7 +37,7 @@ const moocAccess = requireModuleAccess(moduleOf.mooc("moocId"));
 router
 	.route("/:moocId")
 	.get(moocAccess, getMoocById)
-	.put(allowedTo("teacher"), moocAccess, updateMooc)
+	.put(allowedTo("teacher"), moocAccess, updateMoocValidator, updateMooc)
 	.delete(allowedTo("teacher"), moocAccess, deleteMooc);
 
 module.exports = router;

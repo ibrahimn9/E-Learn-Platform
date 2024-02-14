@@ -1,72 +1,74 @@
-const { body, check } = require("express-validator");
-const validatorMiddleware = require("../middlewares/validator");
+const { body, query } = require("express-validator");
+const validate = require("../middlewares/validator");
 const { passwordValidator } = require("../utils/passwordPolicy");
+const { requiredText, optionalText, bodyId, searchQuery } = require("./common");
+
+const email = (optional = false) => {
+  const chain = body("email");
+  if (optional) chain.optional({ values: "falsy" });
+  return chain
+    .isString()
+    .withMessage("Email is required")
+    .bail()
+    .trim()
+    .isEmail()
+    .withMessage("Invalid email format")
+    .bail()
+    .isLength({ max: 255 })
+    .withMessage("Email is too long");
+};
+
+// Optional: without a password the user receives an invitation email
+const password = () => body("password").optional({ values: "falsy" }).custom(passwordValidator);
+
+const groupNumber = (optional = false) => {
+  const chain = body("groupeNumber");
+  if (optional) chain.optional({ values: "falsy" });
+  return chain
+    .isInt({ min: 1, max: 99 })
+    .withMessage("Group number must be a whole number between 1 and 99")
+    .toInt();
+};
 
 exports.uploadValidator = [
-  body("file")
-    .custom((value, { req }) => {
-      if (!req.file) {
-        throw new Error("CSV file is required");
-      }
-      return true;
-    }),
-  validatorMiddleware,
+  body("file").custom((value, { req }) => {
+    if (!req.file) throw new Error("CSV file is required");
+    return true;
+  }),
+  validate,
 ];
 
 exports.uploadStudentValidator = [
-  body("fullName")
-    .notEmpty()
-    .withMessage("Full name is required"),
-  body("email")
-    .notEmpty()
-    .withMessage("Email is required")
-    .isEmail()
-    .withMessage("Invalid email format"),
-  // Optional: without a password the user receives an invitation email
-  body("password").optional({ values: "falsy" }).custom(passwordValidator),
-  body("idClass")
-    .notEmpty()
-    .withMessage("Class ID is required"),
-  body("groupeNumber")
-    .notEmpty()
-    .withMessage("Group number is required"),
-  validatorMiddleware // Your custom validator middleware to handle errors
+  requiredText("fullName", 255, "Full name"),
+  email(),
+  password(),
+  bodyId("idClass"),
+  groupNumber(),
+  validate,
 ];
 
 exports.uploadTeacherValidator = [
-  body("fullName")
-    .notEmpty()
-    .withMessage("Full name is required"),
-  body("email")
-    .notEmpty()
-    .withMessage("Email is required")
-    .isEmail()
-    .withMessage("Invalid email format"),
-  // Optional: without a password the user receives an invitation email
-  body("password").optional({ values: "falsy" }).custom(passwordValidator),
-  validatorMiddleware // Your custom validator middleware to handle errors
+  requiredText("fullName", 255, "Full name"),
+  email(),
+  password(),
+  validate,
 ];
+
+// groupeNumber moves the student to that group of their class;
+// idClass (optional) moves them to another class
 exports.updateStudentValidator = [
-  check("id").isInt({ min: 1 }).withMessage("Invalid student id"),
-  body("fullName")
-    .optional({ values: "falsy" })
-    .trim()
-    .isLength({ max: 100 })
-    .withMessage("Full name is too long"),
-  body("email")
-    .optional({ values: "falsy" })
-    .trim()
-    .isEmail()
-    .withMessage("Invalid email format"),
-  // groupeNumber moves the student to that group of their class;
-  // idClass (optional) moves them to another class
-  body("groupeNumber")
-    .optional({ values: "falsy" })
-    .isInt({ min: 1 })
-    .withMessage("Group number must be a positive integer"),
-  body("idClass")
-    .optional({ values: "falsy" })
-    .isInt({ min: 1 })
-    .withMessage("Invalid class id"),
-  validatorMiddleware,
+  optionalText("fullName", 255, "Full name"),
+  email(true),
+  groupNumber(true),
+  bodyId("idClass", { optional: true }),
+  validate,
+];
+
+exports.searchUserValidator = [
+  query("role")
+    .optional()
+    .isIn(["admin", "teacher", "student"])
+    .withMessage("role must be admin, teacher or student"),
+  ...searchQuery("name", "email"),
+  validate,
 ];

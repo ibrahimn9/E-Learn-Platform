@@ -1,8 +1,10 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
 const authServices = require("../controllers/authController");
 const {addNewDocument, deleteDocument, getCount} = require("../controllers/documentController");
 const {documentValidator} =  require("../validators/documentValidator");
 const router = express.Router();
+validateIdParams(router);
 const { upload } = require("../middlewares/multer");
 
 const { protect, allowedTo } = authServices;

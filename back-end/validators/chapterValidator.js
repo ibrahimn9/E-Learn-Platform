@@ -1,13 +1,9 @@
-const { check } = require("express-validator");
-const validatorMiddleware = require("../middlewares/validator");
+const validate = require("../middlewares/validator");
+const { requiredText, optionalText } = require("./common");
 
+// The module comes from the :moduleId route parameter
 exports.chapterValidator = [
-	check("title")
-		.notEmpty()
-		.withMessage("title Required"),
-	check("moduleId")
-		.notEmpty()
-		.withMessage(`module is required`)
-		,
-	validatorMiddleware,
+  requiredText("title", 255, "title"),
+  optionalText("description", 5000, "description"),
+  validate,
 ];

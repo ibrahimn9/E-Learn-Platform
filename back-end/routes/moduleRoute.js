@@ -1,5 +1,7 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
 const router = express.Router();
+validateIdParams(router);
 const {
   createModule,
   deleteModule,
@@ -8,14 +10,18 @@ const {
   updateModule,
 } = require("../controllers/moduleController");
 
-const { createModuleValidator } = require("../validators/moduleValidator");
+const {
+  createModuleValidator,
+  updateModuleValidator,
+  searchModuleValidator,
+} = require("../validators/moduleValidator");
 
 const authServices = require("../controllers/authController");
 const { protect, allowedTo } = authServices;
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 
 // Reading modules requires an authenticated user
-router.get("/", protect, allowedTo("admin", "teacher"), getModuleAll);
+router.get("/", protect, allowedTo("admin", "teacher"), searchModuleValidator, getModuleAll);
 router.get(
   "/:moduleId",
   protect,
@@ -27,6 +33,6 @@ router.post("/", protect, allowedTo("admin"), createModuleValidator, createModul
 router
   .route("/:moduleId")
   .delete(protect, allowedTo("admin"), deleteModule)
-  .put(protect, allowedTo("admin"), updateModule);
+  .put(protect, allowedTo("admin"), updateModuleValidator, updateModule);
 
 module.exports = router;

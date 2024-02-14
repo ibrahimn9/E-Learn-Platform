@@ -1,5 +1,7 @@
 const express = require("express");
+const { validateIdParams } = require("../validators/common");
 const router = express.Router();
+validateIdParams(router);
 
 const {
 	createQuiz,
@@ -19,6 +21,11 @@ const {
 	requireSelf,
 	moduleOf,
 } = require("../middlewares/access");
+const {
+	createQuizValidator,
+	editQuizValidator,
+	searchQuizValidator,
+} = require("../validators/quizValidator");
 
 // Nested routes: /api/v1/quiz/:quizId/result and /api/v1/quiz/:quizId/questions
 router.use("/:quizId/result", resultRoute);
@@ -35,10 +42,11 @@ router
 	.post(
 		protect,
 		allowedTo("teacher"),
+		createQuizValidator,
 		requireModuleAccess(moduleOf.body("moduleId")),
 		createQuiz
 	)
-	.get(protect, allowedTo("teacher", "admin"), searchQuiz);
+	.get(protect, allowedTo("teacher", "admin"), searchQuizValidator, searchQuiz);
 
 router.get("/student", protect, allowedTo("student"), getStudentQuiz);
 
@@ -63,6 +71,7 @@ router
 		protect,
 		allowedTo("teacher"),
 		requireModuleAccess(moduleOf.quiz("quizId")),
+		editQuizValidator,
 		editQuiz
 	)
 	.delete(
