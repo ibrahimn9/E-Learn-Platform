@@ -2,16 +2,10 @@ const asyncHandler = require("express-async-handler");
 const { listOptions } = require("../utils/listQuery");
 const ApiError = require("../utils/ApiError");
 const fs = require("fs");
-const ffmpegStatic = require("ffmpeg-static");
-const ffmpeg = require("fluent-ffmpeg");
 const Mooc = require("../models/mooc.model");
 const { canAccessModule } = require("../middlewares/access");
-const { IMG_DIR } = require("../middlewares/multer");
+const { enqueue } = require("../jobs/queue");
 const { deleteWithFiles } = require("../utils/storedFiles");
-const logger = require("../utils/logger");
-
-// Tell fluent-ffmpeg where it can find FFmpeg
-ffmpeg.setFfmpegPath(ffmpegStatic);
 
 /** Removes an uploaded file that will not be kept. */
 const discardFile = (file) => {
@@ -31,32 +25,18 @@ const uploadMooc = asyncHandler(async (req, res, next) => {
 		return next(new ApiError("You do not have access to this module", 403));
 	}
 
-	const videoFileName = req.file.filename;
-	const videoUrl = `/videos/${videoFileName}`;
-
-	const mooc = new Mooc(videoTitle, videoDescription, videoUrl, idModule);
+	const mooc = new Mooc(videoTitle, videoDescription, `/videos/${req.file.filename}`, idModule);
 	// on failure the error middleware deletes the uploaded video
-	const [{ insertId: moocId }] = await mooc.save();
+	const [{ insertId: moocId }] = await mooc.save("processing");
 
-	// Extract a thumbnail in the background and record it once written
-	const thumbnailName = `${videoFileName}.png`;
-	ffmpeg(req.file.path)
-		.screenshots({
-			timestamps: ["10%"],
-			filename: thumbnailName,
-			folder: IMG_DIR,
-			size: "720x?",
-		})
-		.on("end", () => {
-			Mooc.setThumbnail(moocId, `/img/${thumbnailName}`).catch((err) =>
-				logger.error({ err, moocId }, "Saving the thumbnail URL failed")
-			);
-		})
-		.on("error", (err) => {
-			logger.warn({ err, moocId }, "Thumbnail generation failed");
-		});
+	// Transcoding and the thumbnail run in the background: the teacher does
+	// not wait for them, the video shows as "processing" until it is ready
+	await enqueue("process-video", { moocId, filename: req.file.filename });
 
-	res.status(201).json({ message: "Video uploaded successfully", data: { id: moocId, videoUrl } });
+	res.status(202).json({
+		message: "Video uploaded, it will be available once processed",
+		data: { id: moocId, status: "processing" },
+	});
 });
 
 const getAllMooc = asyncHandler(async (req, res, next) => {
@@ -70,7 +50,10 @@ const getAllMooc = asyncHandler(async (req, res, next) => {
 });
 
 const getMoocByModule = asyncHandler(async (req, res, next) => {
-	const [result] = await Mooc.fetchByModuleId(req.params.moduleId);
+	// students only see the videos that are ready to play
+	const [result] = await Mooc.fetchByModuleId(req.params.moduleId, {
+		onlyReady: req.role === "student",
+	});
 	if (!result) {
 		return next(new ApiError("there is no Mooc", 404));
 	}

@@ -4,6 +4,7 @@ const { findPage, teacherModuleCondition } = require("../utils/listQuery");
 
 const SELECT_MOOC = `
   SELECT moocs.id, moocs.title, moocs.description, moocs.link, moocs.thumbnail,
+         moocs.status, moocs.duration_seconds AS durationSeconds,
          moocs.idModule, modules.name, modules.semester, teachers.fullName
     FROM moocs
     LEFT JOIN modules ON modules.id = moocs.idModule
@@ -16,10 +17,11 @@ class Mooc {
 		this.link = link;
 		this.idModule = idModule;
 	}
-	save() {
+	/** New uploads start "processing" until the background job is done. */
+	save(status = "processing") {
 		return db.execute(
-			`INSERT INTO moocs (title,description,link,idModule) VALUES (?,?,?,?) `,
-			[this.title, this.description, this.link, this.idModule]
+			"INSERT INTO moocs (title, description, link, idModule, status) VALUES (?, ?, ?, ?, ?)",
+			[this.title, this.description, this.link, this.idModule, status]
 		);
 	}
 	/** `sort` keys of GET /moocs. */
@@ -57,12 +59,15 @@ class Mooc {
 			[id]
 		);
 	}
-  static fetchByModuleId(id) {
-    return db.execute(
-			`${SELECT_MOOC} WHERE moocs.idModule = ? ORDER BY moocs.id DESC`,
+	/** Videos of a module, newest first; `onlyReady` hides those still processing. */
+	static fetchByModuleId(id, { onlyReady = false } = {}) {
+		return db.execute(
+			`${SELECT_MOOC}
+			  WHERE moocs.idModule = ? ${onlyReady ? "AND moocs.status = 'ready'" : ""}
+			  ORDER BY moocs.id DESC`,
 			[id]
 		);
-  }
+	}
 
 	static updateMooc(title, description, id) {
 		description = description || null;
@@ -73,8 +78,26 @@ class Mooc {
 		);
 	}
 
-	static setThumbnail(id, thumbnail) {
-		return db.execute("UPDATE moocs SET thumbnail = ? WHERE id = ?", [thumbnail, id]);
+	/** The background job finished: the web-ready file, its thumbnail and duration. */
+	static markReady(id, { link, thumbnail, durationSeconds }) {
+		return db.execute(
+			`UPDATE moocs
+			    SET link = ?, thumbnail = ?, duration_seconds = ?, status = 'ready', processing_error = NULL
+			  WHERE id = ?`,
+			[link, thumbnail, durationSeconds, id]
+		);
+	}
+
+	/** Videos whose processing has not finished (to resume it). */
+	static findProcessing() {
+		return db.execute("SELECT id, link FROM moocs WHERE status = 'processing' ORDER BY id");
+	}
+
+	static markFailed(id, reason) {
+		return db.execute(
+			"UPDATE moocs SET status = 'failed', processing_error = ? WHERE id = ?",
+			[String(reason).slice(0, 255), id]
+		);
 	}
 
 	static deleteById(id) {

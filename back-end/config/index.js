@@ -72,6 +72,11 @@ const config = {
 		expiresIn: env.JWT_EXPIRES_IN || "7d",
 	},
 
+	/** Redis for the background job queue; without it jobs run in the API process. */
+	redisUrl: env.REDIS_URL || null,
+	/** Jobs one worker process runs at the same time. */
+	workerConcurrency: toInt(env.WORKER_CONCURRENCY, 1),
+
 	email: {
 		host: env.EMAIL_HOST,
 		port: toInt(env.EMAIL_PORT, 587),

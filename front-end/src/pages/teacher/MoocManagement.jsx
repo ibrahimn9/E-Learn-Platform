@@ -9,6 +9,10 @@ import mooc from "../../services/mooc";
 import { fileUrl } from "../../services/http";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { errorMessage } from "../../utils/apiError";
+import MoocStatus from "../../components/MoocStatus";
+
+/** How often the page checks on videos that are still processing. */
+const PROCESSING_POLL_MS = 5000;
 
 const MoocManagement = () => {
 
@@ -40,6 +44,16 @@ const MoocManagement = () => {
   useEffect(() => {
     fetchModules();
   }, [refetchTModules]);
+
+  // videos are transcoded in the background: refresh until they are ready
+  const processing = modules.some((module) =>
+    (module.moocs || []).some((video) => video.status === "processing")
+  );
+  useEffect(() => {
+    if (!processing) return undefined;
+    const timer = setTimeout(fetchModules, PROCESSING_POLL_MS);
+    return () => clearTimeout(timer);
+  }, [modules, processing]);
 
   // add mooc
 
@@ -149,25 +163,44 @@ const MoocManagement = () => {
                     className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
                   >
                     <div className="relative">
-                      <img src={images.mooc} className="w-full" alt="mooc" />
                       <img
-                        src={images.playBtn}
-                        alt="play"
-                        className="cursor-pointer hover:opacity-[0.8] absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%]"
+                        src={mooc.status === "ready" && mooc.thumbnail ? fileUrl(mooc.thumbnail) : images.mooc}
+                        className="w-full aspect-video object-cover rounded"
+                        alt=""
                       />
+                      {mooc.status === "ready" && (
+                        <img
+                          src={images.playBtn}
+                          alt=""
+                          className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] pointer-events-none"
+                        />
+                      )}
+                      <div className="absolute right-2 bottom-2">
+                        <MoocStatus mooc={mooc} />
+                      </div>
                     </div>
                     <p className="pt-2 font-medium">{mooc.title}</p>
                     <p className="text-gray4 pb-4 text-sm">
                       {mooc.description}
                     </p>
                     <div className="flex justify-between items-center">
-                      <a
-                        href={fileUrl(mooc.link)}
-                        target="_blank" rel="noopener noreferrer"
-                        className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
-                      >
-                        View
-                      </a>
+                      {mooc.status === "ready" ? (
+                        <a
+                          href={fileUrl(mooc.link)}
+                          target="_blank" rel="noopener noreferrer"
+                          className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
+                        >
+                          View
+                        </a>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          title="Available once the video is processed"
+                          className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium opacity-40 cursor-not-allowed"
+                        >
+                          View
+                        </span>
+                      )}
                       {userData.userData?.id === module.idEditor && (
                         <button
                           onClick={() => handleDeleteClick(mooc.id)}

@@ -8,6 +8,7 @@ const config = require("./config/index");
 const { waitForDatabase } = require("./utils/dbReady");
 const db = require("./config/database");
 const logger = require("./utils/logger");
+const { closeQueue, recoverInterruptedJobs } = require("./jobs/queue");
 
 const PORT = config.port;
 
@@ -25,6 +26,9 @@ const start = async () => {
     process.exit(1);
   }
   logger.info("Connected to database");
+  await recoverInterruptedJobs().catch((err) =>
+    logger.error({ err }, "Re-queuing interrupted videos failed")
+  );
   server.listen(PORT, () => {
     logger.info({ port: PORT, env: config.env }, "Server is listening");
   });
@@ -59,6 +63,8 @@ const shutdown = (signal, exitCode = 0) => {
   timer.unref();
   server.close(async () => {
     try {
+      // lets the running background job finish (within the grace period)
+      await closeQueue();
       await db.end();
     } catch (err) {
       safeLog("error", { err }, "Closing the database pool failed");

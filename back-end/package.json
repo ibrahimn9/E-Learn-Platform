@@ -17,7 +17,8 @@
     "test": "jest --runInBand",
     "test:unit": "jest --selectProjects unit",
     "test:integration": "jest --selectProjects integration --runInBand",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "worker": "node worker.js"
   },
   "keywords": [
     "e-learning",
@@ -29,6 +30,7 @@
   "license": "MIT",
   "dependencies": {
     "bcrypt": "5.1.1",
+    "bullmq": "5.1.0",
     "cookie-parser": "1.4.6",
     "cors": "2.8.5",
     "csv-parser": "3.0.0",

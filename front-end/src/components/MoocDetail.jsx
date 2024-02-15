@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import images from "../constants/images";
 import { isSafeHttpUrl } from "../utils/safeUrl";
 import { fileUrl } from "../services/http";
+import MoocStatus from "./MoocStatus";
 
 
 /** Uploaded videos are served by the API under /videos; anything else must be http(s). */
@@ -74,12 +75,15 @@ const MoocDetail = ({ moocs = [] }) => {
                   onClick={() => setSelectedId(mooc.id)}
                   className="border border-gray rounded-md h-[150px] min-w-[200px] w-[200px] overflow-hidden text-left"
                 >
-                  <div className="flex justify-center items-center bg-gray4 h-[70%]">
+                  <div className="relative flex justify-center items-center bg-gray4 h-[70%]">
                     {thumb ? (
                       <img src={thumb} alt="" className="h-full w-full object-cover" />
                     ) : (
                       <img src={images.playBtn} alt="" />
                     )}
+                    <span className="absolute right-1 bottom-1">
+                      <MoocStatus mooc={mooc} />
+                    </span>
                   </div>
                   <div className="bg-white h-[30%] flex justify-center items-center px-2">
                     <p className="text-primary font-medium truncate">{mooc.title}</p>

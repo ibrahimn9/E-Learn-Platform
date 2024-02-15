@@ -5,6 +5,11 @@
 #   mailhog  http://localhost:8025   catches every email sent by the API
 #   mysql    localhost:3306          MySQL 8 (user/password: elearn/elearn)
 #
+# Uploaded videos are processed by the API itself. To run them through the
+# Redis queue and a separate worker, as in production:
+#
+#   REDIS_URL=redis://redis:6379 docker compose --profile queue up
+#
 # Demo accounts are created by the seed script; their passwords are taken
 # from SEED_*_PASSWORD below (change them if the stack is reachable by others).
 
@@ -53,6 +58,7 @@ services:
       EMAIL_HOST: mailhog
       EMAIL_PORT: 1025
       EMAIL_FROM: E-Learn <no-reply@elearn.local>
+      REDIS_URL: ${REDIS_URL:-}
       SEED_ADMIN_PASSWORD: Admin12345
       SEED_TEACHER_PASSWORD: Teacher12345
       SEED_STUDENT_PASSWORD: Student12345
@@ -65,6 +71,41 @@ services:
       mysql:
         condition: service_healthy
       mailhog:
+        condition: service_started
+
+  # --- optional: background job queue (profile "queue") ---------------------
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    profiles: ["queue"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  worker:
+    image: node:20-alpine
+    working_dir: /app
+    profiles: ["queue"]
+    # the api container installs the dependencies in the shared volume
+    command: sh -c "until [ -f node_modules/.package-lock.json ]; do sleep 2; done; npm run worker"
+    environment:
+      NODE_ENV: development
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: elearn
+      DB_PASSWORD: elearn
+      DB_NAME: elearn
+      JWT_SECRET_KEY: dev-only-secret-change-me
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./back-end:/app
+      - api-node-modules:/app/node_modules
+    depends_on:
+      redis:
+        condition: service_healthy
+      api:
         condition: service_started
 
   web:
