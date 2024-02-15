@@ -48,13 +48,20 @@ const transcode = (input, output) =>
       .save(output);
   });
 
-/** Writes a PNG thumbnail of `video` in IMG_DIR. */
-const thumbnail = (video, filename) =>
+/**
+ * Writes a PNG thumbnail of `video` in IMG_DIR, taken at 10% of its
+ * duration. The duration comes from the transcode, so ffprobe (which
+ * ffmpeg-static does not ship) is never needed.
+ */
+const thumbnail = (video, filename, duration) =>
   new Promise((resolve, reject) => {
     ffmpeg(video)
+      .seekInput(duration ? duration * 0.1 : 0)
+      .frames(1)
+      .size("720x?")
       .on("end", resolve)
       .on("error", reject)
-      .screenshots({ timestamps: ["10%"], filename, folder: IMG_DIR, size: "720x?" });
+      .save(path.join(IMG_DIR, filename));
   });
 
 /**
@@ -73,7 +80,7 @@ const processVideo = async ({ moocId, filename }) => {
     await fs.promises.rename(partial, path.join(VIDEO_DIR, finalName));
 
     const thumbnailName = `${finalName}.png`;
-    await thumbnail(path.join(VIDEO_DIR, finalName), thumbnailName);
+    await thumbnail(path.join(VIDEO_DIR, finalName), thumbnailName, duration);
 
     await Mooc.markReady(moocId, {
       link: `/videos/${finalName}`,

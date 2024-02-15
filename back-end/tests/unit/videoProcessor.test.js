@@ -48,6 +48,8 @@ describe("processVideo", () => {
     expect(fs.existsSync(input)).toBe(false);
     expect(fs.existsSync(output)).toBe(true);
     expect(fs.existsSync(thumb)).toBe(true);
+    // PNG header: width is the big-endian uint32 at byte 16
+    expect(fs.readFileSync(thumb).readUInt32BE(16)).toBe(720);
     expect(Mooc.markReady).toHaveBeenCalledWith(42, {
       link: `/videos/${name}.mp4`,
       thumbnail: `/img/${name}.mp4.png`,
