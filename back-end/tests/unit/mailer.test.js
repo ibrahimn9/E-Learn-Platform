@@ -46,7 +46,7 @@ describe("email templates", () => {
 
   test("the subject carries the app name and both versions are sent", async () => {
     await sendTemplateEmail({ to: "ada@example.com", subject: "Reset your password", template: "reset-password", data });
-    const sent = sendEmail.mock.calls.at(-1)[0];
+    const sent = jest.mocked(sendEmail).mock.calls.at(-1)[0];
     expect(sent.subject).toBe("Reset your password | E-Learn");
     expect(sent.message).toContain("<html");
     expect(sent.text).toContain(data.actionUrl);

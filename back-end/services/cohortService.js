@@ -16,7 +16,10 @@ const rethrowDuplicateGroup = (err) => {
 	throw err;
 };
 
-/** Cohorts created by the admin, each with the ids of its teachers. */
+/**
+ * Cohorts created by the admin, each with the ids of its teachers.
+ * @param {Record<string, any>} filters  query string fields (validated by the route)
+ */
 const listCohorts = async ({ className, specialty, groupNumber }, adminId) => {
 	const classId = className ? (await findClassByName(className, specialty)).id : null;
 	const [cohorts] = await Cohort.fetchAll(classId, groupNumber, adminId);

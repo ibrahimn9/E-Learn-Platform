@@ -2,10 +2,10 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import auth from "../services/auth";
 import { sessionFrom } from "../utils/user";
 
-const Context = createContext();
+const Context = createContext(null);
 
 export const StateContext = ({ children }) => {
-  const [userData, setUserData] = useState({});
+  const [userData, setUserData] = useState(/** @type {import("../utils/user").Session} */ ({}));
   // the session is restored once, from the httpOnly cookie, when the app starts
   const [sessionChecked, setSessionChecked] = useState(false);
 

@@ -5,6 +5,30 @@ const { containsPattern } = require("../utils/sqlLike");
 const { findPage } = require("../utils/listQuery");
 
 const ROLES = ["admin", "teacher", "student"];
+
+/** @typedef {"admin" | "teacher" | "student"} Role */
+
+/**
+ * The account of a session, as sent to the client.
+ * @typedef {object} SessionUser
+ * @property {number} id
+ * @property {string} fullName
+ * @property {string} email
+ * @property {Role} role
+ * @property {number} isVerified
+ * @property {number} [cohortId]     students only
+ * @property {number} [groupNumber]  students only
+ */
+
+/**
+ * @typedef {object} NewAccount
+ * @property {string} fullName
+ * @property {string} email
+ * @property {string} [password]      plain text, hashed on insert
+ * @property {string} [passwordHash]  already hashed
+ * @property {number | null} [createdBy]  the admin who created it
+ * @property {number | null} [cohortId]   students only
+ */
 const BCRYPT_ROUNDS = 12;
 
 /**
@@ -32,6 +56,7 @@ class User {
   /**
    * Session view of an account: public fields plus the token version, and
    * the cohort and group of a student.
+   * @returns {Promise<(SessionUser & { tokenVersion: number }) | undefined>}
    */
   static async findById(id) {
     const [[row]] = await db.execute(
@@ -55,6 +80,8 @@ class User {
    * Creates an account. `password` is hashed here; pass `passwordHash`
    * instead when it already is (bulk imports hash before the transaction).
    * A student also gets a profile row, in the same transaction.
+   * @param {NewAccount & { role: Role }} account
+   * @param {object} [conn] connection of an open transaction
    * @returns {Promise<number>} the new user id
    */
   static async create(

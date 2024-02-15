@@ -15,7 +15,7 @@ let ids;
 beforeEach(async () => {
 	ids = await seedSchool();
 	admin = await signedIn("admin@test.local", PASSWORDS.admin);
-	sendTemplateEmail.mockClear();
+	jest.mocked(sendTemplateEmail).mockClear();
 });
 
 const upload = (csv) =>

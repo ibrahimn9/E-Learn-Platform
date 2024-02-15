@@ -11,7 +11,7 @@ const validatorMiddleware = (req, res, next) => {
   if (result.isEmpty()) return next();
   const errors = result
     .array({ onlyFirstError: true })
-    .map((error) => ({ field: error.path, message: error.msg }));
+    .map((error) => ({ field: error.type === "field" ? error.path : null, message: error.msg }));
   const err = new ApiError(errors[0].message, 400);
   err.details = { errors };
   next(err);

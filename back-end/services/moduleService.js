@@ -43,6 +43,7 @@ const findTeacher = async (id) => {
 /**
  * Modules filtered by class, name, editor (name or email) and semester.
  * A teacher only lists the modules they work on.
+ * @param {Record<string, any>} filters  query string fields (validated by the route)
  */
 const listModules = async ({ className, specialty, name, editor, semester }, listOptions, user, role) => {
 	let editorId = null;

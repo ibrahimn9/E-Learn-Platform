@@ -1,3 +1,21 @@
+/** @typedef {"admin" | "teacher" | "student"} Role */
+
+/**
+ * The signed-in account, as the API sends it (GET /auth/me).
+ * @typedef {object} User
+ * @property {number} id
+ * @property {string} fullName
+ * @property {string} email
+ * @property {Role} role
+ * @property {number} [cohortId]     students only
+ * @property {number} [groupNumber]  students only
+ */
+
+/**
+ * The session kept in the app state; empty when nobody is signed in.
+ * @typedef {{ userData?: User, role?: Role }} Session
+ */
+
 /** Display name of a user object. */
 export const displayName = (user) => user?.fullName ?? "";
 
@@ -17,6 +35,7 @@ export const initials = (name = "") => {
  * The session kept in the app state, from an auth response
  * ({ data: { user, role } }): { userData, role }.
  */
+/** @returns {Session} */
 export const sessionFrom = (response) => ({
   userData: response.data.data.user,
   role: response.data.data.role,

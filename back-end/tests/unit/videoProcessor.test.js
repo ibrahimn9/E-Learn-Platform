@@ -5,7 +5,7 @@ jest.mock("../../models/mooc.model", () => ({
 
 const fs = require("fs");
 const path = require("path");
-const ffmpegPath = require("ffmpeg-static");
+const ffmpegPath = String(require("ffmpeg-static"));
 const { execFileSync } = require("child_process");
 const Mooc = require("../../models/mooc.model");
 const { VIDEO_DIR, IMG_DIR } = require("../../middlewares/multer");

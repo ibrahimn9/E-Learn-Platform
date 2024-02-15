@@ -25,7 +25,10 @@ const uploadMooc = async ({ videoTitle, videoDescription, moduleId }, file, user
 	return moocId;
 };
 
-/** Videos by title, description and module; a teacher only sees their modules'. */
+/**
+ * Videos by title, description and module; a teacher only sees their modules'.
+ * @param {Record<string, any>} filters  query string fields (validated by the route)
+ */
 const searchMoocs = ({ title, description, moduleId }, listOptions, user, role) =>
 	Mooc.search(
 		{ title, description, moduleId, teacherId: role === "teacher" ? user.id : null },

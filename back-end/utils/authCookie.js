@@ -12,7 +12,7 @@ const baseOptions = () => ({
 
 /** Stores the session JWT in an httpOnly cookie that expires with it. */
 const setAuthCookie = (res, token) => {
-	const { exp } = jwt.decode(token);
+	const { exp } = /** @type {import("jsonwebtoken").JwtPayload} */ (jwt.decode(token));
 	res.cookie(COOKIE_NAME, token, {
 		...baseOptions(),
 		maxAge: Math.max(0, exp * 1000 - Date.now()),

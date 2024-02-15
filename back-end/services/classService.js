@@ -8,7 +8,10 @@ const getClass = async (id) => {
 	return found;
 };
 
-/** Classes matching a name and specialty; a missing filter matches all. */
+/**
+ * Classes matching a name and specialty; a missing filter matches all.
+ * @param {Record<string, any>} filters  query string fields (validated by the route)
+ */
 const listClasses = async ({ className, specialty }) => {
 	const [rows] = await Class.findByName(className, specialty);
 	return rows;

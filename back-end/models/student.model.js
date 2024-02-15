@@ -3,7 +3,11 @@ const User = require("./user.model");
 
 /** Student accounts: users with the "student" role and a profile row. */
 class Student {
-  /** @returns {Promise<number>} the new user id */
+  /**
+   * @param {import("./user.model").NewAccount} account
+   * @param {object} [conn]
+   * @returns {Promise<number>} the new user id
+   */
   static create({ fullName, email, password, passwordHash, createdBy, cohortId }, conn) {
     return User.create(
       { fullName, email, password, passwordHash, createdBy, cohortId, role: "student" },

@@ -20,10 +20,11 @@ const signIn = asyncHandler(async (req, res) => {
 	const result = await authService.signIn(req.body.email, req.body.password);
 	if (result.verificationRequired) {
 		// no session yet, the user must confirm the email first
-		return res.status(202).json({
+		res.status(202).json({
 			message: "A verification email was sent, please check your inbox",
 			data: { verificationRequired: true },
 		});
+		return;
 	}
 	sendSession(res, result.session, "Logged in successfully");
 });

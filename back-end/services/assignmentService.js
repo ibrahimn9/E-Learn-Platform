@@ -66,7 +66,10 @@ const deleteAssignment = async (id) => {
 	await deleteWithFiles("assignment", id, () => Assignment.deleteById(id));
 };
 
-/** Assignments by teacher and module; a teacher only lists their own. */
+/**
+ * Assignments by teacher and module; a teacher only lists their own.
+ * @param {Record<string, any>} filters  query string fields (validated by the route)
+ */
 const listAssignments = async ({ teacherId, moduleId }, user, role) => {
 	const [rows] = await Assignment.fetchAll(role === "teacher" ? user.id : teacherId, moduleId);
 	return rows;

@@ -1,5 +1,5 @@
 const crypto = require("crypto");
-const pinoHttp = require("pino-http");
+const { pinoHttp } = require("pino-http");
 const logger = require("../utils/logger");
 
 // A caller (load balancer, front-end) may pass its own request id

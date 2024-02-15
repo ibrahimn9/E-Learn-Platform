@@ -11,14 +11,14 @@ const { agent, signedIn } = require("./helpers/agents");
 
 /** Token from the link of the last email sent ("...token=abc" or ".../verify/abc"). */
 const lastEmailLink = () => {
-	const { data } = sendTemplateEmail.mock.calls.at(-1)[0];
+	const { data } = jest.mocked(sendTemplateEmail).mock.calls.at(-1)[0];
 	return data.actionUrl;
 };
 
 let ids;
 beforeEach(async () => {
 	ids = await seedSchool();
-	sendTemplateEmail.mockClear();
+	jest.mocked(sendTemplateEmail).mockClear();
 });
 
 describe("sign-in and session", () => {

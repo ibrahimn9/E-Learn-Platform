@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   back-end:
-    name: Back-end (lint, test)
+    name: Back-end (lint, types, test)
     runs-on: ubuntu-22.04
     defaults:
       run:
@@ -45,10 +45,11 @@ jobs:
           cache-dependency-path: back-end/package-lock.json
       - run: npm ci
       - run: npm run lint
+      - run: npm run typecheck
       - run: npm test
 
   front-end:
-    name: Front-end (build)
+    name: Front-end (types, build)
     runs-on: ubuntu-22.04
     defaults:
       run:
@@ -61,6 +62,7 @@ jobs:
           cache: npm
           cache-dependency-path: front-end/package-lock.json
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run build
         env:
           VITE_API_URL: http://localhost:3000

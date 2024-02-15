@@ -26,6 +26,11 @@ const INVALID_LINK = "This link is invalid or has expired";
  * @property {string} role
  */
 
+/**
+ * Payload of a session token (utils/createToken.js).
+ * @typedef {{ userId: number, role: string, tv: number }} SessionToken
+ */
+
 /** @returns {Promise<Session>} */
 const openSession = async (userId) => {
 	const user = await User.findById(userId);
@@ -52,11 +57,14 @@ const sendVerificationEmail = async (user) => {
 	});
 };
 
-/** Payload of a valid session token, or null. */
+/**
+ * Payload of a valid session token, or null.
+ * @returns {SessionToken | null}
+ */
 const decodeSessionToken = (token) => {
 	if (!token) return null;
 	try {
-		return jwt.verify(token, config.jwt.secret);
+		return /** @type {SessionToken} */ (/** @type {unknown} */ (jwt.verify(token, config.jwt.secret)));
 	} catch (err) {
 		return null;
 	}
@@ -65,7 +73,7 @@ const decodeSessionToken = (token) => {
 /**
  * Checks the credentials. A verified account gets a session; an
  * unverified one gets a verification email instead.
- * @returns {Promise<{ session: Session } | { verificationRequired: true }>}
+ * @returns {Promise<{ session?: Session, verificationRequired?: boolean }>}
  */
 const signIn = async (email, password) => {
 	const [[user]] = await User.findByEmail(email);
@@ -101,7 +109,8 @@ const verifyEmail = async (userId, token) => {
 
 /**
  * The account behind a session token.
- * @returns {Promise<{ user: object, role: string }>}
+ * @param {string | undefined} token
+ * @returns {Promise<{ user: import("../models/user.model").SessionUser, role: import("../models/user.model").Role }>}
  */
 const authenticate = async (token) => {
 	if (!token) {

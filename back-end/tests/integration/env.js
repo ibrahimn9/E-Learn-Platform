@@ -7,3 +7,5 @@ process.env.NODE_ENV = "test";
 process.env.DB_NAME = process.env.TEST_DB_NAME || "elearn_test";
 process.env.JWT_SECRET_KEY = process.env.JWT_SECRET_KEY || "jest-only-secret-0123456789abcdef";
 process.env.FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
+
+module.exports = {}; // loaded for its side effects only

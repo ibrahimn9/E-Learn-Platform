@@ -43,6 +43,9 @@ const invite = async (account, role) => {
 
 /**
  * Creates one account. `invited` is null when a password was given.
+ * @param {"student" | "teacher"} role
+ * @param {import("../models/user.model").NewAccount} account
+ * @param {number} adminId
  * @returns {Promise<{ id: number, invited: boolean|null }>}
  */
 const createAccount = async (role, { fullName, email, password, cohortId }, adminId) => {
@@ -149,6 +152,7 @@ const removeStudentsOfClass = async (classId) => {
 /**
  * The admin's user directory. Teachers come with their modules; role
  * "editor" lists the editor of each module instead.
+ * @param {Record<string, any>} filters  query string fields (validated by the route)
  * @returns {Promise<{ rows: object[], meta?: object }>}
  */
 const directory = async ({ role, name, email }, listOptions, adminId) => {

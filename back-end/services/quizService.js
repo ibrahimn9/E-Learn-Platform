@@ -64,7 +64,10 @@ const deleteQuiz = async (id) => {
 	await Quiz.deleteById(id);
 };
 
-/** Quizzes by name and module; a teacher only sees their modules' quizzes. */
+/**
+ * Quizzes by name and module; a teacher only sees their modules' quizzes.
+ * @param {Record<string, any>} filters  query string fields (validated by the route)
+ */
 const searchQuizzes = ({ quizName, moduleId }, listOptions, user, role) =>
 	Quiz.search(
 		{ name: quizName, moduleId, teacherId: role === "teacher" ? user.id : null },

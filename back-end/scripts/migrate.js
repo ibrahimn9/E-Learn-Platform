@@ -44,7 +44,7 @@ async function run({ statusOnly = false } = {}) {
 			applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 		)`);
 		const [rows] = await conn.query("SELECT name FROM schema_migrations");
-		const applied = new Set(rows.map((row) => row.name));
+		const applied = new Set(/** @type {import("mysql2").RowDataPacket[]} */ (rows).map((row) => row.name));
 		const files = fs
 			.readdirSync(MIGRATIONS_DIR)
 			.filter((file) => file.endsWith(".sql"))

@@ -14,6 +14,10 @@ const createResource = async ({ description, type, link, moduleId }) => {
 	return insertId;
 };
 
+/**
+ * Resources by description and type.
+ * @param {Record<string, any>} filters  query string fields (validated by the route)
+ */
 const listResources = async ({ description, type }) => {
 	const [rows] = await Resource.fetchAll(description, type);
 	return rows;
