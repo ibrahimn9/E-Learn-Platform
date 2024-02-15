@@ -23,7 +23,7 @@ const email = (optional = false) => {
 const password = () => body("password").optional({ values: "falsy" }).custom(passwordValidator);
 
 const groupNumber = (optional = false) => {
-  const chain = body("groupeNumber");
+  const chain = body("groupNumber");
   if (optional) chain.optional({ values: "falsy" });
   return chain
     .isInt({ min: 1, max: 99 })
@@ -43,7 +43,7 @@ exports.uploadStudentValidator = [
   requiredText("fullName", 255, "Full name"),
   email(),
   password(),
-  bodyId("idClass"),
+  bodyId("classId"),
   groupNumber(),
   validate,
 ];
@@ -55,13 +55,13 @@ exports.uploadTeacherValidator = [
   validate,
 ];
 
-// groupeNumber moves the student to that group of their class;
-// idClass (optional) moves them to another class
+// groupNumber moves the student to that group of their class;
+// classId (optional) moves them to another class
 exports.updateStudentValidator = [
   optionalText("fullName", 255, "Full name"),
   email(true),
   groupNumber(true),
-  bodyId("idClass", { optional: true }),
+  bodyId("classId", { optional: true }),
   validate,
 ];
 

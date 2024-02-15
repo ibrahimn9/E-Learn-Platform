@@ -175,7 +175,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
 
       const matchEditors =
         !filters.editors.length ||
-        filters.editors.some((id) => module.idEditor === id);
+        filters.editors.some((id) => module.editorId === id);
 
       return matchModules && matchTeachers && matchEditors && matchClass;
     };
@@ -263,7 +263,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
       const response = await module.editModule(edittedModule.id, {
         name: edittedModule.name,
         semester: edittedModule.semester,
-        editor: edittedModule.idEditor,
+        editor: edittedModule.editorId,
         teachers: edittedModule.teachers,
       });
       if (response.status >= 200 && response.status < 300) {
@@ -593,7 +593,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
                 <td className="p-4">
                   {
                     allTeachers.find(
-                      (teacher) => teacher.id === module.idEditor
+                      (teacher) => teacher.id === module.editorId
                     )?.fullName
                   }
                 </td>
@@ -607,7 +607,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
                         )
                         ?.map((teacher) => teacher.fullName)
                         .join(", ")
-                    : "null"}
+                    : "—"}
                 </td>
                 <td className="p-4 flex justify-center items-center">
                   <div className="border border-[#D5D5D5] rounded-lg flex gap-2 items-center justify-center w-[70px] h-[28px] text-center">
@@ -832,19 +832,19 @@ const ModuleTable = ({ allTeachers, classes }) => {
                       <div
                         key={index}
                         onClick={() => {
-                          edittedModule.idEditor === teacher.id
+                          edittedModule.editorId === teacher.id
                             ? setEdittedModule({
                                 ...edittedModule,
-                                idEditor: "",
+                                editorId: "",
                               })
                             : setEdittedModule({
                                 ...edittedModule,
-                                idEditor: teacher.id,
+                                editorId: teacher.id,
                               });
                         }}
                         className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
                       >
-                        {edittedModule.idEditor === teacher.id ? (
+                        {edittedModule.editorId === teacher.id ? (
                           <img src={images.check} alt="check" />
                         ) : (
                           <img src={images.notcheck} alt="notcheck" />

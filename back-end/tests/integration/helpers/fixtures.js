@@ -46,33 +46,33 @@ const seedSchool = async () => {
 	const hash = async (password) => bcrypt.hash(password, 4); // fast in tests
 	const ids = {};
 	ids.admin = await insert(
-		"INSERT INTO admins (fullName, email, password, isVerified) VALUES (?, ?, ?, 1)",
+		"INSERT INTO admins (full_name, email, password, is_verified) VALUES (?, ?, ?, 1)",
 		["Test Admin", "admin@test.local", await hash(PASSWORDS.admin)]
 	);
 	const teacherSql =
-		"INSERT INTO teachers (fullName, email, password, adminCreator, isVerified) VALUES (?, ?, ?, ?, 1)";
+		"INSERT INTO teachers (full_name, email, password, admin_creator, is_verified) VALUES (?, ?, ?, ?, 1)";
 	ids.teacher = await insert(teacherSql, ["Tess Teacher", "teacher@test.local", await hash(PASSWORDS.teacher), ids.admin]);
 	ids.outsiderTeacher = await insert(teacherSql, ["Otto Outsider", "otto@test.local", await hash(PASSWORDS.teacher), ids.admin]);
 
 	ids.class = await insert("INSERT INTO classes (name, specialty) VALUES ('2CS', 'ISI')");
-	const cohortSql = "INSERT INTO cohorts (idClass, groupeNumber, adminCreator) VALUES (?, ?, ?)";
+	const cohortSql = "INSERT INTO cohorts (class_id, group_number, admin_creator) VALUES (?, ?, ?)";
 	ids.cohort = await insert(cohortSql, [ids.class, 1, ids.admin]);
 	ids.otherCohort = await insert(cohortSql, [ids.class, 2, ids.admin]);
 
 	const studentSql =
-		"INSERT INTO students (fullName, email, password, adminCreator, idCohorte, isVerified) VALUES (?, ?, ?, ?, ?, 1)";
+		"INSERT INTO students (full_name, email, password, admin_creator, cohort_id, is_verified) VALUES (?, ?, ?, ?, ?, 1)";
 	ids.student = await insert(studentSql, ["Sam Student", "student@test.local", await hash(PASSWORDS.student), ids.admin, ids.cohort]);
 	ids.outsiderStudent = await insert(studentSql, ["Olga Outsider", "olga@test.local", await hash(PASSWORDS.student), ids.admin, ids.otherCohort]);
 
 	ids.module = await insert(
-		"INSERT INTO modules (name, description, semester, idEditor) VALUES ('Databases', 'SQL and modelling', 'S1', ?)",
+		"INSERT INTO modules (name, description, semester, editor_id) VALUES ('Databases', 'SQL and modelling', 'S1', ?)",
 		[ids.teacher]
 	);
-	await db.query("INSERT INTO module_teacher_association (idModule, idTeacher) VALUES (?, ?)", [ids.module, ids.teacher]);
-	await db.query("INSERT INTO class_module_association (idModule, idClass) VALUES (?, ?)", [ids.module, ids.class]);
-	await db.query("INSERT INTO module_cohorte_association (idModule, idCohorte) VALUES (?, ?)", [ids.module, ids.cohort]);
-	await db.query("INSERT INTO cohorte_teacher_association (idCohorte, idTeacher) VALUES (?, ?)", [ids.cohort, ids.teacher]);
-	ids.chapter = await insert("INSERT INTO chapters (title, idModule) VALUES ('Normal forms', ?)", [ids.module]);
+	await db.query("INSERT INTO module_teachers (module_id, teacher_id) VALUES (?, ?)", [ids.module, ids.teacher]);
+	await db.query("INSERT INTO class_modules (module_id, class_id) VALUES (?, ?)", [ids.module, ids.class]);
+	await db.query("INSERT INTO module_cohorts (module_id, cohort_id) VALUES (?, ?)", [ids.module, ids.cohort]);
+	await db.query("INSERT INTO cohort_teachers (cohort_id, teacher_id) VALUES (?, ?)", [ids.cohort, ids.teacher]);
+	ids.chapter = await insert("INSERT INTO chapters (title, module_id) VALUES ('Normal forms', ?)", [ids.module]);
 	return ids;
 };
 

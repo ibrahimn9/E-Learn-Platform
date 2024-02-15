@@ -25,7 +25,7 @@ const moocAccess = requireModuleAccess(moduleOf.mooc("moocId"));
 router
   .route("/")
   .get(allowedTo("teacher", "admin"), searchMoocValidator, getAllMooc)
-  // module access is checked in the controller, once multer parsed idModule
+  // module access is checked in the controller, once multer parsed moduleId
   .post(allowedTo("teacher"), videoUpload.single("mooc"), uploadMoocValidator, uploadMooc);
 router
   .route("/:moocId")

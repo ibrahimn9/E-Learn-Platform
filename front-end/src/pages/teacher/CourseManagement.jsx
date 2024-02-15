@@ -187,7 +187,7 @@ const CourseManagement = () => {
                         </div>
                       ))}
                     </div>
-                    {userData.userData?.id === module.idEditor && (
+                    {userData.userData?.id === module.editorId && (
                       <div className="flex justify-between items-center">
                         <button
                           onClick={() => handleEditClick(chapter.id)}
@@ -205,7 +205,7 @@ const CourseManagement = () => {
                     )}
                   </div>
                 ))}
-                {userData.userData.id === module.idEditor && (
+                {userData.userData.id === module.editorId && (
                   <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[280px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
                     <p className="font-medium">Add New Chapter</p>
                     <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] cursor-pointer">

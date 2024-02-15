@@ -8,7 +8,7 @@ class Result {
   }
   save(conn = db) {
     return conn.execute(
-      `INSERT INTO results (quizId,studentId,score) VALUES (?,?,?) `,
+      `INSERT INTO results (quiz_id,student_id,score) VALUES (?,?,?) `,
       [this.quizId, this.studentId, this.score]
     );
   }
@@ -24,12 +24,12 @@ class Result {
   /** Results of a quiz with the student details, in one query. */
   static getPassedStudents(quizId) {
     return db.execute(
-      `SELECT r.studentId, r.score, s.fullname AS fullName, s.email, c.groupeNumber
+      `SELECT r.student_id, r.score, s.full_name AS full_name, s.email, c.group_number
          FROM results r
-         JOIN students s ON s.id = r.studentId
-         LEFT JOIN cohorts c ON c.id = s.idCohorte
-        WHERE r.quizId = ?
-        ORDER BY r.score DESC, s.fullName`,
+         JOIN students s ON s.id = r.student_id
+         LEFT JOIN cohorts c ON c.id = s.cohort_id
+        WHERE r.quiz_id = ?
+        ORDER BY r.score DESC, s.full_name`,
       [quizId]
     );
   }

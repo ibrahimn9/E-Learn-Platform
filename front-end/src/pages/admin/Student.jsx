@@ -45,8 +45,8 @@ const Student = () => {
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [password, setPassword] = useState("");
-  const [idClass, setIdClass] = useState("");
-  const [groupeNumber, setGroupeNumber] = useState("");
+  const [classId, setClassId] = useState("");
+  const [groupNumber, setGroupNumber] = useState("");
   const [errorMsg, setErrorMsg] = useState();
   const [successMsg, setSuccessMsg] = useState();
 
@@ -59,8 +59,8 @@ const Student = () => {
         fullName,
         email,
         password,
-        idClass,
-        groupeNumber,
+        classId,
+        groupNumber,
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
@@ -245,6 +245,7 @@ const Student = () => {
                   Enter the class
                 </label>
                 <button
+                  type="button"
                   onClick={() => setClassToggle(!classToggle)}
                   className="w-full px-4 py-2  border flex justify-between items-center mb-8 text-gray border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]"
                 >
@@ -266,10 +267,10 @@ const Student = () => {
                         ?.map((_class, index) => (
                           <div
                             key={index}
-                            onClick={() => setIdClass(_class.id)}
+                            onClick={() => setClassId(_class.id)}
                             className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
                           >
-                            {idClass === _class.id ? (
+                            {classId === _class.id ? (
                               <img src={images.check} alt="check" />
                             ) : (
                               <img src={images.notcheck} alt="notcheck" />
@@ -295,8 +296,8 @@ const Student = () => {
                 <input
                   type="text"
                   id="group"
-                  value={groupeNumber}
-                  onChange={(e) => setGroupeNumber(e.target.value)}
+                  value={groupNumber}
+                  onChange={(e) => setGroupNumber(e.target.value)}
                   placeholder="Enter group number"
                   className="w-full px-4 py-2 border border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]"
                 />
@@ -309,6 +310,7 @@ const Student = () => {
                   Add
                 </button>
                 <button
+                  type="button"
                   className="px-4 py-2 bg-gray-300 text-gray-700 rounded-md font-semibold hover:opacity-80"
                   onClick={handleCloseModal}
                 >

@@ -59,11 +59,11 @@ const MoocManagement = () => {
 
   const [showModal, setShowModal] = useState(false);
 
-  const [idModule, setIdModule] = useState("");
+  const [moduleId, setModuleId] = useState("");
 
   const handleAddMoocClick = (id) => {
     setShowModal(true);
-    setIdModule(id);
+    setModuleId(id);
   };
 
   const handleCloseModal = () => {
@@ -86,7 +86,7 @@ const MoocManagement = () => {
       formData.append("mooc", file); // Append the file here
       formData.append("videoTitle", videoTitle); // Append other form data if needed
       formData.append("videoDescription", videoDescription);
-      formData.append("idModule", idModule);
+      formData.append("moduleId", moduleId);
       const response = await mooc.insertMooc(formData);
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
@@ -201,7 +201,7 @@ const MoocManagement = () => {
                           View
                         </span>
                       )}
-                      {userData.userData?.id === module.idEditor && (
+                      {userData.userData?.id === module.editorId && (
                         <button
                           onClick={() => handleDeleteClick(mooc.id)}
                           className="basis-[45%] text-sm py-2 border border-[#B34168] bg-[#B34168] text-white rounded-md font-medium hover:opacity-[0.8]"
@@ -212,7 +212,7 @@ const MoocManagement = () => {
                     </div>
                   </div>
                 ))}
-                {userData.userData.id === module.idEditor && (
+                {userData.userData.id === module.editorId && (
                   <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[280px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
                     <p className="font-medium">Add New MOOC</p>
                     <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] cursor-pointer">

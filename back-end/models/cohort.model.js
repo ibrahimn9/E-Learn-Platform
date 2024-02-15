@@ -1,15 +1,15 @@
 const db = require("../config/database");
 class Cohort {
   // constructor
-  constructor(groupeNumber, idClass, adminCreator) {
-    this.groupeNumber = groupeNumber;
-    this.idClass = idClass;
+  constructor(groupNumber, classId, adminCreator) {
+    this.groupNumber = groupNumber;
+    this.classId = classId;
     this.adminCreator = adminCreator;
   }
   save(conn = db) {
     return conn.execute(
-      `INSERT INTO cohorts (groupeNumber, idClass, adminCreator) VALUES (?,?,?) `,
-      [this.groupeNumber, this.idClass, this.adminCreator]
+      `INSERT INTO cohorts (group_number, class_id, admin_creator) VALUES (?,?,?) `,
+      [this.groupNumber, this.classId, this.adminCreator]
     );
   }
   static findWithId(id) {
@@ -17,24 +17,24 @@ class Cohort {
   }
   static findById(id, idAdmin) {
     return db.execute(
-      "SELECT cohorts.id , cohorts.groupeNumber ,cohorts.adminCreator ,classes.name , classes.specialty FROM cohorts LEFT JOIN classes ON cohorts.idClass = classes.id WHERE cohorts.id = ? AND cohorts.adminCreator = ? ",
+      "SELECT cohorts.id , cohorts.group_number ,cohorts.admin_creator ,classes.name , classes.specialty FROM cohorts LEFT JOIN classes ON cohorts.class_id = classes.id WHERE cohorts.id = ? AND cohorts.admin_creator = ? ",
       [id, idAdmin]
     );
   }
-  static fetchAll(idClass, groupeNumber, adminCreator) {
-    // Check if idClass is null or undefined, and set it to NULL if it is
-    idClass = idClass || null;
+  static fetchAll(classId, groupNumber, adminCreator) {
+    // Check if classId is null or undefined, and set it to NULL if it is
+    classId = classId || null;
 
-    // Check if groupeNumber is null or undefined, and set it to NULL if it is
-    groupeNumber = groupeNumber || null;
+    // Check if groupNumber is null or undefined, and set it to NULL if it is
+    groupNumber = groupNumber || null;
     return db.execute(
-      "SELECT cohorts.id , cohorts.groupeNumber ,cohorts.adminCreator ,classes.name , classes.specialty FROM cohorts LEFT JOIN classes ON cohorts.idClass = classes.id WHERE (cohorts.idClass = ? OR ? IS NULL) AND (cohorts.groupeNumber = ? OR ? IS NULL ) AND (cohorts.adminCreator = ? )",
-      [idClass, idClass, groupeNumber, groupeNumber, adminCreator]
+      "SELECT cohorts.id , cohorts.group_number ,cohorts.admin_creator ,classes.name , classes.specialty FROM cohorts LEFT JOIN classes ON cohorts.class_id = classes.id WHERE (cohorts.class_id = ? OR ? IS NULL) AND (cohorts.group_number = ? OR ? IS NULL ) AND (cohorts.admin_creator = ? )",
+      [classId, classId, groupNumber, groupNumber, adminCreator]
     );
   }
   static getTeachersFromCohortId(idCohort) {
     return db.execute(
-      "SELECT idTeacher FROM  cohorte_teacher_association WHERE (cohorte_teacher_association.idCohorte = ?)",
+      "SELECT teacher_id FROM  cohort_teachers WHERE (cohort_teachers.cohort_id = ?)",
       [idCohort]
     );
   }
@@ -42,32 +42,32 @@ class Cohort {
   static getTeachersFromCohortIds(cohortIds) {
     if (!cohortIds.length) return Promise.resolve([[]]);
     return db.query(
-      "SELECT idCohorte, idTeacher FROM cohorte_teacher_association WHERE idCohorte IN (?)",
+      "SELECT cohort_id, teacher_id FROM cohort_teachers WHERE cohort_id IN (?)",
       [cohortIds]
     );
   }
   /** Ids of the modules taught to a class (a new cohort inherits them). */
-  static fetchModulesWithinClass(idClass, conn = db) {
+  static fetchModulesWithinClass(classId, conn = db) {
     return conn.execute(
-      "SELECT idModule FROM class_module_association WHERE idClass = ?",
-      [idClass]
+      "SELECT module_id FROM class_modules WHERE class_id = ?",
+      [classId]
     );
   }
   static deleteById(id) {
     return db.execute("DELETE FROM cohorts WHERE id = ?", [id]);
   }
   static findByClassId(id) {
-    return db.execute("SELECT id FROM cohorts WHERE idClass = ? ", [id]);
+    return db.execute("SELECT id FROM cohorts WHERE class_id = ? ", [id]);
   }
-  static async getCohortIdByClassAndGroupNumber(idClass, groupeNumber) {
+  static async getCohortIdByClassAndGroupNumber(classId, groupNumber) {
     return await db.execute(
-      "SELECT id FROM cohorts WHERE idClass = ? AND groupeNumber = ?",
-      [idClass, groupeNumber]
+      "SELECT id FROM cohorts WHERE class_id = ? AND group_number = ?",
+      [classId, groupNumber]
     );
   }
   static updateGroupNumber(cohortId, newGroupNumber, conn = db) {
     return conn.execute(
-      "UPDATE cohorts SET groupeNumber = ? WHERE id = ?",
+      "UPDATE cohorts SET group_number = ? WHERE id = ?",
       [newGroupNumber, cohortId]
     );
   }

@@ -47,7 +47,7 @@ const CreateQuiz = () => {
 
   // add quiz
   const [showModal, setShowModal] = useState(false);
-  const [idModule, setIdModule] = useState("");
+  const [moduleId, setModuleId] = useState("");
 
   const [quizName, setQuizName] = useState("");
   const [quizDuration, setQuizDuration] = useState("");
@@ -58,7 +58,7 @@ const CreateQuiz = () => {
 
   const handleAddQuizClick = (id) => {
     setShowModal(true);
-    setIdModule(id);
+    setModuleId(id);
   };
 
   const handleCloseModal = () => {
@@ -72,7 +72,7 @@ const CreateQuiz = () => {
     try {
       const quizData = {
         quizName,
-        moduleId: idModule,
+        moduleId,
         duration: quizDuration,
         // datetime-local has no time zone: send the absolute instant
         endTime: quizEndTime ? new Date(quizEndTime).toISOString() : "",
@@ -225,7 +225,7 @@ const CreateQuiz = () => {
                     </div>
                   </div>
                 ))}
-                {userData.userData.id === module.idEditor && (
+                {userData.userData.id === module.editorId && (
                   <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[200px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
                     <p className="font-medium">Create new Quiz</p>
                     <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] cursor-pointer">

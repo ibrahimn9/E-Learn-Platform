@@ -4,8 +4,8 @@ const Resource = require("../models/resource.model.js");
 
 const createResource = asyncHandler(async (req, res, next) => {
   // validated by createResourceValidator (http(s) links only)
-  const { description, type, link, idModule } = req.body;
-  const [{ insertId }] = await new Resource(description || null, type, link, idModule).save();
+  const { description, type, link, moduleId } = req.body;
+  const [{ insertId }] = await new Resource(description || null, type, link, moduleId).save();
   res.status(201).json({ message: "Resource added successfully", data: { id: insertId } });
 });
 

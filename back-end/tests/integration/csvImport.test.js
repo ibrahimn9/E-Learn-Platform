@@ -28,7 +28,7 @@ const countStudents = async () => (await db.query("SELECT COUNT(*) AS n FROM stu
 describe("student CSV import", () => {
 	test("valid rows are created and users without a password are invited", async () => {
 		const csv = [
-			"fullName,email,idClass,groupeNumber,password",
+			"fullName,email,classId,groupNumber,password",
 			`Ada Lovelace,ada@test.local,${ids.class},1,`,
 			`Alan Turing,alan@test.local,${ids.class},2,Turing12345`,
 		].join("\n");
@@ -43,7 +43,7 @@ describe("student CSV import", () => {
 	test("one invalid row rejects the whole file with a per-line report", async () => {
 		const before = await countStudents();
 		const csv = [
-			"fullName,email,idClass,groupeNumber",
+			"fullName,email,classId,groupNumber",
 			`Ada Lovelace,ada@test.local,${ids.class},1`,
 			`No Email,,${ids.class},1`,
 			`Taken,student@test.local,${ids.class},1`,
@@ -53,6 +53,13 @@ describe("student CSV import", () => {
 		expect(JSON.stringify(res.body)).toMatch(/email is required/);
 		expect(JSON.stringify(res.body)).toMatch(/already exists/);
 		expect(await countStudents()).toBe(before);
+	});
+
+	test("files with the old idClass/groupeNumber header still import", async () => {
+		const csv = ["fullName,email,idClass,groupeNumber", `Grace Hopper,grace@test.local,${ids.class},1`].join("\n");
+		const res = await upload(csv);
+		expect(res.status).toBe(201);
+		expect(res.body.data.imported).toBe(1);
 	});
 
 	test("missing columns are reported", async () => {

@@ -9,7 +9,7 @@ const {
   getCohortById,
   editCohort,
 } = require("../controllers/cohortController");
-const { getModulesByCohorteId } = require("../controllers/studentController");
+const { getModulesByCohortId } = require("../controllers/studentController");
 const {
   createCohortValidator,
   editCohortValidator,
@@ -18,7 +18,7 @@ const {
 
 // Students may only read the modules of their own cohort
 const requireOwnCohort = (req, res, next) => {
-  if (req.role === "student" && String(req.user.idCohorte) !== String(req.params.cohortId)) {
+  if (req.role === "student" && String(req.user.cohortId) !== String(req.params.cohortId)) {
     return next(new ApiError("You can only access your own cohort", 403));
   }
   next();
@@ -28,7 +28,7 @@ const requireOwnCohort = (req, res, next) => {
 const router = validateIdParams(express.Router());
 router.use(protect);
 
-router.get("/:cohortId/modules", allowedTo("admin", "student"), requireOwnCohort, getModulesByCohorteId);
+router.get("/:cohortId/modules", allowedTo("admin", "student"), requireOwnCohort, getModulesByCohortId);
 
 // Managing cohorts is reserved to admins
 router.use(allowedTo("admin"));

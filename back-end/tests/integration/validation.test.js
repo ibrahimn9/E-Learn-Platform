@@ -42,7 +42,7 @@ describe("request bodies", () => {
 			endTime: new Date(Date.now() + 86400000).toISOString(),
 		});
 		expect(quiz.status).toBe(201);
-		const [[{ id: quizId }]] = await db.query("SELECT id FROM quizzes WHERE quizName = 'Validation'");
+		const [[{ id: quizId }]] = await db.query("SELECT id FROM quizzes WHERE quiz_name = 'Validation'");
 
 		const one = await as.teacher
 			.post(`/api/v1/quizzes/${quizId}/questions`)
@@ -73,7 +73,7 @@ describe("request bodies", () => {
 	test("resource links must be http(s)", async () => {
 		const res = await as.teacher
 			.post("/api/v1/resources")
-			.send({ type: "link", link: "javascript:alert(1)", idModule: ids.module });
+			.send({ type: "link", link: "javascript:alert(1)", moduleId: ids.module });
 		expect(res.status).toBe(400);
 		expect(fields(res)).toEqual(["link"]);
 	});

@@ -1,6 +1,6 @@
 const Student = require("../models/student.model");
 const Teacher = require("../models/teacher.model");
-const Cohorte = require("../models/cohort.model");
+const Cohort = require("../models/cohort.model");
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
 const { sendInvitation, unusablePassword } = require("../utils/invite.js");
@@ -20,36 +20,36 @@ const logger = require("../utils/logger");
 
 /**-----------------------------------------------
  * @desc    insert new students from a CSV file
- *          columns: fullName, email, idClass, groupeNumber, password (optional)
+ *          columns: fullName, email, classId, groupNumber, password (optional)
  * @route   /api/v1/admin/insert-new-students
  * @method  POST
  * @access  Admin
 ------------------------------------------------*/
 const uploadStudents = asyncHandler(async (req, res) => {
-  const cohorts = new Map(); // "idClass/groupeNumber" -> cohort id (or null)
+  const cohorts = new Map(); // "classId/groupNumber" -> cohort id (or null)
   const report = await importUsers({
     filePath: req.file.path,
     adminId: req.user.id,
     label: "student",
-    columns: ["idClass", "groupeNumber"],
+    columns: ["classId", "groupNumber"],
     validateRow: async (row, errors) => {
-      if (!row.idClass) errors.push("idClass is required");
-      if (!row.groupeNumber) errors.push("groupeNumber is required");
-      if (!row.idClass || !row.groupeNumber) return undefined;
-      const key = `${row.idClass}/${row.groupeNumber}`;
+      if (!row.classId) errors.push("classId is required");
+      if (!row.groupNumber) errors.push("groupNumber is required");
+      if (!row.classId || !row.groupNumber) return undefined;
+      const key = `${row.classId}/${row.groupNumber}`;
       if (!cohorts.has(key)) {
-        const [found] = await Cohorte.getCohortIdByClassAndGroupNumber(
-          row.idClass,
-          row.groupeNumber
+        const [found] = await Cohort.getCohortIdByClassAndGroupNumber(
+          row.classId,
+          row.groupNumber
         );
         cohorts.set(key, found.length ? found[0].id : null);
       }
-      const idCohorte = cohorts.get(key);
-      if (!idCohorte) {
-        errors.push(`no cohort ${row.groupeNumber} in class ${row.idClass}`);
+      const cohortId = cohorts.get(key);
+      if (!cohortId) {
+        errors.push(`no cohort ${row.groupNumber} in class ${row.classId}`);
         return undefined;
       }
-      return { idCohorte };
+      return { cohortId };
     },
     insert: (conn, account) => Student.insertHashed(account, conn),
   });
@@ -147,17 +147,17 @@ const uploadStudent = asyncHandler(async (req, res, next) => {
   }
 
   // Extract student data from the request body
-  const { fullName, email, password, idClass, groupeNumber } = req.body;
+  const { fullName, email, password, classId, groupNumber } = req.body;
 
   // Check if all required fields are provided (password is optional)
-  if (!fullName || !email || !idClass || !groupeNumber) {
+  if (!fullName || !email || !classId || !groupNumber) {
     return next(new ApiError("Missing required fields", 400));
   }
 
   // Get cohort ID by class and group number
-  const [rows] = await Cohorte.getCohortIdByClassAndGroupNumber(
-    idClass,
-    groupeNumber
+  const [rows] = await Cohort.getCohortIdByClassAndGroupNumber(
+    classId,
+    groupNumber
   );
 
   // Check if cohort ID is found
@@ -254,31 +254,31 @@ const uploadTeacher = asyncHandler(async (req, res, next) => {
 
 /**-----------------------------------------------
  * @desc    update a student's name, email or cohort
- *          groupeNumber picks that group in the student's class,
- *          or in idClass when the student moves to another class
+ *          groupNumber picks that group in the student's class,
+ *          or in classId when the student moves to another class
  * @route   /api/v1/admin/update-student/:id
  * @method  PUT
  * @access  Admin
 ------------------------------------------------*/
 const updateStudent = asyncHandler(async (req, res, next) => {
   const { studentId: id } = req.params;
-  const { fullName, email, groupeNumber, idClass } = req.body;
+  const { fullName, email, groupNumber, classId } = req.body;
 
   const [[student]] = await Student.findWithClass(id);
   if (!student) {
     return next(new ApiError("Student not found", 404));
   }
 
-  let { idCohorte } = student;
-  if (groupeNumber || idClass) {
-    const targetClass = idClass || student.idClass;
-    const targetGroup = groupeNumber || student.groupeNumber;
+  let { cohortId } = student;
+  if (groupNumber || classId) {
+    const targetClass = classId || student.classId;
+    const targetGroup = groupNumber || student.groupNumber;
     if (!targetClass || !targetGroup) {
       return next(
-        new ApiError("Both idClass and groupeNumber are required for this student", 400)
+        new ApiError("Both classId and groupNumber are required for this student", 400)
       );
     }
-    const [[cohort]] = await Cohorte.getCohortIdByClassAndGroupNumber(
+    const [[cohort]] = await Cohort.getCohortIdByClassAndGroupNumber(
       targetClass,
       targetGroup
     );
@@ -287,14 +287,14 @@ const updateStudent = asyncHandler(async (req, res, next) => {
         new ApiError(`There is no group ${targetGroup} in class ${targetClass}`, 404)
       );
     }
-    idCohorte = cohort.id;
+    cohortId = cohort.id;
   }
 
   // Keep the current values for fields that were not sent
   await Student.updateStudentDetails(
     fullName || student.fullName,
     email || student.email,
-    idCohorte,
+    cohortId,
     id
   );
 

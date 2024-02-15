@@ -2,22 +2,22 @@ const db = require("../config/database");
 
 
 class CohorteTeacherAssociation {
-	constructor(idTeacher, idCohorte) {
-		this.idTeacher = idTeacher;
-		this.idCohorte = idCohorte;
+	constructor(teacherId, cohortId) {
+		this.teacherId = teacherId;
+		this.cohortId = cohortId;
 	}
 	save(conn = db) {
 		return conn.execute(
-			`INSERT INTO cohorte_teacher_association (idTeacher,idCohorte) VALUES (?,?) `,
-			[this.idTeacher, this.idCohorte]
+			`INSERT INTO cohort_teachers (teacher_id,cohort_id) VALUES (?,?) `,
+			[this.teacherId, this.cohortId]
 		);
 	}
 	static fetchAll() {
-		return db.execute("SELECT * FROM cohorte_teacher_association");
+		return db.execute("SELECT * FROM cohort_teachers");
 	}
 	static deleteByIdCohort(id, conn = db) {
 		return conn.execute(
-			"DELETE FROM cohorte_teacher_association WHERE idCohorte = ?",
+			"DELETE FROM cohort_teachers WHERE cohort_id = ?",
 			[id]
 		);
 	}

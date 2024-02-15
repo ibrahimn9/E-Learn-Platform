@@ -60,8 +60,8 @@ const submitResult = asyncHandler(async (req, res, next) => {
 
   const [[result]] = await Quiz.getScoreTotal(quizId);
   res.status(200).json({
-    message: `You got ${userScore} of ${result.score_total}`,
-    data: { score: userScore, total: result.score_total },
+    message: `You got ${userScore} of ${result.scoreTotal}`,
+    data: { score: userScore, total: result.scoreTotal },
   });
 });
 
@@ -86,11 +86,11 @@ const getQuizResults = asyncHandler(async (req, res) => {
   // One JOIN instead of one student lookup per result
   const [rows] = await Result.getPassedStudents(req.params.quizId);
   res.status(200).json({
-    data: rows.map(({ studentId, fullName, email, groupeNumber, score }) => ({
+    data: rows.map(({ studentId, fullName, email, groupNumber, score }) => ({
       studentId,
       fullName,
       email,
-      groupeNumber,
+      groupNumber,
       score,
     })),
   });

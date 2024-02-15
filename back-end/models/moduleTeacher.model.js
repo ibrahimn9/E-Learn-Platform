@@ -1,33 +1,33 @@
 const db = require("../config/database");
 class ModuleTeacherAssociation {
-  constructor(idModule, idTeacher) {
-    this.idModule = idModule;
-    this.idTeacher = idTeacher;
+  constructor(moduleId, teacherId) {
+    this.moduleId = moduleId;
+    this.teacherId = teacherId;
   }
   save(conn = db) {
     return conn.execute(
-      `INSERT INTO module_teacher_association (idTeacher,idModule) VALUES (?,?) `,
-      [this.idTeacher, this.idModule]
+      `INSERT INTO module_teachers (teacher_id,module_id) VALUES (?,?) `,
+      [this.teacherId, this.moduleId]
     );
   }
   static fetchAll() {
-    return db.execute("SELECT * FROM module_teacher_association");
+    return db.execute("SELECT * FROM module_teachers");
   }
   static deleteByIdModule(id) {
     return db.execute(
-      "DELETE FROM module_teacher_association WHERE idModule = ?",
+      "DELETE FROM module_teachers WHERE module_id = ?",
       [id]
     );
   }
-  static deleteByIdModuleAndTeacherId(idModule, idTeacher) {
+  static deleteByIdModuleAndTeacherId(moduleId, teacherId) {
     return db.execute(
-      "DELETE FROM module_teacher_association WHERE idModule = ? AND idTeacher = ?",
-      [idModule, idTeacher]
+      "DELETE FROM module_teachers WHERE module_id = ? AND teacher_id = ?",
+      [moduleId, teacherId]
     );
   }
   static deleteTeachers(id, conn = db) {
     return conn.execute(
-      "DELETE FROM module_teacher_association WHERE idModule = ?",
+      "DELETE FROM module_teachers WHERE module_id = ?",
       [id]
     );
   }

@@ -20,15 +20,15 @@ const PUBLIC_DIR = path.join(__dirname, "..", "public");
 const findFileOwner = async (url) => {
 	const lookups = [
 		[
-			`SELECT c.idModule AS moduleId FROM documents d
-			 JOIN chapters c ON c.id = d.idChapter WHERE d.file = ? LIMIT 1`,
+			`SELECT c.module_id AS module_id FROM documents d
+			 JOIN chapters c ON c.id = d.chapter_id WHERE d.file = ? LIMIT 1`,
 			[url],
 		],
-		["SELECT idModule AS moduleId FROM moocs WHERE link = ? LIMIT 1", [url]],
-		["SELECT moduleId FROM assignments WHERE uploadedLink = ? LIMIT 1", [url]],
+		["SELECT module_id AS module_id FROM moocs WHERE link = ? LIMIT 1", [url]],
+		["SELECT module_id FROM assignments WHERE uploaded_link = ? LIMIT 1", [url]],
 		[
-			`SELECT a.moduleId, s.studentId AS ownerId FROM submission s
-			 JOIN assignments a ON a.id = s.assignmentId WHERE s.submitLink = ? LIMIT 1`,
+			`SELECT a.module_id, s.student_id AS ownerId FROM submissions s
+			 JOIN assignments a ON a.id = s.assignment_id WHERE s.submit_link = ? LIMIT 1`,
 			[url],
 		],
 	];

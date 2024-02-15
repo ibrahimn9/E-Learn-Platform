@@ -8,7 +8,7 @@ const { findPage } = require("../utils/listQuery");
 class User {
   /** `sort` keys of GET /users. */
   static SORTABLE = {
-    name: "fullName",
+    name: "full_name",
     email: "email",
     role: "role",
     createdAt: "created_at",
@@ -23,12 +23,12 @@ class User {
   static search({ role, name, email, adminCreator }, options) {
     const namePattern = containsPattern(name);
     const emailPattern = containsPattern(email);
-    const where = `(fullName LIKE ? OR ? IS NULL) AND (email LIKE ? OR ? IS NULL) AND adminCreator = ?`;
+    const where = `(full_name LIKE ? OR ? IS NULL) AND (email LIKE ? OR ? IS NULL) AND admin_creator = ?`;
     const whereParams = [namePattern, namePattern, emailPattern, emailPattern, adminCreator];
-    const students = `SELECT id, fullName, email, isVerified, adminCreator, idCohorte, created_at,
+    const students = `SELECT id, full_name, email, is_verified, admin_creator, cohort_id, created_at,
                              'student' AS role
                         FROM students WHERE ${where}`;
-    const teachers = `SELECT id, fullName, email, isVerified, adminCreator, NULL AS idCohorte, created_at,
+    const teachers = `SELECT id, full_name, email, is_verified, admin_creator, NULL AS cohort_id, created_at,
                              'teacher' AS role
                         FROM teachers WHERE ${where}`;
     let sql;

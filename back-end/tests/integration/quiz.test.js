@@ -16,7 +16,7 @@ beforeAll(async () => {
 		.post("/api/v1/quizzes")
 		.send({ quizName: "SQL basics", moduleId: ids.module, duration: 20, endTime });
 	expect(created.status).toBe(201);
-	[[{ id: quizId }]] = await db.query("SELECT id FROM quizzes WHERE quizName = 'SQL basics'");
+	[[{ id: quizId }]] = await db.query("SELECT id FROM quizzes WHERE quiz_name = 'SQL basics'");
 
 	const added = await as.teacher.post(`/api/v1/quizzes/${quizId}/questions/bulk`).send({
 		questions: [

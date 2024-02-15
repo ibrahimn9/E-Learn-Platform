@@ -11,7 +11,7 @@ exports.uploadMoocValidator = [
   }),
   requiredText("videoTitle", 255, "videoTitle"),
   requiredText("videoDescription", 5000, "videoDescription"),
-  bodyId("idModule"),
+  bodyId("moduleId"),
   validate,
 ];
 

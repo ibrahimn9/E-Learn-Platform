@@ -11,7 +11,7 @@ class student_quizzes {
 	}
 	async save(conn = db) {
 		return conn.execute(
-			`INSERT INTO student_quizzes (studentId,quizId) VALUES (?,?) `,
+			`INSERT INTO student_quizzes (student_id,quiz_id) VALUES (?,?) `,
 			[this.studentId, this.quizId]
 		);
 	}
@@ -31,14 +31,14 @@ class student_quizzes {
 	 */
 	static findAttempt(quizId, studentId) {
 		return db.execute(
-			`SELECT q.id, q.duration, q.timeBegin, q.timeEnd,
-			        sq.id AS attemptId, sq.quizTaken, sq.startedAt,
-			        (NOW() < q.timeBegin) AS notOpenYet,
-			        (q.timeEnd IS NOT NULL AND NOW() > q.timeEnd + INTERVAL ${GRACE_SECONDS} SECOND) AS deadlinePassed,
-			        (sq.startedAt IS NOT NULL AND q.duration IS NOT NULL AND
-			         NOW() > sq.startedAt + INTERVAL (q.duration * 60 + ${GRACE_SECONDS}) SECOND) AS timeUp
+			`SELECT q.id, q.duration, q.time_begin, q.time_end,
+			        sq.id AS attemptId, sq.quiz_taken, sq.started_at,
+			        (NOW() < q.time_begin) AS notOpenYet,
+			        (q.time_end IS NOT NULL AND NOW() > q.time_end + INTERVAL ${GRACE_SECONDS} SECOND) AS deadlinePassed,
+			        (sq.started_at IS NOT NULL AND q.duration IS NOT NULL AND
+			         NOW() > sq.started_at + INTERVAL (q.duration * 60 + ${GRACE_SECONDS}) SECOND) AS timeUp
 			   FROM quizzes q
-			   LEFT JOIN student_quizzes sq ON sq.quizId = q.id AND sq.studentId = ?
+			   LEFT JOIN student_quizzes sq ON sq.quiz_id = q.id AND sq.student_id = ?
 			  WHERE q.id = ?`,
 			[studentId, quizId]
 		);
@@ -52,11 +52,11 @@ class student_quizzes {
 	static secondsLeft(quizId, studentId) {
 		return db.execute(
 			`SELECT TIMESTAMPDIFF(SECOND, NOW(), LEAST(
-			          COALESCE(sq.startedAt + INTERVAL q.duration MINUTE, q.timeEnd),
-			          COALESCE(q.timeEnd, sq.startedAt + INTERVAL q.duration MINUTE))) AS secondsLeft
+			          COALESCE(sq.started_at + INTERVAL q.duration MINUTE, q.time_end),
+			          COALESCE(q.time_end, sq.started_at + INTERVAL q.duration MINUTE))) AS secondsLeft
 			   FROM student_quizzes sq
-			   JOIN quizzes q ON q.id = sq.quizId
-			  WHERE sq.quizId = ? AND sq.studentId = ?`,
+			   JOIN quizzes q ON q.id = sq.quiz_id
+			  WHERE sq.quiz_id = ? AND sq.student_id = ?`,
 			[quizId, studentId]
 		);
 	}
@@ -64,7 +64,7 @@ class student_quizzes {
 	/** Record the first opening; reopening keeps the original start time. */
 	static markStarted(quizId, studentId) {
 		return db.execute(
-			"UPDATE student_quizzes SET startedAt = COALESCE(startedAt, NOW()) WHERE quizId = ? AND studentId = ?",
+			"UPDATE student_quizzes SET started_at = COALESCE(started_at, NOW()) WHERE quiz_id = ? AND student_id = ?",
 			[quizId, studentId]
 		);
 	}
@@ -72,7 +72,7 @@ class student_quizzes {
 	/** Mark the quiz as taken; only succeeds once (affectedRows 0 otherwise). */
 	static markSubmitted(quizId, studentId, conn = db) {
 		return conn.execute(
-			"UPDATE student_quizzes SET quizTaken = true, submittedAt = NOW() WHERE quizId = ? AND studentId = ? AND quizTaken = false",
+			"UPDATE student_quizzes SET quiz_taken = true, submitted_at = NOW() WHERE quiz_id = ? AND student_id = ? AND quiz_taken = false",
 			[quizId, studentId]
 		);
 	}

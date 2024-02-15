@@ -14,7 +14,7 @@ const getTeachersModules = (id) => http.get(`/teachers/${id}/modules`);
 
 const insertOneStudent = (body) => http.post("/students", body);
 
-/** CSV import: columns fullName, email, idClass, groupeNumber, password (optional). */
+/** CSV import: columns fullName, email, classId, groupNumber, password (optional). */
 const insertStudents = (formData) => http.post("/students/import", formData, multipart);
 
 const deleteStudentById = (id) => http.delete(`/students/${id}`);

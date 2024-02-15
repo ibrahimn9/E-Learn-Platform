@@ -1,5 +1,6 @@
 const mysql = require("mysql2");
 const config = require("./index");
+const { camelizeResult } = require("../utils/camelCase");
 
 /**
  * Every date is handled in UTC, whatever the time zone of the Node process
@@ -27,6 +28,32 @@ pool.on("connection", (connection) => {
 	connection.query(UTC_SESSION);
 });
 
+const promisePool = pool.promise();
+
+/**
+ * query/execute of a pool or connection, with rows in camelCase: the
+ * schema is snake_case (migration 011), the JavaScript layer camelCase.
+ */
+const withCamelCase = (target) => ({
+	query: (...args) => target.query(...args).then(camelizeResult),
+	execute: (...args) => target.execute(...args).then(camelizeResult),
+});
+
+/** A pooled connection (transactions) with the same camelCase rows. */
+const wrapConnection = (conn) => ({
+	...withCamelCase(conn),
+	beginTransaction: () => conn.beginTransaction(),
+	commit: () => conn.commit(),
+	rollback: () => conn.rollback(),
+	release: () => conn.release(),
+});
+
 // Promise based pool so queries can be used with async/await.
-module.exports = pool.promise();
-module.exports.UTC_SESSION = UTC_SESSION;
+module.exports = {
+	...withCamelCase(promisePool),
+	getConnection: async () => wrapConnection(await promisePool.getConnection()),
+	end: () => promisePool.end(),
+	/** The raw mysql2 pool, for scripts that need it (keys are not converted). */
+	raw: promisePool,
+	UTC_SESSION,
+};

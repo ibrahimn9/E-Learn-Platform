@@ -4,10 +4,11 @@ Templates for the admin bulk imports of students and teachers.
 
 | File | Endpoint | Columns |
 |------|----------|---------|
-| `students.csv` | `POST /api/v1/admin/insert-new-students` | `fullName`, `email`, `idClass`, `groupeNumber`, `password` (optional) |
-| `teachers.csv` | `POST /api/v1/admin/insert-new-teachers` | `fullName`, `email`, `password` (optional) |
+| `students.csv` | `POST /api/v1/students/import` | `fullName`, `email`, `classId`, `groupNumber`, `password` (optional) |
+| `teachers.csv` | `POST /api/v1/teachers/import` | `fullName`, `email`, `password` (optional) |
 
 - The first line must be the header. Column order and header case do not matter.
+  Files made for the old format (`idClass`, `groupeNumber`) are still accepted.
 - Leave `password` empty to send the user an invitation email to choose their own.
   A password, when given, must follow the password policy (10+ characters, letters and digits).
 - The whole file is validated first. If any row is invalid, nothing is imported and the

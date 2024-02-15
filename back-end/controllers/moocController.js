@@ -19,13 +19,13 @@ const discardFile = (file) => {
  * @access  Teacher of the module
 ------------------------------------------------*/
 const uploadMooc = asyncHandler(async (req, res, next) => {
-	const { videoTitle, videoDescription, idModule } = req.body;
-	if (!(await canAccessModule(req.user, req.role, idModule))) {
+	const { videoTitle, videoDescription, moduleId } = req.body;
+	if (!(await canAccessModule(req.user, req.role, moduleId))) {
 		discardFile(req.file);
 		return next(new ApiError("You do not have access to this module", 403));
 	}
 
-	const mooc = new Mooc(videoTitle, videoDescription, `/videos/${req.file.filename}`, idModule);
+	const mooc = new Mooc(videoTitle, videoDescription, `/videos/${req.file.filename}`, moduleId);
 	// on failure the error middleware deletes the uploaded video
 	const [{ insertId: moocId }] = await mooc.save("processing");
 

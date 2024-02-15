@@ -135,7 +135,7 @@ const Assignment = () => {
                     </div>
                   </div>
                 ))}
-                {userData.userData.id === module.idEditor && (
+                {userData.userData.id === module.editorId && (
                   <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[200px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
                     <p className="font-medium text-center z-10">
                       Create new Assignment

@@ -2,7 +2,7 @@ const db = require("../config/database");
 const bcrypt = require("bcrypt");
 
 // Columns safe to expose (never the password hash).
-const PUBLIC_COLUMNS = "id, fullName, email, isVerified, adminCreator";
+const PUBLIC_COLUMNS = "id, full_name, email, is_verified, admin_creator";
 class Teacher {
   // constructor
   constructor(fullName, email, password, adminCreator) {
@@ -15,7 +15,7 @@ class Teacher {
     // Hash the password before saving
     this.password = await bcrypt.hash(this.password, 12);
     return await conn.execute(
-      "INSERT INTO teachers (fullName , email , password  , adminCreator) VALUES (?,?,?,?)",
+      "INSERT INTO teachers (full_name , email , password  , admin_creator) VALUES (?,?,?,?)",
       [this.fullName, this.email, this.password, this.adminCreator]
     );
   }
@@ -25,14 +25,14 @@ class Teacher {
 
   static searchByNameOrEmail(email) {
     return db.execute(
-      `SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE email = ? OR fullName = ?`,
+      `SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE email = ? OR full_name = ?`,
       [email, email]
     );
   }
   /** Insert with an already hashed password (bulk imports, inside a transaction). */
   static insertHashed({ fullName, email, passwordHash, adminCreator }, conn = db) {
     return conn.execute(
-      "INSERT INTO teachers (fullName, email, password, adminCreator) VALUES (?,?,?,?)",
+      "INSERT INTO teachers (full_name, email, password, admin_creator) VALUES (?,?,?,?)",
       [fullName, email, passwordHash, adminCreator]
     );
   }
@@ -40,18 +40,18 @@ class Teacher {
     return db.execute("SELECT * FROM teachers WHERE email = ?", [email]);
   }
   static findById(id) {
-    return db.execute(`SELECT ${PUBLIC_COLUMNS}, tokenVersion FROM teachers WHERE id = ?`, [id]);
+    return db.execute(`SELECT ${PUBLIC_COLUMNS}, token_version FROM teachers WHERE id = ?`, [id]);
   }
   static findByIdWithinAdmin(id, idAdmin) {
     return db.execute(
-      `SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE id = ? AND adminCreator = ? `,
+      `SELECT ${PUBLIC_COLUMNS} FROM teachers WHERE id = ? AND admin_creator = ? `,
       [id, idAdmin]
     );
   }
   static updateUserVerified(isVerified, id, conn = db) {
     return conn.execute(
       `UPDATE teachers 
-              SET isVerified = ?
+              SET is_verified = ?
               WHERE id = ?`,
       [isVerified, id]
     );
@@ -72,34 +72,34 @@ class Teacher {
     const byTeacher = new Map(ids.map((id) => [id, []]));
     if (!ids.length) return byTeacher;
     const [rows] = await db.query(
-      `SELECT t.id AS teacher_id, t.fullName AS teacher_name, m.id AS module_id,
-              m.name AS module_name, m.semester AS module_semester, (m.idEditor = t.id) AS is_editor
+      `SELECT t.id AS teacher_id, t.full_name AS teacher_name, m.id AS module_id,
+              m.name AS module_name, m.semester AS module_semester, (m.editor_id = t.id) AS is_editor
          FROM teachers t
-         JOIN modules m ON m.idEditor = t.id
-           OR EXISTS (SELECT 1 FROM module_teacher_association mta
-                       WHERE mta.idModule = m.id AND mta.idTeacher = t.id)
+         JOIN modules m ON m.editor_id = t.id
+           OR EXISTS (SELECT 1 FROM module_teachers mta
+                       WHERE mta.module_id = m.id AND mta.teacher_id = t.id)
         WHERE t.id IN (?)
         ORDER BY m.semester, m.name`,
       [ids]
     );
-    for (const { teacher_id: teacherId, ...row } of rows) {
-      byTeacher.get(teacherId).push({ ...row, is_editor: row.is_editor === 1 });
+    for (const { teacherId, ...row } of rows) {
+      byTeacher.get(teacherId).push({ ...row, isEditor: row.isEditor === 1 });
     }
     return byTeacher;
   }
 
   static getEditors() {
-    return db.execute(`SELECT modules.id AS moduleId, 
+    return db.execute(`SELECT modules.id AS module_id, 
     teachers.id AS id, 
-    teachers.fullName AS fullName
+    teachers.full_name AS full_name
         FROM modules
-        INNER JOIN teachers ON modules.idEditor = teachers.id;
+        INNER JOIN teachers ON modules.editor_id = teachers.id;
     `);
   }
   /** Revokes every session issued to this user so far. */
   static incrementTokenVersion(id, conn = db) {
     return conn.execute(
-      "UPDATE teachers SET tokenVersion = tokenVersion + 1 WHERE id = ?",
+      "UPDATE teachers SET token_version = token_version + 1 WHERE id = ?",
       [id]
     );
   }

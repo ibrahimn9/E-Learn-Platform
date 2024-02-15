@@ -30,9 +30,9 @@ const getCohortAll = asyncHandler(async (req, res, next) => {
     req.user.id
   );
   const [links] = await cohort.getTeachersFromCohortIds(result.map((item) => item.id));
-  const teachersByCohort = groupBy(links, "idCohorte");
+  const teachersByCohort = groupBy(links, "cohortId");
   for (const item of result) {
-    item.teachers = (teachersByCohort.get(item.id) || []).map((link) => link.idTeacher);
+    item.teachers = (teachersByCohort.get(item.id) || []).map((link) => link.teacherId);
   }
 
   res.status(200).json({ data: result });
@@ -53,7 +53,7 @@ const getCohortById = asyncHandler(async (req, res, next) => {
   }
   const [teachers] = await cohort.getTeachersFromCohortId(cohortId);
   if (teachers.length > 0) {
-    const ids = teachers.map((teacher) => teacher.idTeacher);
+    const ids = teachers.map((teacher) => teacher.teacherId);
     result.teachers = ids;
   } else {
     result.teachers = []; // Handle case where no teachers are found
@@ -89,8 +89,8 @@ const createCohort = asyncHandler(async (req, res, next) => {
       }
       // the cohort follows every module already taught to its class
       const [modules] = await cohort.fetchModulesWithinClass(dataClass.id, conn);
-      for (const { idModule } of modules) {
-        await new associationCohortModule(cohortId, idModule).save(conn);
+      for (const { moduleId } of modules) {
+        await new associationCohortModule(cohortId, moduleId).save(conn);
       }
     });
   } catch (err) {

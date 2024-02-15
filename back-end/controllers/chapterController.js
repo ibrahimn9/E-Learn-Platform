@@ -34,7 +34,7 @@ const getAllChapters = asyncHandler(async(req,res,next)=>{
         return res.status(404).json({message:'chapters not found'});
     }
     const [documents] = await Document.getAllDocumentsForChapters(chapters.map((c) => c.id));
-    const byChapter = groupBy(documents, "idChapter");
+    const byChapter = groupBy(documents, "chapterId");
     for (const chapter of chapters) {
         chapter.documents = byChapter.get(chapter.id) || [];
     }

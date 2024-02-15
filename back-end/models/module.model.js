@@ -3,10 +3,10 @@ const { containsPattern } = require("../utils/sqlLike");
 const { findPage, teacherModuleCondition } = require("../utils/listQuery");
 
 const MODULE_WITH_CLASSES = `
-  SELECT m.id, m.idEditor, m.name, m.semester, m.description,
-         GROUP_CONCAT(cma.idClass ORDER BY cma.idClass) AS classIds
+  SELECT m.id, m.editor_id, m.name, m.semester, m.description,
+         GROUP_CONCAT(cma.class_id ORDER BY cma.class_id) AS classIds
     FROM modules m
-    LEFT JOIN class_module_association cma ON cma.idModule = m.id`;
+    LEFT JOIN class_modules cma ON cma.module_id = m.id`;
 
 /** "1,3" -> [1, 3] (null when the module has no class -> []) */
 const withClassIds = (row) => ({
@@ -15,23 +15,23 @@ const withClassIds = (row) => ({
 });
 class Module {
 	// constructor
-	constructor(name, semester, description, idEditor) {
+	constructor(name, semester, description, editorId) {
 		this.name = name;
 		this.semester = semester;
 		this.description = description;
-		this.idEditor = idEditor;
+		this.editorId = editorId;
 	}
 	save(conn = db) {
 		return conn.execute(
-			`INSERT INTO modules (name, semester, description, idEditor ) VALUES (?,?,?,?) `,
-			[this.name, this.semester, this.description, this.idEditor]
+			`INSERT INTO modules (name, semester, description, editor_id ) VALUES (?,?,?,?) `,
+			[this.name, this.semester, this.description, this.editorId]
 		);
 	}
 
-	static getTeachersFromModuleId(idModule) {
+	static getTeachersFromModuleId(moduleId) {
 		return db.execute(
-			"SELECT idTeacher FROM  module_teacher_association WHERE (module_teacher_association.idModule = ?)",
-			[idModule]
+			"SELECT teacher_id FROM  module_teachers WHERE (module_teachers.module_id = ?)",
+			[moduleId]
 		);
 	}
 
@@ -39,7 +39,7 @@ class Module {
 	static getTeachersFromModuleIds(moduleIds) {
 		if (!moduleIds.length) return Promise.resolve([[]]);
 		return db.query(
-			"SELECT idModule, idTeacher FROM module_teacher_association WHERE idModule IN (?)",
+			"SELECT module_id, teacher_id FROM module_teachers WHERE module_id IN (?)",
 			[moduleIds]
 		);
 	}
@@ -49,9 +49,9 @@ class Module {
 		return db.execute(
 			`SELECT m.*
 			   FROM modules m
-			  WHERE m.idEditor = ?
-			     OR EXISTS (SELECT 1 FROM module_teacher_association mta
-			                 WHERE mta.idModule = m.id AND mta.idTeacher = ?)
+			  WHERE m.editor_id = ?
+			     OR EXISTS (SELECT 1 FROM module_teachers mta
+			                 WHERE mta.module_id = m.id AND mta.teacher_id = ?)
 			  ORDER BY m.semester, m.name`,
 			[teacherId, teacherId]
 		);
@@ -71,13 +71,13 @@ class Module {
 	 * the modules they work on.
 	 * @returns {Promise<{ rows: object[], meta: object }>}
 	 */
-	static async search({ name, idEditor, idClass, semester, teacherId }, options) {
+	static async search({ name, editorId, classId, semester, teacherId }, options) {
 		const pattern = containsPattern(name);
 		const params = [
 			pattern, pattern,
-			idEditor || null, idEditor || null,
+			editorId || null, editorId || null,
 			semester || null, semester || null,
-			idClass || null, idClass || null,
+			classId || null, classId || null,
 		];
 		let scope = "";
 		if (teacherId) {
@@ -87,10 +87,10 @@ class Module {
 		const page = await findPage(
 			`${MODULE_WITH_CLASSES}
 			 WHERE (m.name LIKE ? OR ? IS NULL)
-			   AND (m.idEditor = ? OR ? IS NULL)
+			   AND (m.editor_id = ? OR ? IS NULL)
 			   AND (m.semester = ? OR ? IS NULL)
-			   AND (? IS NULL OR EXISTS (SELECT 1 FROM class_module_association f
-			                             WHERE f.idModule = m.id AND f.idClass = ?))
+			   AND (? IS NULL OR EXISTS (SELECT 1 FROM class_modules f
+			                             WHERE f.module_id = m.id AND f.class_id = ?))
 			   ${scope}
 			 GROUP BY m.id`,
 			params,
@@ -105,12 +105,12 @@ class Module {
 		);
 		return [rows.map(withClassIds)];
 	}
-	static getModulesByCohorteId(cohorteId) {
+	static getModulesByCohortId(cohorteId) {
 		return db.execute(
 			`SELECT modules.*
        FROM modules
-       JOIN module_cohorte_association ON modules.id = module_cohorte_association.idModule
-       WHERE module_cohorte_association.idCohorte = ?`,
+       JOIN module_cohorts ON modules.id = module_cohorts.module_id
+       WHERE module_cohorts.cohort_id = ?`,
 			[cohorteId]
 		);
 	}
@@ -123,17 +123,17 @@ class Module {
 		return db.execute("DELETE FROM modules WHERE id = ?", [id]);
 	}
 
-	static updateEditor(name, description, semester, idEditor, id, conn = db) {
+	static updateEditor(name, description, semester, editorId, id, conn = db) {
 		name = name || null;
 		description = description || null;
-		idEditor = idEditor || null;
+		editorId = editorId || null;
 		semester = semester || null;
 		return conn.execute(
 			`UPDATE modules
 SET name = CASE WHEN ? IS NULL THEN name ELSE ? END,
     description = CASE WHEN ? IS NULL THEN description ELSE ? END,
     semester = CASE WHEN ? IS NULL THEN semester ELSE ? END,
-    idEditor = CASE WHEN ? IS NULL THEN idEditor ELSE ? END
+    editor_id = CASE WHEN ? IS NULL THEN editor_id ELSE ? END
 WHERE id = ?;`,
 			[
 				name,
@@ -142,8 +142,8 @@ WHERE id = ?;`,
 				description,
 				semester,
 				semester,
-				idEditor,
-				idEditor,
+				editorId,
+				editorId,
 				id,
 			]
 		);
@@ -152,17 +152,17 @@ WHERE id = ?;`,
 		return db.execute(
 			`SELECT DISTINCT modules.*
       FROM modules
-      JOIN module_cohorte_association ON modules.id = module_cohorte_association.idModule
-      JOIN cohorts ON module_cohorte_association.idCohorte = cohorts.id
-      JOIN students ON cohorts.id = students.idCohorte
+      JOIN module_cohorts ON modules.id = module_cohorts.module_id
+      JOIN cohorts ON module_cohorts.cohort_id = cohorts.id
+      JOIN students ON cohorts.id = students.cohort_id
       WHERE students.id = ?`,
 			[idStudent]
 		);
 	}
-	static fetchCohortsByClassIdAndModuleId(idModule, classId, conn = db) {
+	static fetchCohortsByClassIdAndModuleId(moduleId, classId, conn = db) {
 		return conn.execute(
-			"SELECT cohorts.id FROM modules LEFT JOIN class_module_association ON modules.id = class_module_association.idModule LEFT JOIN cohorts ON class_module_association.idClass = cohorts.idClass WHERE modules.id = ? AND  class_module_association.idClass = ? ",
-			[idModule, classId]
+			"SELECT cohorts.id FROM modules LEFT JOIN class_modules ON modules.id = class_modules.module_id LEFT JOIN cohorts ON class_modules.class_id = cohorts.class_id WHERE modules.id = ? AND  class_modules.class_id = ? ",
+			[moduleId, classId]
 		);
 	}
 }

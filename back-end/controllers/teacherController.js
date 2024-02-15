@@ -21,11 +21,11 @@ const getModulesOfTeacher = asyncHandler(async (req,res,next)=>{
       // 3 queries in total, whatever the number of modules and chapters
       const [chapters] = await Chapter.getAllByModuleIds(modules.map((m) => m.id));
       const [documents] = await Document.getAllDocumentsForChapters(chapters.map((c) => c.id));
-      const documentsByChapter = groupBy(documents, "idChapter");
+      const documentsByChapter = groupBy(documents, "chapterId");
       for (const chapter of chapters) {
           chapter.documents = documentsByChapter.get(chapter.id) || [];
       }
-      const chaptersByModule = groupBy(chapters, "idModule");
+      const chaptersByModule = groupBy(chapters, "moduleId");
       for (const module of modules) {
           module.chapters = chaptersByModule.get(module.id) || [];
       }

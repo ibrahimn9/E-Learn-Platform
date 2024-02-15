@@ -27,7 +27,7 @@ router
   .post(
     allowedTo("teacher"),
     createResourceValidator,
-    requireModuleAccess(moduleOf.body("idModule")),
+    requireModuleAccess(moduleOf.body("moduleId")),
     createResource
   );
 router

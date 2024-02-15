@@ -46,7 +46,7 @@ const scopeToTeacher = (req, res, next) => {
 const assignmentAccess = requireModuleAccess(moduleOf.assignment("assignmentId"));
 const fileAccess = requireModuleAccess(async (req) => {
   const [[row]] = await db.execute(
-    "SELECT a.moduleId FROM file f JOIN assignments a ON a.id = f.assignmentId WHERE f.id = ?",
+    "SELECT a.module_id FROM files f JOIN assignments a ON a.id = f.assignment_id WHERE f.id = ?",
     [req.params.fileId]
   );
   return row && row.moduleId;

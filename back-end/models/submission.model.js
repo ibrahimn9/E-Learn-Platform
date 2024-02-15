@@ -9,7 +9,7 @@ class Submission {
   }
   save(conn = db) {
     return conn.execute(
-      `INSERT INTO submission (assignmentId,studentId,taken,submitLink) VALUES (?,?,?,?) `,
+      `INSERT INTO submissions (assignment_id,student_id,taken,submit_link) VALUES (?,?,?,?) `,
       [this.assignmentId, this.studentId, this.taken, this.submitLink]
     );
   }
@@ -17,32 +17,32 @@ class Submission {
   /** The submissions of one student, with the teacher's evaluation if any. */
   static findByStudentId(studentId) {
     return db.execute(
-      `SELECT sub.id, sub.studentId, sub.assignmentId, sub.taken, sub.submitLink, r.status
-         FROM submission sub
-         LEFT JOIN assignmentResult r
-           ON r.assignmentId = sub.assignmentId AND r.studentId = sub.studentId
-        WHERE sub.studentId = ?`,
+      `SELECT sub.id, sub.student_id, sub.assignment_id, sub.taken, sub.submit_link, r.status
+         FROM submissions sub
+         LEFT JOIN assignment_results r
+           ON r.assignment_id = sub.assignment_id AND r.student_id = sub.student_id
+        WHERE sub.student_id = ?`,
       [studentId]
     );
   }
   /** Every submission of an assignment, with the student and evaluation. */
   static findByAssignmentId(assignmentId) {
     return db.execute(
-      `SELECT sub.id, sub.studentId, sub.assignmentId, sub.taken, sub.submitLink,
-              s.fullName, s.email, c.groupeNumber, r.status
-         FROM submission sub
-         JOIN students s ON s.id = sub.studentId
-         LEFT JOIN cohorts c ON c.id = s.idCohorte
-         LEFT JOIN assignmentResult r
-           ON r.assignmentId = sub.assignmentId AND r.studentId = sub.studentId
-        WHERE sub.assignmentId = ?
-        ORDER BY s.fullName`,
+      `SELECT sub.id, sub.student_id, sub.assignment_id, sub.taken, sub.submit_link,
+              s.full_name, s.email, c.group_number, r.status
+         FROM submissions sub
+         JOIN students s ON s.id = sub.student_id
+         LEFT JOIN cohorts c ON c.id = s.cohort_id
+         LEFT JOIN assignment_results r
+           ON r.assignment_id = sub.assignment_id AND r.student_id = sub.student_id
+        WHERE sub.assignment_id = ?
+        ORDER BY s.full_name`,
       [assignmentId]
     );
   }
   /** Replace the file of an existing submission. */
   static replaceLink(id, submitLink, conn = db) {
-    return conn.execute("UPDATE submission SET submitLink = ?, taken = 1 WHERE id = ?", [
+    return conn.execute("UPDATE submissions SET submit_link = ?, taken = 1 WHERE id = ?", [
       submitLink,
       id,
     ]);
@@ -50,10 +50,10 @@ class Submission {
   /** The assignment's deadline state and whether this student was evaluated. */
   static submissionWindow(assignmentId, studentId) {
     return db.execute(
-      `SELECT a.id, a.timeEnd,
-              (a.timeEnd IS NOT NULL AND NOW() > a.timeEnd) AS closed,
-              EXISTS (SELECT 1 FROM assignmentResult r
-                       WHERE r.assignmentId = a.id AND r.studentId = ?) AS evaluated
+      `SELECT a.id, a.time_end,
+              (a.time_end IS NOT NULL AND NOW() > a.time_end) AS closed,
+              EXISTS (SELECT 1 FROM assignment_results r
+                       WHERE r.assignment_id = a.id AND r.student_id = ?) AS evaluated
          FROM assignments a
         WHERE a.id = ?`,
       [studentId, assignmentId]
@@ -61,7 +61,7 @@ class Submission {
   }
   static findByStudentIdAndAssignmentId(id1, id2) {
     return db.execute(
-      "SELECT * FROM submission AS s WHERE s.studentId = ? And s.assignmentId = ?",
+      "SELECT * FROM submissions AS s WHERE s.student_id = ? And s.assignment_id = ?",
       [id2, id1]
     );
   }

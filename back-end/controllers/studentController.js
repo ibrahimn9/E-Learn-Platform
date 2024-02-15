@@ -9,9 +9,9 @@ const Chapter = require("../models/chapter.model");
  * @access  Student
 ------------------------------------------------*/
 
-const getModulesByCohorteId = asyncHandler(async(req,res,next)=>{
+const getModulesByCohortId = asyncHandler(async(req,res,next)=>{
     const {cohortId} = req.params;
-    const [modules] = await Module.getModulesByCohorteId(cohortId);
+    const [modules] = await Module.getModulesByCohortId(cohortId);
     for(const module of modules){
         const [chapters] = await Chapter.getAllByModuleId(module.id);
         module.chapters = [...chapters];
@@ -33,6 +33,6 @@ const getModulesByStudentId = asyncHandler(async(req,res,next)=>{
 })
 
 module.exports ={
-    getModulesByCohorteId,
+    getModulesByCohortId,
     getModulesByStudentId
 }

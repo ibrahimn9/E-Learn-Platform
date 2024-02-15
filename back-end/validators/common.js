@@ -10,7 +10,6 @@ const ID_PARAMS = [
   "classId",
   "cohortId",
   "moduleId",
-  "idModule",
   "chapterId",
   "documentId",
   "quizId",

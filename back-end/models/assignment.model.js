@@ -11,7 +11,7 @@ class Assignment {
   }
   save(conn = db) {
     return conn.execute(
-      `INSERT INTO assignments (name,description,teacherId,moduleId,timeEnd,uploadedLink) VALUES (?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO assignments (name,description,teacher_id,module_id,time_end,uploaded_link) VALUES (?, ?, ?, ?, ?, ?)`,
       [
         this.name,
         this.description,
@@ -26,30 +26,30 @@ class Assignment {
     teacherId = teacherId || null;
     moduleId = moduleId || null;
     return db.execute(
-      "SELECT ass.id, ass.name ,ass.description ,ass.timeEnd,ass.timeBegin,ass.uploadedLink, modules.name AS ModuleName ,modules.semester,teachers.fullName AS TeacherName FROM assignments AS ass LEFT JOIN modules ON ass.moduleId =modules.id  LEFT JOIN teachers ON  teachers.id = ass.teacherId  WHERE  (ass.teacherId  LIKE ? OR ? IS NULL) AND (ass.moduleId = ? OR ? IS NULL)",
+      "SELECT ass.id, ass.name ,ass.description ,ass.time_end,ass.time_begin,ass.uploaded_link, modules.name AS ModuleName ,modules.semester,teachers.full_name AS TeacherName FROM assignments AS ass LEFT JOIN modules ON ass.module_id =modules.id  LEFT JOIN teachers ON  teachers.id = ass.teacher_id  WHERE  (ass.teacher_id  LIKE ? OR ? IS NULL) AND (ass.module_id = ? OR ? IS NULL)",
       [teacherId, teacherId, moduleId, moduleId]
     );
   }
 
   static getAll(moduleId) {
     moduleId = moduleId || null;
-    return db.execute("SELECT * FROM assignments WHERE moduleId = ?", [
+    return db.execute("SELECT * FROM assignments WHERE module_id = ?", [
       moduleId,
     ]);
   }
 
   static findById(id) {
     return db.execute(
-      `SELECT ass.id, ass.name, ass.description, ass.timeBegin, ass.timeEnd,
-              ass.uploadedLink, ass.moduleId, ass.teacherId,
+      `SELECT ass.id, ass.name, ass.description, ass.time_begin, ass.time_end,
+              ass.uploaded_link, ass.module_id, ass.teacher_id,
               modules.name AS ModuleName, modules.semester,
-              teachers.fullName AS TeacherName,
-              (SELECT f.id FROM file f
-                WHERE f.assignmentId = ass.id AND f.fileType = 'assignment'
+              teachers.full_name AS TeacherName,
+              (SELECT f.id FROM files f
+                WHERE f.assignment_id = ass.id AND f.file_type = 'assignment'
                 ORDER BY f.id LIMIT 1) AS fileId
          FROM assignments AS ass
-         LEFT JOIN modules ON ass.moduleId = modules.id
-         LEFT JOIN teachers ON teachers.id = ass.teacherId
+         LEFT JOIN modules ON ass.module_id = modules.id
+         LEFT JOIN teachers ON teachers.id = ass.teacher_id
         WHERE ass.id = ?`,
       [id]
     );
@@ -64,26 +64,26 @@ class Assignment {
     description = description || null;
     moduleId = moduleId || null;
     return db.execute(
-      "UPDATE assignments SET name = IFNULL(?, name),  timeEnd = IFNULL(?, timeEnd),description = IFNULL(?, description) ,moduleId = IFNULL(?, moduleId) WHERE id = ?",
+      "UPDATE assignments SET name = IFNULL(?, name),  time_end = IFNULL(?, time_end),description = IFNULL(?, description) ,module_id = IFNULL(?, module_id) WHERE id = ?",
       [name, endTime, description, moduleId, id]
     );
   }
   /** Every assignment of the student's modules, with their submission state. */
   static findForStudent(studentId) {
     return db.execute(
-      `SELECT a.id, a.name, a.description, a.timeBegin, a.timeEnd, a.moduleId,
+      `SELECT a.id, a.name, a.description, a.time_begin, a.time_end, a.module_id,
               m.name AS moduleName,
               (s.id IS NOT NULL) AS submitted,
               ar.status AS evaluation,
-              (a.timeEnd IS NOT NULL AND a.timeEnd < NOW()) AS deadlinePassed
+              (a.time_end IS NOT NULL AND a.time_end < NOW()) AS deadlinePassed
          FROM students st
-         JOIN module_cohorte_association mca ON mca.idCohorte = st.idCohorte
-         JOIN assignments a ON a.moduleId = mca.idModule
-         JOIN modules m ON m.id = a.moduleId
-         LEFT JOIN submission s ON s.assignmentId = a.id AND s.studentId = st.id
-         LEFT JOIN assignmentResult ar ON ar.assignmentId = a.id AND ar.studentId = st.id
+         JOIN module_cohorts mca ON mca.cohort_id = st.cohort_id
+         JOIN assignments a ON a.module_id = mca.module_id
+         JOIN modules m ON m.id = a.module_id
+         LEFT JOIN submissions s ON s.assignment_id = a.id AND s.student_id = st.id
+         LEFT JOIN assignment_results ar ON ar.assignment_id = a.id AND ar.student_id = st.id
         WHERE st.id = ?
-        ORDER BY a.timeEnd IS NULL, a.timeEnd`,
+        ORDER BY a.time_end IS NULL, a.time_end`,
       [studentId]
     );
   }

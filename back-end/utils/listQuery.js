@@ -68,8 +68,8 @@ const findPage = async (sql, params, options, conn = db) => {
  */
 const teacherModuleCondition = (column) =>
   `${column} IN (SELECT m.id FROM modules m
-                  WHERE m.idEditor = ?
-                     OR EXISTS (SELECT 1 FROM module_teacher_association mta
-                                 WHERE mta.idModule = m.id AND mta.idTeacher = ?))`;
+                  WHERE m.editor_id = ?
+                     OR EXISTS (SELECT 1 FROM module_teachers mta
+                                 WHERE mta.module_id = m.id AND mta.teacher_id = ?))`;
 
 module.exports = { listOptions, findPage, teacherModuleCondition, DEFAULT_LIMIT, MAX_LIMIT };

@@ -76,7 +76,8 @@ const StudentTable = ({ students }) => {
 
   const handleEditStudentClick = (student) => {
     setShowModal(true);
-    setEdittedStudent(student);
+    const cohort = cohorts?.find((item) => item.id === student.cohortId);
+    setEdittedStudent({ ...student, groupNumber: cohort?.groupNumber ?? "" });
   };
 
   const handleCloseModal = () => {
@@ -91,7 +92,7 @@ const StudentTable = ({ students }) => {
       const response = await admin.editStudent(edittedStudent.id, {
         fullName: edittedStudent.fullName,
         email: edittedStudent.email,
-        groupeNumber: edittedStudent.groupNumber,
+        groupNumber: edittedStudent.groupNumber,
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
@@ -174,7 +175,7 @@ const StudentTable = ({ students }) => {
       student.fullName.toLowerCase().includes(searchQuery.toLowerCase());
 
     const studentCohort = cohorts.find(
-      (cohort) => cohort.id === student.idCohorte
+      (cohort) => cohort.id === student.cohortId
     );
     const matchClass =
       filters._class.length === 0 ||
@@ -186,7 +187,7 @@ const StudentTable = ({ students }) => {
 
     const matchCohort =
       filters.cohorts.length === 0 ||
-      filters.cohorts.some((cohort) => cohort.id === student.idCohorte);
+      filters.cohorts.some((cohort) => cohort.id === student.cohortId);
 
     const matchActive =
       filters.status === "" ||
@@ -390,7 +391,7 @@ const StudentTable = ({ students }) => {
                         <img src={images.notcheck} alt="notcheck" />
                       )}
                       <div>
-                        {cohort.name}/{cohort.groupeNumber}
+                        {cohort.name}/{cohort.groupNumber}
                       </div>
                     </div>
                   ))}
@@ -445,14 +446,14 @@ const StudentTable = ({ students }) => {
                 </td>
                 <td className="p-4">
                   {
-                    cohorts.find((cohort) => cohort.id === student.idCohorte)
+                    cohorts.find((cohort) => cohort.id === student.cohortId)
                       ?.name
                   }
                 </td>
                 <td className="p-4">
                   {
-                    cohorts?.find((cohort) => cohort.id === student.idCohorte)
-                      ?.groupeNumber
+                    cohorts?.find((cohort) => cohort.id === student.cohortId)
+                      ?.groupNumber
                   }
                 </td>
                 <td className="p-4 flex justify-center">

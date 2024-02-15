@@ -7,20 +7,20 @@ const { removePublicFile } = require("./files");
  */
 const QUERIES = {
   document: ["SELECT file AS url FROM documents WHERE id = ?"],
-  chapter: ["SELECT file AS url FROM documents WHERE idChapter = ?"],
+  chapter: ["SELECT file AS url FROM documents WHERE chapter_id = ?"],
   mooc: ["SELECT link AS url FROM moocs WHERE id = ?", "SELECT thumbnail AS url FROM moocs WHERE id = ?"],
   assignment: [
-    "SELECT uploadedLink AS url FROM assignments WHERE id = ?",
-    "SELECT submitLink AS url FROM submission WHERE assignmentId = ?",
-    "SELECT fileUrl AS url FROM file WHERE assignmentId = ?",
+    "SELECT uploaded_link AS url FROM assignments WHERE id = ?",
+    "SELECT submit_link AS url FROM submissions WHERE assignment_id = ?",
+    "SELECT file_url AS url FROM files WHERE assignment_id = ?",
   ],
   module: [
-    "SELECT d.file AS url FROM documents d JOIN chapters c ON c.id = d.idChapter WHERE c.idModule = ?",
-    "SELECT link AS url FROM moocs WHERE idModule = ?",
-    "SELECT thumbnail AS url FROM moocs WHERE idModule = ?",
-    "SELECT uploadedLink AS url FROM assignments WHERE moduleId = ?",
-    "SELECT s.submitLink AS url FROM submission s JOIN assignments a ON a.id = s.assignmentId WHERE a.moduleId = ?",
-    "SELECT f.fileUrl AS url FROM file f JOIN assignments a ON a.id = f.assignmentId WHERE a.moduleId = ?",
+    "SELECT d.file AS url FROM documents d JOIN chapters c ON c.id = d.chapter_id WHERE c.module_id = ?",
+    "SELECT link AS url FROM moocs WHERE module_id = ?",
+    "SELECT thumbnail AS url FROM moocs WHERE module_id = ?",
+    "SELECT uploaded_link AS url FROM assignments WHERE module_id = ?",
+    "SELECT s.submit_link AS url FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE a.module_id = ?",
+    "SELECT f.file_url AS url FROM files f JOIN assignments a ON a.id = f.assignment_id WHERE a.module_id = ?",
   ],
 };
 

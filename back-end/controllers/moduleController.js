@@ -44,17 +44,17 @@ const getModuleAll = asyncHandler(async (req, res, next) => {
     {
       name,
       semester,
-      idEditor: dataTeacher.id,
-      idClass: dataClass.id,
+      editorId: dataTeacher.id,
+      classId: dataClass.id,
       // a teacher only lists the modules they work on
       teacherId: req.role === "teacher" ? req.user.id : null,
     },
     listOptions(req.query, Module.SORT_SPEC)
   );
   const [links] = await Module.getTeachersFromModuleIds(result.map((m) => m.id));
-  const teachersByModule = groupBy(links, "idModule");
+  const teachersByModule = groupBy(links, "moduleId");
   for (const module of result) {
-    module.teachers = (teachersByModule.get(module.id) || []).map((link) => link.idTeacher);
+    module.teachers = (teachersByModule.get(module.id) || []).map((link) => link.teacherId);
   }
   res.status(200).json({ data: result, meta });
 });
@@ -73,7 +73,7 @@ const getModuleById = asyncHandler(async (req, res, next) => {
     return next(new ApiError(`No module for this id ${moduleId}`, 404));
   }
   const [teachers] = await Module.getTeachersFromModuleId(result.id);
-  result.teachers = teachers.map((teacher) => teacher.idTeacher);
+  result.teachers = teachers.map((teacher) => teacher.teacherId);
   res.status(200).json({ data: result });
 });
 

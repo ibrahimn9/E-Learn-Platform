@@ -6,7 +6,7 @@ exports.createResourceValidator = [
   requiredText("type", 20, "type"),
   optionalText("description", 5000, "description"),
   httpUrl(requiredText("link", 1000, "link").bail(), "link"),
-  bodyId("idModule"),
+  bodyId("moduleId"),
   validate,
 ];
 

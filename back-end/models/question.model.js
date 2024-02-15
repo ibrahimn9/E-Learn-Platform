@@ -8,7 +8,7 @@ class Question {
 	}
 	save(conn = db) {
 		return conn.execute(
-			`INSERT INTO questions (note,quizId,questionText) VALUES (?,?,?) `,
+			`INSERT INTO questions (note,quiz_id,question_text) VALUES (?,?,?) `,
 			[this.note, this.quizId, this.questionText]
 		);
 	}
@@ -22,19 +22,19 @@ class Question {
 	}
 	static findQuestionsByQuiz(id) {
 		return db.execute(
-			"SELECT questionText , note , id FROM questions WHERE quizId = ?",
+			"SELECT question_text , note , id FROM questions WHERE quiz_id = ?",
 			[id]
 		);
 	}
 	static getQuestionsIdsAndNote(id) {
-		return db.execute("SELECT  id,note FROM questions WHERE quizId = ?", [id]);
+		return db.execute("SELECT  id,note FROM questions WHERE quiz_id = ?", [id]);
 	}
 
 	/** Options of several questions in one query, in insertion order. */
 	static findOptionsForQuestions(questionIds) {
 		if (!questionIds.length) return Promise.resolve([[]]);
 		return db.query(
-			"SELECT questionId, optionText, id, isCorrect FROM options WHERE questionId IN (?) ORDER BY id",
+			"SELECT question_id, option_text, id, is_correct FROM options WHERE question_id IN (?) ORDER BY id",
 			[questionIds]
 		);
 	}
@@ -43,7 +43,7 @@ class Question {
 		note = note || null;
 		text = text || null;
 		return conn.execute(
-			"UPDATE questions SET note = IFNULL(?, note),  questionText = IFNULL(?, questionText)WHERE id = ?",
+			"UPDATE questions SET note = IFNULL(?, note),  question_text = IFNULL(?, question_text)WHERE id = ?",
 			[note, text, id]
 		);
 	}

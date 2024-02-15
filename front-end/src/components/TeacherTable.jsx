@@ -65,7 +65,7 @@ const TeacherTable = ({ teachers }) => {
   const [filters, setFilters] = useState({
     status: "",
     modules: [],
-    is_editor: "",
+    isEditor: "",
   });
 
   const handleFilterChange = (e) => {
@@ -99,7 +99,7 @@ const TeacherTable = ({ teachers }) => {
     const matchFilters = () => {
       const matchModules = () => {
         const teacherModules = teacher.modules.map(
-          (module) => module.module_name
+          (module) => module.moduleName
         );
         return (
           !filters.modules.length ||
@@ -107,8 +107,8 @@ const TeacherTable = ({ teachers }) => {
         );
       };
       const matchEditor = () => {
-        const filter = filters.is_editor === "editor";
-        return !filters.is_editor || isTeacherEditor(teacher) === filter;
+        const filter = filters.isEditor === "editor";
+        return !filters.isEditor || isTeacherEditor(teacher) === filter;
       };
 
       const matchActive = () => {
@@ -187,7 +187,7 @@ const TeacherTable = ({ teachers }) => {
       return false;
     }
 
-    return teacher.modules.some((module) => module.is_editor);
+    return teacher.modules.some((module) => module.isEditor);
   }
 
   return (
@@ -356,13 +356,13 @@ const TeacherTable = ({ teachers }) => {
                 <div className="p-1">
                   <div
                     onClick={() => {
-                      filters.is_editor === "editor"
-                        ? setFilters({ ...filters, is_editor: "" })
-                        : setFilters({ ...filters, is_editor: "editor" });
+                      filters.isEditor === "editor"
+                        ? setFilters({ ...filters, isEditor: "" })
+                        : setFilters({ ...filters, isEditor: "editor" });
                     }}
                     className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
                   >
-                    {filters.is_editor === "editor" ? (
+                    {filters.isEditor === "editor" ? (
                       <img src={images.check} alt="check" />
                     ) : (
                       <img src={images.notcheck} alt="notcheck" />
@@ -371,13 +371,13 @@ const TeacherTable = ({ teachers }) => {
                   </div>
                   <div
                     onClick={() => {
-                      filters.is_editor === "noneditor"
-                        ? setFilters({ ...filters, is_editor: "" })
-                        : setFilters({ ...filters, is_editor: "noneditor" });
+                      filters.isEditor === "noneditor"
+                        ? setFilters({ ...filters, isEditor: "" })
+                        : setFilters({ ...filters, isEditor: "noneditor" });
                     }}
                     className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
                   >
-                    {filters.is_editor === "noneditor" ? (
+                    {filters.isEditor === "noneditor" ? (
                       <img src={images.check} alt="check" />
                     ) : (
                       <img src={images.notcheck} alt="notcheck" />
@@ -392,7 +392,7 @@ const TeacherTable = ({ teachers }) => {
             <button
               className="text-[#B34168] bg-white font-medium flex items-center gap-2 px-4"
               onClick={() =>
-                setFilters({ status: "", modules: [], is_editor: "" })
+                setFilters({ status: "", modules: [], isEditor: "" })
               }
             >
               <RxReset />
@@ -441,14 +441,14 @@ const TeacherTable = ({ teachers }) => {
                     ? teacher.modules.map((module, index) => (
                         <span
                           key={index}
-                          className={`${module.is_editor && "font-medium"}`}
+                          className={`${module.isEditor && "font-medium"}`}
                         >
                           {index + 1 === teacher.modules.length
-                            ? module.module_name.toUpperCase()
-                            : `${module.module_name.toUpperCase()}, `}
+                            ? module.moduleName.toUpperCase()
+                            : `${module.moduleName.toUpperCase()}, `}
                         </span>
                       ))
-                    : "null"}
+                    : "—"}
                 </td>
                 <td className="p-4">
                   {isTeacherEditor(teacher) ? "Editor" : "Non editor"}

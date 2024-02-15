@@ -84,9 +84,9 @@ async function seed() {
 		);
 		const cohortId = await findOrInsert(
 			conn,
-			"SELECT id FROM cohorts WHERE idClass = ? AND groupeNumber = ?",
+			"SELECT id FROM cohorts WHERE class_id = ? AND group_number = ?",
 			[classId, 1],
-			"INSERT INTO cohorts (groupeNumber, idClass, adminCreator) VALUES (?, ?, ?)",
+			"INSERT INTO cohorts (group_number, class_id, admin_creator) VALUES (?, ?, ?)",
 			[1, classId, admin.id]
 		);
 
@@ -97,7 +97,7 @@ async function seed() {
 
 		const student = await upsertUser(conn, "students", accounts.student, {
 			adminCreator: admin.id,
-			idCohorte: cohortId,
+			cohortId: cohortId,
 		});
 		if (student.created) created.push(["student", accounts.student]);
 
@@ -105,23 +105,23 @@ async function seed() {
 			conn,
 			"SELECT id FROM modules WHERE name = ?",
 			["Software Engineering"],
-			"INSERT INTO modules (name, semester, description, idEditor) VALUES (?, ?, ?, ?)",
+			"INSERT INTO modules (name, semester, description, editor_id) VALUES (?, ?, ?, ?)",
 			["Software Engineering", "S1", "Demo module created by the seed script", teacher.id]
 		);
 		await conn.execute(
-			"INSERT IGNORE INTO module_teacher_association (idTeacher, idModule) VALUES (?, ?)",
+			"INSERT IGNORE INTO module_teachers (teacher_id, module_id) VALUES (?, ?)",
 			[teacher.id, moduleId]
 		);
 		await conn.execute(
-			"INSERT IGNORE INTO class_module_association (idModule, idClass) VALUES (?, ?)",
+			"INSERT IGNORE INTO class_modules (module_id, class_id) VALUES (?, ?)",
 			[moduleId, classId]
 		);
 		await conn.execute(
-			"INSERT IGNORE INTO module_cohorte_association (idModule, idCohorte) VALUES (?, ?)",
+			"INSERT IGNORE INTO module_cohorts (module_id, cohort_id) VALUES (?, ?)",
 			[moduleId, cohortId]
 		);
 		await conn.execute(
-			"INSERT IGNORE INTO cohorte_teacher_association (idTeacher, idCohorte) VALUES (?, ?)",
+			"INSERT IGNORE INTO cohort_teachers (teacher_id, cohort_id) VALUES (?, ?)",
 			[teacher.id, cohortId]
 		);
 

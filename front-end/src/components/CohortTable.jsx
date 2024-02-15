@@ -59,7 +59,7 @@ const CohortTable = ({ allTeachers }) => {
   };
 
   const filteredCohorts = cohorts.filter((cohort) => {
-    const matchSearch = !searchQuery || cohort.groupeNumber == searchQuery;
+    const matchSearch = !searchQuery || cohort.groupNumber == searchQuery;
 
     const matchFilters = () => {
       const matchClassName =
@@ -158,7 +158,7 @@ const CohortTable = ({ allTeachers }) => {
     try {
       const response = await cohort.editCohort(edittedCohort.id, {
         teachers: edittedCohort.teachers,
-        groupNumber: edittedCohort.groupeNumber,
+        groupNumber: edittedCohort.groupNumber,
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
@@ -233,8 +233,8 @@ const CohortTable = ({ allTeachers }) => {
               .map((cohort, index) => (
                 <option value={cohort.id} key={index}>
                   {cohort.specialty
-                    ? `${cohort.name}/${cohort.specialty}/${cohort.groupeNumber}`
-                    : `${cohort.name}/${cohort.groupeNumber}`}
+                    ? `${cohort.name}/${cohort.specialty}/${cohort.groupNumber}`
+                    : `${cohort.name}/${cohort.groupNumber}`}
                 </option>
               ))}
           </select>
@@ -304,12 +304,12 @@ const CohortTable = ({ allTeachers }) => {
               <tr key={index}>
                 <td className="p-4">{cohort.name}</td>
                 <td className="p-4">{cohort.id}</td>
-                <td className="p-4">{cohort.groupeNumber}</td>
+                <td className="p-4">{cohort.groupNumber}</td>
                 <td className="p-4">
-                  {cohort.teachers.length ? cohort.teachers.join(", ") : "null"}
+                  {cohort.teachers.length ? cohort.teachers.join(", ") : "—"}
                 </td>
                 <td className="p-4">
-                  {cohort.specialty ? cohort.specialty : "null"}
+                  {cohort.specialty ? cohort.specialty : "—"}
                 </td>
                 <td className="p-4 flex justify-center">
                   <div className="border border-[#D5D5D5] rounded-lg flex gap-2 items-center justify-center w-[70px] h-[28px] text-center">
@@ -386,11 +386,11 @@ const CohortTable = ({ allTeachers }) => {
                 <input
                   type="text"
                   id="groupNumber"
-                  value={edittedCohort.groupeNumber}
+                  value={edittedCohort.groupNumber}
                   onChange={(e) =>
                     setEdittedCohort({
                       ...edittedCohort,
-                      groupeNumber: e.target.value,
+                      groupNumber: e.target.value,
                     })
                   }
                   placeholder="Edit group number"

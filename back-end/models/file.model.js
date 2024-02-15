@@ -10,7 +10,7 @@ class File {
 	}
 	save(conn = db) {
 		return conn.execute(
-			`INSERT INTO file (fileType, assignmentId, fileName, fileUrl, studentId) VALUES (?, ?, ?, ?, ?)`,
+			`INSERT INTO files (file_type, assignment_id, file_name, file_url, student_id) VALUES (?, ?, ?, ?, ?)`,
 			[
 				this.fileType,
 				this.assignmentId,
@@ -22,18 +22,18 @@ class File {
 	}
 
 	static findById(id) {
-		return db.execute("SELECT * FROM file  WHERE id = ?", [id]);
+		return db.execute("SELECT * FROM files  WHERE id = ?", [id]);
 	}
 
 	/** Remove the file records of a student's submission (before replacing it). */
 	static deleteSubmissionFiles(assignmentId, studentId, conn = db) {
 		return conn.execute(
-			"DELETE FROM file WHERE fileType = 'submission' AND assignmentId = ? AND studentId = ?",
+			"DELETE FROM files WHERE file_type = 'submission' AND assignment_id = ? AND student_id = ?",
 			[assignmentId, studentId]
 		);
 	}
 	static deleteById(id) {
-		return db.execute("DELETE FROM  file WHERE id = ?", [id]);
+		return db.execute("DELETE FROM  files WHERE id = ?", [id]);
 	}
 }
 

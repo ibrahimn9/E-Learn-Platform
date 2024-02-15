@@ -53,10 +53,10 @@ const QuizResults = () => {
               <tbody>
                 {/* Table rows */}
                 {studentsResults.map((st, index) => (
-                  <tr>
+                  <tr key={st.studentId}>
                     <td className="p-4">{st.fullName}</td>
                     <td className="p-4">{st.email}</td>
-                    <td className="p-4">{st.groupeNumber}</td>
+                    <td className="p-4">{st.groupNumber}</td>
                     <td className="p-4 flex justify-center">{st.score}</td>
                   </tr>
                 ))}

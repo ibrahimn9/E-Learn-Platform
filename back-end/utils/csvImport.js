@@ -17,9 +17,13 @@ const HEADER_ALIASES = {
   name: "fullName",
   email: "email",
   password: "password",
-  idclass: "idClass",
-  groupenumber: "groupeNumber",
-  groupnumber: "groupeNumber",
+  classid: "classId",
+  class: "classId",
+  groupnumber: "groupNumber",
+  group: "groupNumber",
+  // spellings of older templates
+  idclass: "classId",
+  groupenumber: "groupNumber",
 };
 
 /**

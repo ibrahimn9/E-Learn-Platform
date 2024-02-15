@@ -5,8 +5,8 @@ const db = require("../config/database");
  * reset (`reset`). Only the SHA-256 hash of a token is stored.
  */
 class VerificationToken {
-	constructor(idUser, tokenHash, role, purpose, expiresAt) {
-		this.idUser = idUser;
+	constructor(userId, tokenHash, role, purpose, expiresAt) {
+		this.userId = userId;
 		this.token = tokenHash;
 		this.role = role;
 		this.purpose = purpose;
@@ -14,30 +14,30 @@ class VerificationToken {
 	}
 	save(conn = db) {
 		return conn.execute(
-			`INSERT INTO verificationToken (idUser, token, role, purpose, expires_at) VALUES (?,?,?,?,?)`,
-			[this.idUser, this.token, this.role, this.purpose, this.expiresAt]
+			`INSERT INTO verification_tokens (user_id, token, role, purpose, expires_at) VALUES (?,?,?,?,?)`,
+			[this.userId, this.token, this.role, this.purpose, this.expiresAt]
 		);
 	}
 	static deleteById(id, conn = db) {
-		return conn.execute(`DELETE FROM verificationToken WHERE id = ?`, [id]);
+		return conn.execute(`DELETE FROM verification_tokens WHERE id = ?`, [id]);
 	}
-	static deleteAll(idUser, role, purpose, conn = db) {
+	static deleteAll(userId, role, purpose, conn = db) {
 		return conn.execute(
-			`DELETE FROM verificationToken WHERE idUser = ? AND role = ? AND purpose = ?`,
-			[idUser, role, purpose]
+			`DELETE FROM verification_tokens WHERE user_id = ? AND role = ? AND purpose = ?`,
+			[userId, role, purpose]
 		);
 	}
 	/** Returns the non-expired token row matching the hash and purpose. */
 	static findValid(tokenHash, purpose) {
 		return db.execute(
-			`SELECT * FROM verificationToken WHERE token = ? AND purpose = ? AND expires_at > NOW()`,
+			`SELECT * FROM verification_tokens WHERE token = ? AND purpose = ? AND expires_at > NOW()`,
 			[tokenHash, purpose]
 		);
 	}
 	/** Returns the non-expired tokens of a user for a purpose. */
 	static findActiveForUser(userId, role, purpose) {
 		return db.execute(
-			`SELECT * FROM verificationToken WHERE idUser = ? AND role = ? AND purpose = ? AND expires_at > NOW()`,
+			`SELECT * FROM verification_tokens WHERE user_id = ? AND role = ? AND purpose = ? AND expires_at > NOW()`,
 			[userId, role, purpose]
 		);
 	}

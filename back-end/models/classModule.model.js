@@ -1,21 +1,21 @@
 const db = require("../config/database");
 class ClassModuleAssociation {
-	constructor(idModule, idClass) {
-		this.idModule = idModule;
-		this.idClass = idClass;
+	constructor(moduleId, classId) {
+		this.moduleId = moduleId;
+		this.classId = classId;
 	}
 	save(conn = db) {
 		return conn.execute(
-			`INSERT INTO class_module_association (idModule,idClass) VALUES (?,?) `,
-			[this.idModule, this.idClass]
+			`INSERT INTO class_modules (module_id,class_id) VALUES (?,?) `,
+			[this.moduleId, this.classId]
 		);
 	}
 	static fetchAll() {
-		return db.execute("SELECT * FROM class_module_association");
+		return db.execute("SELECT * FROM class_modules");
 	}
 	static deleteByIdModule(id) {
 		return db.execute(
-			"DELETE FROM class_module_association WHERE idModule = ?",
+			"DELETE FROM class_modules WHERE module_id = ?",
 			[id]
 		);
 	}

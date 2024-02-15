@@ -34,7 +34,7 @@ const QuizDetail = ({ quiz = [] }) => {
     fetchStudentResults();
   }, [fetchStudentResults]);
 
-  const resultOf = (quizId) => studentResults?.find((r) => r.QuizId == quizId);
+  const resultOf = (quizId) => studentResults?.find((r) => r.quizId == quizId);
 
   // the open attempt
   const [activeQuiz, setActiveQuiz] = useState(null);

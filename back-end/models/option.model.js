@@ -8,7 +8,7 @@ class Option {
 	}
 	save(conn = db) {
 		return conn.execute(
-			`INSERT INTO options (questionId,isCorrect,optionText) VALUES (?,?,?) `,
+			`INSERT INTO options (question_id,is_correct,option_text) VALUES (?,?,?) `,
 			[this.questionId, this.isCorrect, this.optionText]
 		);
 	}
@@ -21,14 +21,14 @@ class Option {
 		return db.execute("DELETE FROM  options WHERE id = ?", [id]);
 	}
 	static deleteByQuestionId(id, conn = db) {
-		return conn.execute("DELETE FROM options WHERE questionId = ?", [id]);
+		return conn.execute("DELETE FROM options WHERE question_id = ?", [id]);
 	}
 	/** Correct option ids of every question of a quiz, in one query. */
 	static getRightOptionsOfQuiz(quizId) {
 		return db.execute(
-			`SELECT o.id, o.questionId FROM options o
-			   JOIN questions q ON q.id = o.questionId
-			  WHERE q.quizId = ? AND o.isCorrect = true`,
+			`SELECT o.id, o.question_id FROM options o
+			   JOIN questions q ON q.id = o.question_id
+			  WHERE q.quiz_id = ? AND o.is_correct = true`,
 			[quizId]
 		);
 	}

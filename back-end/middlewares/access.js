@@ -17,9 +17,9 @@ const canAccessModule = async (user, role, moduleId) => {
 	if (role === "teacher") {
 		const [rows] = await db.execute(
 			`SELECT 1 FROM modules m
-			 LEFT JOIN module_teacher_association mta
-			   ON mta.idModule = m.id AND mta.idTeacher = ?
-			 WHERE m.id = ? AND (m.idEditor = ? OR mta.idTeacher IS NOT NULL)
+			 LEFT JOIN module_teachers mta
+			   ON mta.module_id = m.id AND mta.teacher_id = ?
+			 WHERE m.id = ? AND (m.editor_id = ? OR mta.teacher_id IS NOT NULL)
 			 LIMIT 1`,
 			[user.id, moduleId, user.id]
 		);
@@ -27,9 +27,9 @@ const canAccessModule = async (user, role, moduleId) => {
 	}
 	if (role === "student") {
 		const [rows] = await db.execute(
-			`SELECT 1 FROM module_cohorte_association mca
-			 JOIN students s ON s.idCohorte = mca.idCohorte
-			 WHERE s.id = ? AND mca.idModule = ?
+			`SELECT 1 FROM module_cohorts mca
+			 JOIN students s ON s.cohort_id = mca.cohort_id
+			 WHERE s.id = ? AND mca.module_id = ?
 			 LIMIT 1`,
 			[user.id, moduleId]
 		);
@@ -52,25 +52,25 @@ const moduleOf = {
 	body: (...names) => async (req) =>
 		names.map((name) => req.body && req.body[name]).find(Boolean),
 	chapter: (name) => (req) =>
-		firstValue("SELECT idModule FROM chapters WHERE id = ?", [req.params[name]]),
+		firstValue("SELECT module_id FROM chapters WHERE id = ?", [req.params[name]]),
 	document: (name) => (req) =>
 		firstValue(
-			"SELECT c.idModule FROM documents d JOIN chapters c ON c.id = d.idChapter WHERE d.id = ?",
+			"SELECT c.module_id FROM documents d JOIN chapters c ON c.id = d.chapter_id WHERE d.id = ?",
 			[req.params[name]]
 		),
 	quiz: (name) => (req) =>
-		firstValue("SELECT moduleId FROM quizzes WHERE id = ?", [req.params[name]]),
+		firstValue("SELECT module_id FROM quizzes WHERE id = ?", [req.params[name]]),
 	question: (name) => (req) =>
 		firstValue(
-			"SELECT q.moduleId FROM questions qu JOIN quizzes q ON q.id = qu.quizId WHERE qu.id = ?",
+			"SELECT q.module_id FROM questions qu JOIN quizzes q ON q.id = qu.quiz_id WHERE qu.id = ?",
 			[req.params[name]]
 		),
 	assignment: (name) => (req) =>
-		firstValue("SELECT moduleId FROM assignments WHERE id = ?", [req.params[name]]),
+		firstValue("SELECT module_id FROM assignments WHERE id = ?", [req.params[name]]),
 	mooc: (name) => (req) =>
-		firstValue("SELECT idModule FROM moocs WHERE id = ?", [req.params[name]]),
+		firstValue("SELECT module_id FROM moocs WHERE id = ?", [req.params[name]]),
 	resource: (name) => (req) =>
-		firstValue("SELECT idModule FROM resources WHERE id = ?", [req.params[name]]),
+		firstValue("SELECT module_id FROM resources WHERE id = ?", [req.params[name]]),
 };
 
 /**

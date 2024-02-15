@@ -29,7 +29,7 @@ const BarChart = ({ users }) => {
       ?.filter((user) => user.role === "student")
       .filter(
         (student) =>
-          cohorts.find((cohort) => cohort.id === student.idCohorte)?.name ===
+          cohorts.find((cohort) => cohort.id === student.cohortId)?.name ===
             cohortName && student.isVerified === 1
       );
 
@@ -38,7 +38,7 @@ const BarChart = ({ users }) => {
       ?.filter((user) => user.role === "student")
       .filter(
         (student) =>
-          cohorts.find((cohort) => cohort.id === student.idCohorte)?.name ===
+          cohorts.find((cohort) => cohort.id === student.cohortId)?.name ===
             cohortName && student.isVerified !== 1
       );
 

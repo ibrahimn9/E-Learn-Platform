@@ -5,23 +5,23 @@ const { findPage, teacherModuleCondition } = require("../utils/listQuery");
 const SELECT_MOOC = `
   SELECT moocs.id, moocs.title, moocs.description, moocs.link, moocs.thumbnail,
          moocs.status, moocs.duration_seconds AS durationSeconds,
-         moocs.idModule, modules.name, modules.semester, teachers.fullName
+         moocs.module_id, modules.name, modules.semester, teachers.full_name
     FROM moocs
-    LEFT JOIN modules ON modules.id = moocs.idModule
-    LEFT JOIN teachers ON teachers.id = modules.idEditor`;
+    LEFT JOIN modules ON modules.id = moocs.module_id
+    LEFT JOIN teachers ON teachers.id = modules.editor_id`;
 class Mooc {
 	// constructor
-	constructor(title, description, link, idModule) {
+	constructor(title, description, link, moduleId) {
 		this.title = title;
 		this.description = description;
 		this.link = link;
-		this.idModule = idModule;
+		this.moduleId = moduleId;
 	}
 	/** New uploads start "processing" until the background job is done. */
 	save(status = "processing") {
 		return db.execute(
-			"INSERT INTO moocs (title, description, link, idModule, status) VALUES (?, ?, ?, ?, ?)",
-			[this.title, this.description, this.link, this.idModule, status]
+			"INSERT INTO moocs (title, description, link, module_id, status) VALUES (?, ?, ?, ?, ?)",
+			[this.title, this.description, this.link, this.moduleId, status]
 		);
 	}
 	/** `sort` keys of GET /moocs. */
@@ -40,14 +40,14 @@ class Mooc {
 		];
 		let scope = "";
 		if (teacherId) {
-			scope = `AND ${teacherModuleCondition("moocs.idModule")}`;
+			scope = `AND ${teacherModuleCondition("moocs.module_id")}`;
 			params.push(teacherId, teacherId);
 		}
 		return findPage(
 			`${SELECT_MOOC}
 			  WHERE (moocs.title LIKE ? OR ? IS NULL)
 			    AND (moocs.description LIKE ? OR ? IS NULL)
-			    AND (moocs.idModule = ? OR ? IS NULL)
+			    AND (moocs.module_id = ? OR ? IS NULL)
 			    ${scope}`,
 			params,
 			options
@@ -63,7 +63,7 @@ class Mooc {
 	static fetchByModuleId(id, { onlyReady = false } = {}) {
 		return db.execute(
 			`${SELECT_MOOC}
-			  WHERE moocs.idModule = ? ${onlyReady ? "AND moocs.status = 'ready'" : ""}
+			  WHERE moocs.module_id = ? ${onlyReady ? "AND moocs.status = 'ready'" : ""}
 			  ORDER BY moocs.id DESC`,
 			[id]
 		);
