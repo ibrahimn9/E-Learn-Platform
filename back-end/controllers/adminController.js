@@ -1,5 +1,6 @@
 const Student = require("../models/student.model");
 const Teacher = require("../models/teacher.model");
+const User = require("../models/user.model");
 const Cohort = require("../models/cohort.model");
 const ApiError = require("../utils/ApiError.js");
 const asyncHandler = require("express-async-handler");
@@ -30,7 +31,7 @@ const uploadStudents = asyncHandler(async (req, res) => {
   const report = await importUsers({
     filePath: req.file.path,
     adminId: req.user.id,
-    label: "student",
+    role: "student",
     columns: ["classId", "groupNumber"],
     validateRow: async (row, errors) => {
       if (!row.classId) errors.push("classId is required");
@@ -51,7 +52,6 @@ const uploadStudents = asyncHandler(async (req, res) => {
       }
       return { cohortId };
     },
-    insert: (conn, account) => Student.insertHashed(account, conn),
   });
   res.status(201).json({ message: report.message, data: report.summary });
 });
@@ -67,9 +67,8 @@ const uploadTeachers = asyncHandler(async (req, res) => {
   const report = await importUsers({
     filePath: req.file.path,
     adminId: req.user.id,
-    label: "teacher",
+    role: "teacher",
     validateRow: async () => undefined,
-    insert: (conn, account) => Teacher.insertHashed(account, conn),
   });
   res.status(201).json({ message: report.message, data: report.summary });
 });
@@ -170,22 +169,22 @@ const uploadStudent = asyncHandler(async (req, res, next) => {
     );
   }
 
-  // Create a new Student object
-  const student = new Student(
+  if (await User.emailTaken(email)) {
+    return next(new ApiError("An account with this email already exists", 409));
+  }
+
+  const studentId = await Student.create({
     fullName,
     email,
-    password || unusablePassword(),
-    req.user.id, // Assuming req.user.id contains the admin user's ID
-    rows[0].id // Using the first row's cohort ID
-  );
-
-  // Save the student to the database
-  const [inserted] = await student.save();
+    password: password || unusablePassword(),
+    createdBy: req.user.id,
+    cohortId: rows[0].id,
+  });
 
   // Without a password, the student chooses one through an emailed link.
   // The account stays created when the email fails (same rule as CSV imports).
   if (!password) {
-    const invited = await tryInvite({ id: inserted.insertId, fullName, email }, "student");
+    const invited = await tryInvite({ id: studentId, fullName, email }, "student");
     return res.status(201).json(
       invited
         ? { message: "Student inserted, an invitation email was sent" }
@@ -218,27 +217,21 @@ const uploadTeacher = asyncHandler(async (req, res, next) => {
     return next(new ApiError("Missing required fields", 400));
   }
 
-  const data = await Teacher.findByEmail(email);
-  const exist = await data[0][0];
-  if (exist) {
+  if (await User.emailTaken(email)) {
     return next(new ApiError("An account with this email already exists", 409));
   }
 
-  // Create a new Teacher object
-  const teacher = new Teacher(
+  const teacherId = await Teacher.create({
     fullName,
     email,
-    password || unusablePassword(),
-    req.user.id // Assuming req.user.id contains the admin user's ID
-  );
-
-  // Save the teacher to the database
-  const [inserted] = await teacher.save();
+    password: password || unusablePassword(),
+    createdBy: req.user.id,
+  });
 
   // Without a password, the teacher chooses one through an emailed link.
   // The account stays created when the email fails (same rule as CSV imports).
   if (!password) {
-    const invited = await tryInvite({ id: inserted.insertId, fullName, email }, "teacher");
+    const invited = await tryInvite({ id: teacherId, fullName, email }, "teacher");
     return res.status(201).json(
       invited
         ? { message: "Teacher inserted, an invitation email was sent" }
@@ -291,12 +284,11 @@ const updateStudent = asyncHandler(async (req, res, next) => {
   }
 
   // Keep the current values for fields that were not sent
-  await Student.updateStudentDetails(
-    fullName || student.fullName,
-    email || student.email,
+  await Student.updateDetails(id, {
+    fullName: fullName || student.fullName,
+    email: email || student.email,
     cohortId,
-    id
-  );
+  });
 
   res.status(200).json({ message: "Student updated successfully" });
 });

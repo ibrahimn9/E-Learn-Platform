@@ -22,7 +22,7 @@ class ModuleCohorteAssociation {
 	}
 	static getStudentIds(moduleId) {
 		return db.execute(
-			"SELECT st.id FROM module_cohorts AS moCohort LEFT JOIN students AS st ON st.cohort_id=moCohort.cohort_id WHERE moCohort.module_id = ? ",
+			"SELECT sp.user_id AS id FROM module_cohorts AS mc JOIN student_profiles AS sp ON sp.cohort_id = mc.cohort_id WHERE mc.module_id = ?",
 			[moduleId]
 		);
 	}

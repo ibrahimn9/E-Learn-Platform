@@ -31,8 +31,9 @@ class Submission {
       `SELECT sub.id, sub.student_id, sub.assignment_id, sub.taken, sub.submit_link,
               s.full_name, s.email, c.group_number, r.status
          FROM submissions sub
-         JOIN students s ON s.id = sub.student_id
-         LEFT JOIN cohorts c ON c.id = s.cohort_id
+         JOIN users s ON s.id = sub.student_id
+         LEFT JOIN student_profiles sp ON sp.user_id = s.id
+         LEFT JOIN cohorts c ON c.id = sp.cohort_id
          LEFT JOIN assignment_results r
            ON r.assignment_id = sub.assignment_id AND r.student_id = sub.student_id
         WHERE sub.assignment_id = ?

@@ -28,8 +28,8 @@ const canAccessModule = async (user, role, moduleId) => {
 	if (role === "student") {
 		const [rows] = await db.execute(
 			`SELECT 1 FROM module_cohorts mca
-			 JOIN students s ON s.cohort_id = mca.cohort_id
-			 WHERE s.id = ? AND mca.module_id = ?
+			 JOIN student_profiles sp ON sp.cohort_id = mca.cohort_id
+			 WHERE sp.user_id = ? AND mca.module_id = ?
 			 LIMIT 1`,
 			[user.id, moduleId]
 		);

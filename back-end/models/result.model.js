@@ -26,8 +26,9 @@ class Result {
     return db.execute(
       `SELECT r.student_id, r.score, s.full_name AS full_name, s.email, c.group_number
          FROM results r
-         JOIN students s ON s.id = r.student_id
-         LEFT JOIN cohorts c ON c.id = s.cohort_id
+         JOIN users s ON s.id = r.student_id
+         LEFT JOIN student_profiles sp ON sp.user_id = s.id
+         LEFT JOIN cohorts c ON c.id = sp.cohort_id
         WHERE r.quiz_id = ?
         ORDER BY r.score DESC, s.full_name`,
       [quizId]

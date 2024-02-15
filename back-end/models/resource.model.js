@@ -4,10 +4,10 @@ const { containsPattern } = require("../utils/sqlLike");
 // One table (resources) and one column for the URL (link) everywhere
 const SELECT_RESOURCE = `
   SELECT r.id, r.type, r.description, r.link, r.module_id,
-         modules.name, modules.semester, teachers.full_name
+         modules.name, modules.semester, editor.full_name
     FROM resources r
     LEFT JOIN modules ON modules.id = r.module_id
-    LEFT JOIN teachers ON teachers.id = modules.editor_id`;
+    LEFT JOIN users editor ON editor.id = modules.editor_id`;
 class Resource {
   // constructor
   constructor(description, type, link, moduleId ) {

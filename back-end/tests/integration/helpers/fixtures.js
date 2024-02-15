@@ -45,24 +45,24 @@ const seedSchool = async () => {
 	await resetDatabase();
 	const hash = async (password) => bcrypt.hash(password, 4); // fast in tests
 	const ids = {};
-	ids.admin = await insert(
-		"INSERT INTO admins (full_name, email, password, is_verified) VALUES (?, ?, ?, 1)",
-		["Test Admin", "admin@test.local", await hash(PASSWORDS.admin)]
-	);
-	const teacherSql =
-		"INSERT INTO teachers (full_name, email, password, admin_creator, is_verified) VALUES (?, ?, ?, ?, 1)";
-	ids.teacher = await insert(teacherSql, ["Tess Teacher", "teacher@test.local", await hash(PASSWORDS.teacher), ids.admin]);
-	ids.outsiderTeacher = await insert(teacherSql, ["Otto Outsider", "otto@test.local", await hash(PASSWORDS.teacher), ids.admin]);
+	const userSql =
+		"INSERT INTO users (full_name, email, password, role, created_by, is_verified) VALUES (?, ?, ?, ?, ?, 1)";
+	ids.admin = await insert(userSql, ["Test Admin", "admin@test.local", await hash(PASSWORDS.admin), "admin", null]);
+	ids.teacher = await insert(userSql, ["Tess Teacher", "teacher@test.local", await hash(PASSWORDS.teacher), "teacher", ids.admin]);
+	ids.outsiderTeacher = await insert(userSql, ["Otto Outsider", "otto@test.local", await hash(PASSWORDS.teacher), "teacher", ids.admin]);
 
 	ids.class = await insert("INSERT INTO classes (name, specialty) VALUES ('2CS', 'ISI')");
-	const cohortSql = "INSERT INTO cohorts (class_id, group_number, admin_creator) VALUES (?, ?, ?)";
+	const cohortSql = "INSERT INTO cohorts (class_id, group_number, created_by) VALUES (?, ?, ?)";
 	ids.cohort = await insert(cohortSql, [ids.class, 1, ids.admin]);
 	ids.otherCohort = await insert(cohortSql, [ids.class, 2, ids.admin]);
 
-	const studentSql =
-		"INSERT INTO students (full_name, email, password, admin_creator, cohort_id, is_verified) VALUES (?, ?, ?, ?, ?, 1)";
-	ids.student = await insert(studentSql, ["Sam Student", "student@test.local", await hash(PASSWORDS.student), ids.admin, ids.cohort]);
-	ids.outsiderStudent = await insert(studentSql, ["Olga Outsider", "olga@test.local", await hash(PASSWORDS.student), ids.admin, ids.otherCohort]);
+	const addStudent = async (fullName, email, cohortId) => {
+		const id = await insert(userSql, [fullName, email, await hash(PASSWORDS.student), "student", ids.admin]);
+		await db.query("INSERT INTO student_profiles (user_id, cohort_id) VALUES (?, ?)", [id, cohortId]);
+		return id;
+	};
+	ids.student = await addStudent("Sam Student", "student@test.local", ids.cohort);
+	ids.outsiderStudent = await addStudent("Olga Outsider", "olga@test.local", ids.otherCohort);
 
 	ids.module = await insert(
 		"INSERT INTO modules (name, description, semester, editor_id) VALUES ('Databases', 'SQL and modelling', 'S1', ?)",

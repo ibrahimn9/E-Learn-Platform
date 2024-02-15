@@ -31,7 +31,7 @@ class AssignmentResult {
   }
   static findByAssignmentId(id) {
     return db.execute(
-      "SELECT ar.status,ass.name,ass.description,ass.time_begin,ass.time_end,s.full_name FROM assignment_results AS ar LEFT JOIN students AS s ON s.id = ar.student_id LEFT JOIN assignments AS ass ON ar.assignment_id = ass.id  WHERE ar.assignment_id = ? ",
+      "SELECT ar.status,ass.name,ass.description,ass.time_begin,ass.time_end,s.full_name FROM assignment_results AS ar LEFT JOIN users AS s ON s.id = ar.student_id LEFT JOIN assignments AS ass ON ar.assignment_id = ass.id  WHERE ar.assignment_id = ? ",
       [id]
     );
   }

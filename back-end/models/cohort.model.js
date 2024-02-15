@@ -1,35 +1,35 @@
 const db = require("../config/database");
 class Cohort {
   // constructor
-  constructor(groupNumber, classId, adminCreator) {
+  constructor(groupNumber, classId, createdBy) {
     this.groupNumber = groupNumber;
     this.classId = classId;
-    this.adminCreator = adminCreator;
+    this.createdBy = createdBy;
   }
   save(conn = db) {
     return conn.execute(
-      `INSERT INTO cohorts (group_number, class_id, admin_creator) VALUES (?,?,?) `,
-      [this.groupNumber, this.classId, this.adminCreator]
+      `INSERT INTO cohorts (group_number, class_id, created_by) VALUES (?,?,?) `,
+      [this.groupNumber, this.classId, this.createdBy]
     );
   }
   static findWithId(id) {
     return db.execute("SELECT * FROM cohorts WHERE id = ?", [id]);
   }
-  static findById(id, idAdmin) {
+  static findById(id, adminId) {
     return db.execute(
-      "SELECT cohorts.id , cohorts.group_number ,cohorts.admin_creator ,classes.name , classes.specialty FROM cohorts LEFT JOIN classes ON cohorts.class_id = classes.id WHERE cohorts.id = ? AND cohorts.admin_creator = ? ",
-      [id, idAdmin]
+      "SELECT cohorts.id , cohorts.group_number ,cohorts.created_by ,classes.name , classes.specialty FROM cohorts LEFT JOIN classes ON cohorts.class_id = classes.id WHERE cohorts.id = ? AND cohorts.created_by = ? ",
+      [id, adminId]
     );
   }
-  static fetchAll(classId, groupNumber, adminCreator) {
+  static fetchAll(classId, groupNumber, createdBy) {
     // Check if classId is null or undefined, and set it to NULL if it is
     classId = classId || null;
 
     // Check if groupNumber is null or undefined, and set it to NULL if it is
     groupNumber = groupNumber || null;
     return db.execute(
-      "SELECT cohorts.id , cohorts.group_number ,cohorts.admin_creator ,classes.name , classes.specialty FROM cohorts LEFT JOIN classes ON cohorts.class_id = classes.id WHERE (cohorts.class_id = ? OR ? IS NULL) AND (cohorts.group_number = ? OR ? IS NULL ) AND (cohorts.admin_creator = ? )",
-      [classId, classId, groupNumber, groupNumber, adminCreator]
+      "SELECT cohorts.id , cohorts.group_number ,cohorts.created_by ,classes.name , classes.specialty FROM cohorts LEFT JOIN classes ON cohorts.class_id = classes.id WHERE (cohorts.class_id = ? OR ? IS NULL) AND (cohorts.group_number = ? OR ? IS NULL ) AND (cohorts.created_by = ? )",
+      [classId, classId, groupNumber, groupNumber, createdBy]
     );
   }
   static getTeachersFromCohortId(idCohort) {

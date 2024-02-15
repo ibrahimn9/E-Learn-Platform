@@ -35,19 +35,22 @@ const accounts = {
 	},
 };
 
-async function upsertUser(conn, table, user, extra = {}) {
-	const [[existing]] = await conn.execute(
-		`SELECT id FROM ${table} WHERE email = ?`,
-		[user.email]
-	);
+/** Creates a verified account unless the email is taken; never changes an existing one. */
+async function upsertUser(conn, role, user, { createdBy = null, cohortId = null } = {}) {
+	const [[existing]] = await conn.execute("SELECT id FROM users WHERE email = ?", [user.email]);
 	if (existing) return { id: existing.id, created: false };
 	const hash = await bcrypt.hash(user.password, 12);
-	const columns = ["fullName", "email", "password", "isVerified", ...Object.keys(extra)];
-	const values = [user.fullName, user.email, hash, true, ...Object.values(extra)];
 	const [result] = await conn.execute(
-		`INSERT INTO ${table} (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`,
-		values
+		`INSERT INTO users (full_name, email, password, role, is_verified, created_by)
+		 VALUES (?, ?, ?, ?, 1, ?)`,
+		[user.fullName, user.email, hash, role, createdBy]
 	);
+	if (role === "student") {
+		await conn.execute("INSERT INTO student_profiles (user_id, cohort_id) VALUES (?, ?)", [
+			result.insertId,
+			cohortId,
+		]);
+	}
 	return { id: result.insertId, created: true };
 }
 
@@ -72,7 +75,7 @@ async function seed() {
 	try {
 		await conn.beginTransaction();
 
-		const admin = await upsertUser(conn, "admins", accounts.admin);
+		const admin = await upsertUser(conn, "admin", accounts.admin);
 		if (admin.created) created.push(["admin", accounts.admin]);
 
 		const classId = await findOrInsert(
@@ -86,18 +89,18 @@ async function seed() {
 			conn,
 			"SELECT id FROM cohorts WHERE class_id = ? AND group_number = ?",
 			[classId, 1],
-			"INSERT INTO cohorts (group_number, class_id, admin_creator) VALUES (?, ?, ?)",
+			"INSERT INTO cohorts (group_number, class_id, created_by) VALUES (?, ?, ?)",
 			[1, classId, admin.id]
 		);
 
-		const teacher = await upsertUser(conn, "teachers", accounts.teacher, {
-			adminCreator: admin.id,
+		const teacher = await upsertUser(conn, "teacher", accounts.teacher, {
+			createdBy: admin.id,
 		});
 		if (teacher.created) created.push(["teacher", accounts.teacher]);
 
-		const student = await upsertUser(conn, "students", accounts.student, {
-			adminCreator: admin.id,
-			cohortId: cohortId,
+		const student = await upsertUser(conn, "student", accounts.student, {
+			createdBy: admin.id,
+			cohortId,
 		});
 		if (student.created) created.push(["student", accounts.student]);
 

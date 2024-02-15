@@ -5,10 +5,10 @@ const { findPage, teacherModuleCondition } = require("../utils/listQuery");
 const SELECT_MOOC = `
   SELECT moocs.id, moocs.title, moocs.description, moocs.link, moocs.thumbnail,
          moocs.status, moocs.duration_seconds AS durationSeconds,
-         moocs.module_id, modules.name, modules.semester, teachers.full_name
+         moocs.module_id, modules.name, modules.semester, editor.full_name
     FROM moocs
     LEFT JOIN modules ON modules.id = moocs.module_id
-    LEFT JOIN teachers ON teachers.id = modules.editor_id`;
+    LEFT JOIN users editor ON editor.id = modules.editor_id`;
 class Mooc {
 	// constructor
 	constructor(title, description, link, moduleId) {

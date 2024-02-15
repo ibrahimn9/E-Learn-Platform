@@ -108,7 +108,7 @@ class Quiz {
 			`SELECT s.full_name AS StudentName, r.score, q.quiz_name, q.id AS quiz_id
 			   FROM results r
 			   JOIN quizzes q ON q.id = r.quiz_id
-			   JOIN students s ON s.id = r.student_id
+			   JOIN users s ON s.id = r.student_id
 			  WHERE r.student_id = ? AND q.module_id = ?
 			  ORDER BY r.score DESC`,
 			[studentId, moduleId]

@@ -18,7 +18,7 @@ const unusablePassword = () => crypto.randomBytes(32).toString("hex");
 const sendInvitation = async ({ id, fullName, email }, role) => {
 	const { token, hash } = generateToken("reset");
 	const expiresAt = new Date(Date.now() + INVITE_TTL_HOURS * 60 * 60 * 1000);
-	await replaceToken(id, role, "reset", hash, expiresAt);
+	await replaceToken(id, "reset", hash, expiresAt);
 
 	await sendTemplateEmail({
 		to: email,

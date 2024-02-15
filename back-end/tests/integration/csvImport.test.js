@@ -23,7 +23,7 @@ const upload = (csv) =>
 		.post("/api/v1/students/import")
 		.attach("file", Buffer.from(csv), { filename: "students.csv", contentType: "text/csv" });
 
-const countStudents = async () => (await db.query("SELECT COUNT(*) AS n FROM students"))[0][0].n;
+const countStudents = async () => (await db.query("SELECT COUNT(*) AS n FROM users WHERE role = 'student'"))[0][0].n;
 
 describe("student CSV import", () => {
 	test("valid rows are created and users without a password are invited", async () => {

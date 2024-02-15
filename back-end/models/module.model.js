@@ -154,8 +154,8 @@ WHERE id = ?;`,
       FROM modules
       JOIN module_cohorts ON modules.id = module_cohorts.module_id
       JOIN cohorts ON module_cohorts.cohort_id = cohorts.id
-      JOIN students ON cohorts.id = students.cohort_id
-      WHERE students.id = ?`,
+      JOIN student_profiles sp ON sp.cohort_id = cohorts.id
+      WHERE sp.user_id = ?`,
 			[idStudent]
 		);
 	}

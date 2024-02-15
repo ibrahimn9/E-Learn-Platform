@@ -1,7 +1,7 @@
 const fs = require("fs");
 const csv = require("csv-parser");
 const bcrypt = require("bcrypt");
-const db = require("../config/database");
+const User = require("../models/user.model");
 const withTransaction = require("./transaction");
 const { checkPassword } = require("./passwordPolicy");
 const { sendInvitation, unusablePassword } = require("./invite");
@@ -60,32 +60,18 @@ const parseCsvFile = (path) =>
     source.pipe(parser);
   });
 
-/** Emails that already belong to any account (all roles share the login). */
-const findExistingEmails = async (emails) => {
-  if (!emails.length) return new Set();
-  const marks = emails.map(() => "?").join(",");
-  const [rows] = await db.query(
-    `SELECT email FROM admins WHERE email IN (${marks})
-     UNION SELECT email FROM teachers WHERE email IN (${marks})
-     UNION SELECT email FROM students WHERE email IN (${marks})`,
-    [...emails, ...emails, ...emails]
-  );
-  return new Set(rows.map((r) => r.email.toLowerCase()));
-};
-
 /**
  * Generic user import.
  * - every row is validated first; any invalid row rejects the whole file
  * - all accounts are inserted in one transaction
  * - rows without a password get an invitation email after the commit
  *
- * `role` options:
- *   label        "student" / "teacher" (also the invitation role)
+ * Options:
+ *   role         "student" / "teacher", the role of every created account
  *   columns      required columns besides fullName and email
- *   validateRow  async (row, errors) => extra fields for insert, or undefined
- *   insert       (conn, account) => Promise<[ResultSetHeader]>
+ *   validateRow  async (row, errors) => extra fields for User.create, or undefined
  */
-const importUsers = async ({ filePath, adminId, label, columns = [], validateRow, insert }) => {
+const importUsers = async ({ filePath, adminId, role, columns = [], validateRow }) => {
   try {
     const { headers, rows } = await parseCsvFile(filePath);
     const missing = ["fullName", "email", ...columns].filter((c) => !headers.includes(c));
@@ -98,7 +84,8 @@ const importUsers = async ({ filePath, adminId, label, columns = [], validateRow
 
     // 1- validate every row
     const seen = new Set();
-    const existing = await findExistingEmails(
+    // emails are unique across every role, they are the login
+    const existing = await User.existingEmails(
       rows.map((r) => (r.email || "").toLowerCase()).filter(Boolean)
     );
     const report = [];
@@ -142,8 +129,7 @@ const importUsers = async ({ filePath, adminId, label, columns = [], validateRow
     // 3- insert everything or nothing
     await withTransaction(async (conn) => {
       for (const account of accounts) {
-        const [result] = await insert(conn, { ...account, adminCreator: adminId });
-        account.id = result.insertId;
+        account.id = await User.create({ ...account, role, createdBy: adminId }, conn);
       }
     });
 
@@ -153,7 +139,7 @@ const importUsers = async ({ filePath, adminId, label, columns = [], validateRow
       const entry = { line: account.line, email: account.email, status: "created" };
       if (!account.password) {
         try {
-          await sendInvitation(account, label);
+          await sendInvitation(account, role);
           entry.invited = true;
         } catch (err) {
           entry.invited = false;
@@ -167,7 +153,7 @@ const importUsers = async ({ filePath, adminId, label, columns = [], validateRow
     const failedInvites = results.filter((r) => r.invited === false).length;
     return {
       message:
-        `${results.length} ${label}${results.length === 1 ? "" : "s"} imported` +
+        `${results.length} ${role}${results.length === 1 ? "" : "s"} imported` +
         (invited ? `, ${invited} invited by email` : "") +
         (failedInvites ? `, ${failedInvites} invitation(s) failed` : ""),
       summary: { imported: results.length, invited, failedInvites, rows: results },

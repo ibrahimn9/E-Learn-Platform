@@ -53,7 +53,7 @@ describe("sign-in and session", () => {
 
 describe("email verification", () => {
 	beforeEach(async () => {
-		await db.query("UPDATE students SET is_verified = 0 WHERE id = ?", [ids.student]);
+		await db.query("UPDATE users SET is_verified = 0 WHERE id = ?", [ids.student]);
 	});
 
 	test("an unverified account receives a link that verifies it once", async () => {

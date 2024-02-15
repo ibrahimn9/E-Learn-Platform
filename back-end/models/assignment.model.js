@@ -26,7 +26,7 @@ class Assignment {
     teacherId = teacherId || null;
     moduleId = moduleId || null;
     return db.execute(
-      "SELECT ass.id, ass.name ,ass.description ,ass.time_end,ass.time_begin,ass.uploaded_link, modules.name AS ModuleName ,modules.semester,teachers.full_name AS TeacherName FROM assignments AS ass LEFT JOIN modules ON ass.module_id =modules.id  LEFT JOIN teachers ON  teachers.id = ass.teacher_id  WHERE  (ass.teacher_id  LIKE ? OR ? IS NULL) AND (ass.module_id = ? OR ? IS NULL)",
+      "SELECT ass.id, ass.name ,ass.description ,ass.time_end,ass.time_begin,ass.uploaded_link, modules.name AS ModuleName ,modules.semester,t.full_name AS TeacherName FROM assignments AS ass LEFT JOIN modules ON ass.module_id =modules.id  LEFT JOIN users t ON t.id = ass.teacher_id  WHERE  (ass.teacher_id  LIKE ? OR ? IS NULL) AND (ass.module_id = ? OR ? IS NULL)",
       [teacherId, teacherId, moduleId, moduleId]
     );
   }
@@ -43,13 +43,13 @@ class Assignment {
       `SELECT ass.id, ass.name, ass.description, ass.time_begin, ass.time_end,
               ass.uploaded_link, ass.module_id, ass.teacher_id,
               modules.name AS ModuleName, modules.semester,
-              teachers.full_name AS TeacherName,
+              t.full_name AS TeacherName,
               (SELECT f.id FROM files f
                 WHERE f.assignment_id = ass.id AND f.file_type = 'assignment'
                 ORDER BY f.id LIMIT 1) AS fileId
          FROM assignments AS ass
          LEFT JOIN modules ON ass.module_id = modules.id
-         LEFT JOIN teachers ON teachers.id = ass.teacher_id
+         LEFT JOIN users t ON t.id = ass.teacher_id
         WHERE ass.id = ?`,
       [id]
     );
@@ -76,13 +76,13 @@ class Assignment {
               (s.id IS NOT NULL) AS submitted,
               ar.status AS evaluation,
               (a.time_end IS NOT NULL AND a.time_end < NOW()) AS deadlinePassed
-         FROM students st
+         FROM student_profiles st
          JOIN module_cohorts mca ON mca.cohort_id = st.cohort_id
          JOIN assignments a ON a.module_id = mca.module_id
          JOIN modules m ON m.id = a.module_id
-         LEFT JOIN submissions s ON s.assignment_id = a.id AND s.student_id = st.id
-         LEFT JOIN assignment_results ar ON ar.assignment_id = a.id AND ar.student_id = st.id
-        WHERE st.id = ?
+         LEFT JOIN submissions s ON s.assignment_id = a.id AND s.student_id = st.user_id
+         LEFT JOIN assignment_results ar ON ar.assignment_id = a.id AND ar.student_id = st.user_id
+        WHERE st.user_id = ?
         ORDER BY a.time_end IS NULL, a.time_end`,
       [studentId]
     );

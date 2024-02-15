@@ -1,9 +1,7 @@
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const asyncHandler = require("express-async-handler");
-const Student = require("../models/student.model.js");
-const Teacher = require("../models/teacher.model.js");
-const Admin = require("../models/admin.model.js");
+const User = require("../models/user.model.js");
 const VerificationToken = require("../models/verificationToken.model.js");
 const ApiError = require("../utils/ApiError.js");
 const createToken = require("../utils/createToken.js");
@@ -20,27 +18,13 @@ const GENERIC_RESET_MESSAGE =
 const GENERIC_VERIFY_MESSAGE =
 	"If this account exists and is not verified yet, a new verification email has been sent";
 
-/** Model of each role. Users live in one table per role. */
-const userModels = { student: Student, teacher: Teacher, admin: Admin };
-
 /**
- * Finds a user by email across the three user tables.
+ * Finds an account by email.
  * @returns {Promise<{ user: object, role: string } | null>} the row includes the password hash
  */
 const findUserByEmail = async (email) => {
-	for (const [role, Model] of Object.entries(userModels)) {
-		const [[user]] = await Model.findByEmail(email);
-		if (user) return { user, role };
-	}
-	return null;
-};
-
-/** Loads a user row by role and id, or undefined when it does not exist. */
-const findUserByRole = async (role, id) => {
-	const Model = userModels[role];
-	if (!Model) return undefined;
-	const [[row]] = await Model.findById(id);
-	return row;
+	const [[user]] = await User.findByEmail(email);
+	return user ? { user, role: user.role } : null;
 };
 
 /** Verifies a JWT and returns its payload, or null when invalid/expired. */
@@ -53,7 +37,10 @@ const decodeToken = (token) => {
 };
 
 /** Opens a session: sets the cookie and returns the public user. */
-const startSession = (res, user, role, message) => {
+const startSession = async (res, userId, message) => {
+	// same user shape as GET /auth/me
+	const user = await User.findById(userId);
+	const { role } = user;
 	const token = createToken([user.id, role, user.tokenVersion]);
 	setAuthCookie(res, token)
 		.status(200)
@@ -61,9 +48,9 @@ const startSession = (res, user, role, message) => {
 };
 
 /** Issues a fresh verification token and emails the link. */
-const sendVerificationEmail = async (user, role) => {
+const sendVerificationEmail = async (user) => {
 	const { token, hash, expiresAt } = generateToken("verify");
-	await replaceToken(user.id, role, "verify", hash, expiresAt);
+	await replaceToken(user.id, "verify", hash, expiresAt);
 	await sendTemplateEmail({
 		to: user.email,
 		subject: "Confirm your email address",
@@ -88,20 +75,20 @@ const signInController = asyncHandler(async (req, res, next) => {
 	if (!found || !(await bcrypt.compare(password, found.user.password))) {
 		return next(new ApiError("Invalid email or password", 400));
 	}
-	const { user, role } = found;
+	const { user } = found;
 
 	if (user.isVerified) {
-		return startSession(res, user, role, "Logged in successfully");
+		return startSession(res, user.id, "Logged in successfully");
 	}
 
 	// Unverified account: (re)send the verification link unless one is pending
-	const [[activeToken]] = await VerificationToken.findActiveForUser(user.id, role, "verify");
+	const [[activeToken]] = await VerificationToken.findActiveForUser(user.id, "verify");
 	if (activeToken) {
 		return next(
 			new ApiError("A verification email was already sent, please check your inbox", 400)
 		);
 	}
-	await sendVerificationEmail(user, role);
+	await sendVerificationEmail(user);
 	// 202: no session yet, the user must confirm the email first
 	res.status(202).json({
 		message: "A verification email was sent, please check your inbox",
@@ -120,17 +107,15 @@ const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
 	if (!tokenRow || String(tokenRow.userId) !== String(req.body.userId)) {
 		return next(new ApiError("This link is invalid or has expired", 400));
 	}
-	const { role } = tokenRow;
-	const user = await findUserByRole(role, tokenRow.userId);
+	const user = await User.findById(tokenRow.userId);
 	if (!user) {
 		return next(new ApiError("This link is invalid or has expired", 400));
 	}
 	await withTransaction(async (conn) => {
 		await consumeToken(tokenRow.id, conn);
-		await userModels[role].updateUserVerified(true, user.id, conn);
+		await User.setVerified(user.id, true, conn);
 	});
-	user.isVerified = true;
-	startSession(res, user, role, "Your account is verified");
+	await startSession(res, user.id, "Your account is verified");
 });
 
 /** Authentication middleware: loads the user of the session cookie. */
@@ -148,7 +133,7 @@ const protect = asyncHandler(async (req, res, next) => {
 		return next(new ApiError("Invalid or expired session, please log in again", 401));
 	}
 	// 3) the user must still exist (a deleted user keeps a valid token)
-	const user = await findUserByRole(decoded.role, decoded.userId);
+	const user = await User.findById(decoded.userId);
 	if (!user) {
 		return next(new ApiError("The user that belongs to this token no longer exists", 401));
 	}
@@ -156,7 +141,8 @@ const protect = asyncHandler(async (req, res, next) => {
 	if ((decoded.tv || 0) !== (user.tokenVersion || 0)) {
 		return next(new ApiError("Your session has ended, please log in again", 401));
 	}
-	req.role = decoded.role;
+	// the role comes from the database, never from the token
+	req.role = user.role;
 	req.user = toPublicUser(user);
 	next();
 });
@@ -179,8 +165,8 @@ const allowedTo =
  ------------------------------------------------*/
 const logoutController = asyncHandler(async (req, res) => {
 	const decoded = decodeToken(req.cookies[COOKIE_NAME]);
-	if (decoded && userModels[decoded.role]) {
-		await userModels[decoded.role].incrementTokenVersion(decoded.userId);
+	if (decoded) {
+		await User.incrementTokenVersion(decoded.userId);
 	}
 	clearAuthCookie(res);
 	res.status(200).json({ message: "Logged out successfully" });
@@ -198,11 +184,11 @@ const forgotPasswordController = asyncHandler(async (req, res) => {
 	if (!found) {
 		return res.status(200).json({ message: GENERIC_RESET_MESSAGE });
 	}
-	const { user, role } = found;
+	const { user } = found;
 
 	// Previous reset links become invalid
 	const { token, hash, expiresAt } = generateToken("reset");
-	await replaceToken(user.id, role, "reset", hash, expiresAt);
+	await replaceToken(user.id, "reset", hash, expiresAt);
 
 	await sendTemplateEmail({
 		to: user.email,
@@ -228,21 +214,19 @@ const resetPasswordController = asyncHandler(async (req, res, next) => {
 	if (!tokenRow) {
 		return next(new ApiError("Invalid or expired token", 400));
 	}
-	const { role } = tokenRow;
-	const user = await findUserByRole(role, tokenRow.userId);
+	const user = await User.findById(tokenRow.userId);
 	if (!user) {
 		return next(new ApiError("Invalid or expired token", 400));
 	}
-	const Model = userModels[role];
 	const passwordHash = await bcrypt.hash(req.body.newPassword, 12);
 	await withTransaction(async (conn) => {
 		// The token is single-use, even when two requests race with it
 		await consumeToken(tokenRow.id, conn);
-		await Model.updatePassword(passwordHash, user.id, conn);
+		await User.setPasswordHash(user.id, passwordHash, conn);
 		// The user proved they own the email address
-		await Model.updateUserVerified(true, user.id, conn);
+		await User.setVerified(user.id, true, conn);
 		// Log out every existing session after a password change
-		await Model.incrementTokenVersion(user.id, conn);
+		await User.incrementTokenVersion(user.id, conn);
 	});
 
 	res.status(200).json({ message: "Password updated successfully" });
@@ -258,7 +242,7 @@ const resendEmail = asyncHandler(async (req, res) => {
 	const found = await findUserByEmail(req.body.email);
 	// Same answer whether or not the account exists (no user enumeration)
 	if (found && !found.user.isVerified) {
-		await sendVerificationEmail(found.user, found.role);
+		await sendVerificationEmail(found.user);
 	}
 	res.status(200).json({ message: GENERIC_VERIFY_MESSAGE });
 });

@@ -3,7 +3,6 @@ const User = require("../models/user.model");
 const { listOptions } = require("../utils/listQuery");
 const ApiError = require("../utils/ApiError");
 const Teacher = require("../models/teacher.model");
-const Student = require("../models/student.model");
 
 /**-----------------------------------------------
  * @desc    get USER ALL
@@ -19,7 +18,7 @@ const getUserAll = asyncHandler(async (req, res) => {
     return res.status(200).json({ data });
   }
   const { rows, meta } = await User.search(
-    { role, name, email, adminCreator: req.user.id },
+    { role, name, email, createdBy: req.user.id },
     listOptions(req.query, User.SORT_SPEC)
   );
   if (role === "teacher") {
@@ -33,39 +32,17 @@ const getUserAll = asyncHandler(async (req, res) => {
 });
 
 /**-----------------------------------------------
- * @desc    get user By Id
- * @route   /api/v1/users/:userId? role= 
- * @method  GET
+ * @desc    One student or teacher created by the admin. `role` is
+ *          optional; when given, the account must have that role.
+ * @route   GET /api/v1/users/:userId?role=
  * @access  Admin
 ------------------------------------------------*/
-
 const getUserById = asyncHandler(async (req, res, next) => {
-  const role = req.query.role;
-  if (!role) {
-    return next(new ApiError(`must specified Role`, 400));
-  }
-  let user;
-  if (role === "student") {
-    [[user]] = await Student.findByIdWithinAdmin(
-      req.params.userId,
-      req.user.id
-    );
-  }
-  // Search for teacher
-  else {
-    [[user]] = await Teacher.findByIdWithinAdmin(
-      req.params.userId,
-      req.user.id
-    );
-  }
-  if (!user)
+  const user = await User.findCreatedBy(req.params.userId, req.user.id);
+  if (!user || (req.query.role && user.role !== req.query.role)) {
     return next(new ApiError("User not found", 404));
-  res.status(200).json({ data: user, role });
+  }
+  res.status(200).json({ data: user, role: user.role });
 });
 
-const getEditors = asyncHandler(async (req, res, next) => {
-  const [editors] = await Teacher.getEditors();
-  res.status(200).json({ data: editors });
-});
-
-module.exports = { getUserAll, getUserById, getEditors };
+module.exports = { getUserAll, getUserById };

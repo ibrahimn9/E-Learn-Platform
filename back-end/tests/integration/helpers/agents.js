@@ -11,7 +11,14 @@ const browserHeaders = (req) => req.set("Origin", ORIGIN).set("X-Requested-With"
 const agent = () => {
 	const a = request.agent(app);
 	const wrap = (method) => (url) => browserHeaders(a[method](url));
-	return { get: wrap("get"), post: wrap("post"), put: wrap("put"), delete: wrap("delete"), raw: a };
+	return {
+		get: wrap("get"),
+		post: wrap("post"),
+		put: wrap("put"),
+		patch: wrap("patch"),
+		delete: wrap("delete"),
+		raw: a,
+	};
 };
 
 /** A signed-in agent (fails the test if sign-in does not succeed). */
