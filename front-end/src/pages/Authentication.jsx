@@ -1,6 +1,6 @@
 import { useState } from "react";
 import images from "../constants/images";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../constants/emailSent.json";
 import { FaArrowLeft } from "react-icons/fa6";
 import auth from "../services/auth";
@@ -10,15 +10,6 @@ import { errorMessage } from "../utils/apiError";
 import { sessionFrom } from "../utils/user";
 
 const Authentication = () => {
-  const defaultOptions = {
-    loop: true,
-    autoplay: true,
-    animationData: animationData,
-    rendererSettings: {
-      preserveAspectRatio: "xMidYMid slice",
-    },
-  };
-
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -134,7 +125,11 @@ const Authentication = () => {
           </div>
         )}
         <div className="max-w-[180px]">
-          <Lottie options={defaultOptions} />
+          <Lottie
+            animationData={animationData}
+            loop
+            rendererSettings={{ preserveAspectRatio: "xMidYMid slice" }}
+          />
         </div>
         <h3 className="text-[36px] font-semibold mt-8">Check your email</h3>
         <p className="text-darkGray2 mt-2">We sent a verification link to</p>
@@ -156,7 +151,11 @@ const Authentication = () => {
     <div className="h-screen w-full auth-bg flex justify-center items-center">
       <div className="h-auto w-[95%] md:w-[70%] lg:w-[42%] flex flex-col items-center mt-[-100px]">
         <div className="max-w-[180px]">
-          <Lottie options={defaultOptions} />
+          <Lottie
+            animationData={animationData}
+            loop
+            rendererSettings={{ preserveAspectRatio: "xMidYMid slice" }}
+          />
         </div>
         <h3 className="text-[36px] font-semibold mt-8">Check your email</h3>
         <p className="text-darkGray2 mt-2">We sent a password reset link to</p>
