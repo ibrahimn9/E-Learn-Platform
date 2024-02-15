@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import images from "../constants/images";
 import { IoSearchOutline } from "react-icons/io5";
 import { RxReset } from "react-icons/rx";
@@ -11,7 +11,6 @@ import useClickOutside from "../hooks/useClickOutside";
 
 import admin from "../services/admin";
 import module from "../services/module";
-import users from "../services/users";
 
 const TeacherTable = ({ teachers }) => {
   const { refetchTeachers, setRefetchTeachers } = useStateContext();
@@ -30,13 +29,6 @@ const TeacherTable = ({ teachers }) => {
   }, []);
 
   //fetch editors
-
-  const [editors, setEditors] = useState([]);
-
-  const fetchEditors = async () => {
-    const res = await users.getAll("editor");
-    setEditors(res.data);
-  };
 
   //filter
 
@@ -68,14 +60,6 @@ const TeacherTable = ({ teachers }) => {
     isEditor: "",
   });
 
-  const handleFilterChange = (e) => {
-    const { name, value } = e.target;
-    setFilters((prevFilters) => ({
-      ...prevFilters,
-      [name]: value,
-    }));
-  };
-
   const [searchModule, setSearchModule] = useState("");
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -86,24 +70,18 @@ const TeacherTable = ({ teachers }) => {
   };
 
   const filtredModules = modules.filter((module) => {
-    return (
-      !searchModule || module.toLowerCase().includes(searchModule.toLowerCase())
-    );
+    return !searchModule || module.toLowerCase().includes(searchModule.toLowerCase());
   });
 
   const filteredTeachers = teachers.filter((teacher) => {
     const matchSearch =
-      !searchQuery ||
-      teacher.fullName.toLowerCase().includes(searchQuery.toLowerCase());
+      !searchQuery || teacher.fullName.toLowerCase().includes(searchQuery.toLowerCase());
 
     const matchFilters = () => {
       const matchModules = () => {
-        const teacherModules = teacher.modules.map(
-          (module) => module.moduleName
-        );
+        const teacherModules = teacher.modules.map((module) => module.moduleName);
         return (
-          !filters.modules.length ||
-          filters.modules.some((item) => teacherModules.includes(item))
+          !filters.modules.length || filters.modules.some((item) => teacherModules.includes(item))
         );
       };
       const matchEditor = () => {
@@ -130,10 +108,7 @@ const TeacherTable = ({ teachers }) => {
 
   const indexOfLastTeacher = currentPage * teachersPerPage;
   const indexOfFirstTeacher = indexOfLastTeacher - teachersPerPage;
-  const currentTeachers = filteredTeachers.slice(
-    indexOfFirstTeacher,
-    indexOfLastTeacher
-  );
+  const currentTeachers = filteredTeachers.slice(indexOfFirstTeacher, indexOfLastTeacher);
 
   const nextPage = () => {
     setCurrentPage(currentPage + 1);
@@ -167,9 +142,7 @@ const TeacherTable = ({ teachers }) => {
 
   //delete teacher
   const handleDeleteClick = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this teacher?"
-    );
+    const confirmDelete = window.confirm("Are you sure you want to delete this teacher?");
     if (confirmDelete) {
       try {
         const res = await admin.deleteTeacherById(id);
@@ -212,10 +185,7 @@ const TeacherTable = ({ teachers }) => {
           >
             <img src={images.filterIcon} alt="filter" />
           </button>
-          <div
-            className={filtersToggle ? "relative" : "hidden"}
-            ref={statusRef}
-          >
+          <div className={filtersToggle ? "relative" : "hidden"} ref={statusRef}>
             <button
               onClick={() => setStatusToggle(!statusToggle)}
               className="h-[35px] w-[160px] px-4 py-1 border-[#D5D5D5] font-medium outline-none cursor-pointer flex items-center justify-between"
@@ -269,10 +239,7 @@ const TeacherTable = ({ teachers }) => {
           </div>
 
           {/* Module filter */}
-          <div
-            className={filtersToggle ? "relative" : "hidden"}
-            ref={moduleRef}
-          >
+          <div className={filtersToggle ? "relative" : "hidden"} ref={moduleRef}>
             <button
               onClick={() => setModuleToggle(!moduleToggle)}
               className="h-[35px] w-[160px] px-4 py-1 border-l border-[#D5D5D5] font-medium outline-none cursor-pointer flex items-center justify-between"
@@ -304,16 +271,14 @@ const TeacherTable = ({ teachers }) => {
                   </div>
                 </div>
                 <div className="max-h-[200px] min-h-[180px] overflow-y-auto pt-1">
-                  {filtredModules.map((module, index) => (
+                  {filtredModules.map((module) => (
                     <div
-                      key={index}
+                      key={module.id}
                       onClick={() => {
                         filters.modules?.includes(module)
                           ? setFilters({
                               ...filters,
-                              modules: filters.modules.filter(
-                                (mo) => mo !== module
-                              ),
+                              modules: filters.modules.filter((mo) => mo !== module),
                             })
                           : setFilters({
                               ...filters,
@@ -391,9 +356,7 @@ const TeacherTable = ({ teachers }) => {
           {filtersToggle && (
             <button
               className="text-[#B34168] bg-white font-medium flex items-center gap-2 px-4"
-              onClick={() =>
-                setFilters({ status: "", modules: [], isEditor: "" })
-              }
+              onClick={() => setFilters({ status: "", modules: [], isEditor: "" })}
             >
               <RxReset />
               Reset Filters
@@ -430,17 +393,15 @@ const TeacherTable = ({ teachers }) => {
           <tbody>
             {/* Table rows */}
             {currentTeachers?.map((teacher, index) => (
-              <tr key={index}>
+              <tr key={teacher.id}>
                 <td className="p-4">{teacher.fullName}</td>
                 <td className="p-4">{teacher.email}</td>
-                <td className="p-4">
-                  {teacher.isVerified === 1 ? "Active" : "Inactive"}
-                </td>
+                <td className="p-4">{teacher.isVerified === 1 ? "Active" : "Inactive"}</td>
                 <td className="p-4">
                   {teacher.modules.length
                     ? teacher.modules.map((module, index) => (
                         <span
-                          key={index}
+                          key={module.moduleId}
                           className={`${module.isEditor && "font-medium"}`}
                         >
                           {index + 1 === teacher.modules.length
@@ -450,9 +411,7 @@ const TeacherTable = ({ teachers }) => {
                       ))
                     : "—"}
                 </td>
-                <td className="p-4">
-                  {isTeacherEditor(teacher) ? "Editor" : "Non editor"}
-                </td>
+                <td className="p-4">{isTeacherEditor(teacher) ? "Editor" : "Non editor"}</td>
                 <td className="p-4 flex justify-center">
                   <button
                     onClick={() => handleDeleteClick(teacher.id)}

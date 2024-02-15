@@ -1,7 +1,10 @@
 import axios from "axios";
 
 /** Origin of the API, from VITE_API_URL (see .env.example). */
-export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
+export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(
+  /\/+$/,
+  ""
+);
 
 /**
  * The one axios instance of the app: API base URL, the session cookie,

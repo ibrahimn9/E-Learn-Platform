@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { TeacherSideBar, TeacherNav } from "../../components";
-import { useStateContext } from "../../context/StateContext";
 import submission from "../../services/submission";
 import assignment from "../../services/assignment";
 import { useParams } from "react-router-dom";
@@ -12,17 +11,16 @@ const AssignmentAnswers = () => {
   const [selectedStudent, setSelectedStudent] = useState();
   const [status, setStatus] = useState(""); // State for status option
 
-
   const { idAssignment } = useParams();
 
-  const fetchAnswers = async () => {
+  const fetchAnswers = useCallback(async () => {
     const res = await submission.getSubmissions(idAssignment);
     setAnswers(res.data.data);
-  };
+  }, [idAssignment]);
 
   useEffect(() => {
     fetchAnswers();
-  }, []);
+  }, [fetchAnswers]);
 
   const handleAddNote = (student) => {
     setSelectedStudent(student);
@@ -54,9 +52,7 @@ const AssignmentAnswers = () => {
       <div className="relative sm:ml-[200px] md:ml-[260px]">
         <TeacherNav />
         <div className="px-2 md:px-6 mt-4">
-          <h1 className="text-2xl font-bold text-primary mb-4">
-            Students Answers
-          </h1>
+          <h1 className="text-2xl font-bold text-primary mb-4">Students Answers</h1>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] table-fixed border-collapse border border-transparent shadow-md rounded-md overflow-hidden bg-white">
               <thead>
@@ -70,8 +66,8 @@ const AssignmentAnswers = () => {
               </thead>
               <tbody>
                 {/* Table rows */}
-                {answers.map((st, index) => (
-                  <tr key={index}>
+                {answers.map((st) => (
+                  <tr key={st.id}>
                     <td className="p-4">{st.fullName}</td>
                     <td className="p-4">{st.email}</td>
                     <td className="p-4">{st.groupNumber}</td>

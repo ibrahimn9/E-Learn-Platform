@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import images from "../constants/images";
 import { isSafeHttpUrl } from "../utils/safeUrl";
 import { fileUrl } from "../services/http";
 import MoocStatus from "./MoocStatus";
-
 
 /** Uploaded videos are served by the API under /videos; anything else must be http(s). */
 const videoSource = (link) => {
@@ -59,9 +58,7 @@ const MoocDetail = ({ moocs = [] }) => {
         )}
       </div>
       <p className="text-center text-xl font-semibold text-primary mt-4">{selected.title}</p>
-      {selected.description && (
-        <p className="text-center text-gray mt-1">{selected.description}</p>
-      )}
+      {selected.description && <p className="text-center text-gray mt-1">{selected.description}</p>}
       {others.length > 0 && (
         <div className="mt-4">
           <p className="text-primary font-medium text-lg mb-4">Other videos</p>

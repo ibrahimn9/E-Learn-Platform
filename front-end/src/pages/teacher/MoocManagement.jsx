@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { TeacherSideBar, TeacherNav } from "../../components";
-import { FaChevronRight } from "react-icons/fa";
-import { FaChevronDown } from "react-icons/fa";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
@@ -15,8 +13,6 @@ import MoocStatus from "../../components/MoocStatus";
 const PROCESSING_POLL_MS = 5000;
 
 const MoocManagement = () => {
-
-
   const { userData } = useStateContext();
   const { refetchTModules, setRefetchTModules } = useStateContext();
   const { user } = useCurrentUser();
@@ -25,7 +21,7 @@ const MoocManagement = () => {
   const [modules, setModules] = useState([]);
 
   // fetch modules
-  const fetchModules = async () => {
+  const fetchModules = useCallback(async () => {
     try {
       const res = await teacher.getMyModules(id);
       const modulesData = await Promise.all(
@@ -39,11 +35,11 @@ const MoocManagement = () => {
     } catch (error) {
       console.error("Error fetching modules and moocs:", error);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchModules();
-  }, [refetchTModules]);
+  }, [fetchModules, refetchTModules]);
 
   // videos are transcoded in the background: refresh until they are ready
   const processing = modules.some((module) =>
@@ -53,7 +49,7 @@ const MoocManagement = () => {
     if (!processing) return undefined;
     const timer = setTimeout(fetchModules, PROCESSING_POLL_MS);
     return () => clearTimeout(timer);
-  }, [modules, processing]);
+  }, [fetchModules, modules, processing]);
 
   // add mooc
 
@@ -121,9 +117,7 @@ const MoocManagement = () => {
 
   // delete chapter
   const handleDeleteClick = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this mooc?"
-    );
+    const confirmDelete = window.confirm("Are you sure you want to delete this mooc?");
     if (confirmDelete) {
       try {
         const res = await mooc.deleteMooc(id);
@@ -152,19 +146,21 @@ const MoocManagement = () => {
         <TeacherNav />
         <div className="px-2 md:px-6">
           {modules.map((module, index) => (
-            <div key={index} className="mt-6 mb-[100px]">
-              <h1 className="text-2xl font-bold text-primary mb-4">
-                {module.name}
-              </h1>
+            <div key={module.id} className="mt-6 mb-[100px]">
+              <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                {module.moocs.map((mooc, index) => (
+                {module.moocs.map((mooc) => (
                   <div
-                    key={index}
+                    key={mooc.id}
                     className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
                   >
                     <div className="relative">
                       <img
-                        src={mooc.status === "ready" && mooc.thumbnail ? fileUrl(mooc.thumbnail) : images.mooc}
+                        src={
+                          mooc.status === "ready" && mooc.thumbnail
+                            ? fileUrl(mooc.thumbnail)
+                            : images.mooc
+                        }
                         className="w-full aspect-video object-cover rounded"
                         alt=""
                       />
@@ -180,14 +176,13 @@ const MoocManagement = () => {
                       </div>
                     </div>
                     <p className="pt-2 font-medium">{mooc.title}</p>
-                    <p className="text-gray4 pb-4 text-sm">
-                      {mooc.description}
-                    </p>
+                    <p className="text-gray4 pb-4 text-sm">{mooc.description}</p>
                     <div className="flex justify-between items-center">
                       {mooc.status === "ready" ? (
                         <a
                           href={fileUrl(mooc.link)}
-                          target="_blank" rel="noopener noreferrer"
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
                         >
                           View
@@ -250,10 +245,7 @@ const MoocManagement = () => {
               </div>
             )}
             <div className="mb-4">
-              <label
-                htmlFor="title"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="title" className="text-[#606060] font-medium block mb-1">
                 Enter the Mooc title
               </label>
               <input
@@ -266,10 +258,7 @@ const MoocManagement = () => {
               />
             </div>
             <div className="mb-4">
-              <label
-                htmlFor="description"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="description" className="text-[#606060] font-medium block mb-1">
                 Enter the Mooc description
               </label>
               <input
@@ -296,9 +285,7 @@ const MoocManagement = () => {
                 onClick={(e) => handleAddMooc(e)}
                 disabled={!videoTitle || !videoDescription || !file}
                 className={`px-4 py-2 ${
-                  !videoTitle || !videoDescription || !file
-                    ? "opacity-50"
-                    : "opacity-100"
+                  !videoTitle || !videoDescription || !file ? "opacity-50" : "opacity-100"
                 } bg-blueState text-white rounded-md font-semibold`}
               >
                 Add

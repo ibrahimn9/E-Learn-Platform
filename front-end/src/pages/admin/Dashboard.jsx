@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import images from "../../constants/images";
 import { PercentageCircle, BarChart } from "../../components";
 import http from "../../services/http";
@@ -29,64 +29,40 @@ const Dashboard = ({ users }) => {
           {/* Total Students */}
           <div className="bg-white max-h-[130px] p-6 rounded-lg shadow-md flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-gray mb-4">
-                Total Students
-              </h2>
+              <h2 className="text-lg font-semibold text-gray mb-4">Total Students</h2>
               <p className="text-3xl font-bold">
                 {users?.filter((user) => user.role === "student").length}
               </p>
             </div>
-            <img
-              src={images.studentIcon}
-              className="w-[60px] h-[60px]"
-              alt="total_student"
-            />
+            <img src={images.studentIcon} className="w-[60px] h-[60px]" alt="total_student" />
           </div>
 
           {/* Total Teachers */}
           <div className="bg-white max-h-[130px] p-6 rounded-lg shadow-md flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-gray mb-4">
-                Total Teachers
-              </h2>
+              <h2 className="text-lg font-semibold text-gray mb-4">Total Teachers</h2>
               <p className="text-3xl font-bold">
                 {users?.filter((user) => user.role === "teacher").length}
               </p>
             </div>
-            <img
-              src={images.teacherIcon}
-              className="w-[60px] h-[60px]"
-              alt="total_student"
-            />
+            <img src={images.teacherIcon} className="w-[60px] h-[60px]" alt="total_student" />
           </div>
 
           {/* Total Courses */}
           <div className="bg-white max-h-[130px] p-6 rounded-lg shadow-md flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-gray mb-4">
-                Total Documents
-              </h2>
+              <h2 className="text-lg font-semibold text-gray mb-4">Total Documents</h2>
               <p className="text-3xl font-bold">{counts.documentsCount}</p>
             </div>
-            <img
-              src={images.courseIcon}
-              className="w-[60px] h-[60px]"
-              alt="total_student"
-            />
+            <img src={images.courseIcon} className="w-[60px] h-[60px]" alt="total_student" />
           </div>
 
           <div className="bg-white max-h-[130px] p-6 rounded-lg shadow-md flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-gray mb-4">
-                Total Resources
-              </h2>
+              <h2 className="text-lg font-semibold text-gray mb-4">Total Resources</h2>
               <p className="text-3xl font-bold">{counts.resourcesCount}</p>
             </div>
-            <img
-              src={images.courseIcon}
-              className="w-[60px] h-[60px]"
-              alt="total_student"
-            />
+            <img src={images.courseIcon} className="w-[60px] h-[60px]" alt="total_student" />
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-6 w-full mt-8">
@@ -97,8 +73,7 @@ const Dashboard = ({ users }) => {
               <PercentageCircle
                 circleSize={120}
                 percent={
-                  (users.filter((user) => user.isVerified === 1).length * 100) /
-                  users.length
+                  (users.filter((user) => user.isVerified === 1).length * 100) / users.length
                 }
                 duration={1000}
                 offset={100}
@@ -116,8 +91,7 @@ const Dashboard = ({ users }) => {
                 </div>
                 <p className="text-gray font-medium text-center">
                   {(
-                    (users.filter((user) => user.isVerified === 1).length *
-                      100) /
+                    (users.filter((user) => user.isVerified === 1).length * 100) /
                     users.length
                   ).toFixed(2)}{" "}
                   %
@@ -130,11 +104,10 @@ const Dashboard = ({ users }) => {
                 </div>
                 <p className="text-gray font-medium text-center">
                   {(
-                    (users.filter((user) => user.isVerified === 0).length *
-                      100) /
+                    (users.filter((user) => user.isVerified === 0).length * 100) /
                     users.length
                   ).toFixed(2)}{" "}
-                  % 
+                  %
                 </p>
               </div>
             </div>

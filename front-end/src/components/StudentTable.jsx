@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
 import images from "../constants/images";
 import { IoSearchOutline } from "react-icons/io5";
 import { RxReset } from "react-icons/rx";
@@ -10,7 +10,6 @@ import { useStateContext } from "../context/StateContext";
 import useClickOutside from "../hooks/useClickOutside";
 
 import admin from "../services/admin";
-import module from "../services/module";
 import _class from "../services/class";
 import cohort from "../services/cohort";
 import { errorMessage } from "../utils/apiError";
@@ -54,9 +53,7 @@ const StudentTable = ({ students }) => {
 
   //delete student
   const handleDeleteClick = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this student?"
-    );
+    const confirmDelete = window.confirm("Are you sure you want to delete this student?");
     if (confirmDelete) {
       try {
         const res = await admin.deleteStudentById(id);
@@ -106,29 +103,6 @@ const StudentTable = ({ students }) => {
   //fetch cohort
   const [cohorts, setCohorts] = useState([]);
 
-  const fetchCohort = async () => {
-    const selectedClasses = filters._class;
-    if (selectedClasses.length) {
-      const promises = selectedClasses.map(async (cls) => {
-        const specialty = cls.specialty;
-        const res = await cohort.getAll(
-          "",
-          cls.name,
-          specialty ? specialty : ""
-        );
-        return res.data;
-      });
-
-      const responseData = await Promise.all(promises);
-
-      // cohorts of every selected class, not only the first one
-      setCohorts(responseData.flatMap((response) => response.data));
-    } else {
-      const res = await cohort.getAll("", "", "");
-      setCohorts(res.data.data);
-    }
-  };
-
   //filter
 
   // //implement filters
@@ -153,14 +127,25 @@ const StudentTable = ({ students }) => {
     _class: [],
     cohorts: [],
   });
+  const selectedClasses = filters._class;
 
-  const handleFilterChange = (e) => {
-    const { name, value } = e.target;
-    setFilters((prevFilters) => ({
-      ...prevFilters,
-      [name]: value,
-    }));
-  };
+  const fetchCohort = useCallback(async () => {
+    if (selectedClasses.length) {
+      const promises = selectedClasses.map(async (cls) => {
+        const specialty = cls.specialty;
+        const res = await cohort.getAll("", cls.name, specialty ? specialty : "");
+        return res.data;
+      });
+
+      const responseData = await Promise.all(promises);
+
+      // cohorts of every selected class, not only the first one
+      setCohorts(responseData.flatMap((response) => response.data));
+    } else {
+      const res = await cohort.getAll("", "", "");
+      setCohorts(res.data.data);
+    }
+  }, [selectedClasses]);
 
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -171,18 +156,13 @@ const StudentTable = ({ students }) => {
 
   const filteredStudents = students.filter((student) => {
     const matchSearch =
-      !searchQuery ||
-      student.fullName.toLowerCase().includes(searchQuery.toLowerCase());
+      !searchQuery || student.fullName.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const studentCohort = cohorts.find(
-      (cohort) => cohort.id === student.cohortId
-    );
+    const studentCohort = cohorts.find((cohort) => cohort.id === student.cohortId);
     const matchClass =
       filters._class.length === 0 ||
       filters._class.some(
-        (cls) =>
-          cls.name === studentCohort?.name &&
-          cls.specialty === studentCohort.specialty
+        (cls) => cls.name === studentCohort?.name && cls.specialty === studentCohort.specialty
       );
 
     const matchCohort =
@@ -194,7 +174,6 @@ const StudentTable = ({ students }) => {
       (filters.status === "active" && student.isVerified === 1) ||
       (filters.status === "inactive" && student.isVerified === 0);
 
-
     return matchSearch && matchClass && matchCohort && matchActive;
   });
 
@@ -204,10 +183,7 @@ const StudentTable = ({ students }) => {
 
   const indexOfLastStudent = currentPage * studentsPerPage;
   const indexOfFirstStudent = indexOfLastStudent - studentsPerPage;
-  const currentStudents = filteredStudents.slice(
-    indexOfFirstStudent,
-    indexOfLastStudent
-  );
+  const currentStudents = filteredStudents.slice(indexOfFirstStudent, indexOfLastStudent);
 
   const nextPage = () => {
     setCurrentPage(currentPage + 1);
@@ -219,8 +195,7 @@ const StudentTable = ({ students }) => {
 
   useEffect(() => {
     fetchCohort();
-  }, [filters._class]);
-
+  }, [fetchCohort]);
 
   return (
     <div className="">
@@ -315,14 +290,12 @@ const StudentTable = ({ students }) => {
                 <div className="max-h-[200px] min-h-[180px] overflow-y-auto pt-1">
                   {classes.map((_class, index) => (
                     <div
-                      key={index}
+                      key={_class.id}
                       onClick={() => {
                         filters._class?.some((obj) => obj.id === _class.id)
                           ? setFilters({
                               ...filters,
-                              _class: filters._class.filter(
-                                (obj) => obj.id !== _class.id
-                              ),
+                              _class: filters._class.filter((obj) => obj.id !== _class.id),
                             })
                           : setFilters({
                               ...filters,
@@ -337,9 +310,7 @@ const StudentTable = ({ students }) => {
                         <img src={images.notcheck} alt="notcheck" />
                       )}
                       <div>
-                        {_class.specialty
-                          ? `${_class.name}/${_class.specialty}`
-                          : _class.name}
+                        {_class.specialty ? `${_class.name}/${_class.specialty}` : _class.name}
                       </div>
                     </div>
                   ))}
@@ -367,16 +338,14 @@ const StudentTable = ({ students }) => {
                 style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
               >
                 <div className="max-h-[200px] min-h-[180px] overflow-y-auto pt-1">
-                  {cohorts.map((cohort, index) => (
+                  {cohorts.map((cohort) => (
                     <div
-                      key={index}
+                      key={cohort.id}
                       onClick={() => {
                         filters.cohorts?.some((obj) => obj.id === cohort.id)
                           ? setFilters({
                               ...filters,
-                              cohorts: filters.cohorts.filter(
-                                (obj) => obj.id !== cohort.id
-                              ),
+                              cohorts: filters.cohorts.filter((obj) => obj.id !== cohort.id),
                             })
                           : setFilters({
                               ...filters,
@@ -437,24 +406,16 @@ const StudentTable = ({ students }) => {
           <tbody>
             {/* Table rows */}
 
-            {currentStudents?.map((student, index) => (
-              <tr key={index}>
+            {currentStudents?.map((student) => (
+              <tr key={student.id}>
                 <td className="p-4">{student.fullName}</td>
                 <td className="p-4">{student.email}</td>
+                <td className="p-4">{student.isVerified === 1 ? "Active" : "Inactive"}</td>
                 <td className="p-4">
-                  {student.isVerified === 1 ? "Active" : "Inactive"}
+                  {cohorts.find((cohort) => cohort.id === student.cohortId)?.name}
                 </td>
                 <td className="p-4">
-                  {
-                    cohorts.find((cohort) => cohort.id === student.cohortId)
-                      ?.name
-                  }
-                </td>
-                <td className="p-4">
-                  {
-                    cohorts?.find((cohort) => cohort.id === student.cohortId)
-                      ?.groupNumber
-                  }
+                  {cohorts?.find((cohort) => cohort.id === student.cohortId)?.groupNumber}
                 </td>
                 <td className="p-4 flex justify-center">
                   <div className="border border-[#D5D5D5] rounded-lg flex gap-2 items-center justify-center w-[70px] h-[28px] text-center">
@@ -508,9 +469,7 @@ const StudentTable = ({ students }) => {
       {showModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-20">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              Edit Student
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">Edit Student</h2>
             {errorMsg && (
               <div
                 className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
@@ -529,10 +488,7 @@ const StudentTable = ({ students }) => {
             )}
             <form onSubmit={handleEditStudentSubmit}>
               <div className="mb-4">
-                <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Edit the full name
                 </label>
                 <input
@@ -550,10 +506,7 @@ const StudentTable = ({ students }) => {
                 />
               </div>
               <div className="mb-4">
-                <label
-                  htmlFor="email"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="email" className="text-[#606060] font-medium block mb-1">
                   Edit the email address
                 </label>
                 <input
@@ -571,10 +524,7 @@ const StudentTable = ({ students }) => {
                 />
               </div>
               <div className="mb-8">
-                <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Edit the Group number
                 </label>
                 <input

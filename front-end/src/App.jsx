@@ -5,7 +5,14 @@ import TeacherHome from "./pages/teacher/Home";
 import StudentHome from "./pages/student/Home";
 import { Teacher, Student, CreateCohort, CreateModules } from "./pages/admin";
 import CourseManagement from "./pages/teacher/CourseManagement";
-import { MoocManagement, Resource, CreateQuiz, QuizResults, Assignment, AssignmentAnswers } from "./pages/teacher";
+import {
+  MoocManagement,
+  Resource,
+  CreateQuiz,
+  QuizResults,
+  Assignment,
+  AssignmentAnswers,
+} from "./pages/teacher";
 import { useStateContext } from "./context/StateContext";
 import Module from "./pages/student/Module";
 import SessionWatcher from "./components/SessionWatcher";
@@ -19,7 +26,6 @@ const LegacyModuleRedirect = () => {
 };
 
 const App = () => {
-  
   const { authStatus } = useStateContext();
 
   // nothing user-specific renders before the session check is done

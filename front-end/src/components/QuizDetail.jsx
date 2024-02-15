@@ -1,20 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { IoCheckbox, IoClose } from "react-icons/io5";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
 import { useParams } from "react-router-dom";
 import question from "../services/question";
 import result from "../services/result";
 import { errorMessage } from "../utils/apiError";
-
-/** 0 -> "00:00", 303 -> "05:03", 3723 -> "1:02:03" */
-export const formatTime = (totalSeconds) => {
-  const s = Math.max(0, Math.floor(totalSeconds));
-  const hours = Math.floor(s / 3600);
-  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-  const ss = String(s % 60).padStart(2, "0");
-  return hours ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
-};
-
+import { formatTime } from "../utils/format";
 
 const QuizDetail = ({ quiz = [] }) => {
   const { moduleId } = useParams();
@@ -34,7 +25,7 @@ const QuizDetail = ({ quiz = [] }) => {
     fetchStudentResults();
   }, [fetchStudentResults]);
 
-  const resultOf = (quizId) => studentResults?.find((r) => r.quizId == quizId);
+  const resultOf = (quizId) => studentResults?.find((r) => Number(r.quizId) === Number(quizId));
 
   // the open attempt
   const [activeQuiz, setActiveQuiz] = useState(null);
@@ -213,7 +204,9 @@ const QuizDetail = ({ quiz = [] }) => {
               </h4>
               {timeLeft !== null && (
                 <h4
-                  className={`text-lg font-medium ${timeLeft <= 60 ? "text-red-700" : "text-darkGray"}`}
+                  className={`text-lg font-medium ${
+                    timeLeft <= 60 ? "text-red-700" : "text-darkGray"
+                  }`}
                   aria-live="polite"
                 >
                   Time left: {formatTime(timeLeft)}

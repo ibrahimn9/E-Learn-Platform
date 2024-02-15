@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import { useState } from "react";
 import images from "../constants/images";
 import Lottie from "react-lottie";
 import animationData from "../constants/emailSent.json";
@@ -24,7 +24,7 @@ const Authentication = () => {
 
   const [currPage, setCurrPage] = useState("signin");
 
-  const { userData, setUserData } = useStateContext();
+  const { setUserData } = useStateContext();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,8 +37,7 @@ const Authentication = () => {
     try {
       const response = await auth.signIn({ email, password });
       if (response.status >= 200 && response.status < 300) {
-        if (response.data.data?.verificationRequired)
-          setCurrPage("emailsent");
+        if (response.data.data?.verificationRequired) setCurrPage("emailsent");
         else {
           const session = sessionFrom(response);
           setUserData(session);
@@ -56,7 +55,7 @@ const Authentication = () => {
   const handleResendEmail = async (e) => {
     setErrorMsg();
     try {
-      const response = await auth.resendEmail({ email });
+      await auth.resendEmail({ email });
     } catch (error) {
       setErrorMsg(errorMessage(error));
     }
@@ -67,8 +66,7 @@ const Authentication = () => {
     try {
       setErrorMsg();
       const response = await auth.forgetPassword({ email: emailPwd });
-      if (response.status >= 200 && response.status < 300)
-        setCurrPage("emailPwdPage");
+      if (response.status >= 200 && response.status < 300) setCurrPage("emailPwdPage");
     } catch (error) {
       setErrorMsg(errorMessage(error));
     }
@@ -87,10 +85,7 @@ const Authentication = () => {
           </div>
         )}
 
-        <form
-          onSubmit={handleSubmit}
-          className={`${errorMsg ? "mt-2" : "mt-14"} w-[80%]`}
-        >
+        <form onSubmit={handleSubmit} className={`${errorMsg ? "mt-2" : "mt-14"} w-[80%]`}>
           <div>
             <p>School email</p>
             <input
@@ -188,11 +183,9 @@ const Authentication = () => {
   const resetPasswordPage = (
     <div className="h-screen w-full auth-bg flex justify-center items-center">
       <div className="h-auto w-[95%] md:w-[70%] lg:w-[42%] flex flex-col items-center">
-        <h3 className="text-[36px] font-semibold mt-8 text-center">
-          Forgot password?
-        </h3>
+        <h3 className="text-[36px] font-semibold mt-8 text-center">Forgot password?</h3>
         <p className="text-darkGray2 mt-1 text-center">
-          No worries! Just enter your email address and we'll help you reset it
+          No worries! Just enter your email address and we&apos;ll help you reset it
         </p>
         {errorMsg && (
           <div
@@ -202,10 +195,7 @@ const Authentication = () => {
             <span className="block sm:inline text-sm">{errorMsg}</span>
           </div>
         )}
-        <form
-          onSubmit={handleResetPassword}
-          className={`${errorMsg ? "mt-2" : "mt-10"} w-[80%]`}
-        >
+        <form onSubmit={handleResetPassword} className={`${errorMsg ? "mt-2" : "mt-10"} w-[80%]`}>
           <div>
             <p className="ml-2">Email</p>
             <input

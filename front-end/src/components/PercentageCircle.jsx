@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 const PercentageCircle = ({
   circleSize = 168,
   percent = 0,
   duration = 1000,
   offset = 100,
-  fontColor = 'rgba(0,0,0,.5)',
-  circleColor = '#30b37e',
-  circleInnerColor = '#d9f5ea',
-  circleThickness = 100
+  fontColor = "rgba(0,0,0,.5)",
+  circleColor = "#30b37e",
+  circleInnerColor = "#d9f5ea",
+  circleThickness = 100,
 }) => {
   const [percentText, setPercentText] = useState(0);
 
@@ -42,8 +42,6 @@ const PercentageCircle = ({
   const pCircumference = (circumference * fakePercent) / 100;
   const x = circleSize / 2;
   const y = (circleSize - diameter) / 2;
-  const fontSize = circleSize / 3.73;
-  const textX = circleSize / 2 - fontSize / 1.8;
 
   const d = `
     M ${x} ${y}
@@ -55,7 +53,7 @@ const PercentageCircle = ({
     <div
       id="progress"
       style={{
-        position: 'relative',
+        position: "relative",
         width: circleSize,
         height: circleSize,
       }}
@@ -63,7 +61,7 @@ const PercentageCircle = ({
       <svg viewBox={viewbox} stroke={circleColor}>
         <path
           style={{
-            fill: 'none',
+            fill: "none",
             stroke: circleInnerColor,
             strokeWidth,
           }}
@@ -72,9 +70,9 @@ const PercentageCircle = ({
         {percent && (
           <path
             style={{
-              fill: 'none',
+              fill: "none",
               strokeWidth,
-              strokeLinecap: 'square',
+              strokeLinecap: "square",
               animation: `progress${circleSize} ${duration}ms ease-out forwards`,
             }}
             d={d}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import images from "../constants/images";
 import { IoSearchOutline } from "react-icons/io5";
 import { RxReset } from "react-icons/rx";
@@ -59,15 +59,13 @@ const CohortTable = ({ allTeachers }) => {
   };
 
   const filteredCohorts = cohorts.filter((cohort) => {
-    const matchSearch = !searchQuery || cohort.groupNumber == searchQuery;
+    const matchSearch = !searchQuery || String(cohort.groupNumber) === searchQuery.trim();
 
     const matchFilters = () => {
-      const matchClassName =
-        cohort.name === filters.className || filters.className === "";
+      const matchClassName = cohort.name === filters.className || filters.className === "";
       const matchCohort =
-        cohort.id == filters.groupNumber || filters.groupNumber === "";
-      const matchSpecialty =
-        cohort.specialty === filters.specialty || filters.specialty === "";
+        String(cohort.id) === String(filters.groupNumber) || filters.groupNumber === "";
+      const matchSpecialty = cohort.specialty === filters.specialty || filters.specialty === "";
 
       return matchClassName && matchCohort && matchSpecialty;
     };
@@ -81,10 +79,7 @@ const CohortTable = ({ allTeachers }) => {
 
   const indexOfLastCohort = currentPage * cohortsPerPage;
   const indexOfFirstCohort = indexOfLastCohort - cohortsPerPage;
-  const currentCohorts = filteredCohorts.slice(
-    indexOfFirstCohort,
-    indexOfLastCohort
-  );
+  const currentCohorts = filteredCohorts.slice(indexOfFirstCohort, indexOfLastCohort);
 
   const nextPage = () => {
     setCurrentPage(currentPage + 1);
@@ -122,9 +117,7 @@ const CohortTable = ({ allTeachers }) => {
 
   //delete teacher
   const handleDeleteClick = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this cohort?"
-    );
+    const confirmDelete = window.confirm("Are you sure you want to delete this cohort?");
     if (confirmDelete) {
       try {
         const res = await cohort.deleteCohort(id);
@@ -173,10 +166,7 @@ const CohortTable = ({ allTeachers }) => {
   const [searchTeacher, setSearchTeacher] = useState("");
 
   const filtredTeachers = allTeachers.filter((teacher) => {
-    return (
-      !searchTeacher ||
-      teacher.fullName.toLowerCase().includes(searchTeacher.toLowerCase())
-    );
+    return !searchTeacher || teacher.fullName.toLowerCase().includes(searchTeacher.toLowerCase());
   });
 
   const [teachersToggle, setTeachersToggle] = useState(false);
@@ -213,7 +203,9 @@ const CohortTable = ({ allTeachers }) => {
           >
             <option value="">Class name</option>
             {classes?.map((cl, index) => (
-              <option value={cl} key={index}>{cl}</option>
+              <option value={cl} key={cl}>
+                {cl}
+              </option>
             ))}
           </select>
 
@@ -226,12 +218,9 @@ const CohortTable = ({ allTeachers }) => {
           >
             <option value="">Group number</option>
             {cohorts
-              .filter(
-                (cohort) =>
-                  cohort.name === filters.className || filters.className === ""
-              )
-              .map((cohort, index) => (
-                <option value={cohort.id} key={index}>
+              .filter((cohort) => cohort.name === filters.className || filters.className === "")
+              .map((cohort) => (
+                <option value={cohort.id} key={cohort.id}>
                   {cohort.specialty
                     ? `${cohort.name}/${cohort.specialty}/${cohort.groupNumber}`
                     : `${cohort.name}/${cohort.groupNumber}`}
@@ -300,17 +289,13 @@ const CohortTable = ({ allTeachers }) => {
           <tbody>
             {/* Table rows */}
             {/* Replace the static data with dynamic data */}
-            {currentCohorts.map((cohort, index) => (
-              <tr key={index}>
+            {currentCohorts.map((cohort) => (
+              <tr key={cohort.id}>
                 <td className="p-4">{cohort.name}</td>
                 <td className="p-4">{cohort.id}</td>
                 <td className="p-4">{cohort.groupNumber}</td>
-                <td className="p-4">
-                  {cohort.teachers.length ? cohort.teachers.join(", ") : "—"}
-                </td>
-                <td className="p-4">
-                  {cohort.specialty ? cohort.specialty : "—"}
-                </td>
+                <td className="p-4">{cohort.teachers.length ? cohort.teachers.join(", ") : "—"}</td>
+                <td className="p-4">{cohort.specialty ? cohort.specialty : "—"}</td>
                 <td className="p-4 flex justify-center">
                   <div className="border border-[#D5D5D5] rounded-lg flex gap-2 items-center justify-center w-[70px] h-[28px] text-center">
                     <button onClick={() => handleEditCohortClick(cohort)}>
@@ -356,9 +341,7 @@ const CohortTable = ({ allTeachers }) => {
       {showModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-20">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              Edit Cohort
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">Edit Cohort</h2>
             {errorMsg && (
               <div
                 className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
@@ -377,10 +360,7 @@ const CohortTable = ({ allTeachers }) => {
             )}
             <form onSubmit={handleEditCohortSubmit}>
               <div className="mb-4">
-                <label
-                  htmlFor="email"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="email" className="text-[#606060] font-medium block mb-1">
                   Edit the group number
                 </label>
                 <input
@@ -429,9 +409,9 @@ const CohortTable = ({ allTeachers }) => {
                       </div>
                     </div>
                     <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
-                      {filtredTeachers.map((teacher, index) => (
+                      {filtredTeachers.map((teacher) => (
                         <div
-                          key={index}
+                          key={teacher.id}
                           onClick={() => {
                             edittedCohort.teachers?.includes(teacher.id)
                               ? setEdittedCohort({
@@ -442,9 +422,7 @@ const CohortTable = ({ allTeachers }) => {
                                 })
                               : setEdittedCohort({
                                   ...edittedCohort,
-                                  teachers: edittedCohort.teachers.concat(
-                                    teacher.id
-                                  ),
+                                  teachers: edittedCohort.teachers.concat(teacher.id),
                                 });
                           }}
                           className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"

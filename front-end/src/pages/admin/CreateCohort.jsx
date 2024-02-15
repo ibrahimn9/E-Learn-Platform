@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { AdminNav, CohortTable } from "../../components";
 import { IoSearchOutline } from "react-icons/io5";
 import { FaPlus } from "react-icons/fa6";
@@ -8,7 +8,6 @@ import { useStateContext } from "../../context/StateContext";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
 import users from "../../services/users";
-import admin from "../../services/admin";
 import _class from "../../services/class";
 import useClickOutside from "../../hooks/useClickOutside";
 import { errorMessage } from "../../utils/apiError";
@@ -40,9 +39,7 @@ const CreateCohort = () => {
   };
 
   const hasSpecialty = (className, classes) => {
-    return classes?.some(
-      (_class) => _class.name === className && _class.specialty !== null
-    );
+    return classes?.some((_class) => _class.name === className && _class.specialty !== null);
   };
 
   useEffect(() => {
@@ -57,10 +54,7 @@ const CreateCohort = () => {
   const [searchTeacher, setSearchTeacher] = useState("");
 
   const filtredTeachers = allTeachers.filter((teacher) => {
-    return (
-      !searchTeacher ||
-      teacher.fullName.toLowerCase().includes(searchTeacher.toLowerCase())
-    );
+    return !searchTeacher || teacher.fullName.toLowerCase().includes(searchTeacher.toLowerCase());
   });
 
   // add cohort
@@ -160,10 +154,7 @@ const CreateCohort = () => {
             )}
 
             <div className="mb-4">
-              <label
-                htmlFor="groupNumber"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="groupNumber" className="text-[#606060] font-medium block mb-1">
                 Enter the Group Number
               </label>
               <input
@@ -209,14 +200,10 @@ const CreateCohort = () => {
                   <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
                     {filtredTeachers.map((teacher, index) => (
                       <div
-                        key={index}
+                        key={teacher.id}
                         onClick={() => {
                           teachers?.includes(teacher.id)
-                            ? setTeachers(
-                                teachers.filter(
-                                  (teacherID) => teacherID !== teacher.id
-                                )
-                              )
+                            ? setTeachers(teachers.filter((teacherID) => teacherID !== teacher.id))
                             : setTeachers(teachers.concat(teacher.id));
                         }}
                         className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
@@ -254,14 +241,10 @@ const CreateCohort = () => {
                 >
                   <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
                     {[
-                      ...new Set(
-                        classes
-                          .sort((a, b) => a.id - b.id)
-                          .map((_class) => _class.name)
-                      ),
+                      ...new Set(classes.sort((a, b) => a.id - b.id).map((_class) => _class.name)),
                     ]?.map((_class, index) => (
                       <div
-                        key={index}
+                        key={_class}
                         onClick={() => {
                           if (className === _class) {
                             setClassName("");
@@ -304,13 +287,11 @@ const CreateCohort = () => {
                   style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
                 >
                   <div className="h-auto max-h-[160px] overflow-y-auto p-2">
-                    {specialties.map((spec, index) => (
+                    {specialties.map((spec) => (
                       <div
-                        key={index}
+                        key={spec}
                         onClick={() => {
-                          specialty === spec
-                            ? setSpecialty("")
-                            : setSpecialty(spec);
+                          specialty === spec ? setSpecialty("") : setSpecialty(spec);
                         }}
                         className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
                       >
@@ -332,16 +313,14 @@ const CreateCohort = () => {
                 disabled={
                   hasSpecialty(className, classes)
                     ? className === "" || specialty === "" || groupNumber === ""
-                    : className === "" ||
-                      groupNumber === ""
+                    : className === "" || groupNumber === ""
                 }
                 className={`px-4 py-2 ${
                   hasSpecialty(className, classes)
                     ? className === "" || specialty === "" || groupNumber === ""
-                    : className === "" ||
-                      groupNumber === ""
-                    ? "opacity-50"
-                    : "opacity-100"
+                    : className === "" || groupNumber === ""
+                      ? "opacity-50"
+                      : "opacity-100"
                 } bg-blueState text-white rounded-md font-semibold`}
               >
                 Add

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { AdminNav, StudentTable } from "../../components";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
@@ -24,8 +24,6 @@ const Student = () => {
     const res1 = await _class.getAll();
     setClasses(res1.data.data);
   };
-
-  
 
   useEffect(() => {
     fetchData();
@@ -71,39 +69,28 @@ const Student = () => {
     }
   };
 
-
-
   const [classToggle, setClassToggle] = useState(false);
   const classRef = useRef();
   useClickOutside(classRef, () => {
     setClassToggle(false);
   });
 
-  // send csv file
-  const [file, setFile] = useState(null);
-
-  const handleFileChange = (event) => {
-    setFile(event.target.files[0]);
-  };
-
-  const handleInsertStudents = async () => {
+  // upload as soon as a file is picked; clearing the input lets the same
+  // file be picked again after it has been fixed
+  const handleFileChange = async (event) => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
     try {
       const formData = new FormData();
       formData.append("file", file);
       const response = await admin.insertStudents(formData);
-      console.log("File uploaded successfully:", response.data);
       handleSuccessPopup(response.data.message);
-      setRefetchStudents(!refetchStudents);
+      setRefetchStudents((value) => !value);
     } catch (error) {
-      handleErrorPopup("Error uploading file:");
+      handleErrorPopup(errorMessage(error, "Error uploading the file"));
     }
   };
-
-  useEffect(() => {
-    if (file) {
-      handleInsertStudents();
-    }
-  }, [file]);
 
   //error handling
   const [errorText, setErrorText] = useState("");
@@ -141,9 +128,7 @@ const Student = () => {
         </div>
       )}
       <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
-        <h1 className="text-3xl font-bold text-primary mb-16">
-          Students Management
-        </h1>
+        <h1 className="text-3xl font-bold text-primary mb-16">Students Management</h1>
         <div className="mx-auto max-w-xl flex items-center justify-center gap-6 mb-8">
           <button
             onClick={handleAddStudentClick}
@@ -155,12 +140,7 @@ const Student = () => {
           <label className="flex items-center cursor-pointer gap-2 px-4 py-2 text-blueState border border-blueState rounded-md font-semibold hover:opacity-[0.8]">
             <img src={images.uploadIcon} alt="upload" />
             Import csv file
-            <input
-              type="file"
-              onChange={handleFileChange}
-              className="hidden"
-              accept=".csv"
-            />
+            <input type="file" onChange={handleFileChange} className="hidden" accept=".csv" />
           </label>
         </div>
         <StudentTable students={students} />
@@ -168,9 +148,7 @@ const Student = () => {
       {showModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-20">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              Add Student
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">Add Student</h2>
             {errorMsg && (
               <div
                 className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
@@ -189,10 +167,7 @@ const Student = () => {
             )}
             <form onSubmit={handleInsertOneStudent}>
               <div className="mb-4">
-                <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Enter the full name
                 </label>
                 <input
@@ -205,10 +180,7 @@ const Student = () => {
                 />
               </div>
               <div className="mb-4">
-                <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Enter the email address
                 </label>
                 <input
@@ -221,10 +193,7 @@ const Student = () => {
                 />
               </div>
               <div className="mb-4">
-                <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Enter the password
                 </label>
                 <input
@@ -238,10 +207,7 @@ const Student = () => {
                 />
               </div>
               <div className="relative" ref={classRef}>
-              <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Enter the class
                 </label>
                 <button
@@ -264,9 +230,9 @@ const Student = () => {
                     <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
                       {classes
                         .sort((a, b) => a.id - b.id)
-                        ?.map((_class, index) => (
+                        ?.map((_class) => (
                           <div
-                            key={index}
+                            key={_class.id}
                             onClick={() => setClassId(_class.id)}
                             className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
                           >
@@ -287,10 +253,7 @@ const Student = () => {
                 )}
               </div>
               <div className="mb-8">
-                <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Enter the Group number
                 </label>
                 <input

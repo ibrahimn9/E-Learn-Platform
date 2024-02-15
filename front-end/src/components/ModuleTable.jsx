@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import images from "../constants/images";
 import { IoSearchOutline } from "react-icons/io5";
 import { RxReset } from "react-icons/rx";
@@ -6,8 +6,6 @@ import { FaChevronLeft } from "react-icons/fa";
 import { FaChevronRight } from "react-icons/fa";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
-import cohort from "../services/cohort";
-import _class from "../services/class";
 import { useStateContext } from "../context/StateContext";
 import useClickOutside from "../hooks/useClickOutside";
 import module from "../services/module";
@@ -92,40 +90,18 @@ const ModuleTable = ({ allTeachers, classes }) => {
     teachers: [],
   });
 
-  const handleFilterChange = (e) => {
-    const { name, value } = e.target;
-    if (name === "className") {
-      setFilters((prevFilters) => ({
-        groupNumber: "",
-        specialty: "",
-        [name]: value,
-      }));
-    } else {
-      setFilters((prevFilters) => ({
-        ...prevFilters,
-        [name]: value,
-      }));
-    }
-  };
-
   // filter modules
   const [searchModule, setSearchModule] = useState("");
 
   const filtredModules = modules.filter((module) => {
-    return (
-      !searchModule ||
-      module.name.toLowerCase().includes(searchModule.toLowerCase())
-    );
+    return !searchModule || module.name.toLowerCase().includes(searchModule.toLowerCase());
   });
 
   // filter teachers
   const [searchTeacher, setSearchTeacher] = useState("");
 
   const filtredTeachers = allTeachers.filter((teacher) => {
-    return (
-      !searchTeacher ||
-      teacher.fullName.toLowerCase().includes(searchTeacher.toLowerCase())
-    );
+    return !searchTeacher || teacher.fullName.toLowerCase().includes(searchTeacher.toLowerCase());
   });
 
   // filter editors
@@ -133,19 +109,13 @@ const ModuleTable = ({ allTeachers, classes }) => {
   const [searchEditor, setSearchEditor] = useState("");
 
   const filtredEditors = editors.filter((editor) => {
-    return (
-      !searchEditor ||
-      editor.fullName.toLowerCase().includes(searchEditor.toLowerCase())
-    );
+    return !searchEditor || editor.fullName.toLowerCase().includes(searchEditor.toLowerCase());
   });
 
   const [searchEditorEd, setSearchEditorEd] = useState("");
 
   const filtredEditorEd = allTeachers.filter((editor) => {
-    return (
-      !searchEditorEd ||
-      editor.fullName.toLowerCase().includes(searchEditorEd.toLowerCase())
-    );
+    return !searchEditorEd || editor.fullName.toLowerCase().includes(searchEditorEd.toLowerCase());
   });
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -157,25 +127,20 @@ const ModuleTable = ({ allTeachers, classes }) => {
 
   const filteredModules = modules.filter((module) => {
     const matchSearch =
-      !searchQuery ||
-      module.name.toUpperCase().includes(searchQuery.toUpperCase());
+      !searchQuery || module.name.toUpperCase().includes(searchQuery.toUpperCase());
 
     const matchFilters = () => {
       const matchClass =
-        !filters._class.length ||
-        module.classIds.some((id) => filters._class.includes(id));
+        !filters._class.length || module.classIds.some((id) => filters._class.includes(id));
 
       const matchModules =
-        !filters.modules.length > 0 ||
-        filters.modules.some((m) => m === module.id);
+        !filters.modules.length > 0 || filters.modules.some((m) => m === module.id);
 
       const matchTeachers =
-        !filters.teachers.length ||
-        filters.teachers.some((id) => module.teachers.includes(id));
+        !filters.teachers.length || filters.teachers.some((id) => module.teachers.includes(id));
 
       const matchEditors =
-        !filters.editors.length ||
-        filters.editors.some((id) => module.editorId === id);
+        !filters.editors.length || filters.editors.some((id) => module.editorId === id);
 
       return matchModules && matchTeachers && matchEditors && matchClass;
     };
@@ -189,10 +154,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
 
   const indexOfLastModule = currentPage * modulesPerPage;
   const indexOfFirstModule = indexOfLastModule - modulesPerPage;
-  const currentModules = filteredModules.slice(
-    indexOfFirstModule,
-    indexOfLastModule
-  );
+  const currentModules = filteredModules.slice(indexOfFirstModule, indexOfLastModule);
 
   const nextPage = () => {
     setCurrentPage(currentPage + 1);
@@ -226,9 +188,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
 
   //delete teacher
   const handleDeleteClick = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this module?"
-    );
+    const confirmDelete = window.confirm("Are you sure you want to delete this module?");
     if (confirmDelete) {
       try {
         const res = await module.deleteModule(id);
@@ -317,16 +277,14 @@ const ModuleTable = ({ allTeachers, classes }) => {
                 style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
               >
                 <div className="max-h-[200px] min-h-[180px] overflow-y-auto pt-1">
-                  {classes.map((_class, index) => (
+                  {classes.map((_class) => (
                     <div
-                      key={index}
+                      key={_class.id}
                       onClick={() => {
                         filters._class?.includes(_class.id)
                           ? setFilters({
                               ...filters,
-                              _class: filters._class.filter(
-                                (objId) => objId !== _class.id
-                              ),
+                              _class: filters._class.filter((objId) => objId !== _class.id),
                             })
                           : setFilters({
                               ...filters,
@@ -341,9 +299,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
                         <img src={images.notcheck} alt="notcheck" />
                       )}
                       <div>
-                        {_class.specialty
-                          ? `${_class.name}/${_class.specialty}`
-                          : _class.name}
+                        {_class.specialty ? `${_class.name}/${_class.specialty}` : _class.name}
                       </div>
                     </div>
                   ))}
@@ -385,16 +341,14 @@ const ModuleTable = ({ allTeachers, classes }) => {
                   </div>
                 </div>
                 <div className="max-h-[200px] min-h-[180px] overflow-y-auto pt-1">
-                  {filtredModules.map((module, index) => (
+                  {filtredModules.map((module) => (
                     <div
-                      key={index}
+                      key={module.id}
                       onClick={() => {
                         filters.modules?.includes(module.id)
                           ? setFilters({
                               ...filters,
-                              modules: filters.modules.filter(
-                                (mo) => mo !== module.id
-                              ),
+                              modules: filters.modules.filter((mo) => mo !== module.id),
                             })
                           : setFilters({
                               ...filters,
@@ -449,16 +403,14 @@ const ModuleTable = ({ allTeachers, classes }) => {
                   </div>
                 </div>
                 <div className="max-h-[200px] min-h-[180px] overflow-y-auto pt-1">
-                  {uniqueItems(filtredEditors).map((editor, index) => (
+                  {uniqueItems(filtredEditors).map((editor) => (
                     <div
-                      key={index}
+                      key={editor.id}
                       onClick={() => {
                         filters.editors?.includes(editor.id)
                           ? setFilters({
                               ...filters,
-                              editors: filters.editors.filter(
-                                (editorID) => editorID !== editor.id
-                              ),
+                              editors: filters.editors.filter((editorID) => editorID !== editor.id),
                             })
                           : setFilters({
                               ...filters,
@@ -513,9 +465,9 @@ const ModuleTable = ({ allTeachers, classes }) => {
                   </div>
                 </div>
                 <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
-                  {filtredTeachers.map((teacher, index) => (
+                  {filtredTeachers.map((teacher) => (
                     <div
-                      key={index}
+                      key={teacher.id}
                       onClick={() => {
                         filters.teachers?.includes(teacher.id)
                           ? setFilters({
@@ -546,9 +498,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
 
           <button
             className="text-[#B34168] bg-white font-medium flex items-center gap-2 px-4"
-            onClick={() =>
-              setFilters({ _class: [], modules: [], editors: [], teachers: [] })
-            }
+            onClick={() => setFilters({ _class: [], modules: [], editors: [], teachers: [] })}
           >
             <RxReset />
             Reset Filters
@@ -581,8 +531,8 @@ const ModuleTable = ({ allTeachers, classes }) => {
           </thead>
           <tbody>
             {/* Table rows */}
-            {currentModules?.map((module, index) => (
-              <tr key={index}>
+            {currentModules?.map((module) => (
+              <tr key={module.id}>
                 <td className="p-4">{module.name.toUpperCase()}</td>
                 <td className="p-4">
                   {classes
@@ -591,20 +541,12 @@ const ModuleTable = ({ allTeachers, classes }) => {
                     .join(", ")}
                 </td>
                 <td className="p-4">
-                  {
-                    allTeachers.find(
-                      (teacher) => teacher.id === module.editorId
-                    )?.fullName
-                  }
+                  {allTeachers.find((teacher) => teacher.id === module.editorId)?.fullName}
                 </td>
                 <td className="p-4">
-                  {allTeachers.filter((teacher) =>
-                    module.teachers.includes(teacher.id)
-                  ).length
+                  {allTeachers.filter((teacher) => module.teachers.includes(teacher.id)).length
                     ? allTeachers
-                        .filter((teacher) =>
-                          module.teachers.includes(teacher.id)
-                        )
+                        .filter((teacher) => module.teachers.includes(teacher.id))
                         ?.map((teacher) => teacher.fullName)
                         .join(", ")
                     : "—"}
@@ -654,9 +596,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
       {showModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-20">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              Edit Module
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">Edit Module</h2>
             {errorMsg && (
               <div
                 className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
@@ -674,10 +614,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
               </div>
             )}
             <div className="mb-4">
-              <label
-                htmlFor="name"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                 Edit the module name
               </label>
               <input
@@ -695,10 +632,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
               />
             </div>
             <div className="mb-4">
-              <label
-                htmlFor="des"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="des" className="text-[#606060] font-medium block mb-1">
                 Enter the description
               </label>
               <input
@@ -762,9 +696,9 @@ const ModuleTable = ({ allTeachers, classes }) => {
                     </div>
                   </div>
                   <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
-                    {filtredTeachers.map((teacher, index) => (
+                    {filtredTeachers.map((teacher) => (
                       <div
-                        key={index}
+                        key={teacher.id}
                         onClick={() => {
                           edittedModule.teachers?.includes(teacher.id)
                             ? setEdittedModule({
@@ -775,9 +709,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
                               })
                             : setEdittedModule({
                                 ...edittedModule,
-                                teachers: edittedModule.teachers.concat(
-                                  teacher.id
-                                ),
+                                teachers: edittedModule.teachers.concat(teacher.id),
                               });
                         }}
                         className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
@@ -828,9 +760,9 @@ const ModuleTable = ({ allTeachers, classes }) => {
                     </div>
                   </div>
                   <div className="max-h-[120px] min-h-[100px] overflow-y-auto pt-1">
-                    {filtredEditorEd.map((teacher, index) => (
+                    {filtredEditorEd.map((teacher) => (
                       <div
-                        key={index}
+                        key={teacher.id}
                         onClick={() => {
                           edittedModule.editorId === teacher.id
                             ? setEdittedModule({

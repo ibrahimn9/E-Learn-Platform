@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { AdminNav, TeacherTable } from "../../components";
 import { FaPlus } from "react-icons/fa6";
 import images from "../../constants/images";
@@ -58,31 +58,22 @@ const Teacher = () => {
     }
   };
 
-  // send csv file
-  const [file, setFile] = useState(null);
-
-  const handleFileChange = (event) => {
-    setFile(event.target.files[0]);
-  };
-
-  const handleInsertTeachers = async () => {
+  // upload as soon as a file is picked; clearing the input lets the same
+  // file be picked again after it has been fixed
+  const handleFileChange = async (event) => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
     try {
       const formData = new FormData();
       formData.append("file", file);
       const response = await admin.insertTeachers(formData);
-      console.log("File uploaded successfully:", response.data);
       handleSuccessPopup(response.data.message);
-      setRefetchTeachers(!refetchTeachers);
+      setRefetchTeachers((value) => !value);
     } catch (error) {
-      handleErrorPopup("Error uploading file:");
+      handleErrorPopup(errorMessage(error, "Error uploading the file"));
     }
   };
-
-  useEffect(() => {
-    if (file) {
-      handleInsertTeachers();
-    }
-  }, [file]);
 
   //error handling
   const [errorText, setErrorText] = useState("");
@@ -120,9 +111,7 @@ const Teacher = () => {
         </div>
       )}
       <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
-        <h1 className="text-3xl font-bold text-primary mb-16">
-          Teachers Management
-        </h1>
+        <h1 className="text-3xl font-bold text-primary mb-16">Teachers Management</h1>
         <div className="mx-auto max-w-xl flex items-center justify-center gap-6 mb-8">
           <button
             onClick={handleAddTeacherClick}
@@ -134,12 +123,7 @@ const Teacher = () => {
           <label className="flex items-center cursor-pointer gap-2 px-4 py-2 text-blueState border border-blueState rounded-md font-semibold hover:opacity-[0.8]">
             <img src={images.uploadIcon} alt="upload" />
             Import csv file
-            <input
-              type="file"
-              onChange={handleFileChange}
-              className="hidden"
-              accept=".csv"
-            />
+            <input type="file" onChange={handleFileChange} className="hidden" accept=".csv" />
           </label>
         </div>
         <TeacherTable teachers={teachers} />
@@ -147,9 +131,7 @@ const Teacher = () => {
       {showModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-20">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              Add Teacher
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">Add Teacher</h2>
             {errorMsg && (
               <div
                 className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
@@ -168,10 +150,7 @@ const Teacher = () => {
             )}
             <form onSubmit={handleInsertOneTeacher}>
               <div className="mb-4">
-                <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Enter the full name
                 </label>
                 <input
@@ -184,10 +163,7 @@ const Teacher = () => {
                 />
               </div>
               <div className="mb-4">
-                <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Enter the email address
                 </label>
                 <input
@@ -200,10 +176,7 @@ const Teacher = () => {
                 />
               </div>
               <div className="mb-8">
-                <label
-                  htmlFor="name"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="name" className="text-[#606060] font-medium block mb-1">
                   Enter the password
                 </label>
                 <input

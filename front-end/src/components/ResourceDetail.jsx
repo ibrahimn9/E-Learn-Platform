@@ -1,10 +1,8 @@
-import React, { useState, useEffect } from "react";
 import { RiPlayList2Fill } from "react-icons/ri";
 import { FaYoutube } from "react-icons/fa";
 import { BiSolidUserRectangle } from "react-icons/bi";
 import { FaLink } from "react-icons/fa";
 
-import images from "../constants/images";
 import { safeHref } from "../utils/safeUrl";
 
 const ResourceDetail = ({ resources }) => {
@@ -18,8 +16,8 @@ const ResourceDetail = ({ resources }) => {
   return (
     <div className="mt-12 w-full">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-        {resources.map((resource, index) => (
-          <div key={index} className="relative">
+        {resources.map((resource) => (
+          <div key={resource.id} className="relative">
             <div className="absolute flex justify-center items-center w-[50px] h-[50px] rounded-full bg-primary text-white text-[25px] left-[95%] top-0 translate-x-[-50%] translate-y-[-50%]">
               {types.find((type) => type.name === resource.type)?.icon}
             </div>

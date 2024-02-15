@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { FaChevronDown, FaChevronRight } from "react-icons/fa";
 import images from "../constants/images";
 import progress from "../services/progress";
 import { fileUrl } from "../services/http";
-
 
 const DocumentDetails = ({ chapters = [] }) => {
   const { moduleId } = useParams();

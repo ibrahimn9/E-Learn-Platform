@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import "chart.js/auto"; // registers every chart type and scale
 import { Bar } from "react-chartjs-2";
-import Chart from "chart.js/auto";
 
 import cohort from "../services/cohort";
 import _class from "../services/class";
@@ -29,8 +29,8 @@ const BarChart = ({ users }) => {
       ?.filter((user) => user.role === "student")
       .filter(
         (student) =>
-          cohorts.find((cohort) => cohort.id === student.cohortId)?.name ===
-            cohortName && student.isVerified === 1
+          cohorts.find((cohort) => cohort.id === student.cohortId)?.name === cohortName &&
+          student.isVerified === 1
       );
 
   const filterInactiveStudentsByCohort = (cohortName) =>
@@ -38,21 +38,17 @@ const BarChart = ({ users }) => {
       ?.filter((user) => user.role === "student")
       .filter(
         (student) =>
-          cohorts.find((cohort) => cohort.id === student.cohortId)?.name ===
-            cohortName && student.isVerified !== 1
+          cohorts.find((cohort) => cohort.id === student.cohortId)?.name === cohortName &&
+          student.isVerified !== 1
       );
 
   // Data for active accounts
   const activeData = {
     label: "Active Accounts",
+    // one bar per class level, then the teachers: the values line up with labels
     data: [
-      filterActiveStudentsByCohort(classLevels[0]).length,
-      filterActiveStudentsByCohort(classLevels[1]).length,
-      filterActiveStudentsByCohort(classLevels[2]).length,
-      filterActiveStudentsByCohort(classLevels[3]).length,
-      filterActiveStudentsByCohort(classLevels[4]).length,
-      users?.filter((user) => user.role === "teacher" && user.isVerified === 1)
-        .length,
+      ...classLevels.map((level) => filterActiveStudentsByCohort(level).length),
+      users?.filter((user) => user.role === "teacher" && user.isVerified === 1).length,
     ],
     backgroundColor: "#2E86FB",
     hoverBackgroundColor: "#4F46E5",
@@ -64,15 +60,10 @@ const BarChart = ({ users }) => {
   // Data for inactive accounts
   const inactiveData = {
     label: "Inactive Accounts",
+    // one bar per class level, then the teachers: the values line up with labels
     data: [
-      filterInactiveStudentsByCohort(classLevels[0]).length,
-      filterInactiveStudentsByCohort(classLevels[1]).length,
-      filterInactiveStudentsByCohort(classLevels[2]).length,
-      filterInactiveStudentsByCohort(classLevels[3]).length,
-      filterInactiveStudentsByCohort(classLevels[4]).length,
-      users?.filter((user) => user.role === "teacher" && user.isVerified === 0)
-        .length, // No inactive teachers
-      ,
+      ...classLevels.map((level) => filterInactiveStudentsByCohort(level).length),
+      users?.filter((user) => user.role === "teacher" && user.isVerified === 0).length,
     ],
     backgroundColor: "#FFD700",
     hoverBackgroundColor: "#FFA500",

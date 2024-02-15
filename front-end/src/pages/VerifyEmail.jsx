@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import auth from "../services/auth";
 import { useStateContext } from "../context/StateContext";
@@ -30,14 +30,12 @@ const VerifyEmail = () => {
       }
     };
     verify();
-  }, [userId, token]);
+  }, [userId, token, navigate, setUserData]);
 
   return (
     <div className="h-screen w-full auth-bg flex justify-center items-center">
       <div className="w-[95%] md:w-[70%] lg:w-[42%] flex flex-col items-center text-center">
-        {status === "pending" && (
-          <h3 className="text-2xl font-semibold">Verifying your email…</h3>
-        )}
+        {status === "pending" && <h3 className="text-2xl font-semibold">Verifying your email…</h3>}
         {status === "error" && (
           <>
             <h3 className="text-2xl font-semibold">Verification failed</h3>

@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import images from "../constants/images";
 
@@ -7,7 +6,9 @@ const Forbidden = ({ home = "/" }) => (
   <main className="min-h-screen flex flex-col items-center justify-center bg-[#EFF5FF] px-4 text-center">
     <img src={images.logo} alt="E-Learn" className="h-[60px] w-auto mb-8" />
     <p className="text-6xl font-bold text-primary">403</p>
-    <h1 className="mt-4 text-2xl font-semibold text-primary">You do not have access to this page</h1>
+    <h1 className="mt-4 text-2xl font-semibold text-primary">
+      You do not have access to this page
+    </h1>
     <p className="mt-2 text-gray">This area is reserved for another role.</p>
     <Link
       to={home}

@@ -14,10 +14,10 @@ import check from "../assets/check.svg";
 import notcheck from "../assets/notcheck.svg";
 import shape from "../assets/shape.svg";
 import addVideo from "../assets/add-video.svg";
-import addElps from "../assets/addEllpse.svg"
-import mooc from "../assets/mooc.svg"
-import playBtn from "../assets/play-btn.svg" 
-import file from "../assets/file.svg"
+import addElps from "../assets/addEllpse.svg";
+import mooc from "../assets/mooc.svg";
+import playBtn from "../assets/play-btn.svg";
+import file from "../assets/file.svg";
 
 export default {
   logo,
@@ -39,5 +39,5 @@ export default {
   addElps,
   mooc,
   playBtn,
-  file
+  file,
 };

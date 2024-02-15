@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { displayName, initials } from "../utils/user";
 
 /** Avatar with the user's name and role, opening a small dropdown. */

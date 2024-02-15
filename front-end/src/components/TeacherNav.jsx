@@ -1,4 +1,3 @@
-import React from "react";
 import { IoMdNotificationsOutline } from "react-icons/io";
 import { useStateContext } from "../context/StateContext";
 import UserMenu from "./UserMenu";

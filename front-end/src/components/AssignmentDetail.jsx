@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import assignment from "../services/assignment";
+import { useState, useEffect } from "react";
 import submit from "../services/submission";
 import { fileUrl } from "../services/http";
 
@@ -66,72 +65,68 @@ const AssignmentDetail = ({ assignments }) => {
   return (
     <div className="mt-12 w-full">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-        {assignments.map((assignment, index) => (
-          <div
-            key={index}
-            className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between min-h-[160px]"
-          >
-            <p className="pt-2 font-medium text-xl">{assignment.name}</p>
-            <div className="py-2">
-              <div className=" flex justify-between items-center">
-                <p className="text-gray text-sm">
-                  Deadline:
-                  {new Date(assignment.timeEnd).toLocaleDateString()}
+        {assignments.map((assignment) => {
+          const submittedWork = userAssign?.find((sr) => sr.assignmentId === assignment.id);
+          return (
+            <div
+              key={assignment.id}
+              className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between min-h-[160px]"
+            >
+              <p className="pt-2 font-medium text-xl">{assignment.name}</p>
+              <div className="py-2">
+                <div className=" flex justify-between items-center">
+                  <p className="text-gray text-sm">
+                    Deadline:
+                    {new Date(assignment.timeEnd).toLocaleDateString()}
+                  </p>
+                  {submittedWork ? (
+                    <p className="text-gray text-sm">
+                      Status: <span className="text-green-700">Completed</span>
+                    </p>
+                  ) : (
+                    <p className="text-gray text-sm">
+                      Status: <span className="text-red-700">Not completed</span>
+                    </p>
+                  )}
+                </div>
+                <p className="text-gray text-sm mt-1">
+                  Your evaluation: {submittedWork?.status || "/"}
                 </p>
-                {userAssign?.some((sr) => sr.assignmentId == assignment.id) ? (
-                  <p className="text-gray text-sm">
-                    Status: <span className="text-green-700">Completed</span>
-                  </p>
+              </div>
+              <div className="flex justify-between items-center">
+                {submittedWork ? (
+                  <a
+                    className="basis-[100%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium hover:opacity-[0.8]"
+                    href={fileUrl(submittedWork.submitLink)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Consult
+                  </a>
                 ) : (
-                  <p className="text-gray text-sm">
-                    Status: <span className="text-red-700">Not completed</span>
-                  </p>
+                  <button
+                    className="basis-[100%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium hover:opacity-[0.8]"
+                    onClick={() => handleConsultClick(assignment)}
+                  >
+                    See Details
+                  </button>
                 )}
               </div>
-              <p className="text-gray text-sm mt-1">
-                Your evaluation:{" "}
-                {userAssign?.find((sr) => sr.assignmentId == assignment.id)
-                  ?.status
-                  ? userAssign?.find((sr) => sr.assignmentId == assignment.id)
-                      ?.status
-                  : "/"}
-              </p>
             </div>
-            <div className="flex justify-between items-center">
-              {userAssign?.some((sr) => sr.assignmentId == assignment.id) ? (
-                <a
-                  className="basis-[100%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium hover:opacity-[0.8]"
-                  href={fileUrl(userAssign?.find((sr) => sr.assignmentId == assignment.id)?.submitLink)}
-                  target="_blank" rel="noopener noreferrer"
-                >
-                  Consult
-                </a>
-              ) : (
-                <button
-                  className="basis-[100%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium hover:opacity-[0.8]"
-                  onClick={() => handleConsultClick(assignment)}
-                >
-                  See Details
-                </button>
-              )}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {showModal && selectedAssignment && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-[100]">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              {selectedAssignment.name}
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">{selectedAssignment.name}</h2>
             <p className="mb-2 text-red-600">
               Deadline: {"  "}
               {new Date(selectedAssignment.timeEnd).toLocaleString()}
             </p>
             <p className="mb-4">
-              <strong className="text-primary">Activity instructions:</strong>{" "}
-              <br />
+              <strong className="text-primary">Activity instructions:</strong> <br />
               {selectedAssignment.description}
             </p>
             <div className="mb-4">
@@ -162,10 +157,7 @@ const AssignmentDetail = ({ assignments }) => {
             )}
             <form onSubmit={handleSubmitAssignment}>
               <div className="mb-4">
-                <label
-                  htmlFor="submission"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="submission" className="text-[#606060] font-medium block mb-1">
                   Upload Your Work
                 </label>
                 <input

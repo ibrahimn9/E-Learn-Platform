@@ -28,5 +28,5 @@ export default {
   createModule,
   deleteModule,
   editModule,
-  getModuleById
+  getModuleById,
 };

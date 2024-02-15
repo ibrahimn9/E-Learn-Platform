@@ -1,4 +1,3 @@
-import React from "react";
 import { formatDuration } from "../utils/format";
 
 /**
@@ -8,7 +7,10 @@ import { formatDuration } from "../utils/format";
 const MoocStatus = ({ mooc }) => {
   if (mooc.status === "processing") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800" role="status">
+      <span
+        className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800"
+        role="status"
+      >
         <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" aria-hidden="true" />
         Processing…
       </span>
@@ -23,7 +25,9 @@ const MoocStatus = ({ mooc }) => {
   }
   const length = formatDuration(mooc.durationSeconds);
   return length ? (
-    <span className="rounded bg-black/70 px-1.5 py-0.5 text-xs font-medium text-white">{length}</span>
+    <span className="rounded bg-black/70 px-1.5 py-0.5 text-xs font-medium text-white">
+      {length}
+    </span>
   ) : null;
 };
 

@@ -1,0 +1,27 @@
+module.exports = {
+  root: true,
+  env: { browser: true, es2022: true },
+  parserOptions: { ecmaVersion: "latest", sourceType: "module" },
+  settings: { react: { version: "18.2" } },
+  extends: [
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:react/jsx-runtime",
+    "plugin:react-hooks/recommended",
+    // turns off the rules Prettier takes care of
+    "prettier",
+  ],
+  plugins: ["react-refresh"],
+  ignorePatterns: ["dist", "node_modules"],
+  rules: {
+    "react-hooks/exhaustive-deps": "error",
+    "react/no-array-index-key": "error",
+    "react/prop-types": "off",
+    "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
+    "no-unused-vars": ["error", { args: "none", ignoreRestSiblings: true }],
+    eqeqeq: ["error", "smart"],
+  },
+  overrides: [
+    { files: ["*.config.js", ".eslintrc.cjs"], env: { node: true } },
+  ],
+};

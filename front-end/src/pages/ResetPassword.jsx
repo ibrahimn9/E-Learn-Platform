@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import auth from "../services/auth";
 import { errorMessage } from "../utils/apiError";
 
@@ -34,9 +34,7 @@ const ResetPassword = () => {
   return (
     <div className="h-screen w-full auth-bg flex justify-center items-center">
       <div className="h-auto w-[95%] md:w-[70%] lg:w-[42%] flex flex-col items-center mt-[-100px]">
-        <h3 className="text-[36px] font-semibold mt-8 text-center">
-          Reset password
-        </h3>
+        <h3 className="text-[36px] font-semibold mt-8 text-center">Reset password</h3>
         {errorMsg && (
           <div
             className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative mt-10 w-[80%]"

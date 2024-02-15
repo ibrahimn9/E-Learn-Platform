@@ -1,14 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { TeacherSideBar, TeacherNav } from "../../components";
-import { FaChevronRight } from "react-icons/fa";
-import { FaChevronDown } from "react-icons/fa";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
 import quiz from "../../services/quiz";
 import question from "../../services/question";
 import { IoMdAdd } from "react-icons/io";
-import { MdEdit } from "react-icons/md";
 import { MdDelete } from "react-icons/md";
 import { IoCheckbox } from "react-icons/io5";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
@@ -16,9 +13,13 @@ import { useNavigate } from "react-router-dom";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { errorMessage } from "../../utils/apiError";
 
+// options are only ever appended, but a stable key keeps each input bound to
+// its own option
+let lastOptionKey = 0;
+const blankOption = () => ({ key: ++lastOptionKey, text: "", isCorrect: false });
+
 const CreateQuiz = () => {
   const navigate = useNavigate();
-
 
   const { userData } = useStateContext();
 
@@ -29,7 +30,7 @@ const CreateQuiz = () => {
   const [modules, setModules] = useState([]);
 
   // fetch modules
-  const fetchModules = async () => {
+  const fetchModules = useCallback(async () => {
     try {
       const res = await teacher.getMyModules(id);
       const modulesData = await Promise.all(
@@ -43,7 +44,7 @@ const CreateQuiz = () => {
     } catch (error) {
       console.error("Error fetching modules and moocs:", error);
     }
-  };
+  }, [id]);
 
   // add quiz
   const [showModal, setShowModal] = useState(false);
@@ -89,7 +90,6 @@ const CreateQuiz = () => {
 
   //fetch quiz's questions
   const [questionsData, setQuestionsData] = useState();
-  const [refetchQuestions, setRefetchQuestions] = useState(false);
   const getQuizQuestions = async (quizId) => {
     const res = await quiz.getQuestionsByQuiz(quizId);
     setQuestionsData(res.data.data);
@@ -113,7 +113,7 @@ const CreateQuiz = () => {
   const [showAddQuestionModal, setShowAddQuestionModal] = useState(false);
   const [questionText, setQuestionText] = useState("");
   const [note, setNote] = useState("");
-  const [options, setOptions] = useState([{ text: "", isCorrect: false }]);
+  const [options, setOptions] = useState(() => [blankOption()]);
 
   const handleOptionChange = (index, field, value) => {
     const newOptions = options.map((option, i) => {
@@ -126,7 +126,7 @@ const CreateQuiz = () => {
   };
 
   const handleAddOption = () => {
-    setOptions([...options, { text: "", isCorrect: false }]);
+    setOptions([...options, blankOption()]);
   };
 
   const handleSubmit = async (e) => {
@@ -137,14 +137,14 @@ const CreateQuiz = () => {
       const response = await question.create({
         questionText,
         note,
-        options,
+        options: options.map(({ text, isCorrect }) => ({ text, isCorrect })),
         quizId: quizData.id,
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
         setQuestionText("");
         setNote("");
-        setOptions([{ text: "", isCorrect: false }]);
+        setOptions([blankOption()]);
         getQuizQuestions(quizData.id);
       }
     } catch (error) {
@@ -155,9 +155,7 @@ const CreateQuiz = () => {
   // delete question
 
   const handleDeleteQuestion = async (questionId) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this question?"
-    );
+    const confirmed = window.confirm("Are you sure you want to delete this question?");
     if (!confirmed) {
       return;
     }
@@ -174,7 +172,7 @@ const CreateQuiz = () => {
 
   useEffect(() => {
     fetchModules();
-  }, [refetchTModules]);
+  }, [fetchModules, refetchTModules]);
 
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">
@@ -183,22 +181,19 @@ const CreateQuiz = () => {
         <TeacherNav />
         <div className="px-2 md:px-6">
           {modules.map((module, index) => (
-            <div key={index} className="mt-6 mb-[100px]">
-              <h1 className="text-2xl font-bold text-primary mb-4">
-                {module.name}
-              </h1>
+            <div key={module.id} className="mt-6 mb-[100px]">
+              <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                {module.quiz.map((quiz, index) => (
+                {module.quiz.map((quiz) => (
                   <div
-                    key={index}
+                    key={quiz.id}
                     className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
                   >
                     <p className="pt-2 font-medium text-xl">{quiz.quizName}</p>
                     <div className="py-2">
                       <div className="flex w-full items-center justify-between">
                         <p className="text-gray text-sm">
-                          Deadline:{" "}
-                          {new Date(quiz.timeEnd).toLocaleDateString()}
+                          Deadline: {new Date(quiz.timeEnd).toLocaleDateString()}
                         </p>
                         <p className="text-gray text-sm">
                           Duration: {Math.floor(quiz.duration)} min
@@ -213,11 +208,7 @@ const CreateQuiz = () => {
                         Consult
                       </button>
                       <button
-                        onClick={() =>
-                          navigate(
-                            `${quiz.id}`
-                          )
-                        }
+                        onClick={() => navigate(`${quiz.id}`)}
                         className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
                       >
                         Student results
@@ -263,10 +254,7 @@ const CreateQuiz = () => {
               </div>
             )}
             <div className="mb-4">
-              <label
-                htmlFor="quizName"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="quizName" className="text-[#606060] font-medium block mb-1">
                 Enter the Quiz Name
               </label>
               <input
@@ -279,10 +267,7 @@ const CreateQuiz = () => {
               />
             </div>
             <div className="mb-4">
-              <label
-                htmlFor="quizDuration"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="quizDuration" className="text-[#606060] font-medium block mb-1">
                 Enter the Quiz Duration
               </label>
               <input
@@ -295,10 +280,7 @@ const CreateQuiz = () => {
               />
             </div>
             <div className="mb-4">
-              <label
-                htmlFor="quizEndTime"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="quizEndTime" className="text-[#606060] font-medium block mb-1">
                 Enter the Quiz End Time
               </label>
               <input
@@ -314,9 +296,7 @@ const CreateQuiz = () => {
                 onClick={(e) => handleAddQuiz(e)}
                 disabled={!quizName || !quizDuration || !quizEndTime}
                 className={`px-4 py-2 ${
-                  !quizName || !quizDuration || !quizEndTime
-                    ? "opacity-50"
-                    : "opacity-100"
+                  !quizName || !quizDuration || !quizEndTime ? "opacity-50" : "opacity-100"
                 } bg-blueState text-white rounded-md font-semibold`}
               >
                 Add
@@ -334,9 +314,7 @@ const CreateQuiz = () => {
       {showConsultModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-[100]">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[70%] max-h-[80%] overflow-y-auto">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              {quizData.quizName}
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">{quizData.quizName}</h2>
             {errorMsg && (
               <div
                 className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
@@ -369,15 +347,10 @@ const CreateQuiz = () => {
                 onSubmit={handleSubmit}
                 className="border border-gray4 rounded-md px-4 py-4 mt-4"
               >
-                <h2 className="text-xl font-medium text-darkGray mb-2">
-                  Add Question
-                </h2>
+                <h2 className="text-xl font-medium text-darkGray mb-2">Add Question</h2>
 
                 <div className="mb-4">
-                  <label
-                    htmlFor="questionText"
-                    className="text-[#606060] font-medium block mb-1"
-                  >
+                  <label htmlFor="questionText" className="text-[#606060] font-medium block mb-1">
                     Question Text
                   </label>
                   <input
@@ -390,10 +363,7 @@ const CreateQuiz = () => {
                   />
                 </div>
                 <div className="mb-4">
-                  <label
-                    htmlFor="note"
-                    className="text-[#606060] font-medium block mb-1"
-                  >
+                  <label htmlFor="note" className="text-[#606060] font-medium block mb-1">
                     Note
                   </label>
                   <input
@@ -406,16 +376,14 @@ const CreateQuiz = () => {
                   />
                 </div>
                 {options.map((option, index) => (
-                  <div key={index} className="mb-4">
+                  <div key={option.key} className="mb-4">
                     <label className="text-[#606060] font-medium block mb-1">
                       Option {index + 1}
                     </label>
                     <input
                       type="text"
                       value={option.text}
-                      onChange={(e) =>
-                        handleOptionChange(index, "text", e.target.value)
-                      }
+                      onChange={(e) => handleOptionChange(index, "text", e.target.value)}
                       placeholder={`Option ${index + 1} text`}
                       className="w-full px-4 py-2 border border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]"
                     />
@@ -423,13 +391,7 @@ const CreateQuiz = () => {
                       <input
                         type="checkbox"
                         checked={option.isCorrect}
-                        onChange={(e) =>
-                          handleOptionChange(
-                            index,
-                            "isCorrect",
-                            e.target.checked
-                          )
-                        }
+                        onChange={(e) => handleOptionChange(index, "isCorrect", e.target.checked)}
                         className="mr-2 mt-[3px]"
                       />
                       Correct
@@ -457,11 +419,9 @@ const CreateQuiz = () => {
 
             <div className="px-4 mt-8">
               {questionsData?.questions.map((question, index) => (
-                <div className="mt-4">
+                <div key={question.id} className="mt-4">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-darkGray text-md font-medium">
-                      Q{index + 1}
-                    </h4>
+                    <h4 className="text-darkGray text-md font-medium">Q{index + 1}</h4>
                     <div className="flex items-center gap-4 text-xl text-darkGray">
                       <MdDelete
                         onClick={() => handleDeleteQuestion(question.id)}
@@ -469,10 +429,8 @@ const CreateQuiz = () => {
                       />
                     </div>
                   </div>
-                  <h4 className="text-darkGray text-md font-medium">
-                    {question.questionText}
-                  </h4>
-                  {question.options.map((option, index) => {
+                  <h4 className="text-darkGray text-md font-medium">{question.questionText}</h4>
+                  {question.options.map((option) => {
                     if (option.isCorrect === 1)
                       return (
                         <div className="w-[80%] border border-green-400 bg-green-50 rounded-md py-2 px-2 mt-2 flex items-center gap-2">

@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { CourseSideBar, TeacherNav } from "../../components";
 import { FaChevronRight } from "react-icons/fa";
-import { FaChevronDown } from "react-icons/fa";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
@@ -18,14 +17,14 @@ const CourseManagement = () => {
   const [modules, setModules] = useState([]);
 
   // fetch modules
-  const fetchModules = async () => {
+  const fetchModules = useCallback(async () => {
     const res = await teacher.getMyModules(id);
     setModules(res.data.data);
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchModules();
-  }, [refetchTModules]);
+  }, [fetchModules, refetchTModules]);
 
   // add chapter
 
@@ -127,9 +126,7 @@ const CourseManagement = () => {
 
   // delete chapter
   const handleDeleteClick = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this chapter?"
-    );
+    const confirmDelete = window.confirm("Are you sure you want to delete this chapter?");
     if (confirmDelete) {
       try {
         await teacher.deleteChapter(id);
@@ -157,31 +154,22 @@ const CourseManagement = () => {
       <div className="relative sm:ml-[200px] md:ml-[260px]">
         <TeacherNav />
         <div className="px-2 md:px-6">
-          {modules.map((module, ix) => (
-            <div key={ix} className="mt-6 mb-[100px]">
-              <h1 className="text-2xl font-bold text-primary mb-4 break-words">
-                {module.name}
-              </h1>
+          {modules.map((module) => (
+            <div key={module.id} className="mt-6 mb-[100px]">
+              <h1 className="text-2xl font-bold text-primary mb-4 break-words">{module.name}</h1>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
                 {module.chapters.map((chapter, index) => (
-                  <div
-                    key={index}
-                    className="py-4 px-6 sm:px-2 md:px-10 bg-white rounded-md"
-                  >
+                  <div key={chapter.id} className="py-4 px-6 sm:px-2 md:px-10 bg-white rounded-md">
                     <p className="font-medium">{chapter.title}</p>
 
                     <div className="mb-8 mt-4 ml-2 min-h-[120px]">
-                      {chapter.documents.map((doc, index) => (
+                      {chapter.documents.map((doc) => (
                         <div
-                          key={index}
+                          key={doc.id}
                           className="flex items-center gap-2 text-primary text-md cursor-pointer"
                         >
                           <FaChevronRight />
-                          <a
-                            href={fileUrl(doc.file)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
+                          <a href={fileUrl(doc.file)} target="_blank" rel="noopener noreferrer">
                             <p>{doc.title}</p>
                           </a>
                         </div>
@@ -225,9 +213,7 @@ const CourseManagement = () => {
       {showModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-[100]">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              Add Chapter
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">Add Chapter</h2>
             {errorMsg && (
               <div
                 className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
@@ -245,10 +231,7 @@ const CourseManagement = () => {
               </div>
             )}
             <div className="mb-4">
-              <label
-                htmlFor="title"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="title" className="text-[#606060] font-medium block mb-1">
                 Enter the chapter title
               </label>
               <input
@@ -261,10 +244,7 @@ const CourseManagement = () => {
               />
             </div>
             <div className="mb-8">
-              <label
-                htmlFor="description"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="description" className="text-[#606060] font-medium block mb-1">
                 Enter the chapter description
               </label>
               <input
@@ -299,9 +279,7 @@ const CourseManagement = () => {
       {showBox && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-[100]">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              Insert Document
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">Insert Document</h2>
             {errorMsg1 && (
               <div
                 className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
@@ -319,37 +297,27 @@ const CourseManagement = () => {
               </div>
             )}
             <div className="mb-4">
-              <label
-                htmlFor="title"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="title" className="text-[#606060] font-medium block mb-1">
                 Enter the document title
               </label>
               <input
                 type="text"
                 id="title"
                 value={newDoc.title}
-                onChange={(e) =>
-                  setNewDoc({ ...newDoc, title: e.target.value })
-                }
+                onChange={(e) => setNewDoc({ ...newDoc, title: e.target.value })}
                 placeholder="Enter title"
                 className="w-full px-4 py-2 border border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]"
               />
             </div>
             <div className="mb-4">
-              <label
-                htmlFor="description"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="description" className="text-[#606060] font-medium block mb-1">
                 Enter the document description
               </label>
               <input
                 type="text"
                 id="description"
                 value={newDoc.description}
-                onChange={(e) =>
-                  setNewDoc({ ...newDoc, description: e.target.value })
-                }
+                onChange={(e) => setNewDoc({ ...newDoc, description: e.target.value })}
                 placeholder="Enter description"
                 className="w-full px-4 py-2 border border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]"
               />
@@ -370,9 +338,7 @@ const CourseManagement = () => {
               Import document file
               <input
                 type="file"
-                onChange={(e) =>
-                  setNewDoc({ ...newDoc, file: e.target.files[0] })
-                }
+                onChange={(e) => setNewDoc({ ...newDoc, file: e.target.files[0] })}
                 className="hidden"
               />
             </label>

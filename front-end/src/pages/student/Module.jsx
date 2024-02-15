@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   TeacherNav,
-  StudentSideBar,
   MoocDetail,
   ResourceDetail,
   QuizDetail,
@@ -71,9 +70,7 @@ const Module = () => {
         <TeacherNav />
         <div className="px-2 md:px-6">
           <div className="py-6">
-            <h1 className="text-2xl font-bold text-primary mb-6">
-              {moduleData?.name}
-            </h1>
+            <h1 className="text-2xl font-bold text-primary mb-6">{moduleData?.name}</h1>
             <div className="flex justify-between lg:justify-around  border-gray4 border-b-[3px] w-full">
               {TABS.map((item) => (
                 <div

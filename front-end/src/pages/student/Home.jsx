@@ -1,14 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { TeacherNav, StudentSideBar } from "../../components";
-import { useStateContext } from "../../context/StateContext";
 import images from "../../constants/images";
 import student from "../../services/student";
-import cohort from "../../services/cohort";
 import { useNavigate } from "react-router-dom";
 import useCurrentUser from "../../hooks/useCurrentUser";
 
 const Home = () => {
-  const { userData } = useStateContext();
   const { user } = useCurrentUser();
   const id = user?.id;
 
@@ -18,7 +15,7 @@ const Home = () => {
 
   const [modules, setModules] = useState([]);
 
-  const fetchModules = async () => {
+  const fetchModules = useCallback(async () => {
     const res = await student.getModulesByStudentId(id);
 
     const sortedModules = res.data.data.sort((a, b) => {
@@ -31,11 +28,11 @@ const Home = () => {
       return 0;
     });
     setModules(sortedModules);
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchModules();
-  }, []);
+  }, [fetchModules]);
 
   return (
     <div className="h-auto pb-8 bg-[#EFF5FF]">
@@ -48,18 +45,14 @@ const Home = () => {
               <h1 className="text-2xl font-bold text-gray mb-4">My Courses</h1>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                {modules.map((module, index) => (
+                {modules.map((module) => (
                   <div
-                    key={index}
-                    onClick={() =>
-                      navigate(`/student/${id}/modules/${module.id}`)
-                    }
+                    key={module.id}
+                    onClick={() => navigate(`/student/${id}/modules/${module.id}`)}
                     className="cursor-pointer p-4 bg-white rounded-md shadow-md"
                   >
                     <img src={images.mooc} className="w-full" alt="mooc" />
-                    <p className="pt-4 pb-2 font-medium text-primary text-center">
-                      {module.name}
-                    </p>
+                    <p className="pt-4 pb-2 font-medium text-primary text-center">{module.name}</p>
                   </div>
                 ))}
               </div>

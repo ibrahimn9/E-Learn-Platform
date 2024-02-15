@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { StudentSideBar, TeacherNav } from "../../components";
 import assignment from "../../services/assignment";
@@ -26,7 +26,10 @@ const Assignments = () => {
     assignment
       .getMyAssignments()
       .then((res) => !cancelled && setItems(res.data.data))
-      .catch((err) => !cancelled && setError(err.response?.data?.message || "Assignments could not be loaded."))
+      .catch(
+        (err) =>
+          !cancelled && setError(err.response?.data?.message || "Assignments could not be loaded.")
+      )
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
@@ -40,7 +43,11 @@ const Assignments = () => {
         <TeacherNav />
         <div className="px-2 md:px-6 py-6">
           <h1 className="text-2xl font-bold text-primary mb-6">My assignments</h1>
-          {loading && <p role="status" className="text-gray">Loading...</p>}
+          {loading && (
+            <p role="status" className="text-gray">
+              Loading...
+            </p>
+          )}
           {error && (
             <p role="alert" className="px-4 py-2 rounded-md bg-red-100 text-red-800">
               {error}

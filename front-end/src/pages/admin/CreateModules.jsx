@@ -1,14 +1,12 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { AdminNav, ModuleTable } from "../../components";
 import { IoSearchOutline } from "react-icons/io5";
 import { FaPlus } from "react-icons/fa6";
 import images from "../../constants/images";
-import cohort from "../../services/cohort";
 import { useStateContext } from "../../context/StateContext";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
 import users from "../../services/users";
-import admin from "../../services/admin";
 import _class from "../../services/class";
 import useClickOutside from "../../hooks/useClickOutside";
 import module from "../../services/module";
@@ -46,20 +44,14 @@ const CreateModules = () => {
   const [searchTeacher, setSearchTeacher] = useState("");
 
   const filtredTeachers = allTeachers.filter((teacher) => {
-    return (
-      !searchTeacher ||
-      teacher.fullName.toLowerCase().includes(searchTeacher.toLowerCase())
-    );
+    return !searchTeacher || teacher.fullName.toLowerCase().includes(searchTeacher.toLowerCase());
   });
 
   // filter editor
   const [searchEditor, setSearchEditor] = useState("");
 
   const filtredEditors = allTeachers.filter((teacher) => {
-    return (
-      !searchEditor ||
-      teacher.fullName.toLowerCase().includes(searchEditor.toLowerCase())
-    );
+    return !searchEditor || teacher.fullName.toLowerCase().includes(searchEditor.toLowerCase());
   });
 
   // add module
@@ -131,9 +123,7 @@ const CreateModules = () => {
     <div className="min-h-screen bg-[#EFF5FF] overflow-hidden">
       <AdminNav />
       <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
-        <h1 className="text-3xl font-bold text-primary mb-16">
-          Module Management
-        </h1>
+        <h1 className="text-3xl font-bold text-primary mb-16">Module Management</h1>
         <div className="mx-auto max-w-xl flex items-center justify-center gap-6 mb-8">
           <button
             onClick={handleAddModuleClick}
@@ -166,10 +156,7 @@ const CreateModules = () => {
               </div>
             )}
             <div className="mb-4">
-              <label
-                htmlFor="module"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="module" className="text-[#606060] font-medium block mb-1">
                 Enter the Module name
               </label>
               <input
@@ -182,10 +169,7 @@ const CreateModules = () => {
               />
             </div>
             <div className="mb-4">
-              <label
-                htmlFor="des"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="des" className="text-[#606060] font-medium block mb-1">
                 Enter the description
               </label>
               <input
@@ -241,11 +225,9 @@ const CreateModules = () => {
                   <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
                     {filtredEditors.map((teacher, index) => (
                       <div
-                        key={index}
+                        key={teacher.id}
                         onClick={() => {
-                          editor === teacher.id
-                            ? setEditor("")
-                            : setEditor(teacher.id);
+                          editor === teacher.id ? setEditor("") : setEditor(teacher.id);
                         }}
                         className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
                       >
@@ -297,14 +279,10 @@ const CreateModules = () => {
                   <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
                     {filtredTeachers.map((teacher, index) => (
                       <div
-                        key={index}
+                        key={teacher.id}
                         onClick={() => {
                           teachers?.includes(teacher.id)
-                            ? setTeachers(
-                                teachers.filter(
-                                  (teacherID) => teacherID !== teacher.id
-                                )
-                              )
+                            ? setTeachers(teachers.filter((teacherID) => teacherID !== teacher.id))
                             : setTeachers(teachers.concat(teacher.id));
                         }}
                         className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
@@ -343,14 +321,12 @@ const CreateModules = () => {
                   <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
                     {allClasses
                       .sort((a, b) => a.id - b.id)
-                      ?.map((_class, index) => (
+                      ?.map((_class) => (
                         <div
-                          key={index}
+                          key={_class.id}
                           onClick={() => {
                             classes.includes(_class.id)
-                              ? setClasses(
-                                  classes.filter((cls) => cls !== _class.id)
-                                )
+                              ? setClasses(classes.filter((cls) => cls !== _class.id))
                               : setClasses(classes.concat(_class.id));
                           }}
                           className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"

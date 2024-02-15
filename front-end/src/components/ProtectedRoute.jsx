@@ -1,4 +1,3 @@
-import React from "react";
 import { Navigate, Outlet, useLocation, useParams } from "react-router-dom";
 import { useStateContext } from "../context/StateContext";
 import Forbidden from "../pages/Forbidden";

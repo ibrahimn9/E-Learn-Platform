@@ -1,4 +1,3 @@
-import React from "react";
 import { IoMdNotificationsOutline } from "react-icons/io";
 import images from "../constants/images";
 import { useNavigate } from "react-router-dom";
@@ -11,7 +10,6 @@ const AdminNav = () => {
 
   const { userData } = useStateContext();
   const logout = useLogout();
-
 
   return (
     <nav className="bg-white shadow-md bg-opacity-98 sticky top-0 z-10">

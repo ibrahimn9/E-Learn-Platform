@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { TeacherSideBar, TeacherNav } from "../../components";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
@@ -16,15 +16,12 @@ import { errorMessage } from "../../utils/apiError";
 const Resource = () => {
   const { userData } = useStateContext();
 
-  const [selectedType, setSelectedType] = useState();
-
   const types = [
     { name: "ytVd", icon: <FaYoutube /> },
     { name: "ytPl", icon: <RiPlayList2Fill /> },
     { name: "ytCh", icon: <BiSolidUserRectangle /> },
     { name: "ot", icon: <FaLink /> },
   ];
-
 
   const { user } = useCurrentUser();
   const id = user?.id;
@@ -34,7 +31,7 @@ const Resource = () => {
   const [modules, setModules] = useState([]);
 
   // fetch modules
-  const fetchModules = async () => {
+  const fetchModules = useCallback(async () => {
     try {
       const res = await teacher.getMyModules(id);
       const modulesData = await Promise.all(
@@ -49,11 +46,11 @@ const Resource = () => {
     } catch (error) {
       console.error("Error fetching modules and moocs:", error);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchModules();
-  }, [refetchTModules]);
+  }, [fetchModules, refetchTModules]);
 
   // add resource
 
@@ -101,7 +98,6 @@ const Resource = () => {
     }
   };
 
-
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">
       <TeacherSideBar />
@@ -109,13 +105,11 @@ const Resource = () => {
         <TeacherNav />
         <div className="px-2 md:px-6">
           {modules?.map((module, index) => (
-            <div key={index} className="mt-6 mb-[100px]">
-              <h1 className="text-2xl font-bold text-primary mb-4">
-                {module.name}
-              </h1>
+            <div key={module.id} className="mt-6 mb-[100px]">
+              <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                {module.resources.map((resource, index) => (
-                  <div key={index} className="relative">
+                {module.resources.map((resource) => (
+                  <div key={resource.id} className="relative">
                     <div className="absolute flex justify-center items-center w-[50px] h-[50px] rounded-full bg-primary text-white text-[25px] left-[95%] top-0 translate-x-[-50%] translate-y-[-50%]">
                       {types.find((type) => type.name === resource.type)?.icon}
                     </div>
@@ -170,10 +164,7 @@ const Resource = () => {
               </div>
             )}
             <div className="mb-4">
-              <label
-                htmlFor="title"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="title" className="text-[#606060] font-medium block mb-1">
                 Enter the Resource description
               </label>
               <input
@@ -186,10 +177,7 @@ const Resource = () => {
               />
             </div>
             <div className="mb-4">
-              <label
-                htmlFor="link"
-                className="text-[#606060] font-medium block mb-1"
-              >
+              <label htmlFor="link" className="text-[#606060] font-medium block mb-1">
                 Enter the link
               </label>
               <input

@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { TeacherSideBar, TeacherNav } from "../../components";
-import { FaChevronRight, FaChevronDown } from "react-icons/fa";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
@@ -11,7 +10,6 @@ import useCurrentUser from "../../hooks/useCurrentUser";
 
 const Assignment = () => {
   const navigate = useNavigate();
-
 
   const { userData } = useStateContext();
   const { refetchTModules, setRefetchTModules } = useStateContext();
@@ -29,7 +27,7 @@ const Assignment = () => {
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
-  const fetchModules = async () => {
+  const fetchModules = useCallback(async () => {
     try {
       const res = await teacher.getMyModules(id);
       const modulesData = await Promise.all(
@@ -43,11 +41,11 @@ const Assignment = () => {
     } catch (error) {
       console.error("Error fetching modules and moocs:", error);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchModules();
-  }, [refetchTModules]);
+  }, [fetchModules, refetchTModules]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -97,19 +95,15 @@ const Assignment = () => {
         <TeacherNav />
         <div className="px-2 md:px-6">
           {modules.map((module, index) => (
-            <div key={index} className="mt-6 mb-[100px]">
-              <h1 className="text-2xl font-bold text-primary mb-4">
-                {module.name}
-              </h1>
+            <div key={module.id} className="mt-6 mb-[100px]">
+              <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                {module.assignments.map((assignment, index) => (
+                {module.assignments.map((assignment) => (
                   <div
-                    key={index}
+                    key={assignment.id}
                     className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
                   >
-                    <p className="pt-2 font-medium text-xl">
-                      {assignment.name}
-                    </p>
+                    <p className="pt-2 font-medium text-xl">{assignment.name}</p>
                     <div className="py-2">
                       <div className="">
                         <p className="text-gray text-sm">
@@ -121,7 +115,8 @@ const Assignment = () => {
                     <div className="flex justify-between items-center">
                       <a
                         href={fileUrl(assignment.uploadedLink)}
-                        target="_blank" rel="noopener noreferrer"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
                       >
                         Consult
@@ -137,9 +132,7 @@ const Assignment = () => {
                 ))}
                 {userData.userData.id === module.editorId && (
                   <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[200px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
-                    <p className="font-medium text-center z-10">
-                      Create new Assignment
-                    </p>
+                    <p className="font-medium text-center z-10">Create new Assignment</p>
                     <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-30%] cursor-pointer">
                       <img
                         src={images.addElps}
@@ -157,9 +150,7 @@ const Assignment = () => {
       {showModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-[100]">
           <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              Add Assignment
-            </h2>
+            <h2 className="text-2xl font-bold text-primary mb-4">Add Assignment</h2>
             {errorMsg && (
               <div
                 className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
@@ -181,10 +172,7 @@ const Assignment = () => {
               onSubmit={(e) => handleSubmitAssignment(e, modules[0].id)}
             >
               <div className="mb-4 w-full">
-                <label
-                  htmlFor="assignmentName"
-                  className="text-[#606060] font-medium block mb-1"
-                >
+                <label htmlFor="assignmentName" className="text-[#606060] font-medium block mb-1">
                   Enter the Assignment Name
                 </label>
                 <input

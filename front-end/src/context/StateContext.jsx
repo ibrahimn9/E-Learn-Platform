@@ -37,9 +37,6 @@ export const StateContext = ({ children }) => {
   const [refetchModules, setRefetchModules] = useState(false);
   const [refetchTModules, setRefetchTModules] = useState(false);
 
-  //teacher
-  const [isSideBarOpen, setIsSideBarOpen] = useState(false);
-
   /** Forget everything about the signed-in user (after logout). */
   const resetState = useCallback(() => {
     setUserData({});
@@ -48,7 +45,6 @@ export const StateContext = ({ children }) => {
     setRefetchCohorts(false);
     setRefetchModules(false);
     setRefetchTModules(false);
-    setIsSideBarOpen(false);
   }, []);
 
   return (
@@ -75,4 +71,5 @@ export const StateContext = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- the hook belongs with its provider
 export const useStateContext = () => useContext(Context);

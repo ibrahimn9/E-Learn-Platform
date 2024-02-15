@@ -32,5 +32,5 @@ export default {
   createCohort,
   deleteCohort,
   editCohort,
-  getCohortById
+  getCohortById,
 };
