@@ -1,20 +1,20 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const { protect, allowedTo } = require("../controllers/authController");
+const { protect, allowedTo } = require("../middlewares/auth");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const {
+  listModules,
+  getModule,
   createModule,
-  deleteModule,
-  getModuleAll,
-  getModuleById,
   updateModule,
+  deleteModule,
 } = require("../controllers/moduleController");
-const { createChapter, getAllChapters } = require("../controllers/chapterController");
-const { getMoocByModule } = require("../controllers/moocController");
-const { getAllResourcesByModuleId } = require("../controllers/resourceController");
-const { fetchQuizByModule } = require("../controllers/quizController");
-const { getStudentAssignments } = require("../controllers/assignmentController");
-const { getUserResults } = require("../controllers/resultController");
+const { createChapter, listChapters } = require("../controllers/chapterController");
+const { listModuleMoocs } = require("../controllers/moocController");
+const { listModuleResources } = require("../controllers/resourceController");
+const { listModuleQuizzes } = require("../controllers/quizController");
+const { listModuleAssignments } = require("../controllers/assignmentController");
+const { listMyModuleResults } = require("../controllers/resultController");
 const { getModuleProgress } = require("../controllers/progressController");
 const {
   createModuleValidator,
@@ -29,7 +29,7 @@ router.use(protect);
 
 router
   .route("/")
-  .get(allowedTo("admin", "teacher"), searchModuleValidator, getModuleAll)
+  .get(allowedTo("admin", "teacher"), searchModuleValidator, listModules)
   .post(allowedTo("admin"), createModuleValidator, createModule);
 
 // Everything below /:moduleId needs access to that module
@@ -37,22 +37,22 @@ const moduleAccess = requireModuleAccess(moduleOf.param("moduleId"));
 
 router
   .route("/:moduleId")
-  .get(moduleAccess, getModuleById)
+  .get(moduleAccess, getModule)
   .put(allowedTo("admin"), updateModuleValidator, updateModule)
   .delete(allowedTo("admin"), deleteModule);
 
 router
   .route("/:moduleId/chapters")
-  .get(moduleAccess, getAllChapters)
+  .get(moduleAccess, listChapters)
   .post(allowedTo("teacher"), moduleAccess, chapterValidator, createChapter);
 
-router.get("/:moduleId/moocs", moduleAccess, getMoocByModule);
-router.get("/:moduleId/resources", moduleAccess, getAllResourcesByModuleId);
-router.get("/:moduleId/quizzes", moduleAccess, fetchQuizByModule);
-router.get("/:moduleId/assignments", moduleAccess, getStudentAssignments);
+router.get("/:moduleId/moocs", moduleAccess, listModuleMoocs);
+router.get("/:moduleId/resources", moduleAccess, listModuleResources);
+router.get("/:moduleId/quizzes", moduleAccess, listModuleQuizzes);
+router.get("/:moduleId/assignments", moduleAccess, listModuleAssignments);
 
 // The signed-in student's own quiz results and reading progress
-router.get("/:moduleId/results", allowedTo("student"), moduleAccess, getUserResults);
+router.get("/:moduleId/results", allowedTo("student"), moduleAccess, listMyModuleResults);
 router.get("/:moduleId/progress", allowedTo("student"), moduleAccess, getModuleProgress);
 
 module.exports = router;

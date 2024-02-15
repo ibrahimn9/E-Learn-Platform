@@ -1,13 +1,13 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const { protect, allowedTo } = require("../controllers/authController");
+const { protect, allowedTo } = require("../middlewares/auth");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const {
   createResource,
-  getResourceById,
+  getResource,
   updateResource,
   deleteResource,
-  getAllResources,
+  listResources,
 } = require("../controllers/resourceController");
 const {
   createResourceValidator,
@@ -23,7 +23,7 @@ const resourceAccess = requireModuleAccess(moduleOf.resource("resourceId"));
 
 router
   .route("/")
-  .get(allowedTo("teacher", "admin"), searchResourceValidator, getAllResources)
+  .get(allowedTo("teacher", "admin"), searchResourceValidator, listResources)
   .post(
     allowedTo("teacher"),
     createResourceValidator,
@@ -32,7 +32,7 @@ router
   );
 router
   .route("/:resourceId")
-  .get(resourceAccess, getResourceById)
+  .get(resourceAccess, getResource)
   .put(allowedTo("teacher"), resourceAccess, updateResourceValidator, updateResource)
   .delete(allowedTo("teacher"), resourceAccess, deleteResource);
 

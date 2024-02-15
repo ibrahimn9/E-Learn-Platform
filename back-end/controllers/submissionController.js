@@ -1,69 +1,33 @@
-const ApiError = require("../utils/ApiError");
 const asyncHandler = require("express-async-handler");
-const Submission = require("../models/submission.model.js");
-const File = require("../models/file.model.js");
-const withTransaction = require("../utils/transaction");
-const { discardUpload, removePublicFile } = require("../utils/files");
+const assignmentService = require("../services/assignmentService");
 
-/**-----------------------------------------------
- * @desc    submit (or replace) the current student's work for an assignment
- *          until its deadline; locked once the teacher evaluated it
- * @route   /api/v1/submission/:assignmentId
- * @method  POST
- * @access  Student of the module
-------------------------------------------------*/
-const submitAssignment = asyncHandler(async (req, res, next) => {
-  const { file } = req;
-  if (!file) {
-    return next(new ApiError("A file is required", 400));
-  }
-  const { assignmentId } = req.params;
-  const studentId = req.user.id;
-  try {
-    const [[window]] = await Submission.submissionWindow(assignmentId, studentId);
-    if (!window) throw new ApiError("There is no assignment for this id", 404);
-    if (window.closed) throw new ApiError("The deadline of this assignment has passed", 403);
-    if (window.evaluated) {
-      throw new ApiError("Your submission was already evaluated and cannot be changed", 409);
-    }
+/**
+ * @desc    Hand in (or replace) the signed-in student's work, until the
+ *          deadline and before it is evaluated
+ * @route   POST /api/v1/assignments/:assignmentId/submissions (multipart: file)
+ * @access  student of the module
+ */
+const submitWork = asyncHandler(async (req, res) => {
+	const { replaced } = await assignmentService.submitWork(req.params.assignmentId, req.user.id, req.file);
+	res.status(replaced ? 200 : 201).json({ message: replaced ? "Submission updated" : "Submission saved" });
+});
 
-    // multer already stored the file under a safe, unique name
-    const fileUrl = `/uploads/${file.filename}`;
-    const [[existing]] = await Submission.findByStudentIdAndAssignmentId(assignmentId, studentId);
-    await withTransaction(async (conn) => {
-      if (existing) {
-        await Submission.replaceLink(existing.id, fileUrl, conn);
-        await File.deleteSubmissionFiles(assignmentId, studentId, conn);
-      } else {
-        await new Submission(assignmentId, studentId, 1, fileUrl).save(conn);
-      }
-      await new File(studentId, assignmentId, file.originalname, fileUrl, "submission").save(conn);
-    });
-    if (existing) removePublicFile(existing.submitLink);
+/**
+ * @route   GET /api/v1/submissions/mine
+ * @access  student
+ */
+const listMySubmissions = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await assignmentService.submissionsOfStudent(req.user.id) });
+});
 
-    res
-      .status(existing ? 200 : 201)
-      .json({ message: existing ? "Submission updated" : "Submission saved" });
-  } catch (err) {
-    discardUpload(file);
-    if (err.code === "ER_DUP_ENTRY") {
-      return next(new ApiError("Your submission is already being saved", 409));
-    }
-    throw err;
-  }
+/**
+ * @desc    Every student's submission for an assignment
+ * @route   GET /api/v1/assignments/:assignmentId/submissions
+ * @access  teacher of the module
+ */
+const listAssignmentSubmissions = asyncHandler(async (req, res) => {
+	const data = await assignmentService.submissionsOfAssignment(req.params.assignmentId);
+	res.status(200).json({ data });
 });
-const showUserSubmission = asyncHandler(async (req, res) => {
-  // the current student's own submissions
-  const [result] = await Submission.findByStudentId(req.user.id);
-  res.status(200).json({ data: result });
-});
-const showAssignmentSubmission = asyncHandler(async (req, res) => {
-  // every student's submission for this assignment (teacher view)
-  const [result] = await Submission.findByAssignmentId(req.params.assignmentId);
-  res.status(200).json({ data: result });
-});
-module.exports = {
-  submitAssignment,
-  showUserSubmission,
-  showAssignmentSubmission,
-};
+
+module.exports = { submitWork, listMySubmissions, listAssignmentSubmissions };

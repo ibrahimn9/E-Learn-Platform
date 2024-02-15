@@ -1,55 +1,32 @@
-const Chapter = require('../models/chapter.model.js');
-const groupBy = require("../utils/groupBy");
-const Document = require("../models/document.model.js");
-
 const asyncHandler = require("express-async-handler");
-const { deleteWithFiles } = require("../utils/storedFiles");
+const courseService = require("../services/courseService");
 
-/**-----------------------------------------------
- * @desc    insert new chapter
- * @route   /api/v1/teacher/chapter/insert-new-chapter/:moduleId
- * @method  POST
- * @access  Teacher
-------------------------------------------------*/
-
-const createChapter =asyncHandler(async (req,res,next)=>{
-    const {title,description,} = req.body;
-    const {moduleId} =req.params;
-    const chapter = new Chapter(title,description,moduleId);
-    await chapter.save();
-    return res.status(201).json({message: "Chapter created successfully" });
+/**
+ * @route   POST /api/v1/modules/:moduleId/chapters
+ * @access  teacher of the module
+ */
+const createChapter = asyncHandler(async (req, res) => {
+	await courseService.createChapter(req.params.moduleId, req.body);
+	res.status(201).json({ message: "Chapter created successfully" });
 });
 
-/**-----------------------------------------------
- * @desc    get all chapters
- * @route   /api/v1/teacher/chapter/:moduleId
- * @method  GET
- * @access  Teacher
-------------------------------------------------*/
+/**
+ * @desc    The chapters of a module with their documents
+ * @route   GET /api/v1/modules/:moduleId/chapters
+ * @access  users with access to the module
+ */
+const listChapters = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await courseService.chaptersOfModule(req.params.moduleId) });
+});
 
-const getAllChapters = asyncHandler(async(req,res,next)=>{
-    const {moduleId} =req.params;
-    const [chapters] = await Chapter.getAllByModuleId(moduleId);
-    if(!chapters){
-        return res.status(404).json({message:'chapters not found'});
-    }
-    const [documents] = await Document.getAllDocumentsForChapters(chapters.map((c) => c.id));
-    const byChapter = groupBy(documents, "chapterId");
-    for (const chapter of chapters) {
-        chapter.documents = byChapter.get(chapter.id) || [];
-    }
-    return res.status(200).json({ data: chapters }); 
-})
+/**
+ * @desc    Delete a chapter, its documents and their files
+ * @route   DELETE /api/v1/chapters/:chapterId
+ * @access  teacher of the module
+ */
+const deleteChapter = asyncHandler(async (req, res) => {
+	await courseService.deleteChapter(req.params.chapterId);
+	res.status(204).send();
+});
 
-const deleteChapter = asyncHandler(async (req,res,next)=>{
-    const {chapterId} = req.params;
-    // its documents are deleted by the FK cascade; remove their files too
-    await deleteWithFiles("chapter", chapterId, () => Chapter.deleteById(chapterId));
-    res.status(204).send();
-})
-
-module.exports = {
-    createChapter,
-    getAllChapters,
-    deleteChapter
-}
+module.exports = { createChapter, listChapters, deleteChapter };

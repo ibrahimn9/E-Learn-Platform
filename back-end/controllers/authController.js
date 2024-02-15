@@ -1,270 +1,99 @@
-const bcrypt = require("bcrypt");
-const jwt = require("jsonwebtoken");
 const asyncHandler = require("express-async-handler");
-const User = require("../models/user.model.js");
-const VerificationToken = require("../models/verificationToken.model.js");
-const ApiError = require("../utils/ApiError.js");
-const createToken = require("../utils/createToken.js");
-const toPublicUser = require("../utils/publicUser.js");
-const { setAuthCookie, clearAuthCookie, COOKIE_NAME } = require("../utils/authCookie.js");
-const { sendTemplateEmail, formatDuration } = require("../utils/mailer.js");
-const { generateToken, hashToken, TOKEN_TTL_MINUTES } = require("../utils/tokens.js");
-const { replaceToken, consumeToken } = require("../utils/tokenStore.js");
-const withTransaction = require("../utils/transaction.js");
-const config = require("../config/index");
+const authService = require("../services/authService");
+const { setAuthCookie, clearAuthCookie, COOKIE_NAME } = require("../utils/authCookie");
 
 const GENERIC_RESET_MESSAGE =
 	"If an account exists for this email, password reset instructions have been sent";
 const GENERIC_VERIFY_MESSAGE =
 	"If this account exists and is not verified yet, a new verification email has been sent";
 
+/** Sets the session cookie and answers with the signed-in user. */
+const sendSession = (res, { token, user, role }, message) =>
+	setAuthCookie(res, token).status(200).json({ message, data: { user, role } });
+
 /**
- * Finds an account by email.
- * @returns {Promise<{ user: object, role: string } | null>} the row includes the password hash
+ * @desc    Sign in (any role). An unverified account gets a 202 and an email.
+ * @route   POST /api/v1/auth/sign-in
+ * @access  public
  */
-const findUserByEmail = async (email) => {
-	const [[user]] = await User.findByEmail(email);
-	return user ? { user, role: user.role } : null;
-};
-
-/** Verifies a JWT and returns its payload, or null when invalid/expired. */
-const decodeToken = (token) => {
-	try {
-		return jwt.verify(token, config.jwt.secret);
-	} catch (err) {
-		return null;
+const signIn = asyncHandler(async (req, res) => {
+	const result = await authService.signIn(req.body.email, req.body.password);
+	if (result.verificationRequired) {
+		// no session yet, the user must confirm the email first
+		return res.status(202).json({
+			message: "A verification email was sent, please check your inbox",
+			data: { verificationRequired: true },
+		});
 	}
-};
-
-/** Opens a session: sets the cookie and returns the public user. */
-const startSession = async (res, userId, message) => {
-	// same user shape as GET /auth/me
-	const user = await User.findById(userId);
-	const { role } = user;
-	const token = createToken([user.id, role, user.tokenVersion]);
-	setAuthCookie(res, token)
-		.status(200)
-		.json({ message, data: { user: toPublicUser(user), role } });
-};
-
-/** Issues a fresh verification token and emails the link. */
-const sendVerificationEmail = async (user) => {
-	const { token, hash, expiresAt } = generateToken("verify");
-	await replaceToken(user.id, "verify", hash, expiresAt);
-	await sendTemplateEmail({
-		to: user.email,
-		subject: "Confirm your email address",
-		template: "verify-email",
-		data: {
-			fullName: user.fullName,
-			actionUrl: `${config.frontendUrl}/verify-email/${user.id}/${token}`,
-			expiresIn: formatDuration(TOKEN_TTL_MINUTES.verify),
-		},
-	});
-};
-
-/**-----------------------------------------------
- * @desc    Sign in (admin, teacher or student)
- * @route   /api/v1/auth/signIn
- * @method  POST
- * @access  public
-------------------------------------------------*/
-const signInController = asyncHandler(async (req, res, next) => {
-	const { email, password } = req.body;
-	const found = await findUserByEmail(email);
-	if (!found || !(await bcrypt.compare(password, found.user.password))) {
-		return next(new ApiError("Invalid email or password", 400));
-	}
-	const { user } = found;
-
-	if (user.isVerified) {
-		return startSession(res, user.id, "Logged in successfully");
-	}
-
-	// Unverified account: (re)send the verification link unless one is pending
-	const [[activeToken]] = await VerificationToken.findActiveForUser(user.id, "verify");
-	if (activeToken) {
-		return next(
-			new ApiError("A verification email was already sent, please check your inbox", 400)
-		);
-	}
-	await sendVerificationEmail(user);
-	// 202: no session yet, the user must confirm the email first
-	res.status(202).json({
-		message: "A verification email was sent, please check your inbox",
-		data: { verificationRequired: true },
-	});
+	sendSession(res, result.session, "Logged in successfully");
 });
 
-/**-----------------------------------------------
- * @desc    Verify a user account from the emailed link
- * @route   /api/v1/auth/:userId/verify/:token
- * @method  GET
+/**
+ * @desc    Verify the email address from the emailed link, and sign in
+ * @route   POST /api/v1/auth/verify-email
  * @access  public
- ------------------------------------------------*/
-const verifyUserAccountCtrl = asyncHandler(async (req, res, next) => {
-	const [[tokenRow]] = await VerificationToken.findValid(hashToken(req.body.token), "verify");
-	if (!tokenRow || String(tokenRow.userId) !== String(req.body.userId)) {
-		return next(new ApiError("This link is invalid or has expired", 400));
-	}
-	const user = await User.findById(tokenRow.userId);
-	if (!user) {
-		return next(new ApiError("This link is invalid or has expired", 400));
-	}
-	await withTransaction(async (conn) => {
-		await consumeToken(tokenRow.id, conn);
-		await User.setVerified(user.id, true, conn);
-	});
-	await startSession(res, user.id, "Your account is verified");
+ */
+const verifyEmail = asyncHandler(async (req, res) => {
+	const session = await authService.verifyEmail(req.body.userId, req.body.token);
+	sendSession(res, session, "Your account is verified");
 });
 
-/** Authentication middleware: loads the user of the session cookie. */
-const protect = asyncHandler(async (req, res, next) => {
-	// 1) the session cookie must be present
-	const token = req.cookies[COOKIE_NAME];
-	if (!token) {
-		return next(
-			new ApiError("You are not logged in. Please log in to access this route", 401)
-		);
-	}
-	// 2) signature and expiry must be valid
-	const decoded = decodeToken(token);
-	if (!decoded) {
-		return next(new ApiError("Invalid or expired session, please log in again", 401));
-	}
-	// 3) the user must still exist (a deleted user keeps a valid token)
-	const user = await User.findById(decoded.userId);
-	if (!user) {
-		return next(new ApiError("The user that belongs to this token no longer exists", 401));
-	}
-	// 4) the session must not have been revoked (logout / password reset)
-	if ((decoded.tv || 0) !== (user.tokenVersion || 0)) {
-		return next(new ApiError("Your session has ended, please log in again", 401));
-	}
-	// the role comes from the database, never from the token
-	req.role = user.role;
-	req.user = toPublicUser(user);
-	next();
+/**
+ * @desc    Sign out (ends every session of the user)
+ * @route   POST /api/v1/auth/sign-out
+ * @access  public
+ */
+const signOut = asyncHandler(async (req, res) => {
+	await authService.signOut(req.cookies[COOKIE_NAME]);
+	clearAuthCookie(res).status(200).json({ message: "Logged out successfully" });
 });
 
-/** Authorization middleware: only lets the given roles through. */
-const allowedTo =
-	(...roles) =>
-	(req, res, next) => {
-		if (!roles.includes(req.role)) {
-			return next(new ApiError("You are not allowed to access this route", 403));
-		}
-		next();
-	};
-
-/**-----------------------------------------------
- * @desc    Sign out (revokes every session of the user)
- * @route   /api/v1/auth/logOut
- * @method  POST
+/**
+ * @desc    Email a password reset link
+ * @route   POST /api/v1/auth/forgot-password
  * @access  public
- ------------------------------------------------*/
-const logoutController = asyncHandler(async (req, res) => {
-	const decoded = decodeToken(req.cookies[COOKIE_NAME]);
-	if (decoded) {
-		await User.incrementTokenVersion(decoded.userId);
-	}
-	clearAuthCookie(res);
-	res.status(200).json({ message: "Logged out successfully" });
-});
-
-/**-----------------------------------------------
- * @desc    Send a password reset link
- * @route   /api/v1/auth/forgot-password
- * @method  POST
- * @access  public
- ------------------------------------------------*/
-const forgotPasswordController = asyncHandler(async (req, res) => {
-	const found = await findUserByEmail(req.body.email);
-	// Same answer whether or not the account exists (no user enumeration)
-	if (!found) {
-		return res.status(200).json({ message: GENERIC_RESET_MESSAGE });
-	}
-	const { user } = found;
-
-	// Previous reset links become invalid
-	const { token, hash, expiresAt } = generateToken("reset");
-	await replaceToken(user.id, "reset", hash, expiresAt);
-
-	await sendTemplateEmail({
-		to: user.email,
-		subject: "Reset your password",
-		template: "reset-password",
-		data: {
-			fullName: user.fullName,
-			actionUrl: `${config.frontendUrl}/reset-password?token=${token}`,
-			expiresIn: formatDuration(TOKEN_TTL_MINUTES.reset),
-		},
-	});
+ */
+const forgotPassword = asyncHandler(async (req, res) => {
+	await authService.requestPasswordReset(req.body.email);
+	// same answer whether or not the account exists
 	res.status(200).json({ message: GENERIC_RESET_MESSAGE });
 });
 
-/**-----------------------------------------------
- * @desc    Set a new password from a reset / invitation link
- * @route   /api/v1/auth/reset-password/:token
- * @method  POST
+/**
+ * @desc    Set a new password from a reset or invitation link
+ * @route   POST /api/v1/auth/reset-password
  * @access  public
- ------------------------------------------------*/
-const resetPasswordController = asyncHandler(async (req, res, next) => {
-	const [[tokenRow]] = await VerificationToken.findValid(hashToken(req.body.token), "reset");
-	if (!tokenRow) {
-		return next(new ApiError("Invalid or expired token", 400));
-	}
-	const user = await User.findById(tokenRow.userId);
-	if (!user) {
-		return next(new ApiError("Invalid or expired token", 400));
-	}
-	const passwordHash = await bcrypt.hash(req.body.newPassword, 12);
-	await withTransaction(async (conn) => {
-		// The token is single-use, even when two requests race with it
-		await consumeToken(tokenRow.id, conn);
-		await User.setPasswordHash(user.id, passwordHash, conn);
-		// The user proved they own the email address
-		await User.setVerified(user.id, true, conn);
-		// Log out every existing session after a password change
-		await User.incrementTokenVersion(user.id, conn);
-	});
-
+ */
+const resetPassword = asyncHandler(async (req, res) => {
+	await authService.resetPassword(req.body.token, req.body.newPassword);
 	res.status(200).json({ message: "Password updated successfully" });
 });
 
-/**-----------------------------------------------
- * @desc    Resend the verification email
- * @route   /api/v1/auth/resend-Email
- * @method  POST
+/**
+ * @desc    Send the verification email again
+ * @route   POST /api/v1/auth/resend-verification
  * @access  public
- ------------------------------------------------*/
-const resendEmail = asyncHandler(async (req, res) => {
-	const found = await findUserByEmail(req.body.email);
-	// Same answer whether or not the account exists (no user enumeration)
-	if (found && !found.user.isVerified) {
-		await sendVerificationEmail(found.user);
-	}
+ */
+const resendVerification = asyncHandler(async (req, res) => {
+	await authService.resendVerification(req.body.email);
 	res.status(200).json({ message: GENERIC_VERIFY_MESSAGE });
 });
 
-/**-----------------------------------------------
- * @desc    Current authenticated user
- * @route   /api/v1/auth/me
- * @method  GET
- * @access  authenticated
- ------------------------------------------------*/
+/**
+ * @desc    The signed-in user
+ * @route   GET /api/v1/auth/me
+ * @access  signed in
+ */
 const getMe = (req, res) => {
 	res.status(200).json({ data: { user: req.user, role: req.role } });
 };
 
 module.exports = {
-	signInController,
-	verifyUserAccountCtrl,
-	logoutController,
-	forgotPasswordController,
-	resetPasswordController,
-	resendEmail,
-	allowedTo,
-	protect,
+	signIn,
+	verifyEmail,
+	signOut,
+	forgotPassword,
+	resetPassword,
+	resendVerification,
 	getMe,
 };

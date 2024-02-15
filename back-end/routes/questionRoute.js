@@ -1,6 +1,6 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const { protect, allowedTo } = require("../controllers/authController");
+const { protect, allowedTo } = require("../middlewares/auth");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const { updateQuestion, deleteQuestion } = require("../controllers/questionController");
 const { updateQuestionValidator } = require("../validators/questionValidator");

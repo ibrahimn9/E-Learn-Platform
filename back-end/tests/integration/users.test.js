@@ -97,3 +97,42 @@ describe("sessions", () => {
 		expect(res.status).toBe(403);
 	});
 });
+
+describe("teacher links only accept teachers", () => {
+	test("a module cannot list a student among its teachers", async () => {
+		const res = await admin.post("/api/v1/modules").send({
+			name: "Networks",
+			semester: "S2",
+			classes: [ids.class],
+			teachers: [ids.teacher, ids.student],
+			editor: ids.teacher,
+		});
+		expect(res.status).toBe(400);
+		expect(res.body.message).toContain(String(ids.student));
+		const [modules] = await db.query("SELECT 1 FROM modules WHERE name = 'Networks'");
+		expect(modules).toHaveLength(0);
+	});
+
+	test("a student cannot be a module's editor", async () => {
+		const res = await admin.put(`/api/v1/modules/${ids.module}`).send({ editor: ids.student });
+		expect(res.status).toBe(400);
+	});
+
+	test("a cohort cannot list the admin among its teachers", async () => {
+		const res = await admin
+			.put(`/api/v1/cohorts/${ids.cohort}`)
+			.send({ groupNumber: 1, teachers: [ids.admin] });
+		expect(res.status).toBe(400);
+	});
+});
+
+describe("unknown ids are 404s", () => {
+	test.each([
+		["cohort", (id) => `/api/v1/cohorts/${id}`],
+		["class", (id) => `/api/v1/classes/${id}`],
+		["mooc", (id) => `/api/v1/moocs/${id}`],
+	])("GET a %s that does not exist", async (_, url) => {
+		const res = await admin.get(url(999999));
+		expect(res.status).toBe(404);
+	});
+});

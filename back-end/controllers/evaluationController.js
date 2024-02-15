@@ -1,38 +1,24 @@
-const ApiError = require("../utils/ApiError");
 const asyncHandler = require("express-async-handler");
-const AssignmentResult = require("../models/assignmentResult.model");
-const Submission = require("../models/submission.model");
-const evaluateSubmission = asyncHandler(async (req, res, next) => {
-  const { status, studentId } = req.body;
-  // The student must have submitted something to be evaluated
-  const [[submission]] = await Submission.findByStudentIdAndAssignmentId(
-    req.params.assignmentId,
-    studentId
-    );
-    
-    
-  if (!submission) {
-    return next(new ApiError(`There is no submission for that`, 404));
-  }
+const assignmentService = require("../services/assignmentService");
 
-  const [existing] = await AssignmentResult.findByAssignmentAndStudent(
-    req.params.assignmentId,
-    studentId
-  );
-  // One evaluation per student and assignment (unique key): the upsert stays
-  // correct even when two evaluations of the same pair race each other
-  await new AssignmentResult(req.params.assignmentId, studentId, status).upsert();
-  if (existing.length) {
-    return res.status(200).json({ message: "Evaluation updated successfully" });
-  }
-  res.status(201).json({ message: "Evaluation added successfully" });
+/**
+ * @desc    Evaluate a student's submission (or change the evaluation)
+ * @route   POST /api/v1/assignments/:assignmentId/evaluations
+ * @access  teacher of the module
+ */
+const evaluateSubmission = asyncHandler(async (req, res) => {
+	const { created } = await assignmentService.evaluate(req.params.assignmentId, req.body);
+	res
+		.status(created ? 201 : 200)
+		.json({ message: created ? "Evaluation added successfully" : "Evaluation updated successfully" });
 });
 
-const getAssignmentEvaluation = asyncHandler(async (req, res, next) => {
-  const [result] = await AssignmentResult.findByAssignmentId(
-    req.params.assignmentId
-  );
-  res.status(200).json({ data: result });
+/**
+ * @route   GET /api/v1/assignments/:assignmentId/evaluations
+ * @access  teacher of the module
+ */
+const listEvaluations = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await assignmentService.evaluationsOfAssignment(req.params.assignmentId) });
 });
 
-module.exports = { getAssignmentEvaluation, evaluateSubmission };
+module.exports = { evaluateSubmission, listEvaluations };

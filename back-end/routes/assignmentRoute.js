@@ -2,27 +2,20 @@ const express = require("express");
 const { query } = require("express-validator");
 const { validateIdParams } = require("../validators/common");
 const validate = require("../middlewares/validator");
-const db = require("../config/database");
-const { protect, allowedTo } = require("../controllers/authController");
+const { protect, allowedTo } = require("../middlewares/auth");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const { upload } = require("../middlewares/multer");
 const {
+  listAssignments,
   createAssignment,
   getAssignment,
-  getAssignmentFile,
-  deleteAssignment,
   updateAssignment,
-  getAssignments,
-  getMyAssignments,
+  deleteAssignment,
+  listMyAssignments,
+  downloadAssignmentFile,
 } = require("../controllers/assignmentController");
-const {
-  submitAssignment,
-  showAssignmentSubmission,
-} = require("../controllers/submissionController");
-const {
-  evaluateSubmission,
-  getAssignmentEvaluation,
-} = require("../controllers/evaluationController");
+const { submitWork, listAssignmentSubmissions } = require("../controllers/submissionController");
+const { evaluateSubmission, listEvaluations } = require("../controllers/evaluationController");
 const {
   createAssignmentValidator,
   updateAssignmentValidator,
@@ -37,20 +30,8 @@ const listAssignmentsValidator = [
   validate,
 ];
 
-// Teachers only list their own assignments
-const scopeToTeacher = (req, res, next) => {
-  if (req.role === "teacher") req.query.teacherId = req.user.id;
-  next();
-};
-
 const assignmentAccess = requireModuleAccess(moduleOf.assignment("assignmentId"));
-const fileAccess = requireModuleAccess(async (req) => {
-  const [[row]] = await db.execute(
-    "SELECT a.module_id FROM files f JOIN assignments a ON a.id = f.assignment_id WHERE f.id = ?",
-    [req.params.fileId]
-  );
-  return row && row.moduleId;
-});
+const fileAccess = requireModuleAccess(moduleOf.file("fileId"));
 
 // /api/v1/assignments (a module's assignments: GET /modules/:moduleId/assignments)
 const router = validateIdParams(express.Router());
@@ -58,7 +39,7 @@ router.use(protect);
 
 router
   .route("/")
-  .get(allowedTo("teacher", "admin"), listAssignmentsValidator, scopeToTeacher, getAssignments)
+  .get(allowedTo("teacher", "admin"), listAssignmentsValidator, listAssignments)
   .post(
     allowedTo("teacher"),
     upload.single("file"),
@@ -67,8 +48,8 @@ router
     createAssignment
   );
 // every assignment of the signed-in student, across modules
-router.get("/mine", allowedTo("student"), getMyAssignments);
-router.get("/files/:fileId", fileAccess, getAssignmentFile);
+router.get("/mine", allowedTo("student"), listMyAssignments);
+router.get("/files/:fileId", fileAccess, downloadAssignmentFile);
 
 router
   .route("/:assignmentId")
@@ -79,12 +60,12 @@ router
 // Students hand in their work, teachers read it
 router
   .route("/:assignmentId/submissions")
-  .get(allowedTo("teacher"), assignmentAccess, showAssignmentSubmission)
-  .post(allowedTo("student"), assignmentAccess, upload.single("file"), submitAssignment);
+  .get(allowedTo("teacher"), assignmentAccess, listAssignmentSubmissions)
+  .post(allowedTo("student"), assignmentAccess, upload.single("file"), submitWork);
 
 router
   .route("/:assignmentId/evaluations")
-  .get(allowedTo("teacher"), assignmentAccess, getAssignmentEvaluation)
+  .get(allowedTo("teacher"), assignmentAccess, listEvaluations)
   .post(allowedTo("teacher"), assignmentAccess, evaluateValidator, evaluateSubmission);
 
 module.exports = router;

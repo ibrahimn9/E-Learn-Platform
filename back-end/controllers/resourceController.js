@@ -1,58 +1,64 @@
 const asyncHandler = require("express-async-handler");
-const ApiError = require("../utils/ApiError.js");
-const Resource = require("../models/resource.model.js");
+const resourceService = require("../services/resourceService");
 
-const createResource = asyncHandler(async (req, res, next) => {
-  // validated by createResourceValidator (http(s) links only)
-  const { description, type, link, moduleId } = req.body;
-  const [{ insertId }] = await new Resource(description || null, type, link, moduleId).save();
-  res.status(201).json({ message: "Resource added successfully", data: { id: insertId } });
+/**
+ * @desc    Resources, by description and type
+ * @route   GET /api/v1/resources?description=&type=
+ * @access  admin, teacher
+ */
+const listResources = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await resourceService.listResources(req.query) });
 });
 
-const getResourceById = asyncHandler(async (req, res, next) => {
-  const [[data]] = await Resource.findById(req.params.resourceId);
-  if (!data) {
-    return next(new ApiError("There is no Data", 404));
-  }
-  res.status(200).json({ data });
+/**
+ * @desc    Add a link to a module (http and https links only)
+ * @route   POST /api/v1/resources
+ * @access  teacher of the module
+ */
+const createResource = asyncHandler(async (req, res) => {
+	const id = await resourceService.createResource(req.body);
+	res.status(201).json({ message: "Resource added successfully", data: { id } });
 });
 
-const getAllResources = asyncHandler(async (req, res, next) => {
-  const { description, type } = req.query;
-  const [data] = await Resource.fetchAll(description, type);
-  if (!data) {
-    return next(new ApiError("There is no Data", 404));
-  }
-  res.status(200).json({ data });
+/**
+ * @route   GET /api/v1/resources/:resourceId
+ * @access  users with access to the module
+ */
+const getResource = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await resourceService.getResource(req.params.resourceId) });
 });
 
-const updateResource = asyncHandler(async (req, res, next) => {
-  const { description, link } = req.body;
-  await Resource.updateResource(description, link, req.params.resourceId);
-  res.status(200).json({ message: "Resource updated successfully" });
+/**
+ * @route   PUT /api/v1/resources/:resourceId
+ * @access  teacher of the module
+ */
+const updateResource = asyncHandler(async (req, res) => {
+	await resourceService.updateResource(req.params.resourceId, req.body);
+	res.status(200).json({ message: "Resource updated successfully" });
 });
 
-const deleteResource = asyncHandler(async (req, res, next) => {
-  const [[document]] = await Resource.findById(req.params.resourceId);
-  if (!document) {
-    return next(
-      new ApiError(`No resource for this id ${req.params.resourceId}`, 404)
-    );
-  }
-  await Resource.deleteById(req.params.resourceId);
-  res.status(204).send();
+/**
+ * @route   DELETE /api/v1/resources/:resourceId
+ * @access  teacher of the module
+ */
+const deleteResource = asyncHandler(async (req, res) => {
+	await resourceService.deleteResource(req.params.resourceId);
+	res.status(204).send();
 });
 
-const getAllResourcesByModuleId = asyncHandler(async (req, res, next) => {
-  const [data] = await Resource.findByModuleId(req.params.moduleId);
-  res.status(200).json({ data });
+/**
+ * @route   GET /api/v1/modules/:moduleId/resources
+ * @access  users with access to the module
+ */
+const listModuleResources = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await resourceService.resourcesOfModule(req.params.moduleId) });
 });
 
 module.exports = {
-  deleteResource,
-  getAllResources,
-  getResourceById,
-  updateResource,
-  createResource,
-  getAllResourcesByModuleId,
+	listResources,
+	createResource,
+	getResource,
+	updateResource,
+	deleteResource,
+	listModuleResources,
 };

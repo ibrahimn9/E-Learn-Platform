@@ -1,48 +1,31 @@
 const asyncHandler = require("express-async-handler");
+const accountService = require("../services/accountService");
 const User = require("../models/user.model");
 const { listOptions } = require("../utils/listQuery");
-const ApiError = require("../utils/ApiError");
-const Teacher = require("../models/teacher.model");
 
-/**-----------------------------------------------
- * @desc    get USER ALL
- * @route   /api/v1/users?name ,email= ,role=  
- * @method  GET
- * @access  Admin
-------------------------------------------------*/
-const getUserAll = asyncHandler(async (req, res) => {
-  const { role, name, email } = req.query;
-  // editors are the teachers that can be picked as a module editor
-  if (role === "editor") {
-    const [data] = await Teacher.getEditors();
-    return res.status(200).json({ data });
-  }
-  const { rows, meta } = await User.search(
-    { role, name, email, createdBy: req.user.id },
-    listOptions(req.query, User.SORT_SPEC)
-  );
-  if (role === "teacher") {
-    const modulesByTeacher = await Teacher.getModulesForTeachers(rows.map((u) => u.id));
-    for (const user of rows) {
-      user.modules = modulesByTeacher.get(user.id);
-    }
-  }
-  // An empty search is not an error: answer with an empty list
-  res.status(200).json({ data: rows, meta });
+/**
+ * @desc    The admin's user directory (students and teachers), searchable
+ *          and paginated. role=editor lists module editors instead.
+ * @route   GET /api/v1/users?role=&name=&email=
+ * @access  admin
+ */
+const listUsers = asyncHandler(async (req, res) => {
+	const { rows, meta } = await accountService.directory(
+		req.query,
+		listOptions(req.query, User.SORT_SPEC),
+		req.user.id
+	);
+	res.status(200).json(meta ? { data: rows, meta } : { data: rows });
 });
 
-/**-----------------------------------------------
- * @desc    One student or teacher created by the admin. `role` is
- *          optional; when given, the account must have that role.
+/**
+ * @desc    One student or teacher; when `role` is given it must match
  * @route   GET /api/v1/users/:userId?role=
- * @access  Admin
-------------------------------------------------*/
-const getUserById = asyncHandler(async (req, res, next) => {
-  const user = await User.findCreatedBy(req.params.userId, req.user.id);
-  if (!user || (req.query.role && user.role !== req.query.role)) {
-    return next(new ApiError("User not found", 404));
-  }
-  res.status(200).json({ data: user, role: user.role });
+ * @access  admin
+ */
+const getUser = asyncHandler(async (req, res) => {
+	const user = await accountService.getAccount(req.params.userId, req.query.role, req.user.id);
+	res.status(200).json({ data: user, role: user.role });
 });
 
-module.exports = { getUserAll, getUserById };
+module.exports = { listUsers, getUser };

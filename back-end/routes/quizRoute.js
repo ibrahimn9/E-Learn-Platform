@@ -1,22 +1,17 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const { protect, allowedTo } = require("../controllers/authController");
+const { protect, allowedTo } = require("../middlewares/auth");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const {
+  searchQuizzes,
   createQuiz,
+  getQuiz,
+  updateQuiz,
   deleteQuiz,
-  editQuiz,
-  getQuizById,
-  searchQuiz,
-  getStudentQuiz,
+  listMyQuizzes,
 } = require("../controllers/quizController");
-const {
-  addSingleQuestion,
-  addMultipleQuestion,
-  getQuestionsQuiz,
-  getQuestionsQuizStudent,
-} = require("../controllers/questionController");
-const { submitResult, getQuizResults } = require("../controllers/resultController");
+const { listQuestions, addQuestion, addQuestions } = require("../controllers/questionController");
+const { startAttempt, submitResult, listQuizResults } = require("../controllers/resultController");
 const {
   createQuizValidator,
   editQuizValidator,
@@ -34,7 +29,7 @@ router.use(protect);
 
 router
   .route("/")
-  .get(allowedTo("teacher", "admin"), searchQuizValidator, searchQuiz)
+  .get(allowedTo("teacher", "admin"), searchQuizValidator, searchQuizzes)
   .post(
     allowedTo("teacher"),
     createQuizValidator,
@@ -42,31 +37,31 @@ router
     createQuiz
   );
 // every quiz of the signed-in student, across modules
-router.get("/mine", allowedTo("student"), getStudentQuiz);
+router.get("/mine", allowedTo("student"), listMyQuizzes);
 
 // Everything below /:quizId needs access to the quiz's module
 router.use("/:quizId", requireModuleAccess(moduleOf.quiz("quizId")));
 
 router
   .route("/:quizId")
-  .get(getQuizById)
-  .put(allowedTo("teacher"), editQuizValidator, editQuiz)
+  .get(getQuiz)
+  .put(allowedTo("teacher"), editQuizValidator, updateQuiz)
   .delete(allowedTo("teacher"), deleteQuiz);
 
 // The teacher's view of the questions, with the right answers
 router
   .route("/:quizId/questions")
-  .get(allowedTo("teacher", "admin"), getQuestionsQuiz)
-  .post(allowedTo("teacher"), addQuestionValidator, addSingleQuestion);
-router.post("/:quizId/questions/bulk", allowedTo("teacher"), addQuestionsValidator, addMultipleQuestion);
+  .get(allowedTo("teacher", "admin"), listQuestions)
+  .post(allowedTo("teacher"), addQuestionValidator, addQuestion);
+router.post("/:quizId/questions/bulk", allowedTo("teacher"), addQuestionsValidator, addQuestions);
 
 // A student starts (or resumes) an attempt: the questions without answers
 // and the seconds left. A teacher may preview the student view.
-router.post("/:quizId/attempt", allowedTo("student", "teacher"), getQuestionsQuizStudent);
+router.post("/:quizId/attempt", allowedTo("student", "teacher"), startAttempt);
 
 router
   .route("/:quizId/results")
-  .get(allowedTo("teacher", "admin"), getQuizResults)
+  .get(allowedTo("teacher", "admin"), listQuizResults)
   .post(allowedTo("student"), submitResultValidator, submitResult);
 
 module.exports = router;

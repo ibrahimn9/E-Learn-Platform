@@ -1,96 +1,70 @@
 const asyncHandler = require("express-async-handler");
-const { listOptions } = require("../utils/listQuery");
-const ApiError = require("../utils/ApiError");
-const fs = require("fs");
+const moocService = require("../services/moocService");
 const Mooc = require("../models/mooc.model");
-const { canAccessModule } = require("../middlewares/access");
-const { enqueue } = require("../jobs/queue");
-const { deleteWithFiles } = require("../utils/storedFiles");
+const { listOptions } = require("../utils/listQuery");
 
-/** Removes an uploaded file that will not be kept. */
-const discardFile = (file) => {
-	if (file) fs.promises.unlink(file.path).catch(() => {});
-};
-
-/**-----------------------------------------------
- * @desc    Upload a MOOC video (multipart field "mooc")
- * @route   /api/v1/moocs/upload
- * @method  POST
- * @access  Teacher of the module
-------------------------------------------------*/
-const uploadMooc = asyncHandler(async (req, res, next) => {
-	const { videoTitle, videoDescription, moduleId } = req.body;
-	if (!(await canAccessModule(req.user, req.role, moduleId))) {
-		discardFile(req.file);
-		return next(new ApiError("You do not have access to this module", 403));
-	}
-
-	const mooc = new Mooc(videoTitle, videoDescription, `/videos/${req.file.filename}`, moduleId);
-	// on failure the error middleware deletes the uploaded video
-	const [{ insertId: moocId }] = await mooc.save("processing");
-
-	// Transcoding and the thumbnail run in the background: the teacher does
-	// not wait for them, the video shows as "processing" until it is ready
-	await enqueue("process-video", { moocId, filename: req.file.filename });
-
+/**
+ * @desc    Upload a video (multipart: mooc, videoTitle, videoDescription, moduleId).
+ *          It is processed in the background: 202, status "processing".
+ * @route   POST /api/v1/moocs
+ * @access  teacher of the module
+ */
+const uploadMooc = asyncHandler(async (req, res) => {
+	const id = await moocService.uploadMooc(req.body, req.file, req.user, req.role);
 	res.status(202).json({
 		message: "Video uploaded, it will be available once processed",
-		data: { id: moocId, status: "processing" },
+		data: { id, status: "processing" },
 	});
 });
 
-const getAllMooc = asyncHandler(async (req, res, next) => {
-	const { title, description, moduleId } = req.query;
-	const { rows, meta } = await Mooc.search(
-		// a teacher only lists the videos of the modules they work on
-		{ title, description, moduleId, teacherId: req.role === "teacher" ? req.user.id : null },
-		listOptions(req.query, Mooc.SORT_SPEC)
+/**
+ * @desc    Search videos by title, description and module (paginated)
+ * @route   GET /api/v1/moocs?title=&description=&moduleId=
+ * @access  admin, teacher (their modules)
+ */
+const searchMoocs = asyncHandler(async (req, res) => {
+	const { rows, meta } = await moocService.searchMoocs(
+		req.query,
+		listOptions(req.query, Mooc.SORT_SPEC),
+		req.user,
+		req.role
 	);
 	res.status(200).json({ data: rows, meta });
 });
 
-const getMoocByModule = asyncHandler(async (req, res, next) => {
-	// students only see the videos that are ready to play
-	const [result] = await Mooc.fetchByModuleId(req.params.moduleId, {
-		onlyReady: req.role === "student",
-	});
-	if (!result) {
-		return next(new ApiError("there is no Mooc", 404));
-	}
-	res.status(200).json({ data: result });
+/**
+ * @desc    The videos of a module (students: only the ready ones)
+ * @route   GET /api/v1/modules/:moduleId/moocs
+ * @access  users with access to the module
+ */
+const listModuleMoocs = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await moocService.moocsOfModule(req.params.moduleId, req.role) });
 });
 
-const getMoocById = asyncHandler(async (req, res, next) => {
-	const { moocId } = req.params;
-	const [[result]] = await Mooc.findById(moocId);
-	if (!result) {
-		return next(new ApiError(`There is no result for this request`, 400));
-	}
-	res.status(200).json({ data: result });
+/**
+ * @route   GET /api/v1/moocs/:moocId
+ * @access  users with access to the module
+ */
+const getMooc = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await moocService.getMooc(req.params.moocId) });
 });
-const updateMooc = asyncHandler(async (req, res, next) => {
-	const [[document]] = await Mooc.findById(req.params.moocId);
-	if (!document) {
-		return next(new ApiError(`No Mooc for this id ${req.params.moocId}`, 404));
-	}
-	const { title, description } = req.body;
-	await Mooc.updateMooc(title, description, req.params.moocId);
+
+/**
+ * @route   PUT /api/v1/moocs/:moocId
+ * @access  teacher of the module
+ */
+const updateMooc = asyncHandler(async (req, res) => {
+	await moocService.updateMooc(req.params.moocId, req.body);
 	res.status(200).json({ message: "Video updated successfully" });
 });
 
-const deleteMooc = asyncHandler(async (req, res, next) => {
-	const [[document]] = await Mooc.findById(req.params.moocId);
-	if (!document) {
-		return next(new ApiError(`No mooc for this id ${req.params.moocId}`, 404));
-	}
-	await deleteWithFiles("mooc", req.params.moocId, () => Mooc.deleteById(req.params.moocId));
+/**
+ * @route   DELETE /api/v1/moocs/:moocId
+ * @access  teacher of the module
+ */
+const deleteMooc = asyncHandler(async (req, res) => {
+	await moocService.deleteMooc(req.params.moocId);
 	res.status(204).send();
 });
-module.exports = {
-	uploadMooc,
-	getMoocById,
-	getAllMooc,
-	updateMooc,
-	deleteMooc,
-	getMoocByModule,
-};
+
+module.exports = { uploadMooc, searchMoocs, listModuleMoocs, getMooc, updateMooc, deleteMooc };

@@ -25,6 +25,13 @@ class Teacher {
     );
   }
 
+  /** The ids, among `ids`, that belong to teacher accounts. */
+  static async existingIds(ids) {
+    if (!ids.length) return new Set();
+    const [rows] = await db.query("SELECT id FROM users WHERE id IN (?) AND role = 'teacher'", [ids]);
+    return new Set(rows.map((row) => row.id));
+  }
+
   static removeById(id) {
     return User.removeById(id, "teacher");
   }

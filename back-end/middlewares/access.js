@@ -1,77 +1,25 @@
 /**
- * Ownership / access-control helpers.
- *
- * Roles alone are not enough: a teacher may only manage content of the
- * modules they teach, and a student may only read the modules of their
- * cohort. These middlewares resolve the module an entity belongs to and
- * check that the authenticated user is attached to it.
+ * Access-control middlewares. They resolve the module a request is about
+ * and apply the rules of services/accessService.js.
  */
 const asyncHandler = require("express-async-handler");
-const db = require("../config/database");
 const ApiError = require("../utils/ApiError");
-
-/** Returns true when the user may access the given module. */
-const canAccessModule = async (user, role, moduleId) => {
-	if (!user || !moduleId) return false;
-	if (role === "admin") return true;
-	if (role === "teacher") {
-		const [rows] = await db.execute(
-			`SELECT 1 FROM modules m
-			 LEFT JOIN module_teachers mta
-			   ON mta.module_id = m.id AND mta.teacher_id = ?
-			 WHERE m.id = ? AND (m.editor_id = ? OR mta.teacher_id IS NOT NULL)
-			 LIMIT 1`,
-			[user.id, moduleId, user.id]
-		);
-		return rows.length > 0;
-	}
-	if (role === "student") {
-		const [rows] = await db.execute(
-			`SELECT 1 FROM module_cohorts mca
-			 JOIN student_profiles sp ON sp.cohort_id = mca.cohort_id
-			 WHERE sp.user_id = ? AND mca.module_id = ?
-			 LIMIT 1`,
-			[user.id, moduleId]
-		);
-		return rows.length > 0;
-	}
-	return false;
-};
-
-const firstValue = async (sql, params) => {
-	const [rows] = await db.execute(sql, params);
-	return rows[0] ? Object.values(rows[0])[0] : undefined;
-};
+const { canAccessModule, moduleIdOf, ENTITIES } = require("../services/accessService");
 
 /**
  * Resolvers: (req) => Promise<moduleId | undefined>.
- * Each one finds the module that owns the entity referenced by the request.
+ * moduleOf.param("moduleId") and moduleOf.body("moduleId") read the id from
+ * the request; moduleOf.quiz("quizId"), moduleOf.chapter("chapterId")...
+ * find the module that owns the entity named by the route parameter.
  */
 const moduleOf = {
 	param: (name) => async (req) => req.params[name],
 	body: (...names) => async (req) =>
 		names.map((name) => req.body && req.body[name]).find(Boolean),
-	chapter: (name) => (req) =>
-		firstValue("SELECT module_id FROM chapters WHERE id = ?", [req.params[name]]),
-	document: (name) => (req) =>
-		firstValue(
-			"SELECT c.module_id FROM documents d JOIN chapters c ON c.id = d.chapter_id WHERE d.id = ?",
-			[req.params[name]]
-		),
-	quiz: (name) => (req) =>
-		firstValue("SELECT module_id FROM quizzes WHERE id = ?", [req.params[name]]),
-	question: (name) => (req) =>
-		firstValue(
-			"SELECT q.module_id FROM questions qu JOIN quizzes q ON q.id = qu.quiz_id WHERE qu.id = ?",
-			[req.params[name]]
-		),
-	assignment: (name) => (req) =>
-		firstValue("SELECT module_id FROM assignments WHERE id = ?", [req.params[name]]),
-	mooc: (name) => (req) =>
-		firstValue("SELECT module_id FROM moocs WHERE id = ?", [req.params[name]]),
-	resource: (name) => (req) =>
-		firstValue("SELECT module_id FROM resources WHERE id = ?", [req.params[name]]),
 };
+for (const entity of ENTITIES) {
+	moduleOf[entity] = (name) => (req) => moduleIdOf(entity, req.params[name]);
+}
 
 /**
  * Middleware factory: resolves the module with `resolver` and rejects the
@@ -101,4 +49,4 @@ const requireSelf = (paramName) => (req, res, next) => {
 	return next(new ApiError("You can only access your own data", 403));
 };
 
-module.exports = { canAccessModule, requireModuleAccess, requireSelf, moduleOf };
+module.exports = { requireModuleAccess, requireSelf, moduleOf };

@@ -1,14 +1,14 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const { protect, allowedTo } = require("../controllers/authController");
+const { protect, allowedTo } = require("../middlewares/auth");
 const {
-  deleteSpecialty,
-  getClassAll,
-  getClassById,
-  addSpecialty,
-  updateSpecialty,
+  listClasses,
+  getClass,
+  createClass,
+  updateClass,
+  deleteClass,
+  deleteClassStudents,
 } = require("../controllers/classController");
-const { removeStudentsByClassId } = require("../controllers/adminController");
 const {
   addSpecialtyValidator,
   updateSpecialtyValidator,
@@ -19,12 +19,12 @@ const {
 const router = validateIdParams(express.Router());
 router.use(protect, allowedTo("admin"));
 
-router.route("/").get(searchClassValidator, getClassAll).post(addSpecialtyValidator, addSpecialty);
+router.route("/").get(searchClassValidator, listClasses).post(addSpecialtyValidator, createClass);
 router
   .route("/:classId")
-  .get(getClassById)
-  .put(updateSpecialtyValidator, updateSpecialty)
-  .delete(deleteSpecialty);
-router.delete("/:classId/students", removeStudentsByClassId);
+  .get(getClass)
+  .put(updateSpecialtyValidator, updateClass)
+  .delete(deleteClass);
+router.delete("/:classId/students", deleteClassStudents);
 
 module.exports = router;

@@ -1,37 +1,45 @@
 const asyncHandler = require("express-async-handler");
-const groupBy = require("../utils/groupBy");
-const Module = require("../models/module.model");
-const Chapter = require("../models/chapter.model");
-const Document = require("../models/document.model");
+const accountService = require("../services/accountService");
+const moduleService = require("../services/moduleService");
+const createdMessage = require("./createdMessage");
 
+/**
+ * @desc    Create a teacher. Without a password they get an invitation email.
+ * @route   POST /api/v1/teachers
+ * @access  admin
+ */
+const createTeacher = asyncHandler(async (req, res) => {
+	const { invited } = await accountService.createTeacher(req.body, req.user.id);
+	res.status(201).json(createdMessage("Teacher", invited));
+});
 
+/**
+ * @desc    Import teachers from a CSV file (fullName, email, password?)
+ * @route   POST /api/v1/teachers/import
+ * @access  admin
+ */
+const importTeachers = asyncHandler(async (req, res) => {
+	const report = await accountService.importTeachers(req.file.path, req.user.id);
+	res.status(201).json({ message: report.message, data: report.summary });
+});
 
-/**-----------------------------------------------
- * @desc    get all modules of teacher
- * @route   /api/v1/teacher/:teacherId
- * @method  GET
- * @access  Teacher
-------------------------------------------------*/
+/**
+ * @desc    Delete a teacher
+ * @route   DELETE /api/v1/teachers/:teacherId
+ * @access  admin
+ */
+const deleteTeacher = asyncHandler(async (req, res) => {
+	await accountService.removeTeacher(req.params.teacherId);
+	res.status(200).json({ message: "Teacher removed successfully" });
+});
 
-const getModulesOfTeacher = asyncHandler(async (req,res,next)=>{
-    const [modules] =await Module.getModulesOfTeacher(req.params.teacherId);
-    if(!modules){
-          return res.status(404).json({message:'modules not found'});
-      }
-      // 3 queries in total, whatever the number of modules and chapters
-      const [chapters] = await Chapter.getAllByModuleIds(modules.map((m) => m.id));
-      const [documents] = await Document.getAllDocumentsForChapters(chapters.map((c) => c.id));
-      const documentsByChapter = groupBy(documents, "chapterId");
-      for (const chapter of chapters) {
-          chapter.documents = documentsByChapter.get(chapter.id) || [];
-      }
-      const chaptersByModule = groupBy(chapters, "moduleId");
-      for (const module of modules) {
-          module.chapters = chaptersByModule.get(module.id) || [];
-      }
-      return res.status(200).json({ data: modules });
-  })
+/**
+ * @desc    The modules a teacher edits or teaches, with chapters and documents
+ * @route   GET /api/v1/teachers/:teacherId/modules
+ * @access  the teacher, admin
+ */
+const listTeacherModules = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await moduleService.modulesOfTeacher(req.params.teacherId) });
+});
 
-module.exports ={
-    getModulesOfTeacher
-}
+module.exports = { createTeacher, importTeachers, deleteTeacher, listTeacherModules };

@@ -1,0 +1,46 @@
+/** Classes (a level such as 2CS, with an optional specialty). */
+const Class = require("../models/class.model");
+const ApiError = require("../utils/ApiError");
+
+const getClass = async (id) => {
+	const [[found]] = await Class.findById(id);
+	if (!found) throw new ApiError(`No class for this id ${id}`, 404);
+	return found;
+};
+
+/** Classes matching a name and specialty; a missing filter matches all. */
+const listClasses = async ({ className, specialty }) => {
+	const [rows] = await Class.findByName(className, specialty);
+	return rows;
+};
+
+/** Class names are stored upper-case. */
+const createClass = async ({ className, specialty }) => {
+	try {
+		await new Class(className.toUpperCase(), specialty).save();
+	} catch (err) {
+		if (err.code === "ER_DUP_ENTRY") {
+			throw new ApiError("This class and specialty already exist", 409);
+		}
+		throw err;
+	}
+};
+
+const updateSpecialty = async (id, specialty) => {
+	await getClass(id);
+	await Class.updateSpecialty(specialty, id);
+};
+
+const deleteClass = async (id) => {
+	await getClass(id);
+	await Class.deleteById(id);
+};
+
+/** The class matching a name and specialty, or a 400 (used by filters and forms). */
+const findClassByName = async (className, specialty) => {
+	const [[found]] = await Class.findByName(className.toUpperCase(), specialty);
+	if (!found) throw new ApiError("there is no class with this name", 400);
+	return found;
+};
+
+module.exports = { getClass, listClasses, createClass, updateSpecialty, deleteClass, findClassByName };

@@ -1,33 +1,31 @@
 const asyncHandler = require("express-async-handler");
-const Progress = require("../models/progress.model");
+const courseService = require("../services/courseService");
 
-/**-----------------------------------------------
- * @desc    Finished documents of a module for the current student
- * @route   GET /api/v1/progress/module/:moduleId
- * @access  Student with access to the module
-------------------------------------------------*/
+/**
+ * @desc    The module's documents the signed-in student finished
+ * @route   GET /api/v1/modules/:moduleId/progress
+ * @access  student of the module
+ */
 const getModuleProgress = asyncHandler(async (req, res) => {
-	const [rows] = await Progress.finishedDocumentsOfModule(req.user.id, req.params.moduleId);
-	res.status(200).json({ data: { documents: rows.map((row) => row.documentId) } });
+	const documents = await courseService.finishedDocuments(req.user.id, req.params.moduleId);
+	res.status(200).json({ data: { documents } });
 });
 
-/**-----------------------------------------------
- * @desc    Mark a document as finished
- * @route   PUT /api/v1/progress/documents/:documentId
- * @access  Student with access to the document's module
-------------------------------------------------*/
+/**
+ * @route   PUT /api/v1/documents/:documentId/progress
+ * @access  student of the module
+ */
 const markDocumentFinished = asyncHandler(async (req, res) => {
-	await Progress.markDocument(req.user.id, req.params.documentId);
+	await courseService.setDocumentFinished(req.user.id, req.params.documentId, true);
 	res.status(204).send();
 });
 
-/**-----------------------------------------------
- * @desc    Mark a document as not finished
- * @route   DELETE /api/v1/progress/documents/:documentId
- * @access  Student with access to the document's module
-------------------------------------------------*/
+/**
+ * @route   DELETE /api/v1/documents/:documentId/progress
+ * @access  student of the module
+ */
 const unmarkDocumentFinished = asyncHandler(async (req, res) => {
-	await Progress.unmarkDocument(req.user.id, req.params.documentId);
+	await courseService.setDocumentFinished(req.user.id, req.params.documentId, false);
 	res.status(204).send();
 });
 

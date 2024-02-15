@@ -1,38 +1,62 @@
 const asyncHandler = require("express-async-handler");
-const Module = require("../models/module.model");
-const Chapter = require("../models/chapter.model");
-
-/**-----------------------------------------------
- * @desc    get all modules of student
- * @route   /api/v1/student/:cohortId
- * @method  GET
- * @access  Student
-------------------------------------------------*/
-
-const getModulesByCohortId = asyncHandler(async(req,res,next)=>{
-    const {cohortId} = req.params;
-    const [modules] = await Module.getModulesByCohortId(cohortId);
-    for(const module of modules){
-        const [chapters] = await Chapter.getAllByModuleId(module.id);
-        module.chapters = [...chapters];
-    }
-    return res.status(200).json({ data: modules });
-})
+const accountService = require("../services/accountService");
+const moduleService = require("../services/moduleService");
+const createdMessage = require("./createdMessage");
 
 
-/**-----------------------------------------------
- * @desc    get all modules of student
- * @route   /api/v1/student/modules/:studentId
- * @method  GET
- * @access  Student
-------------------------------------------------*/
-const getModulesByStudentId = asyncHandler(async(req,res,next)=>{
-    const {studentId} = req.params;
-    const [modules] = await Module.getModulesByStudentId(studentId);
-    return res.status(200).json({ data: modules });
-})
+/**
+ * @desc    Create a student. Without a password they get an invitation email.
+ * @route   POST /api/v1/students
+ * @access  admin
+ */
+const createStudent = asyncHandler(async (req, res) => {
+	const { invited } = await accountService.createStudent(req.body, req.user.id);
+	res.status(201).json(createdMessage("Student", invited));
+});
 
-module.exports ={
-    getModulesByCohortId,
-    getModulesByStudentId
-}
+/**
+ * @desc    Import students from a CSV file (fullName, email, classId, groupNumber, password?)
+ * @route   POST /api/v1/students/import
+ * @access  admin
+ */
+const importStudents = asyncHandler(async (req, res) => {
+	const report = await accountService.importStudents(req.file.path, req.user.id);
+	res.status(201).json({ message: report.message, data: report.summary });
+});
+
+/**
+ * @desc    Update a student's name, email or cohort
+ * @route   PATCH /api/v1/students/:studentId
+ * @access  admin
+ */
+const updateStudent = asyncHandler(async (req, res) => {
+	await accountService.updateStudent(req.params.studentId, req.body);
+	res.status(200).json({ message: "Student updated successfully" });
+});
+
+/**
+ * @desc    Delete a student
+ * @route   DELETE /api/v1/students/:studentId
+ * @access  admin
+ */
+const deleteStudent = asyncHandler(async (req, res) => {
+	await accountService.removeStudent(req.params.studentId);
+	res.status(200).json({ message: "Student removed successfully" });
+});
+
+/**
+ * @desc    The modules of a student's cohort
+ * @route   GET /api/v1/students/:studentId/modules
+ * @access  the student, admin
+ */
+const listStudentModules = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await moduleService.modulesOfStudent(req.params.studentId) });
+});
+
+module.exports = {
+	createStudent,
+	importStudents,
+	updateStudent,
+	deleteStudent,
+	listStudentModules,
+};

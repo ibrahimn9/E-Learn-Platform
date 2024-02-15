@@ -1,10 +1,10 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
-const { protect, allowedTo } = require("../controllers/authController");
+const { protect, allowedTo } = require("../middlewares/auth");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
 const { upload } = require("../middlewares/multer");
 const { deleteChapter } = require("../controllers/chapterController");
-const { addNewDocument } = require("../controllers/documentController");
+const { addDocument } = require("../controllers/documentController");
 const { documentValidator } = require("../validators/documentValidator");
 
 // /api/v1/chapters (teachers of the chapter's module)
@@ -19,7 +19,7 @@ router.post(
   chapterAccess,
   upload.single("file"),
   documentValidator,
-  addNewDocument
+  addDocument
 );
 
 module.exports = router;

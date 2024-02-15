@@ -48,6 +48,23 @@ npm run start
 ```
 
 
+## Project structure
+
+A request goes through these layers, each with one job:
+
+| Layer | Folder | Does |
+|-------|--------|------|
+| Routes | `routes/` | URL, HTTP method, and which middlewares run |
+| Middlewares | `middlewares/` | Session (`auth.js`), module access (`access.js`), uploads, rate limits |
+| Validators | `validators/` | Shape of params, query and body (express-validator) |
+| Controllers | `controllers/` | Read the request, call a service, write the response. No SQL, no rules |
+| Services | `services/` | Business rules and authorization. Throw `ApiError`, know nothing about HTTP |
+| Models | `models/` | SQL only (the repository layer). Rows come back in camelCase |
+
+Background jobs (video processing) live in `jobs/`, shared helpers in `utils/`.
+ESLint fails if a controller, route, middleware or service imports the database
+directly, or if a service imports Express.
+
 ## Issues and Feedback
 
 If you encounter any issues with the demo code or have any feedback, please [open an issue](https://github.com/ibrahimn9/E-Learn-Platform/issues) in this repository.

@@ -1,204 +1,59 @@
 const asyncHandler = require("express-async-handler");
-const { listOptions } = require("../utils/listQuery");
-const groupBy = require("../utils/groupBy");
-const ApiError = require("../utils/ApiError");
-const Class = require("../models/class.model");
-const Teacher = require("../models/teacher.model");
+const moduleService = require("../services/moduleService");
 const Module = require("../models/module.model");
-const associationModuleTeacher = require("../models/moduleTeacher.model");
-const associationCohortModule = require("../models/moduleCohort.model");
-const associationModuleClass = require("../models/classModule.model");
-const withTransaction = require("../utils/transaction");
-const { deleteWithFiles } = require("../utils/storedFiles");
+const { listOptions } = require("../utils/listQuery");
 
-/**-----------------------------------------------
- * @desc    get Modules, filtered by className/specialty, name, editor, semester
- * @route   /api/v1/module?className=&specialty=&name=&editor=&semester=
- * @method  GET
- * @access  Admin, teacher
-------------------------------------------------*/
-const getModuleAll = asyncHandler(async (req, res, next) => {
-  // get the editor id [teacher]
-  let dataTeacher = { id: null },
-    dataClass = { id: null };
-  if (req.query.editor) {
-    [[dataTeacher]] = await Teacher.searchByNameOrEmail(req.query.editor);
-    if (!dataTeacher) {
-      return next(
-        new ApiError(`there is no teacher  with this name or Email`, 400)
-      );
-    }
-  }
-  if (req.query.className) {
-    // get the class id
-    [[dataClass]] = await Class.findByName(
-      req.query.className.toLocaleUpperCase(),
-      req.query.specialty
-    );
-    if (!dataClass) {
-      return next(new ApiError(`there is no class with this name `, 400));
-    }
-  }
-  const { name, semester } = req.query;
-  const { rows: result, meta } = await Module.search(
-    {
-      name,
-      semester,
-      editorId: dataTeacher.id,
-      classId: dataClass.id,
-      // a teacher only lists the modules they work on
-      teacherId: req.role === "teacher" ? req.user.id : null,
-    },
-    listOptions(req.query, Module.SORT_SPEC)
-  );
-  const [links] = await Module.getTeachersFromModuleIds(result.map((m) => m.id));
-  const teachersByModule = groupBy(links, "moduleId");
-  for (const module of result) {
-    module.teachers = (teachersByModule.get(module.id) || []).map((link) => link.teacherId);
-  }
-  res.status(200).json({ data: result, meta });
+/**
+ * @desc    Modules, filtered by class, name, editor and semester (paginated)
+ * @route   GET /api/v1/modules?className=&specialty=&name=&editor=&semester=
+ * @access  admin, teacher (their own modules)
+ */
+const listModules = asyncHandler(async (req, res) => {
+	const { rows, meta } = await moduleService.listModules(
+		req.query,
+		listOptions(req.query, Module.SORT_SPEC),
+		req.user,
+		req.role
+	);
+	res.status(200).json({ data: rows, meta });
 });
 
-/**-----------------------------------------------
- * @desc    get Module By id
- * @route   /api/v1/module/:moduleId
- * @method  GET
- * @access  Users with access to the module
-------------------------------------------------*/
-
-const getModuleById = asyncHandler(async (req, res, next) => {
-  const { moduleId } = req.params;
-  const [[result]] = await Module.findById(moduleId);
-  if (!result) {
-    return next(new ApiError(`No module for this id ${moduleId}`, 404));
-  }
-  const [teachers] = await Module.getTeachersFromModuleId(result.id);
-  result.teachers = teachers.map((teacher) => teacher.teacherId);
-  res.status(200).json({ data: result });
+/**
+ * @route   GET /api/v1/modules/:moduleId
+ * @access  users with access to the module
+ */
+const getModule = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await moduleService.getModule(req.params.moduleId) });
 });
 
-/**-----------------------------------------------
- * @desc    create new Module
- * @route   /api/v1/module
- * @method  POST
- * @access  Admin
-------------------------------------------------*/
-
-const createModule = asyncHandler(async (req, res, next) => {
-  // get the editor id [teacher]
-  const [[dataTeacher]] = await Teacher.findById(req.body.editor);
-  if (!dataTeacher) {
-    return next(
-      new ApiError(`there is no teacher  with this name or Email`, 400)
-    );
-  }
-  const { name, description, semester } = req.body;
-  const teachers = req.body.teachers || [];
-  const classesIds = req.body.classes || [];
-
-  // The module and all its associations are created together or not at all
-  await withTransaction(async (conn) => {
-    const newModule = new Module(name, semester, description, dataTeacher.id);
-    const [{ insertId: moduleId }] = await newModule.save(conn);
-
-    // 1- module_teacher
-    for (const teacherId of teachers) {
-      await new associationModuleTeacher(moduleId, teacherId).save(conn);
-    }
-
-    // 2- module_class, then 3- module_cohort for every cohort of that class
-    for (const classId of classesIds) {
-      await new associationModuleClass(moduleId, classId).save(conn);
-      const [cohorts] = await Module.fetchCohortsByClassIdAndModuleId(
-        moduleId,
-        classId,
-        conn
-      );
-      for (const { id: cohortId } of cohorts) {
-        if (cohortId !== null) {
-          await new associationCohortModule(cohortId, moduleId).save(conn);
-        }
-      }
-    }
-  });
-
-  res.status(201).json({ message: "Module created successfully" });
+/**
+ * @desc    Create a module with its editor, teachers and classes
+ * @route   POST /api/v1/modules
+ * @access  admin
+ */
+const createModule = asyncHandler(async (req, res) => {
+	await moduleService.createModule(req.body);
+	res.status(201).json({ message: "Module created successfully" });
 });
 
-/**-----------------------------------------------
- * @desc    delete Module
- * @route   /api/v1/cohort/:moduleId
- * @method  DELETE
- * @access  Admin
-------------------------------------------------*/
-
-const deleteModule = asyncHandler(async (req, res, next) => {
-  const { moduleId } = req.params;
-  const [[document]] = await Module.findById(moduleId);
-  if (!document) {
-    return next(new ApiError(`No Module for this id ${moduleId}`, 404));
-  }
-  // chapters, documents, MOOCs and assignments go with it (FK cascade)
-  await deleteWithFiles("module", moduleId, () => Module.deleteById(moduleId));
-  res.status(204).send();
+/**
+ * @desc    Update the details, the teachers or the editor
+ * @route   PUT /api/v1/modules/:moduleId
+ * @access  admin
+ */
+const updateModule = asyncHandler(async (req, res) => {
+	await moduleService.updateModule(req.params.moduleId, req.body);
+	res.status(200).json({ message: "Module updated successfully" });
 });
 
-/**-----------------------------------------------
- * @desc    update Module Editor
- * @route   /api/v1/cohort/:moduleId
- * @method  PUT
- * @access  Admin
-------------------------------------------------*/
-
-const updateModule = asyncHandler(async (req, res, next) => {
-  const { moduleId } = req.params;
-  // get the editor id [teacher]
-  let dataTeacher = { id: null };
-  if (req.body.editor) {
-    [[dataTeacher]] = await Teacher.findById(req.body.editor);
-    if (!dataTeacher) {
-      return next(
-        new ApiError(`there is no teacher with this id ${req.body.editor}`, 400)
-      );
-    }
-  }
-
-  const { name, description, semester, teachers } = req.body;
-
-  await withTransaction(async (conn) => {
-    // 1- teachers: replace the whole list when one is sent
-    if (teachers) {
-      await associationModuleTeacher.deleteTeachers(moduleId, conn);
-      for (const teacherId of teachers) {
-        await new associationModuleTeacher(moduleId, teacherId).save(conn);
-      }
-    }
-    // 2- editor: always one of the module's teachers (after step 1, so the
-    //    replacement above cannot drop it; already linked is fine)
-    if (dataTeacher.id) {
-      try {
-        await new associationModuleTeacher(moduleId, dataTeacher.id).save(conn);
-      } catch (err) {
-        if (err.code !== "ER_DUP_ENTRY") throw err;
-      }
-    }
-    await Module.updateEditor(
-      name,
-      description,
-      semester,
-      dataTeacher.id,
-      moduleId,
-      conn
-    );
-  });
-
-  res.status(200).json({ message: "Module updated successfully" });
+/**
+ * @desc    Delete a module and all its content
+ * @route   DELETE /api/v1/modules/:moduleId
+ * @access  admin
+ */
+const deleteModule = asyncHandler(async (req, res) => {
+	await moduleService.deleteModule(req.params.moduleId);
+	res.status(204).send();
 });
 
-module.exports = {
-  getModuleAll,
-  getModuleById,
-  createModule,
-  deleteModule,
-  updateModule,
-};
+module.exports = { listModules, getModule, createModule, updateModule, deleteModule };

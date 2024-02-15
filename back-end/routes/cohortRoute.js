@@ -1,15 +1,15 @@
 const express = require("express");
 const { validateIdParams } = require("../validators/common");
 const ApiError = require("../utils/ApiError");
-const { protect, allowedTo } = require("../controllers/authController");
+const { protect, allowedTo } = require("../middlewares/auth");
 const {
+  listCohorts,
+  getCohort,
   createCohort,
+  updateCohort,
   deleteCohort,
-  getCohortAll,
-  getCohortById,
-  editCohort,
+  listCohortModules,
 } = require("../controllers/cohortController");
-const { getModulesByCohortId } = require("../controllers/studentController");
 const {
   createCohortValidator,
   editCohortValidator,
@@ -28,15 +28,15 @@ const requireOwnCohort = (req, res, next) => {
 const router = validateIdParams(express.Router());
 router.use(protect);
 
-router.get("/:cohortId/modules", allowedTo("admin", "student"), requireOwnCohort, getModulesByCohortId);
+router.get("/:cohortId/modules", allowedTo("admin", "student"), requireOwnCohort, listCohortModules);
 
 // Managing cohorts is reserved to admins
 router.use(allowedTo("admin"));
-router.route("/").get(searchCohortValidator, getCohortAll).post(createCohortValidator, createCohort);
+router.route("/").get(searchCohortValidator, listCohorts).post(createCohortValidator, createCohort);
 router
   .route("/:cohortId")
-  .get(getCohortById)
-  .put(editCohortValidator, editCohort)
+  .get(getCohort)
+  .put(editCohortValidator, updateCohort)
   .delete(deleteCohort);
 
 module.exports = router;

@@ -1,146 +1,60 @@
 const asyncHandler = require("express-async-handler");
-const groupBy = require("../utils/groupBy");
-const ApiError = require("../utils/ApiError");
-const cohort = require("../models/cohort.model");
-const Class = require("../models/class.model");
-const associationCohortTeacher = require("../models/cohortTeacher.model");
-const associationCohortModule = require("../models/moduleCohort.model");
-const withTransaction = require("../utils/transaction");
+const cohortService = require("../services/cohortService");
+const moduleService = require("../services/moduleService");
 
-/**-----------------------------------------------
- * @desc    get cohort All
- * @route   /api/v1/cohort?className ,specialty= , groupNumber = 
- * @method  GET
- * @access  Admin
-------------------------------------------------*/
-const getCohortAll = asyncHandler(async (req, res, next) => {
-  let dataClass = { id: null };
-  const { specialty, className } = req.query;
-  // get the classId
-  if (className) {
-    [[dataClass]] = await Class.findByName(className, specialty);
-    if (!dataClass) {
-      return next(new ApiError(`there is no class with this name `, 400));
-    }
-  }
-  const { groupNumber } = req.query;
-  const [result] = await cohort.fetchAll(
-    dataClass.id,
-    groupNumber,
-    req.user.id
-  );
-  const [links] = await cohort.getTeachersFromCohortIds(result.map((item) => item.id));
-  const teachersByCohort = groupBy(links, "cohortId");
-  for (const item of result) {
-    item.teachers = (teachersByCohort.get(item.id) || []).map((link) => link.teacherId);
-  }
-
-  res.status(200).json({ data: result });
+/**
+ * @desc    The admin's cohorts, filtered by class and group number
+ * @route   GET /api/v1/cohorts?className=&specialty=&groupNumber=
+ * @access  admin
+ */
+const listCohorts = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await cohortService.listCohorts(req.query, req.user.id) });
 });
 
-/**-----------------------------------------------
- * @desc    get cohort By Id
- * @route   /api/v1/cohort/:cohortId
- * @method  GET
- * @access  Admin
-------------------------------------------------*/
-
-const getCohortById = asyncHandler(async (req, res, next) => {
-  const { cohortId } = req.params;
-  const [[result]] = await cohort.findById(cohortId, req.user.id);
-  if (!result) {
-    return next(new ApiError(`There is no result `, 400));
-  }
-  const [teachers] = await cohort.getTeachersFromCohortId(cohortId);
-  if (teachers.length > 0) {
-    const ids = teachers.map((teacher) => teacher.teacherId);
-    result.teachers = ids;
-  } else {
-    result.teachers = []; // Handle case where no teachers are found
-  }
-  res.status(200).json({ data: result });
+/**
+ * @route   GET /api/v1/cohorts/:cohortId
+ * @access  admin
+ */
+const getCohort = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await cohortService.getCohort(req.params.cohortId, req.user.id) });
 });
 
-/**-----------------------------------------------
- * @desc    create new Cohort
- * @route   /api/v1/cohort
- * @method  POST
- * @access  Admin
-------------------------------------------------*/
-
-const createCohort = asyncHandler(async (req, res, next) => {
-  // get the classId
-  const [[dataClass]] = await Class.findByName(
-    req.body.className.toUpperCase(),
-    req.body.specialty
-  );
-  if (!dataClass) {
-    return next(new ApiError(`there is no class with this name `, 400));
-  }
-  const { groupNumber } = req.body;
-  const teachers = req.body.teachers || [];
-  // The cohort, its teacher links and its module links are created together
-  try {
-    await withTransaction(async (conn) => {
-      const newCohort = new cohort(groupNumber, dataClass.id, req.user.id);
-      const [{ insertId: cohortId }] = await newCohort.save(conn);
-      for (const teacherId of teachers) {
-        await new associationCohortTeacher(teacherId, cohortId).save(conn);
-      }
-      // the cohort follows every module already taught to its class
-      const [modules] = await cohort.fetchModulesWithinClass(dataClass.id, conn);
-      for (const { moduleId } of modules) {
-        await new associationCohortModule(cohortId, moduleId).save(conn);
-      }
-    });
-  } catch (err) {
-    if (err.code === "ER_DUP_ENTRY" && /uq_cohorts_class_group/.test(err.message)) {
-      return next(
-        new ApiError(
-          "A cohort with this group number already exists in this class",
-          409
-        )
-      );
-    }
-    throw err;
-  }
-
-  res.status(201).json({ message: "Cohort created successfully" });
+/**
+ * @desc    Create a cohort with its teachers
+ * @route   POST /api/v1/cohorts
+ * @access  admin
+ */
+const createCohort = asyncHandler(async (req, res) => {
+	await cohortService.createCohort(req.body, req.user.id);
+	res.status(201).json({ message: "Cohort created successfully" });
 });
 
-/**-----------------------------------------------
- * @desc    deleteCohort
- * @route   /api/v1/cohort/:cohortId
- * @method  DELETE
- * @access  Admin
-------------------------------------------------*/
-
-const deleteCohort = asyncHandler(async (req, res, next) => {
-  const { cohortId } = req.params;
-  // One statement: the FKs cascade to the teacher and module links,
-  // and the cohort's students are kept with no cohort (ON DELETE SET NULL)
-  const [result] = await cohort.deleteById(cohortId);
-  if (result.affectedRows === 0) {
-    return next(new ApiError("Cohort not found", 404));
-  }
-  res.status(204).send();
+/**
+ * @desc    Change the group number and the teachers
+ * @route   PUT /api/v1/cohorts/:cohortId
+ * @access  admin
+ */
+const updateCohort = asyncHandler(async (req, res) => {
+	await cohortService.updateCohort(req.params.cohortId, req.body);
+	res.status(200).json({ message: "Cohort updated successfully" });
 });
 
-const editCohort = asyncHandler(async (req, res, next) => {
-  const { cohortId } = req.params;
-  const { groupNumber, teachers } = req.body;
-
-  // Replace the teacher links and the group number in one transaction
-  await withTransaction(async (conn) => {
-    await associationCohortTeacher.deleteByIdCohort(cohortId, conn);
-    for (const teacherId of teachers) {
-      await new associationCohortTeacher(teacherId, cohortId).save(conn);
-    }
-    await cohort.updateGroupNumber(cohortId, groupNumber, conn);
-  });
-
-  return res.status(200).json({ message: "Cohort updated successfully" });
+/**
+ * @route   DELETE /api/v1/cohorts/:cohortId
+ * @access  admin
+ */
+const deleteCohort = asyncHandler(async (req, res) => {
+	await cohortService.deleteCohort(req.params.cohortId);
+	res.status(204).send();
 });
 
-module.exports = { createCohort, deleteCohort, getCohortAll, getCohortById, editCohort };
+/**
+ * @desc    The modules of a cohort, with chapters and documents
+ * @route   GET /api/v1/cohorts/:cohortId/modules
+ * @access  admin, a student of the cohort
+ */
+const listCohortModules = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await moduleService.modulesOfCohort(req.params.cohortId) });
+});
 
+module.exports = { listCohorts, getCohort, createCohort, updateCohort, deleteCohort, listCohortModules };
