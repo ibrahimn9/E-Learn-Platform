@@ -1,20 +1,11 @@
-import { useCallback, useState, useEffect } from "react";
 import { TeacherSideBar, TeacherNav } from "../../components";
 import { useParams } from "react-router-dom";
-import result from "../../services/result";
+import { useQuizResults } from "../../queries";
 
 const QuizResults = () => {
   const { idQuiz } = useParams();
-  const [studentsResults, setStudentsResults] = useState([]);
-
-  const fetchResults = useCallback(async () => {
-    const res = await result.getPassedStudents(idQuiz);
-    setStudentsResults(res.data.data);
-  }, [idQuiz]);
-
-  useEffect(() => {
-    fetchResults();
-  }, [fetchResults]);
+  const resultsQuery = useQuizResults(idQuiz);
+  const studentsResults = resultsQuery.data ?? [];
 
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">

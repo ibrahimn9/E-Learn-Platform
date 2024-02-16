@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import images from "../constants/images";
 import { IoSearchOutline } from "react-icons/io5";
 import { RxReset } from "react-icons/rx";
@@ -7,25 +7,17 @@ import { FaChevronRight } from "react-icons/fa";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
 import cohort from "../services/cohort";
-import _class from "../services/class";
-import { useStateContext } from "../context/StateContext";
+import { useQueryClient } from "@tanstack/react-query";
+import { keys, useClasses, useCohorts } from "../queries";
 import useClickOutside from "../hooks/useClickOutside";
 import { errorMessage } from "../utils/apiError";
 
 const CohortTable = ({ allTeachers }) => {
-  const { refetchCohorts, setRefetchCohorts } = useStateContext();
-
-  // fetch cohorts
-  const [cohorts, setCohorts] = useState([]);
-  const [classes, setClasses] = useState([]);
-
-  const fetchData = async () => {
-    const res = await cohort.getAll();
-    setCohorts(res.data.data);
-    const res1 = await _class.getAll();
-    const classLevels = [...new Set(res1.data.data.map((cls) => cls.name))];
-    setClasses(classLevels);
-  };
+  const queryClient = useQueryClient();
+  const refreshCohorts = () => queryClient.invalidateQueries({ queryKey: keys.cohorts });
+  const cohorts = useCohorts().data ?? [];
+  // class levels (2CS, 3CS...) for the class filter
+  const classes = [...new Set((useClasses().data ?? []).map((cls) => cls.name))];
 
   // //filter functionnalities
 
@@ -111,10 +103,6 @@ const CohortTable = ({ allTeachers }) => {
     }, 3000);
   };
 
-  useEffect(() => {
-    fetchData();
-  }, [refetchCohorts]);
-
   //delete teacher
   const handleDeleteClick = async (id) => {
     const confirmDelete = window.confirm("Are you sure you want to delete this cohort?");
@@ -122,7 +110,7 @@ const CohortTable = ({ allTeachers }) => {
       try {
         const res = await cohort.deleteCohort(id);
         handleSuccessPopup(res.data.message);
-        setRefetchCohorts(!refetchCohorts);
+        refreshCohorts();
       } catch (error) {
         handleErrorPopup("Error deleting teacher:", error);
       }
@@ -155,7 +143,7 @@ const CohortTable = ({ allTeachers }) => {
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
-        setRefetchCohorts(!refetchCohorts);
+        refreshCohorts();
       }
     } catch (error) {
       setErrorMsg(errorMessage(error));

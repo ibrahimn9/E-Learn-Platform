@@ -1,54 +1,29 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { AdminNav, CohortTable } from "../../components";
 import { IoSearchOutline } from "react-icons/io5";
 import { FaPlus } from "react-icons/fa6";
 import images from "../../constants/images";
 import cohort from "../../services/cohort";
-import { useStateContext } from "../../context/StateContext";
+import { useQueryClient } from "@tanstack/react-query";
+import { keys, useClasses, useUsers } from "../../queries";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
-import users from "../../services/users";
-import _class from "../../services/class";
 import useClickOutside from "../../hooks/useClickOutside";
 import { errorMessage } from "../../utils/apiError";
 
 const CreateCohort = () => {
-  const { refetchCohorts, setRefetchCohorts } = useStateContext();
-
-  // fetch teachers and classes
-  const [allTeachers, setAllTeachers] = useState([]);
-  const [classes, setClasses] = useState([]);
-  const [specialties, setSpecialties] = useState([]);
-
-  const fetchTeachers = async () => {
-    const res = await users.getAll("teacher");
-    setAllTeachers(res.data);
-  };
-
-  const fetchClasses = async () => {
-    const res = await _class.getAll();
-    setClasses(res.data.data);
-    setSpecialties([
-      ...new Set(
-        res.data.data
-          .filter((_class) => _class.specialty !== null)
-          .sort((a, b) => a.id - b.id)
-          .map((_class) => _class.specialty)
-      ),
-    ]);
-  };
+  const queryClient = useQueryClient();
+  const allTeachers = useUsers("teacher").data ?? [];
+  const classes = useClasses().data ?? [];
+  const specialties = [
+    ...new Set(
+      classes.filter((_class) => _class.specialty !== null).map((_class) => _class.specialty)
+    ),
+  ];
 
   const hasSpecialty = (className, classes) => {
     return classes?.some((_class) => _class.name === className && _class.specialty !== null);
   };
-
-  useEffect(() => {
-    fetchTeachers();
-  }, []);
-
-  useEffect(() => {
-    fetchClasses();
-  }, []);
 
   // filter teachers
   const [searchTeacher, setSearchTeacher] = useState("");
@@ -89,7 +64,7 @@ const CreateCohort = () => {
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
-        setRefetchCohorts(!refetchCohorts);
+        queryClient.invalidateQueries({ queryKey: keys.cohorts });
       }
     } catch (error) {
       setErrorMsg(errorMessage(error));
@@ -240,9 +215,7 @@ const CreateCohort = () => {
                   style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
                 >
                   <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
-                    {[
-                      ...new Set(classes.sort((a, b) => a.id - b.id).map((_class) => _class.name)),
-                    ]?.map((_class, index) => (
+                    {[...new Set(classes.map((_class) => _class.name))]?.map((_class, index) => (
                       <div
                         key={_class}
                         onClick={() => {

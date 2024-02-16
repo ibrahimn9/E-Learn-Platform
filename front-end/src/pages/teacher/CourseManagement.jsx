@@ -1,30 +1,23 @@
-import { useCallback, useState, useEffect } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { CourseSideBar, TeacherNav } from "../../components";
 import { FaChevronRight } from "react-icons/fa";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
+import { keys, useTeacherModules } from "../../queries";
 import { fileUrl } from "../../services/http";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { errorMessage } from "../../utils/apiError";
 
 const CourseManagement = () => {
   const { userData } = useStateContext();
-  const { refetchTModules, setRefetchTModules } = useStateContext();
+  const queryClient = useQueryClient();
   const { user } = useCurrentUser();
   const id = user?.id;
 
-  const [modules, setModules] = useState([]);
-
-  // fetch modules
-  const fetchModules = useCallback(async () => {
-    const res = await teacher.getMyModules(id);
-    setModules(res.data.data);
-  }, [id]);
-
-  useEffect(() => {
-    fetchModules();
-  }, [fetchModules, refetchTModules]);
+  const modulesQuery = useTeacherModules(id);
+  const modules = modulesQuery.data ?? [];
 
   // add chapter
 
@@ -58,7 +51,7 @@ const CourseManagement = () => {
       });
       if (res.status >= 200 && res.status < 300) {
         setSuccessMsg(res.data.message);
-        setRefetchTModules(!refetchTModules);
+        queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
       }
     } catch (error) {
       setErrorMsg(errorMessage(error));
@@ -95,7 +88,7 @@ const CourseManagement = () => {
       const response = await teacher.insertDocument(chapterId, formData);
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg1(response.data.message);
-        setRefetchTModules(!refetchTModules);
+        queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
       }
     } catch (error) {
       setErrorMsg1(errorMessage(error));
@@ -131,7 +124,7 @@ const CourseManagement = () => {
       try {
         await teacher.deleteChapter(id);
         handleSuccessPopup("Chapter deleted");
-        setRefetchTModules(!refetchTModules);
+        queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
       } catch (error) {
         handleErrorPopup("Error deleting teacher:", error);
       }

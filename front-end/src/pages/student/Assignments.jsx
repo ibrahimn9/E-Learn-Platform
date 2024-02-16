@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { StudentSideBar, TeacherNav } from "../../components";
-import assignment from "../../services/assignment";
+import { useMyAssignments } from "../../queries";
+import { errorMessage } from "../../utils/apiError";
 import useCurrentUser from "../../hooks/useCurrentUser";
 
 const formatDate = (value) => (value ? new Date(value).toLocaleString() : "No deadline");
@@ -17,24 +17,12 @@ const statusOf = (item) => {
 const Assignments = () => {
   const { user } = useCurrentUser();
   const id = user?.id;
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let cancelled = false;
-    assignment
-      .getMyAssignments()
-      .then((res) => !cancelled && setItems(res.data.data))
-      .catch(
-        (err) =>
-          !cancelled && setError(err.response?.data?.message || "Assignments could not be loaded.")
-      )
-      .finally(() => !cancelled && setLoading(false));
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const assignmentsQuery = useMyAssignments();
+  const items = assignmentsQuery.data ?? [];
+  const loading = assignmentsQuery.isPending;
+  const error = assignmentsQuery.error
+    ? errorMessage(assignmentsQuery.error, "Assignments could not be loaded.")
+    : "";
 
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">

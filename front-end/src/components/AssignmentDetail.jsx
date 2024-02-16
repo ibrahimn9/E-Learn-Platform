@@ -1,6 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { keys, useMySubmissions } from "../queries";
 import submit from "../services/submission";
 import { fileUrl } from "../services/http";
+import { errorMessage } from "../utils/apiError";
 
 const AssignmentDetail = ({ assignments }) => {
   const [showModal, setShowModal] = useState(false);
@@ -9,7 +12,8 @@ const AssignmentDetail = ({ assignments }) => {
   const [successMsg, setSuccessMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const [refetchAssign, setRefetchAssign] = useState(false);
+  const queryClient = useQueryClient();
+  const userAssign = useMySubmissions().data ?? [];
 
   const handleConsultClick = (assignment) => {
     setSelectedAssignment(assignment);
@@ -42,25 +46,14 @@ const AssignmentDetail = ({ assignments }) => {
       const response = await submit.submit(formData, selectedAssignment.id);
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg("Submission added successfully!");
-        setRefetchAssign(!refetchAssign);
+        queryClient.invalidateQueries({ queryKey: keys.mySubmissions });
+        queryClient.invalidateQueries({ queryKey: keys.myAssignments });
       }
     } catch (error) {
-      setErrorMsg(error.message);
+      setErrorMsg(errorMessage(error, "Your work could not be submitted, please retry."));
       setSuccessMsg("");
     }
   };
-
-  // fetch student assignments
-
-  const [userAssign, setUserAssign] = useState([]);
-  const fetchSass = async () => {
-    const res = await submit.getStudentAssignments();
-    setUserAssign(res.data.data);
-  };
-
-  useEffect(() => {
-    fetchSass();
-  }, [refetchAssign]);
 
   return (
     <div className="mt-12 w-full">

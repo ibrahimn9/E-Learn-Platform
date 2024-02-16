@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import auth from "../services/auth";
 import { sessionFrom } from "../utils/user";
+import { queryClient } from "../queries/client";
 
 const Context = createContext(null);
 
@@ -30,21 +31,10 @@ export const StateContext = ({ children }) => {
       ? "authenticated"
       : "anonymous";
 
-  //admin
-  const [refetchTeachers, setRefetchTeachers] = useState(false);
-  const [refetchStudents, setRefetchStudents] = useState(false);
-  const [refetchCohorts, setRefetchCohorts] = useState(false);
-  const [refetchModules, setRefetchModules] = useState(false);
-  const [refetchTModules, setRefetchTModules] = useState(false);
-
-  /** Forget everything about the signed-in user (after logout). */
+  /** Forget everything about the signed-in user (after logout), cached server data included. */
   const resetState = useCallback(() => {
     setUserData({});
-    setRefetchTeachers(false);
-    setRefetchStudents(false);
-    setRefetchCohorts(false);
-    setRefetchModules(false);
-    setRefetchTModules(false);
+    queryClient.clear();
   }, []);
 
   return (
@@ -53,16 +43,6 @@ export const StateContext = ({ children }) => {
         userData,
         setUserData,
         authStatus,
-        refetchTeachers,
-        setRefetchTeachers,
-        refetchStudents,
-        setRefetchStudents,
-        refetchCohorts,
-        setRefetchCohorts,
-        refetchModules,
-        setRefetchModules,
-        refetchTModules,
-        setRefetchTModules,
         resetState,
       }}
     >

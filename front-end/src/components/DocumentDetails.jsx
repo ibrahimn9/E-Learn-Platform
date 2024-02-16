@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { keys, useModuleProgress } from "../queries";
 import { FaChevronDown, FaChevronRight } from "react-icons/fa";
 import images from "../constants/images";
 import progress from "../services/progress";
@@ -8,8 +10,10 @@ import { fileUrl } from "../services/http";
 const DocumentDetails = ({ chapters = [] }) => {
   const { moduleId } = useParams();
   const [openChapters, setOpenChapters] = useState({});
-  const [finished, setFinished] = useState(new Set());
-  const [error, setError] = useState("");
+  const queryClient = useQueryClient();
+  const progressKey = keys.moduleProgress(moduleId);
+  // finished documents are stored on the server, per student
+  const finished = new Set(useModuleProgress(moduleId).data ?? []);
 
   // the first chapter starts open
   useEffect(() => {
@@ -18,41 +22,25 @@ const DocumentDetails = ({ chapters = [] }) => {
     }
   }, [chapters]);
 
-  // finished documents are stored on the server, per student
-  useEffect(() => {
-    let cancelled = false;
-    progress
-      .getModuleProgress(moduleId)
-      .then((res) => !cancelled && setFinished(new Set(res.data.data.documents)))
-      .catch(() => !cancelled && setFinished(new Set()));
-    return () => {
-      cancelled = true;
-    };
-  }, [moduleId]);
-
   const toggleChapter = (chapterId) =>
     setOpenChapters((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
 
-  const toggleFinished = async (docId) => {
-    const next = !finished.has(docId);
-    setError("");
-    // optimistic update, rolled back if the server refuses
-    setFinished((prev) => {
-      const copy = new Set(prev);
-      next ? copy.add(docId) : copy.delete(docId);
-      return copy;
-    });
-    try {
-      await progress.setDocumentFinished(docId, next);
-    } catch {
-      setFinished((prev) => {
-        const copy = new Set(prev);
-        next ? copy.delete(docId) : copy.add(docId);
-        return copy;
-      });
-      setError("Your progress could not be saved, please retry.");
-    }
-  };
+  // optimistic: the checkbox flips at once and flips back if the server refuses
+  const toggleMutation = useMutation({
+    mutationFn: ({ docId, next }) => progress.setDocumentFinished(docId, next),
+    onMutate: async ({ docId, next }) => {
+      await queryClient.cancelQueries({ queryKey: progressKey });
+      const previous = queryClient.getQueryData(progressKey);
+      queryClient.setQueryData(progressKey, (ids = []) =>
+        next ? [...ids, docId] : ids.filter((id) => id !== docId)
+      );
+      return { previous };
+    },
+    onError: (_error, _vars, context) => queryClient.setQueryData(progressKey, context.previous),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: progressKey }),
+  });
+  const toggleFinished = (docId) => toggleMutation.mutate({ docId, next: !finished.has(docId) });
+  const error = toggleMutation.isError ? "Your progress could not be saved, please retry." : "";
 
   if (!chapters.length) {
     return (

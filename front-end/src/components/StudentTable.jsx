@@ -1,4 +1,5 @@
-import { useCallback, useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import images from "../constants/images";
 import { IoSearchOutline } from "react-icons/io5";
 import { RxReset } from "react-icons/rx";
@@ -6,28 +7,17 @@ import { FaChevronLeft } from "react-icons/fa";
 import { FaChevronRight } from "react-icons/fa";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
-import { useStateContext } from "../context/StateContext";
+import { keys, useClasses, useCohorts } from "../queries";
 import useClickOutside from "../hooks/useClickOutside";
 
 import admin from "../services/admin";
-import _class from "../services/class";
-import cohort from "../services/cohort";
 import { errorMessage } from "../utils/apiError";
 
 const StudentTable = ({ students }) => {
-  const { refetchStudents, setRefetchStudents } = useStateContext();
-
-  //fetch classes
-  const [classes, setClasses] = useState([]);
-
-  const fetchClasses = async () => {
-    const res = await _class.getAll();
-    setClasses(res.data.data);
-  };
-
-  useEffect(() => {
-    fetchClasses();
-  }, []);
+  const queryClient = useQueryClient();
+  const refreshStudents = () => queryClient.invalidateQueries({ queryKey: keys.users.all });
+  const classes = useClasses().data ?? [];
+  const cohorts = useCohorts().data ?? [];
 
   //error handling
   const [errorText, setErrorText] = useState("");
@@ -58,7 +48,7 @@ const StudentTable = ({ students }) => {
       try {
         const res = await admin.deleteStudentById(id);
         handleSuccessPopup(res.data.message);
-        setRefetchStudents(!refetchStudents);
+        refreshStudents();
       } catch (error) {
         handleErrorPopup("Error deleting teacher:", error);
       }
@@ -93,15 +83,12 @@ const StudentTable = ({ students }) => {
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
-        setRefetchStudents(!refetchStudents);
+        refreshStudents();
       }
     } catch (error) {
       setErrorMsg(errorMessage(error));
     }
   };
-
-  //fetch cohort
-  const [cohorts, setCohorts] = useState([]);
 
   //filter
 
@@ -127,25 +114,14 @@ const StudentTable = ({ students }) => {
     _class: [],
     cohorts: [],
   });
-  const selectedClasses = filters._class;
-
-  const fetchCohort = useCallback(async () => {
-    if (selectedClasses.length) {
-      const promises = selectedClasses.map(async (cls) => {
-        const specialty = cls.specialty;
-        const res = await cohort.getAll("", cls.name, specialty ? specialty : "");
-        return res.data;
-      });
-
-      const responseData = await Promise.all(promises);
-
-      // cohorts of every selected class, not only the first one
-      setCohorts(responseData.flatMap((response) => response.data));
-    } else {
-      const res = await cohort.getAll("", "", "");
-      setCohorts(res.data.data);
-    }
-  }, [selectedClasses]);
+  // the cohort filter offers the cohorts of the selected classes, or all of them
+  const cohortOptions = filters._class.length
+    ? cohorts.filter((item) =>
+        filters._class.some(
+          (cls) => cls.name === item.name && (cls.specialty ?? null) === (item.specialty ?? null)
+        )
+      )
+    : cohorts;
 
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -192,10 +168,6 @@ const StudentTable = ({ students }) => {
   const prevPage = () => {
     setCurrentPage(currentPage - 1);
   };
-
-  useEffect(() => {
-    fetchCohort();
-  }, [fetchCohort]);
 
   return (
     <div className="">
@@ -338,7 +310,7 @@ const StudentTable = ({ students }) => {
                 style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
               >
                 <div className="max-h-[200px] min-h-[180px] overflow-y-auto pt-1">
-                  {cohorts.map((cohort) => (
+                  {cohortOptions.map((cohort) => (
                     <div
                       key={cohort.id}
                       onClick={() => {

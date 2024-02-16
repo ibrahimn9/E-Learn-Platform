@@ -14,6 +14,7 @@
     "audit": "npm audit --omit=dev --audit-level=high"
   },
   "dependencies": {
+    "@tanstack/react-query": "5.17.0",
     "axios": "1.6.3",
     "chart.js": "4.4.1",
     "lottie-react": "2.4.0",

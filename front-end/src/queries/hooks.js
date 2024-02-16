@@ -1,0 +1,164 @@
+import { useQuery } from "@tanstack/react-query";
+import { keys } from "./keys";
+import http from "../services/http";
+import users from "../services/users";
+import _class from "../services/class";
+import cohort from "../services/cohort";
+import moduleService from "../services/module";
+import teacher from "../services/teacher";
+import student from "../services/student";
+import mooc from "../services/mooc";
+import resource from "../services/resource";
+import quiz from "../services/quiz";
+import assignment from "../services/assignment";
+import submission from "../services/submission";
+import result from "../services/result";
+import progress from "../services/progress";
+
+/** `data` of the API envelope `{ message?, data, meta? }`. */
+const body = (response) => response.data.data;
+
+// ---------------------------------------------------------------- admin
+
+/** Accounts created by the admin; without a role, students and teachers together. */
+export const useUsers = (role) =>
+  useQuery({
+    queryKey: keys.users.byRole(role),
+    queryFn: async () => (await users.getAll(role)).data,
+  });
+
+/** Classes in creation order (1CS, 2CS, ...). */
+export const useClasses = () =>
+  useQuery({
+    queryKey: keys.classes,
+    queryFn: async () => body(await _class.getAll()).sort((a, b) => a.id - b.id),
+  });
+
+export const useCohorts = () =>
+  useQuery({ queryKey: keys.cohorts, queryFn: async () => body(await cohort.getAll()) });
+
+export const useModules = () =>
+  useQuery({ queryKey: keys.modules, queryFn: async () => (await moduleService.getAll()).data });
+
+/** The editor of each module. */
+export const useEditors = () =>
+  useQuery({ queryKey: keys.editors, queryFn: async () => (await users.getAll("editor")).data });
+
+export const useStats = () =>
+  useQuery({ queryKey: keys.stats, queryFn: async () => body(await http.get("/stats")) });
+
+// -------------------------------------------------------------- teacher
+
+/** What each teacher page loads for every one of its modules. */
+const moduleParts = {
+  moocs: (module) => mooc.getMoocsByModule(module.id),
+  resources: (module) => resource.getResourcesByModule(module.id),
+  quiz: (module) => quiz.getQuizByModule(module.id),
+  assignments: (module, teacherId) => assignment.getAll(teacherId, module.id),
+};
+
+/**
+ * The teacher's modules (chapters and documents included). With `part`, each
+ * module also carries that list, loaded in parallel: `module.moocs`,
+ * `module.resources`, `module.quiz` or `module.assignments`.
+ * @param {number | undefined} teacherId
+ * @param {keyof moduleParts} [part]
+ * @param {object} [options]  extra useQuery options, e.g. refetchInterval
+ */
+export const useTeacherModules = (teacherId, part, options = {}) =>
+  useQuery({
+    ...options,
+    queryKey: keys.teacherModules.list(teacherId, part),
+    enabled: Boolean(teacherId),
+    queryFn: async () => {
+      const modules = body(await teacher.getMyModules(teacherId));
+      if (!part) return modules;
+      return Promise.all(
+        modules.map(async (module) => ({
+          ...module,
+          [part]: body(await moduleParts[part](module, teacherId)),
+        }))
+      );
+    },
+  });
+
+/** Students who took a quiz, with their score. */
+export const useQuizResults = (quizId) =>
+  useQuery({
+    queryKey: keys.quizResults(quizId),
+    queryFn: async () => body(await result.getPassedStudents(quizId)),
+  });
+
+/** Work handed in for one assignment. */
+export const useSubmissions = (assignmentId) =>
+  useQuery({
+    queryKey: keys.submissions(assignmentId),
+    queryFn: async () => body(await submission.getSubmissions(assignmentId)),
+  });
+
+// -------------------------------------------------------------- student
+
+const semesterOrder = (module) => (module.semester === "S2" ? 1 : 0);
+
+/** The student's modules, first semester first. */
+export const useStudentModules = (studentId) =>
+  useQuery({
+    queryKey: keys.studentModules(studentId),
+    enabled: Boolean(studentId),
+    queryFn: async () =>
+      body(await student.getModulesByStudentId(studentId)).sort(
+        (a, b) => semesterOrder(a) - semesterOrder(b)
+      ),
+  });
+
+/** One module with everything its tabs show, loaded in parallel. */
+export const useModuleContent = (moduleId) =>
+  useQuery({
+    queryKey: keys.moduleContent(moduleId),
+    queryFn: async () => {
+      const [details, moocs, chapters, resources, quizzes, assignments] = await Promise.all([
+        moduleService.getModuleById(moduleId),
+        mooc.getMoocsByModule(moduleId),
+        teacher.getChaptersByModuleId(moduleId),
+        resource.getResourcesByModule(moduleId),
+        quiz.getQuizByModule(moduleId),
+        assignment.getStudentAssignments(moduleId),
+      ]);
+      return {
+        ...body(details),
+        moocs: body(moocs) ?? [],
+        chapters: body(chapters) ?? [],
+        resources: body(resources) ?? [],
+        quiz: body(quizzes) ?? [],
+        assignments: body(assignments) ?? [],
+      };
+    },
+  });
+
+/** Every assignment of the student's modules with its status. */
+export const useMyAssignments = () =>
+  useQuery({
+    queryKey: keys.myAssignments,
+    queryFn: async () => body(await assignment.getMyAssignments()),
+  });
+
+/** The student's own submissions, with the teacher's evaluation if any. */
+export const useMySubmissions = () =>
+  useQuery({
+    queryKey: keys.mySubmissions,
+    queryFn: async () => body(await submission.getStudentAssignments()),
+  });
+
+/** The student's quiz results in a module. */
+export const useMyResults = (moduleId) =>
+  useQuery({
+    queryKey: keys.myResults(moduleId),
+    queryFn: async () => body(await result.getUserResults(moduleId)),
+  });
+
+/** Ids of the documents the student marked as finished in a module. */
+export const useModuleProgress = (moduleId) =>
+  useQuery({
+    queryKey: keys.moduleProgress(moduleId),
+    queryFn: async () => body(await progress.getModuleProgress(moduleId)).documents,
+  });

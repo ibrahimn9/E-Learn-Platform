@@ -1,28 +1,11 @@
-import { useState, useEffect } from "react";
 import "chart.js/auto"; // registers every chart type and scale
 import { Bar } from "react-chartjs-2";
 
-import cohort from "../services/cohort";
-import _class from "../services/class";
+import { useClasses, useCohorts } from "../queries";
 
 const BarChart = ({ users }) => {
-  const [cohorts, setCohorts] = useState([]);
-  const [classes, setClasses] = useState([]);
-
-  const fetchCohorts = async () => {
-    const res = await cohort.getAll();
-    setCohorts(res.data.data);
-  };
-
-  const fetchClasses = async () => {
-    const res = await _class.getAll();
-    setClasses(res.data.data);
-  };
-
-  useEffect(() => {
-    fetchCohorts();
-    fetchClasses();
-  }, []);
+  const cohorts = useCohorts().data ?? [];
+  const classes = useClasses().data ?? [];
   const classLevels = [...new Set(classes.map((cls) => cls.name))];
   const filterActiveStudentsByCohort = (cohortName) =>
     users

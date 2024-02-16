@@ -1,26 +1,21 @@
-import { useCallback, useState, useEffect } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { TeacherSideBar, TeacherNav } from "../../components";
-import submission from "../../services/submission";
+import { keys, useSubmissions } from "../../queries";
 import assignment from "../../services/assignment";
 import { useParams } from "react-router-dom";
 import { fileUrl } from "../../services/http";
 
 const AssignmentAnswers = () => {
-  const [answers, setAnswers] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState();
   const [status, setStatus] = useState(""); // State for status option
 
   const { idAssignment } = useParams();
 
-  const fetchAnswers = useCallback(async () => {
-    const res = await submission.getSubmissions(idAssignment);
-    setAnswers(res.data.data);
-  }, [idAssignment]);
-
-  useEffect(() => {
-    fetchAnswers();
-  }, [fetchAnswers]);
+  const queryClient = useQueryClient();
+  const answersQuery = useSubmissions(idAssignment);
+  const answers = answersQuery.data ?? [];
 
   const handleAddNote = (student) => {
     setSelectedStudent(student);
@@ -40,6 +35,7 @@ const AssignmentAnswers = () => {
         status,
       });
       console.log(response); // Handle success
+      queryClient.invalidateQueries({ queryKey: keys.submissions(idAssignment) });
       handleCloseModal();
     } catch (error) {
       console.error("Failed to add note:", error); // Handle error

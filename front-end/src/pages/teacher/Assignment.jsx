@@ -1,8 +1,9 @@
-import { useCallback, useState, useEffect } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { TeacherSideBar, TeacherNav } from "../../components";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
-import teacher from "../../services/teacher";
+import { keys, useTeacherModules } from "../../queries";
 import { useNavigate } from "react-router-dom";
 import assignment from "../../services/assignment";
 import { fileUrl } from "../../services/http";
@@ -12,11 +13,10 @@ const Assignment = () => {
   const navigate = useNavigate();
 
   const { userData } = useStateContext();
-  const { refetchTModules, setRefetchTModules } = useStateContext();
+  const queryClient = useQueryClient();
   const { user } = useCurrentUser();
   const id = user?.id;
 
-  const [modules, setModules] = useState([]);
   const [newAssignment, setNewAssignment] = useState({
     name: "",
     description: "",
@@ -27,25 +27,8 @@ const Assignment = () => {
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
-  const fetchModules = useCallback(async () => {
-    try {
-      const res = await teacher.getMyModules(id);
-      const modulesData = await Promise.all(
-        res.data.data.map(async (module) => {
-          const assignmentRes = await assignment.getAll(id, module.id);
-          module.assignments = assignmentRes.data.data;
-          return module;
-        })
-      );
-      setModules(modulesData);
-    } catch (error) {
-      console.error("Error fetching modules and moocs:", error);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    fetchModules();
-  }, [fetchModules, refetchTModules]);
+  const modulesQuery = useTeacherModules(id, "assignments");
+  const modules = modulesQuery.data ?? [];
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -81,7 +64,7 @@ const Assignment = () => {
       await assignment.create(formData);
       setSuccessMsg("Assignment Created Successfully");
       setShowModal(false);
-      setRefetchTModules(!refetchTModules); // Refetch modules to update the assignments list
+      queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
     } catch (error) {
       console.error("Error creating assignment:", error);
       setErrorMsg("Error creating assignment");

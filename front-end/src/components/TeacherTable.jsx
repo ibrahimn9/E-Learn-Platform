@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import images from "../constants/images";
 import { IoSearchOutline } from "react-icons/io5";
 import { RxReset } from "react-icons/rx";
@@ -6,29 +6,16 @@ import { FaChevronLeft } from "react-icons/fa";
 import { FaChevronRight } from "react-icons/fa";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
-import { useStateContext } from "../context/StateContext";
+import { useQueryClient } from "@tanstack/react-query";
+import { keys, useModules } from "../queries";
 import useClickOutside from "../hooks/useClickOutside";
 
 import admin from "../services/admin";
-import module from "../services/module";
 
 const TeacherTable = ({ teachers }) => {
-  const { refetchTeachers, setRefetchTeachers } = useStateContext();
-
-  //fetch modules
-
-  const [modules, setModules] = useState([]);
-
-  const fetchModules = async () => {
-    const res = await module.getAll();
-    setModules(res.data.map((module) => module.name));
-  };
-
-  useEffect(() => {
-    fetchModules();
-  }, []);
-
-  //fetch editors
+  const queryClient = useQueryClient();
+  // module names, for the module filter
+  const modules = (useModules().data ?? []).map((module) => module.name);
 
   //filter
 
@@ -147,7 +134,8 @@ const TeacherTable = ({ teachers }) => {
       try {
         const res = await admin.deleteTeacherById(id);
         handleSuccessPopup(res.data.message);
-        setRefetchTeachers(!refetchTeachers);
+        queryClient.invalidateQueries({ queryKey: keys.users.all });
+        queryClient.invalidateQueries({ queryKey: keys.modules });
       } catch (error) {
         handleErrorPopup("Error deleting teacher:", error);
       }

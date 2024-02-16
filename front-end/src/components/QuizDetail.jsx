@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { IoCheckbox, IoClose } from "react-icons/io5";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
 import { useParams } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import { keys, useMyResults } from "../queries";
 import question from "../services/question";
 import result from "../services/result";
 import { errorMessage } from "../utils/apiError";
@@ -11,19 +13,8 @@ const QuizDetail = ({ quiz = [] }) => {
   const { moduleId } = useParams();
 
   // results of this student in the module
-  const [studentResults, setStudentResults] = useState([]);
-  const fetchStudentResults = useCallback(async () => {
-    try {
-      const res = await result.getUserResults(moduleId);
-      setStudentResults(res.data.data);
-    } catch {
-      setStudentResults([]);
-    }
-  }, [moduleId]);
-
-  useEffect(() => {
-    fetchStudentResults();
-  }, [fetchStudentResults]);
+  const queryClient = useQueryClient();
+  const studentResults = useMyResults(moduleId).data ?? [];
 
   const resultOf = (quizId) => studentResults?.find((r) => Number(r.quizId) === Number(quizId));
 
@@ -94,7 +85,7 @@ const QuizDetail = ({ quiz = [] }) => {
       const res = await result.submitResult({ quizId: activeQuiz.id, responses });
       closeQuiz();
       setNotice({ type: "success", text: res.data.message });
-      fetchStudentResults();
+      queryClient.invalidateQueries({ queryKey: keys.myResults(moduleId) });
     } catch (error) {
       // keep the answers on screen so the student can try again
       submittedRef.current = false;
@@ -102,7 +93,7 @@ const QuizDetail = ({ quiz = [] }) => {
     } finally {
       setSubmitting(false);
     }
-  }, [activeQuiz, answers, fetchStudentResults]);
+  }, [activeQuiz, answers, moduleId, queryClient]);
 
   // time is up: send what was answered, once
   useEffect(() => {

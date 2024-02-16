@@ -1,8 +1,9 @@
-import { useCallback, useState, useEffect } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { TeacherSideBar, TeacherNav } from "../../components";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
-import teacher from "../../services/teacher";
+import { keys, useTeacherModules } from "../../queries";
 import quiz from "../../services/quiz";
 import question from "../../services/question";
 import { IoMdAdd } from "react-icons/io";
@@ -23,28 +24,12 @@ const CreateQuiz = () => {
 
   const { userData } = useStateContext();
 
-  const { refetchTModules, setRefetchTModules } = useStateContext();
+  const queryClient = useQueryClient();
   const { user } = useCurrentUser();
   const id = user?.id;
 
-  const [modules, setModules] = useState([]);
-
-  // fetch modules
-  const fetchModules = useCallback(async () => {
-    try {
-      const res = await teacher.getMyModules(id);
-      const modulesData = await Promise.all(
-        res.data.data.map(async (module) => {
-          const quizRes = await quiz.getQuizByModule(module.id);
-          module.quiz = quizRes.data.data;
-          return module;
-        })
-      );
-      setModules(modulesData);
-    } catch (error) {
-      console.error("Error fetching modules and moocs:", error);
-    }
-  }, [id]);
+  const modulesQuery = useTeacherModules(id, "quiz");
+  const modules = modulesQuery.data ?? [];
 
   // add quiz
   const [showModal, setShowModal] = useState(false);
@@ -81,7 +66,7 @@ const CreateQuiz = () => {
       const response = await quiz.createQuiz(quizData); // Adjust according to your service
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
-        setRefetchTModules(!refetchTModules);
+        queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
       }
     } catch (error) {
       setErrorMsg(errorMessage(error));
@@ -169,10 +154,6 @@ const CreateQuiz = () => {
       setErrorMsg(errorMessage(error));
     }
   };
-
-  useEffect(() => {
-    fetchModules();
-  }, [fetchModules, refetchTModules]);
 
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">

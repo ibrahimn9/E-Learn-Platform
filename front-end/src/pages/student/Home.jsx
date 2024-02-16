@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
 import { TeacherNav, StudentSideBar } from "../../components";
 import images from "../../constants/images";
-import student from "../../services/student";
+import { useStudentModules } from "../../queries";
 import { useNavigate } from "react-router-dom";
 import useCurrentUser from "../../hooks/useCurrentUser";
 
@@ -11,28 +10,8 @@ const Home = () => {
 
   const navigate = useNavigate();
 
-  // fetch modules
-
-  const [modules, setModules] = useState([]);
-
-  const fetchModules = useCallback(async () => {
-    const res = await student.getModulesByStudentId(id);
-
-    const sortedModules = res.data.data.sort((a, b) => {
-      if (a.semester === "S1" && b.semester === "S2") {
-        return -1;
-      }
-      if (a.semester === "S2" && b.semester === "S1") {
-        return 1;
-      }
-      return 0;
-    });
-    setModules(sortedModules);
-  }, [id]);
-
-  useEffect(() => {
-    fetchModules();
-  }, [fetchModules]);
+  const modulesQuery = useStudentModules(id);
+  const modules = modulesQuery.data ?? [];
 
   return (
     <div className="h-auto pb-8 bg-[#EFF5FF]">

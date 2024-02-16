@@ -1,44 +1,20 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { AdminNav, ModuleTable } from "../../components";
 import { IoSearchOutline } from "react-icons/io5";
 import { FaPlus } from "react-icons/fa6";
 import images from "../../constants/images";
-import { useStateContext } from "../../context/StateContext";
+import { keys, useClasses, useUsers } from "../../queries";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
-import users from "../../services/users";
-import _class from "../../services/class";
 import useClickOutside from "../../hooks/useClickOutside";
 import module from "../../services/module";
 import { errorMessage } from "../../utils/apiError";
 
 const CreateModules = () => {
-  const { refetchModules, setRefetchModules } = useStateContext();
-
-  // fetch teachers
-
-  const [allTeachers, setAllTeachers] = useState([]);
-
-  const fetchTeachers = async () => {
-    const res = await users.getAll("teacher");
-    setAllTeachers(res.data);
-  };
-
-  useEffect(() => {
-    fetchTeachers();
-  }, []);
-
-  //fetch classes
-  const [allClasses, setAllClasses] = useState([]);
-
-  const fetchClasses = async () => {
-    const res = await _class.getAll();
-    setAllClasses(res.data.data);
-  };
-
-  useEffect(() => {
-    fetchClasses();
-  }, []);
+  const queryClient = useQueryClient();
+  const allTeachers = useUsers("teacher").data ?? [];
+  const allClasses = useClasses().data ?? [];
 
   // filter teachers
   const [searchTeacher, setSearchTeacher] = useState("");
@@ -90,7 +66,9 @@ const CreateModules = () => {
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
-        setRefetchModules(!refetchModules);
+        queryClient.invalidateQueries({ queryKey: keys.modules });
+        // the teachers' module lists changed too
+        queryClient.invalidateQueries({ queryKey: keys.users.all });
         setTeachers([]);
         setEditor("");
       }
@@ -319,30 +297,28 @@ const CreateModules = () => {
                   style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
                 >
                   <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
-                    {allClasses
-                      .sort((a, b) => a.id - b.id)
-                      ?.map((_class) => (
-                        <div
-                          key={_class.id}
-                          onClick={() => {
-                            classes.includes(_class.id)
-                              ? setClasses(classes.filter((cls) => cls !== _class.id))
-                              : setClasses(classes.concat(_class.id));
-                          }}
-                          className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
-                        >
-                          {classes.includes(_class.id) ? (
-                            <img src={images.check} alt="check" />
-                          ) : (
-                            <img src={images.notcheck} alt="notcheck" />
-                          )}
-                          <div>
-                            {_class.specialty === null
-                              ? _class.name
-                              : `${_class.name}/${_class.specialty}`}
-                          </div>
+                    {allClasses.map((_class) => (
+                      <div
+                        key={_class.id}
+                        onClick={() => {
+                          classes.includes(_class.id)
+                            ? setClasses(classes.filter((cls) => cls !== _class.id))
+                            : setClasses(classes.concat(_class.id));
+                        }}
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
+                      >
+                        {classes.includes(_class.id) ? (
+                          <img src={images.check} alt="check" />
+                        ) : (
+                          <img src={images.notcheck} alt="notcheck" />
+                        )}
+                        <div>
+                          {_class.specialty === null
+                            ? _class.name
+                            : `${_class.name}/${_class.specialty}`}
                         </div>
-                      ))}
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}

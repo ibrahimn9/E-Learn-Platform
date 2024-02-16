@@ -27,4 +27,5 @@ npm run dev             # http://localhost:5173
 - **Formatting** is Prettier's job (`.prettierrc.json`: 100 columns, double quotes). Do not hand-format, run `npm run format`.
 - **Effects** declare every dependency (`react-hooks/exhaustive-deps` is an error). A data loader used by an effect is wrapped in `useCallback` with the values it reads, so it reloads when they change.
 - **List keys** come from the data (`key={module.id}`), never the array index (`react/no-array-index-key`).
+- **Server data** goes through TanStack Query: the hooks in `src/queries/hooks.js` (`useUsers`, `useTeacherModules`, `useModuleContent`...) cache it under the keys of `src/queries/keys.js`. After a change, invalidate the narrowest key that covers it (`queryClient.invalidateQueries({ queryKey: keys.cohorts })`) instead of keeping a "refetch" flag. Logging out clears the cache.
 - **Shared helpers** live in `src/utils/`. A component file exports components only, so fast refresh keeps working.

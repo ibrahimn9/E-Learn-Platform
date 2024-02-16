@@ -1,30 +1,15 @@
-import { useEffect, useState } from "react";
-
 import Dashboard from "./Dashboard";
 import images from "../../constants/images";
 import { useNavigate } from "react-router-dom";
 import { AdminNav } from "../../components";
 import { useStateContext } from "../../context/StateContext";
-import user from "../../services/users";
+import { useUsers } from "../../queries";
 
 const Home = () => {
   const navigate = useNavigate();
   const { userData } = useStateContext();
 
-  const [users, setUsers] = useState([]);
-
-  const fetchUsers = async () => {
-    try {
-      const res = await user.getAll();
-      setUsers(res.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    fetchUsers();
-  }, []);
+  const users = useUsers().data ?? [];
 
   return (
     <div className="h-auto bg-[#EFF5FF]">

@@ -1,7 +1,8 @@
-import { useCallback, useState, useEffect } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { TeacherSideBar, TeacherNav } from "../../components";
 import { useStateContext } from "../../context/StateContext";
-import teacher from "../../services/teacher";
+import { keys, useTeacherModules } from "../../queries";
 import resource from "../../services/resource";
 
 import { RiPlayList2Fill } from "react-icons/ri";
@@ -26,31 +27,10 @@ const Resource = () => {
   const { user } = useCurrentUser();
   const id = user?.id;
 
-  const { refetchTModules, setRefetchTModules } = useStateContext();
+  const queryClient = useQueryClient();
 
-  const [modules, setModules] = useState([]);
-
-  // fetch modules
-  const fetchModules = useCallback(async () => {
-    try {
-      const res = await teacher.getMyModules(id);
-      const modulesData = await Promise.all(
-        res.data.data.map(async (module) => {
-          const resourcesRes = await resource.getResourcesByModule(module.id);
-          module.resources = resourcesRes.data.data;
-          return module;
-        })
-      );
-
-      setModules(modulesData);
-    } catch (error) {
-      console.error("Error fetching modules and moocs:", error);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    fetchModules();
-  }, [fetchModules, refetchTModules]);
+  const modulesQuery = useTeacherModules(id, "resources");
+  const modules = modulesQuery.data ?? [];
 
   // add resource
 
@@ -91,7 +71,7 @@ const Resource = () => {
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
-        setRefetchTModules(!refetchTModules);
+        queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
       }
     } catch (error) {
       setErrorMsg(errorMessage(error));

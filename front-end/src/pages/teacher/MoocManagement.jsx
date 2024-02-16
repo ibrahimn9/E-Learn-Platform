@@ -1,8 +1,9 @@
-import { useCallback, useState, useEffect } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { TeacherSideBar, TeacherNav } from "../../components";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
-import teacher from "../../services/teacher";
+import { keys, useTeacherModules } from "../../queries";
 import mooc from "../../services/mooc";
 import { fileUrl } from "../../services/http";
 import useCurrentUser from "../../hooks/useCurrentUser";
@@ -14,42 +15,20 @@ const PROCESSING_POLL_MS = 5000;
 
 const MoocManagement = () => {
   const { userData } = useStateContext();
-  const { refetchTModules, setRefetchTModules } = useStateContext();
+  const queryClient = useQueryClient();
   const { user } = useCurrentUser();
   const id = user?.id;
 
-  const [modules, setModules] = useState([]);
-
-  // fetch modules
-  const fetchModules = useCallback(async () => {
-    try {
-      const res = await teacher.getMyModules(id);
-      const modulesData = await Promise.all(
-        res.data.data.map(async (module) => {
-          const moocsRes = await mooc.getMoocsByModule(module.id);
-          module.moocs = moocsRes.data.data;
-          return module;
-        })
-      );
-      setModules(modulesData);
-    } catch (error) {
-      console.error("Error fetching modules and moocs:", error);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    fetchModules();
-  }, [fetchModules, refetchTModules]);
-
-  // videos are transcoded in the background: refresh until they are ready
-  const processing = modules.some((module) =>
-    (module.moocs || []).some((video) => video.status === "processing")
-  );
-  useEffect(() => {
-    if (!processing) return undefined;
-    const timer = setTimeout(fetchModules, PROCESSING_POLL_MS);
-    return () => clearTimeout(timer);
-  }, [fetchModules, modules, processing]);
+  // videos are transcoded in the background: refresh until none is processing
+  const modulesQuery = useTeacherModules(id, "moocs", {
+    refetchInterval: (query) =>
+      (query.state.data ?? []).some((module) =>
+        (module.moocs ?? []).some((video) => video.status === "processing")
+      )
+        ? PROCESSING_POLL_MS
+        : false,
+  });
+  const modules = modulesQuery.data ?? [];
 
   // add mooc
 
@@ -86,7 +65,7 @@ const MoocManagement = () => {
       const response = await mooc.insertMooc(formData);
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
-        setRefetchTModules(!refetchTModules);
+        queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
       }
     } catch (error) {
       setErrorMsg(errorMessage(error));
@@ -122,7 +101,7 @@ const MoocManagement = () => {
       try {
         const res = await mooc.deleteMooc(id);
         handleSuccessPopup(res.data.message);
-        setRefetchTModules(!refetchTModules);
+        queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
       } catch (error) {
         handleErrorPopup("Error deleting mooc:", error);
       }

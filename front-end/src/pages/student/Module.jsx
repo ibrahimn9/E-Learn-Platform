@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   TeacherNav,
   MoocDetail,
@@ -6,62 +6,21 @@ import {
   QuizDetail,
   AssignmentDetail,
 } from "../../components";
-import teacher from "../../services/teacher";
 import { useParams } from "react-router-dom";
 import { CourseSideBar, DocumentDetails } from "../../components";
-import moduleService from "../../services/module";
-import mooc from "../../services/mooc";
-import resource from "../../services/resource";
-import quiz from "../../services/quiz";
-import assignment from "../../services/assignment";
+import { useModuleContent } from "../../queries";
 
 const TABS = ["Documents page", "MOOC", "Quiz", "Assignment", "Resources"];
 
 const Module = () => {
   const { moduleId: id } = useParams();
-  const [moduleData, setModuleData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [selectedItem, setSelectedItem] = useState(TABS[0]);
-
-  useEffect(() => {
-    let cancelled = false;
-    const fetchModule = async () => {
-      setLoading(true);
-      setError("");
-      try {
-        // the six requests are independent: run them in parallel
-        const [moduleRes, moocsRes, chaptersRes, resourcesRes, quizRes, assignmentRes] =
-          await Promise.all([
-            moduleService.getModuleById(id),
-            mooc.getMoocsByModule(id),
-            teacher.getChaptersByModuleId(id),
-            resource.getResourcesByModule(id),
-            quiz.getQuizByModule(id),
-            assignment.getStudentAssignments(id),
-          ]);
-        if (cancelled) return;
-        setModuleData({
-          ...moduleRes.data.data,
-          moocs: moocsRes.data.data ?? [],
-          chapters: chaptersRes.data.data ?? [],
-          resources: resourcesRes.data.data ?? [],
-          quiz: quizRes.data.data ?? [],
-          assignments: assignmentRes.data.data ?? [],
-        });
-      } catch (err) {
-        if (!cancelled) {
-          setError(err.response?.data?.message || "This module could not be loaded.");
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-    fetchModule();
-    return () => {
-      cancelled = true;
-    };
-  }, [id]);
+  const moduleQuery = useModuleContent(id);
+  const moduleData = moduleQuery.data ?? null;
+  const loading = moduleQuery.isPending;
+  const error = moduleQuery.error
+    ? moduleQuery.error.response?.data?.message || "This module could not be loaded."
+    : "";
 
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">

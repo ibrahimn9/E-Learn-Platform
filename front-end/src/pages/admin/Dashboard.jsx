@@ -1,22 +1,9 @@
-import { useState, useEffect } from "react";
 import images from "../../constants/images";
 import { PercentageCircle, BarChart } from "../../components";
-import http from "../../services/http";
+import { useStats } from "../../queries";
 
 const Dashboard = ({ users }) => {
-  const [counts, setCounts] = useState({
-    documentsCount: 0,
-    resourcesCount: 0,
-  });
-
-  useEffect(() => {
-    const fetchCounts = async () => {
-      const response = await http.get("/stats");
-      setCounts(response.data.data);
-    };
-
-    fetchCounts();
-  }, []);
+  const counts = useStats().data ?? { documentsCount: 0, resourcesCount: 0 };
 
   return (
     <div className="bg-[#EFF5FF] min-h-screen">

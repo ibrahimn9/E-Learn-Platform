@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import images from "../constants/images";
 import { IoSearchOutline } from "react-icons/io5";
 import { RxReset } from "react-icons/rx";
@@ -6,39 +6,21 @@ import { FaChevronLeft } from "react-icons/fa";
 import { FaChevronRight } from "react-icons/fa";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
-import { useStateContext } from "../context/StateContext";
+import { useQueryClient } from "@tanstack/react-query";
+import { keys, useEditors, useModules } from "../queries";
 import useClickOutside from "../hooks/useClickOutside";
 import module from "../services/module";
-import users from "../services/users";
 import { errorMessage } from "../utils/apiError";
 
 const ModuleTable = ({ allTeachers, classes }) => {
-  const { refetchModules, setRefetchModules } = useStateContext();
-  //fetch modules
-
-  const [modules, setModules] = useState([]);
-
-  const fetchModules = async () => {
-    const res = await module.getAll();
-    setModules(res.data);
+  const queryClient = useQueryClient();
+  const modules = useModules().data ?? [];
+  const editors = useEditors().data ?? [];
+  // modules, their editors and the teachers' module lists all change together
+  const refreshModules = () => {
+    queryClient.invalidateQueries({ queryKey: keys.modules });
+    queryClient.invalidateQueries({ queryKey: keys.users.all });
   };
-
-  useEffect(() => {
-    fetchModules();
-  }, [refetchModules]);
-
-  //fetch editors
-
-  const [editors, setEditors] = useState([]);
-
-  const fetchEditors = async () => {
-    const res = await users.getAll("editor");
-    setEditors(res.data);
-  };
-
-  useEffect(() => {
-    fetchEditors();
-  }, []);
 
   // filter
 
@@ -193,7 +175,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
       try {
         const res = await module.deleteModule(id);
         handleSuccessPopup(res.data.message);
-        setRefetchModules(!refetchModules);
+        refreshModules();
       } catch (error) {
         handleErrorPopup("Error deleting teacher:", error);
       }
@@ -228,7 +210,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
       });
       if (response.status >= 200 && response.status < 300) {
         setSuccessMsg(response.data.message);
-        setRefetchModules(!refetchModules);
+        refreshModules();
       }
     } catch (error) {
       setErrorMsg(errorMessage(error));
