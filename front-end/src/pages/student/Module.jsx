@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import {
   MoocDetail,
   ResourceDetail,
@@ -10,58 +9,49 @@ import {
 } from "../../components";
 import { useModuleContent } from "../../queries";
 import QueryState from "../../components/ui/QueryState";
-import TabList from "../../components/ui/TabList";
-import { panelId, tabId } from "../../components/ui/tabIds";
+import TabLinks from "../../components/ui/TabLinks";
 
+// each tab is a page: /student/:id/modules/:moduleId[/<path>]
 const TABS = [
-  { id: "documents", label: "Documents" },
-  { id: "moocs", label: "MOOCs" },
-  { id: "quiz", label: "Quiz" },
-  { id: "assignments", label: "Assignments" },
-  { id: "resources", label: "Resources" },
+  { path: "", label: "Documents" },
+  { path: "moocs", label: "MOOCs" },
+  { path: "quiz", label: "Quiz" },
+  { path: "assignments", label: "Assignments" },
+  { path: "resources", label: "Resources" },
 ];
 
-const PREFIX = "module";
-
-/** Student: one module, its content split into tabs. */
+/** Student: one module, its content split into tabs that have their own URL. */
 const Module = () => {
-  const { moduleId: id } = useParams();
-  const [selected, setSelected] = useState(TABS[0].id);
-  const moduleQuery = useModuleContent(id);
+  const { id, moduleId, tab = "" } = useParams();
+  const moduleQuery = useModuleContent(moduleId);
   const moduleData = moduleQuery.data ?? null;
+  const base = `/student/${id}/modules/${moduleId}`;
+
+  // an unknown tab in the URL falls back to the module's first page
+  if (!TABS.some((item) => item.path === tab)) return <Navigate to={base} replace />;
 
   return (
     <div className="py-6 xl:grid xl:grid-cols-[minmax(0,1fr)_260px] xl:gap-6 xl:items-start">
       <div>
         <h1 className="text-2xl font-bold text-primary mb-6">{moduleData?.name}</h1>
-        <TabList
-          tabs={TABS}
-          selected={selected}
-          onSelect={setSelected}
+        <TabLinks
           label="Module content"
-          prefix={PREFIX}
+          tabs={TABS.map((item) => ({
+            label: item.label,
+            to: item.path ? `${base}/${item.path}` : base,
+          }))}
         />
-        <div
-          role="tabpanel"
-          id={panelId(PREFIX, selected)}
-          aria-labelledby={tabId(PREFIX, selected)}
-          tabIndex={0}
-          className="focus:outline-none"
-        >
-          <QueryState query={moduleQuery} errorText="This module could not be loaded.">
-            {(content) => (
-              <>
-                {selected === "documents" && <DocumentDetails chapters={content.chapters} />}
-                {selected === "moocs" && <MoocDetail moocs={content.moocs} />}
-                {selected === "quiz" && <QuizDetail quiz={content.quiz} />}
-                {selected === "assignments" && (
-                  <AssignmentDetail assignments={content.assignments} />
-                )}
-                {selected === "resources" && <ResourceDetail resources={content.resources} />}
-              </>
-            )}
-          </QueryState>
-        </div>
+        <QueryState query={moduleQuery} errorText="This module could not be loaded.">
+          {(content) => (
+            <>
+              {tab === "" && <DocumentDetails chapters={content.chapters} />}
+              {tab === "moocs" && <MoocDetail moocs={content.moocs} />}
+              {tab === "quiz" && <QuizDetail quiz={content.quiz} />}
+              {tab === "assignments" && <AssignmentDetail assignments={content.assignments} />}
+              {tab === "resources" && <ResourceDetail resources={content.resources} />}
+            </>
+          )}
+        </QueryState>
       </div>
       <CourseOutline
         modules={moduleData ? [moduleData] : []}

@@ -54,7 +54,7 @@ const Assignments = () => {
                         </td>
                         <td className="p-3">
                           <Link
-                            to={`/student/${id}/modules/${item.moduleId}`}
+                            to={`/student/${id}/modules/${item.moduleId}/assignments`}
                             className="text-blueState hover:underline"
                           >
                             {item.moduleName}

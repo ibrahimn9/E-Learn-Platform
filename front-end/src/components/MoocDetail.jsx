@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import images from "../constants/images";
 import { isSafeHttpUrl } from "../utils/safeUrl";
 import { fileUrl } from "../services/http";
@@ -13,15 +13,11 @@ const videoSource = (link) => {
 const thumbnailSource = (thumbnail) =>
   typeof thumbnail === "string" && thumbnail.startsWith("/img/") ? fileUrl(thumbnail) : null;
 
+/** Student: the module's videos; the one playing is in the URL (?video=<id>), so it can be shared. */
 const MoocDetail = ({ moocs = [] }) => {
-  const [selectedId, setSelectedId] = useState(moocs[0]?.id ?? null);
-
-  // keep a valid selection when the list changes (new module, upload, delete)
-  useEffect(() => {
-    if (!moocs.some((mooc) => mooc.id === selectedId)) {
-      setSelectedId(moocs[0]?.id ?? null);
-    }
-  }, [moocs, selectedId]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedId = Number(searchParams.get("video"));
+  const selectVideo = (videoId) => setSearchParams({ video: String(videoId) }, { replace: true });
 
   if (!moocs.length) {
     return (
@@ -31,6 +27,7 @@ const MoocDetail = ({ moocs = [] }) => {
     );
   }
 
+  // the video of the URL, or the first one when it is missing or was removed
   const selected = moocs.find((mooc) => mooc.id === selectedId) ?? moocs[0];
   const src = videoSource(selected.link);
   const others = moocs.filter((mooc) => mooc.id !== selected.id);
@@ -71,7 +68,7 @@ const MoocDetail = ({ moocs = [] }) => {
                 <button
                   type="button"
                   key={mooc.id}
-                  onClick={() => setSelectedId(mooc.id)}
+                  onClick={() => selectVideo(mooc.id)}
                   className="border border-gray rounded-md h-[150px] min-w-[200px] w-[200px] overflow-hidden text-left"
                 >
                   <div className="relative flex justify-center items-center bg-gray4 h-[70%]">

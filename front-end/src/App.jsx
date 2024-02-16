@@ -84,7 +84,7 @@ const App = () => {
             <Route element={<AreaLayout />}>
               <Route index element={<StudentHome />} />
               <Route path="assignments" element={<StudentAssignments />} />
-              <Route path="modules/:moduleId" element={<Module />} />
+              <Route path="modules/:moduleId/:tab?" element={<Module />} />
               <Route path="module/:moduleId" element={<LegacyModuleRedirect />} />
             </Route>
           </Route>
