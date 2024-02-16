@@ -4,7 +4,7 @@ import images from "../../constants/images";
 /** The row of filter menus above a table, with a reset button and a search box on the right. */
 const FilterBar = ({ children, onReset, search }) => (
   <div className="flex flex-wrap justify-between items-center gap-4 my-4">
-    <div className="flex items-center bg-[#F9F9FB] border border-[#D5D5D5] rounded-lg whitespace-nowrap">
+    <div className="flex flex-wrap items-center bg-[#F9F9FB] border border-[#D5D5D5] rounded-lg whitespace-nowrap">
       <span className="p-2 h-[35px] flex items-center">
         <img src={images.filterIcon} alt="" />
         <span className="sr-only">Filters</span>

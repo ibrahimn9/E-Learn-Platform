@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { FaPlus } from "react-icons/fa6";
-import { AdminNav, ModuleTable } from "../../components";
+import { ModuleTable } from "../../components";
 import AddModuleModal from "../../components/AddModuleModal";
 import Button from "../../components/ui/Button";
 import { keys, useClasses, useUsers } from "../../queries";
@@ -20,9 +20,8 @@ const CreateModules = () => {
   };
 
   return (
-    <div className="h-auto min-h-screen bg-[#EFF5FF] overflow-hidden">
-      <AdminNav />
-      <main className="max-w-7xl mx-auto mt-10 px-4 py-8">
+    <>
+      <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
         <h1 className="text-3xl font-bold text-primary mb-16">Module Management</h1>
         <div className="mx-auto max-w-xl flex items-center justify-center gap-6 mb-8">
           <Button onClick={() => setAdding(true)} className="flex items-center gap-2">
@@ -31,7 +30,7 @@ const CreateModules = () => {
           </Button>
         </div>
         <ModuleTable allTeachers={teachers} classes={classes} />
-      </main>
+      </div>
       {adding && (
         <AddModuleModal
           teachers={teachers}
@@ -40,7 +39,7 @@ const CreateModules = () => {
           onCreated={refreshModules}
         />
       )}
-    </div>
+    </>
   );
 };
 

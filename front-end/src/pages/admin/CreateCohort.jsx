@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { FaPlus } from "react-icons/fa6";
-import { AdminNav, CohortTable } from "../../components";
+import { CohortTable } from "../../components";
 import AddCohortModal from "../../components/AddCohortModal";
 import Button from "../../components/ui/Button";
 import { keys, useClasses, useUsers } from "../../queries";
@@ -14,9 +14,8 @@ const CreateCohort = () => {
   const [adding, setAdding] = useState(false);
 
   return (
-    <div className="h-auto min-h-screen bg-[#EFF5FF] overflow-hidden">
-      <AdminNav />
-      <main className="max-w-7xl mx-auto mt-10 px-4 py-8">
+    <>
+      <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
         <h1 className="text-3xl font-bold text-primary mb-16">Cohort Management</h1>
         <div className="mx-auto max-w-xl flex items-center justify-center gap-6 mb-8">
           <Button onClick={() => setAdding(true)} className="flex items-center gap-2">
@@ -25,7 +24,7 @@ const CreateCohort = () => {
           </Button>
         </div>
         <CohortTable allTeachers={teachers} />
-      </main>
+      </div>
       {adding && (
         <AddCohortModal
           teachers={teachers}
@@ -34,7 +33,7 @@ const CreateCohort = () => {
           onCreated={() => queryClient.invalidateQueries({ queryKey: keys.cohorts })}
         />
       )}
-    </div>
+    </>
   );
 };
 

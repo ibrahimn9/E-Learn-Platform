@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { TeacherSideBar, TeacherNav } from "../../components";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
 import AddItemCard from "../../components/teacher/AddItemCard";
 import AddAssignmentModal from "../../components/teacher/AddAssignmentModal";
@@ -36,51 +35,47 @@ const Assignment = () => {
   };
 
   return (
-    <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">
-      <TeacherSideBar />
-      <div className="relative sm:ml-[200px] md:ml-[260px]">
-        <TeacherNav />
-        <main className="px-2 md:px-6">
-          <QueryState
-            query={modulesQuery}
-            empty={
-              <EmptyState
-                title="You are not assigned to any module yet"
-                hint="Modules are created by the administrator, who also chooses their teachers."
-              />
-            }
-          >
-            {(modules) =>
-              modules.map((module) => {
-                const isEditor = user?.id === module.editorId;
-                return (
-                  <section key={module.id} className="mt-6 mb-[100px]">
-                    <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                      {module.assignments.map((assignment) => (
-                        <AssignmentCard
-                          key={assignment.id}
-                          assignment={assignment}
-                          canDelete={isEditor}
-                          onDelete={() => remove(assignment)}
-                        />
-                      ))}
-                      {isEditor && (
-                        <AddItemCard
-                          label="Create an assignment"
-                          onClick={() => setAddingTo(module.id)}
-                        />
-                      )}
-                      {!isEditor && !module.assignments.length && (
-                        <p className="text-gray">No assignment in this module yet.</p>
-                      )}
-                    </div>
-                  </section>
-                );
-              })
-            }
-          </QueryState>
-        </main>
+    <>
+      <div>
+        <QueryState
+          query={modulesQuery}
+          empty={
+            <EmptyState
+              title="You are not assigned to any module yet"
+              hint="Modules are created by the administrator, who also chooses their teachers."
+            />
+          }
+        >
+          {(modules) =>
+            modules.map((module) => {
+              const isEditor = user?.id === module.editorId;
+              return (
+                <section key={module.id} className="mt-6 mb-[100px]">
+                  <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
+                    {module.assignments.map((assignment) => (
+                      <AssignmentCard
+                        key={assignment.id}
+                        assignment={assignment}
+                        canDelete={isEditor}
+                        onDelete={() => remove(assignment)}
+                      />
+                    ))}
+                    {isEditor && (
+                      <AddItemCard
+                        label="Create an assignment"
+                        onClick={() => setAddingTo(module.id)}
+                      />
+                    )}
+                    {!isEditor && !module.assignments.length && (
+                      <p className="text-gray">No assignment in this module yet.</p>
+                    )}
+                  </div>
+                </section>
+              );
+            })
+          }
+        </QueryState>
       </div>
       {addingTo && (
         <AddAssignmentModal
@@ -89,7 +84,7 @@ const Assignment = () => {
           onCreated={refresh}
         />
       )}
-    </div>
+    </>
   );
 };
 

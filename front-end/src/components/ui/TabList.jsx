@@ -35,7 +35,7 @@ const TabList = ({ tabs, selected, onSelect, label, prefix }) => {
     <div
       role="tablist"
       aria-label={label}
-      className="flex justify-between lg:justify-around border-gray4 border-b-[3px] w-full overflow-x-auto"
+      className="flex gap-4 justify-between lg:justify-around border-gray4 border-b-[3px] w-full overflow-x-auto"
     >
       {tabs.map((tab, index) => {
         const isSelected = tab.id === selected;

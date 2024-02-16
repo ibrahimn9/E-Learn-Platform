@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { FaPlus } from "react-icons/fa6";
-import { AdminNav, TeacherTable } from "../../components";
+import { TeacherTable } from "../../components";
 import AddAccountModal from "../../components/AddAccountModal";
 import ImportCsvButton from "../../components/ImportCsvButton";
 import Button from "../../components/ui/Button";
@@ -15,9 +15,8 @@ const Teacher = () => {
   const refreshTeachers = () => queryClient.invalidateQueries({ queryKey: keys.users.all });
 
   return (
-    <div className="h-auto min-h-screen bg-[#EFF5FF] overflow-hidden">
-      <AdminNav />
-      <main className="max-w-7xl mx-auto mt-10 px-4 py-8">
+    <>
+      <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
         <h1 className="text-3xl font-bold text-primary mb-16">Teachers Management</h1>
         <div className="mx-auto max-w-xl flex items-center justify-center gap-6 mb-8">
           <Button onClick={() => setAdding(true)} className="flex items-center gap-2">
@@ -27,7 +26,7 @@ const Teacher = () => {
           <ImportCsvButton upload={admin.insertTeachers} onImported={refreshTeachers} />
         </div>
         <TeacherTable />
-      </main>
+      </div>
       {adding && (
         <AddAccountModal
           role="teacher"
@@ -36,7 +35,7 @@ const Teacher = () => {
           onCreated={refreshTeachers}
         />
       )}
-    </div>
+    </>
   );
 };
 

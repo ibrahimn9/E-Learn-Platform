@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import Dashboard from "./Dashboard";
 import images from "../../constants/images";
-import { AdminNav } from "../../components";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { useUsers } from "../../queries";
 
@@ -30,9 +29,8 @@ const Home = () => {
   const users = useUsers().data ?? [];
 
   return (
-    <div className="h-auto bg-[#EFF5FF]">
-      <AdminNav />
-      <main>
+    <>
+      <div>
         <Dashboard users={users} />
         <section className="max-w-7xl mx-auto mt-10 px-4 py-8" aria-labelledby="manage-heading">
           <h1 id="manage-heading" className="text-3xl font-bold text-primary mb-4">
@@ -57,8 +55,8 @@ const Home = () => {
             ))}
           </ul>
         </section>
-      </main>
-    </div>
+      </div>
+    </>
   );
 };
 

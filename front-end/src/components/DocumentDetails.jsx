@@ -96,7 +96,7 @@ const DocumentDetails = ({ chapters = [] }) => {
               return (
                 <div
                   key={doc.id}
-                  className="mt-4 ml-6 border border-gray4 rounded-md flex px-8 py-4 justify-between items-center"
+                  className="mt-4 ml-2 sm:ml-6 border border-gray4 rounded-md flex flex-wrap gap-3 px-4 sm:px-8 py-4 justify-between items-center"
                 >
                   <a
                     href={fileUrl(doc.file)}

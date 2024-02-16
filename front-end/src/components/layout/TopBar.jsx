@@ -1,0 +1,42 @@
+import { HiMenuAlt2 } from "react-icons/hi";
+import UserMenu from "../UserMenu";
+import useLogout from "../../hooks/useLogout";
+import { displayName } from "../../utils/user";
+
+/** The bar above every page: the menu button (small screens), a greeting and the user menu. */
+const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
+  const logOut = useLogout();
+  return (
+    <header className="sticky top-0 z-10 bg-white border-b border-gray4">
+      <div className="px-2 md:px-6 flex justify-between items-center h-16 gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            aria-label="Open the menu"
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            className="sm:hidden p-2 text-2xl text-primary rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
+          >
+            <HiMenuAlt2 aria-hidden="true" />
+          </button>
+          <p className="hidden sm:block text-gray font-medium text-sm truncate">
+            Welcome back, {displayName(user)}
+          </p>
+        </div>
+        <UserMenu user={user} role={role}>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => logOut()}
+            className="w-full text-left px-4 py-2 text-sm text-red-700 hover:bg-gray-100"
+          >
+            Log out
+          </button>
+        </UserMenu>
+      </div>
+    </header>
+  );
+};
+
+export default TopBar;

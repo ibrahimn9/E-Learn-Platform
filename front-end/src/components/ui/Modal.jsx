@@ -1,7 +1,5 @@
-import { useEffect, useId, useRef } from "react";
-
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+import { useId, useRef } from "react";
+import useDialog from "../../hooks/useDialog";
 
 /**
  * A dialog over the page. It is announced as a modal dialog, takes the focus
@@ -11,43 +9,7 @@ const FOCUSABLE =
 const Modal = ({ title, onClose, children, footer, size = "md" }) => {
   const titleId = useId();
   const panelRef = useRef(null);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
-
-  useEffect(() => {
-    const opener = document.activeElement;
-    const panel = panelRef.current;
-    const first = panel.querySelector(FOCUSABLE);
-    (first ?? panel).focus();
-
-    const onKeyDown = (event) => {
-      if (event.key === "Escape") {
-        event.stopPropagation();
-        onCloseRef.current();
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const items = [...panel.querySelectorAll(FOCUSABLE)];
-      if (!items.length) return;
-      const firstItem = items[0];
-      const lastItem = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === firstItem) {
-        event.preventDefault();
-        lastItem.focus();
-      } else if (!event.shiftKey && document.activeElement === lastItem) {
-        event.preventDefault();
-        firstItem.focus();
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = overflow;
-      if (opener instanceof HTMLElement) opener.focus();
-    };
-  }, []);
+  useDialog(panelRef, onClose);
 
   const width = { sm: "md:w-[420px]", md: "md:w-[560px]", lg: "md:w-[720px]" }[size];
 
