@@ -3,13 +3,20 @@ import { forwardRef, useId } from "react";
 export const inputClass =
   "w-full px-4 py-2 border border-primary rounded-md bg-[#F5F6FA] focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500";
 
-/** A labelled input (or textarea with `multiline`), with the error under it when there is one. */
+const tags = { input: "input", multiline: "textarea", select: "select" };
+
+/**
+ * A labelled input, textarea (`multiline`) or native select (`select`, with
+ * its <option>s as children), with its hint and error under it, both linked
+ * for screen readers. Forwards its ref, so `{...register("name")}` works.
+ */
 const TextField = forwardRef(function TextField(
-  { label, error, multiline = false, className = "", ...props },
+  { label, error, hint, multiline = false, select = false, className = "", children, ...props },
   ref
 ) {
   const id = useId();
-  const Tag = multiline ? "textarea" : "input";
+  const Tag = tags[select ? "select" : multiline ? "multiline" : "input"];
+  const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
   return (
     <div className={`mb-4 ${className}`}>
       <label htmlFor={id} className="text-[#606060] font-medium block mb-1">
@@ -20,9 +27,16 @@ const TextField = forwardRef(function TextField(
         id={id}
         className={`${inputClass} ${error ? "border-red-500" : ""}`}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
+        aria-describedby={describedBy || undefined}
         {...props}
-      />
+      >
+        {children}
+      </Tag>
+      {hint && (
+        <p id={`${id}-hint`} className="mt-1 text-sm text-gray">
+          {hint}
+        </p>
+      )}
       {error && (
         <p id={`${id}-error`} className="mt-1 text-sm text-red-700">
           {error}

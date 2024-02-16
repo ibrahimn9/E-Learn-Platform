@@ -1,87 +1,80 @@
 import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import auth from "../services/auth";
-import { errorMessage } from "../utils/apiError";
+import useZodForm from "../hooks/useZodForm";
+import { resetPasswordSchema } from "../forms/schemas";
+import { PASSWORD_MIN_LENGTH } from "../forms/rules";
+import { showServerErrors } from "../forms/serverErrors";
+import AuthLayout from "../components/auth/AuthLayout";
+import Alert from "../components/ui/Alert";
+import TextField from "../components/ui/TextField";
 
+/** The page of the emailed reset link: choose a new password. */
 const ResetPassword = () => {
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [errorMsg, setErrorMsg] = useState();
-  const [successMsg, setSuccessMsg] = useState();
-
-  const searchParams = new URLSearchParams(window.location.search);
+  const [searchParams] = useSearchParams();
   const token = searchParams.get("token");
+  const [done, setDone] = useState(false);
+  const form = useZodForm(resetPasswordSchema, {
+    defaultValues: { password: "", confirmPassword: "" },
+  });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = form;
 
-  const handleResetPassword = async (e) => {
-    e.preventDefault();
-    setErrorMsg();
-    setSuccessMsg();
-    if (password !== confirmPassword) {
-      setErrorMsg("Passwords do not match");
-    } else {
-      try {
-        const response = await auth.resetPassword(token, {
-          newPassword: password,
-        });
-        if (response.status >= 200 && response.status < 300) {
-          setSuccessMsg(response.data.message);
-        }
-      } catch (error) {
-        setErrorMsg(errorMessage(error));
-      }
+  const submit = handleSubmit(async ({ password }) => {
+    try {
+      await auth.resetPassword(token, { newPassword: password });
+      setDone(true);
+    } catch (error) {
+      showServerErrors(error, form, { newPassword: "password" });
     }
-  };
+  });
 
   return (
-    <div className="h-screen w-full auth-bg flex justify-center items-center">
-      <div className="h-auto w-[95%] md:w-[70%] lg:w-[42%] flex flex-col items-center mt-[-100px]">
-        <h3 className="text-[36px] font-semibold mt-8 text-center">Reset password</h3>
-        {errorMsg && (
-          <div
-            className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative mt-10 w-[80%]"
-            role="alert"
+    <AuthLayout>
+      <h1 className="text-[36px] font-semibold text-center">Reset password</h1>
+      {done ? (
+        <div className="mt-10 w-[80%] text-center">
+          <Alert tone="success">Your password was changed.</Alert>
+          <Link
+            to="/auth"
+            className="inline-block mt-6 py-3 w-full rounded-md bg-blueState text-white font-semibold hover:opacity-[0.8]"
           >
-            <span className="block sm:inline text-sm">{errorMsg}</span>
-          </div>
-        )}
-        {successMsg && (
-          <div
-            className="bg-green-100 border border-green-400 text-green-700 px-4 py-2 rounded relative mt-10 w-[80%]"
-            role="alert"
-          >
-            <span className="block sm:inline text-sm">{successMsg}</span>
-          </div>
-        )}
-        <form
-          onSubmit={handleResetPassword}
-          className={`${errorMsg || successMsg ? "mt-6" : "mt-12"} w-[80%]`}
-        >
-          <div>
-            <p className="ml-2">Password</p>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="px-4 py-3 mt-1 rounded-md shadow-sm border border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 w-full"
-            />
-          </div>
-          <div className="mt-8">
-            <p className="ml-2">Confirm Password</p>
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="px-4 py-3 mt-1 rounded-md shadow-sm border border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 w-full"
-            />
-          </div>
+            Sign in
+          </Link>
+        </div>
+      ) : (
+        <form onSubmit={submit} noValidate className="mt-10 w-[80%]">
+          <Alert>
+            {token ? errors.root?.server?.message : "This link is incomplete, request a new one."}
+          </Alert>
+          <TextField
+            label="New password"
+            type="password"
+            autoComplete="new-password"
+            hint={`At least ${PASSWORD_MIN_LENGTH} characters, with a letter and a digit.`}
+            error={errors.password?.message}
+            {...register("password")}
+          />
+          <TextField
+            label="Confirm the password"
+            type="password"
+            autoComplete="new-password"
+            error={errors.confirmPassword?.message}
+            {...register("confirmPassword")}
+          />
           <button
             type="submit"
-            className="py-3 w-full rounded-md bg-blueState text-white font-semibold mt-8 hover:opacity-[0.8] transition-[0.3s]"
+            disabled={isSubmitting || !token}
+            className="py-3 w-full rounded-md bg-blueState text-white font-semibold mt-4 hover:opacity-[0.8] transition-[0.3s] disabled:opacity-50"
           >
-            Reset password
+            {isSubmitting ? "Saving..." : "Reset password"}
           </button>
         </form>
-      </div>
-    </div>
+      )}
+    </AuthLayout>
   );
 };
 

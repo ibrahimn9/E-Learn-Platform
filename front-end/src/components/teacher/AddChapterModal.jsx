@@ -1,6 +1,7 @@
-import { useState } from "react";
 import teacher from "../../services/teacher";
-import { errorMessage } from "../../utils/apiError";
+import useZodForm from "../../hooks/useZodForm";
+import { chapterSchema } from "../../forms/schemas";
+import { showServerErrors } from "../../forms/serverErrors";
 import { notifySuccess } from "../../utils/notify";
 import Modal from "../ui/Modal";
 import Alert from "../ui/Alert";
@@ -9,50 +10,42 @@ import TextField from "../ui/TextField";
 
 /** Adds a chapter to a module. */
 const AddChapterModal = ({ moduleId, onClose, onCreated }) => {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
+  const form = useZodForm(chapterSchema, { defaultValues: { title: "", description: "" } });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = form;
 
-  const save = async (event) => {
-    event.preventDefault();
-    setError("");
-    setSaving(true);
+  const save = handleSubmit(async (values) => {
     try {
-      const response = await teacher.insertChapter(moduleId, { title, description });
+      const response = await teacher.insertChapter(moduleId, values);
       notifySuccess(response.data.message, "Chapter added");
       onCreated();
       onClose();
-    } catch (err) {
-      setError(errorMessage(err));
-    } finally {
-      setSaving(false);
+    } catch (error) {
+      showServerErrors(error, form);
     }
-  };
+  });
 
   return (
     <Modal title="Add a chapter" onClose={onClose}>
-      <form onSubmit={save}>
-        <Alert>{error}</Alert>
-        <TextField
-          label="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          required
-        />
+      <form onSubmit={save} noValidate>
+        <Alert>{errors.root?.server?.message}</Alert>
+        <TextField label="Title" error={errors.title?.message} {...register("title")} />
         <TextField
           label="Description"
           multiline
           rows={3}
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          error={errors.description?.message}
+          {...register("description")}
         />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" disabled={saving || !title}>
-            {saving ? "Adding..." : "Add chapter"}
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Adding..." : "Add chapter"}
           </Button>
         </div>
       </form>

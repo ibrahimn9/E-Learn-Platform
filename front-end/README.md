@@ -28,6 +28,7 @@ npm run dev             # http://localhost:5173
 - **Effects** declare every dependency (`react-hooks/exhaustive-deps` is an error). A data loader used by an effect is wrapped in `useCallback` with the values it reads, so it reloads when they change.
 - **List keys** come from the data (`key={module.id}`), never the array index (`react/no-array-index-key`).
 - **Server data** goes through TanStack Query: the hooks in `src/queries/hooks.js` (`useUsers`, `useTeacherModules`, `useModuleContent`...) cache it under the keys of `src/queries/keys.js`. After a change, invalidate the narrowest key that covers it (`queryClient.invalidateQueries({ queryKey: keys.cohorts })`) instead of keeping a "refetch" flag. Logging out clears the cache.
+- **Forms** use React Hook Form with a Zod schema: `useZodForm(schema, { defaultValues })`. Each schema in `src/forms/schemas.js` is built from the rules of `src/forms/rules.js`, which copy the limits and messages of the API validators (`back-end/validators`), so mistakes show under their field before anything is sent. The API still checks everything: in the submit handler, `showServerErrors(error, form)` puts a 400's field messages under their fields and anything else in the form's `Alert`. Register inputs on `TextField` (also `multiline` and `select`) and `FileField`, and SelectMenu values with `SelectField`. Forms set `noValidate`, so the schema's messages replace the browser's.
 - **Shared helpers** live in `src/utils/`. A component file exports components only, so fast refresh keeps working.
 
 ## UI kit
@@ -38,7 +39,7 @@ Reusable pieces live in `src/components/ui/`. Use them instead of styling a new 
 | --- | --- |
 | `Modal` | Every dialog: `aria-modal`, focus kept inside, Escape and a backdrop click close it, focus returns to the button that opened it. |
 | `useConfirm()` (`ConfirmProvider`) | Confirming a destructive action: `if (!(await confirm({ title: "Delete this module?" }))) return;`. No `window.confirm`. |
-| `TextField`, `FileField` | Labelled inputs (a textarea with `multiline`) with their error or hint linked for screen readers. |
+| `TextField`, `FileField`, `SelectField` | Labelled form fields (input, textarea, native select, file, SelectMenu) with their hint and error linked for screen readers. |
 | `Button`, `Alert` | Buttons (`primary`, `secondary`, `ghost`, `danger`; `type="button"` unless told otherwise) and a form's error message. |
 | `FilterBar`, `SelectMenu`, `SearchInput` | The filters above a table. `SelectMenu` is a keyboard-usable listbox, single or multiple choice, with an optional search. |
 | `usePagination` + `Pagination` | Client-side pages of a filtered list; the page is clamped when the list shrinks. |

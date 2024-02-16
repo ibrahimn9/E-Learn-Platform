@@ -28,6 +28,10 @@ const triggerStyles = {
  * @param {boolean} [props.multiple]
  * @param {string} [props.searchPlaceholder]  shows a search box
  * @param {"filter" | "field"} [props.variant]
+ * @param {string} [props.labelledBy]  id of a field label naming the menu
+ * @param {string} [props.errorId]  id of the field's error message, when there is one
+ * @param {(node: HTMLElement | null) => void} [props.fieldRef]  receives the trigger (for focus)
+ * @param {() => void} [props.onClose]  called when the open menu closes
  */
 const SelectMenu = ({
   label,
@@ -38,12 +42,21 @@ const SelectMenu = ({
   searchPlaceholder,
   variant = "filter",
   className = "",
+  labelledBy,
+  errorId,
+  fieldRef,
+  onClose,
 }) => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
   const [search, setSearch] = useState("");
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
   const listId = useId();
+  const triggerId = useId();
+  const setOpen = (next) => {
+    if (open && !next) onClose?.();
+    setOpenState(next);
+  };
   useClickOutside(rootRef, () => setOpen(false));
 
   const isSelected = (optionValue) =>
@@ -84,13 +97,22 @@ const SelectMenu = ({
       }}
     >
       <button
-        ref={triggerRef}
+        ref={(node) => {
+          triggerRef.current = node;
+          fieldRef?.(node);
+        }}
+        id={triggerId}
         type="button"
+        aria-labelledby={labelledBy ? `${labelledBy} ${triggerId}` : undefined}
+        aria-invalid={errorId ? true : undefined}
+        aria-describedby={errorId}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen(!open)}
-        className={`${triggerStyles[variant]} focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState`}
+        className={`${triggerStyles[variant]} ${
+          errorId ? "!border-red-500" : ""
+        } focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState`}
       >
         <span className="truncate">
           {summary ?? label}
