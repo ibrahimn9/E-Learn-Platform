@@ -29,3 +29,20 @@ npm run dev             # http://localhost:5173
 - **List keys** come from the data (`key={module.id}`), never the array index (`react/no-array-index-key`).
 - **Server data** goes through TanStack Query: the hooks in `src/queries/hooks.js` (`useUsers`, `useTeacherModules`, `useModuleContent`...) cache it under the keys of `src/queries/keys.js`. After a change, invalidate the narrowest key that covers it (`queryClient.invalidateQueries({ queryKey: keys.cohorts })`) instead of keeping a "refetch" flag. Logging out clears the cache.
 - **Shared helpers** live in `src/utils/`. A component file exports components only, so fast refresh keeps working.
+
+## UI kit
+
+Reusable pieces live in `src/components/ui/`. Use them instead of styling a new one inline:
+
+| Component | Use it for |
+| --- | --- |
+| `Modal` | Every dialog: `aria-modal`, focus kept inside, Escape and a backdrop click close it, focus returns to the button that opened it. |
+| `useConfirm()` (`ConfirmProvider`) | Confirming a destructive action: `if (!(await confirm({ title: "Delete this module?" }))) return;`. No `window.confirm`. |
+| `TextField`, `FileField` | Labelled inputs (a textarea with `multiline`) with their error or hint linked for screen readers. |
+| `Button`, `Alert` | Buttons (`primary`, `secondary`, `ghost`, `danger`; `type="button"` unless told otherwise) and a form's error message. |
+| `FilterBar`, `SelectMenu`, `SearchInput` | The filters above a table. `SelectMenu` is a keyboard-usable listbox, single or multiple choice, with an optional search. |
+| `usePagination` + `Pagination` | Client-side pages of a filtered list; the page is clamped when the list shrinks. |
+| `RowActions` | The edit and delete buttons of a table row, labelled "Edit X" and "Delete X". |
+| `QueryState`, `EmptyState`, `TableStatus`, `Skeleton` | Loading, error (with a retry) and empty states of a query. |
+
+Teacher pages are built from cards in `src/components/teacher/` (`ChapterCard`, `MoocCard`, `ResourceCard`, `AssignmentCard`, and `AddItemCard` for the "add" tile) and one modal per form (`AddChapterModal`, `AddDocumentModal`, `AddQuizModal`, `AddMoocModal`, `AddResourceModal`, `AddAssignmentModal`). A page only loads the data, wires the confirm dialogs and invalidates the query after a change.

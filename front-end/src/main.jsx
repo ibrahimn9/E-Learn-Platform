@@ -5,11 +5,14 @@ import App from "./App.jsx";
 import "./index.css";
 import { StateContext } from "./context/StateContext.jsx";
 import { queryClient } from "./queries";
+import ConfirmProvider from "./components/ui/ConfirmProvider";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <QueryClientProvider client={queryClient}>
     <StateContext>
-      <App />
+      <ConfirmProvider>
+        <App />
+      </ConfirmProvider>
       <Toaster position="bottom-right" richColors closeButton duration={4000} />
     </StateContext>
   </QueryClientProvider>

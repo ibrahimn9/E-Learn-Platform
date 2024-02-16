@@ -1,0 +1,53 @@
+import { FaChevronRight } from "react-icons/fa";
+import { MdDelete } from "react-icons/md";
+import { fileUrl } from "../../services/http";
+import Button from "../ui/Button";
+
+/** A chapter and its documents; the module editor can add or delete documents and the chapter. */
+const ChapterCard = ({ chapter, canEdit, onAddDocument, onDeleteDocument, onDeleteChapter }) => (
+  <article className="py-4 px-6 sm:px-4 md:px-8 bg-white rounded-md flex flex-col">
+    <h2 className="font-medium">{chapter.title}</h2>
+    <ul className="mb-6 mt-4 ml-2 min-h-[120px] space-y-1">
+      {chapter.documents.map((doc) => (
+        <li key={doc.id} className="flex items-center gap-2 text-primary">
+          <FaChevronRight aria-hidden="true" className="shrink-0" />
+          <a
+            href={fileUrl(doc.file)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline break-words"
+          >
+            {doc.title}
+          </a>
+          {canEdit && (
+            <button
+              type="button"
+              onClick={() => onDeleteDocument(doc)}
+              aria-label={`Delete document ${doc.title}`}
+              className="ml-auto text-lg text-gray hover:text-red-700"
+            >
+              <MdDelete aria-hidden="true" />
+            </button>
+          )}
+        </li>
+      ))}
+      {!chapter.documents.length && <li className="text-gray text-sm">No document yet.</li>}
+    </ul>
+    {canEdit && (
+      <div className="mt-auto flex justify-between items-center gap-3">
+        <Button className="flex-1 text-sm" onClick={onAddDocument}>
+          Add document
+        </Button>
+        <Button
+          variant="secondary"
+          className="flex-1 text-sm !border-[#B34168] !text-[#B34168] hover:!bg-red-50"
+          onClick={onDeleteChapter}
+        >
+          Delete chapter
+        </Button>
+      </div>
+    )}
+  </article>
+);
+
+export default ChapterCard;

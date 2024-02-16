@@ -82,6 +82,13 @@ export const useTeacherModules = (teacherId, part, options = {}) =>
     },
   });
 
+/** A quiz with its questions and their options (teacher view, answers included). */
+export const useQuizQuestions = (quizId) =>
+  useQuery({
+    queryKey: keys.quizQuestions(quizId),
+    queryFn: async () => body(await quiz.getQuestionsByQuiz(quizId)),
+  });
+
 /** Students who took a quiz, with their score. */
 export const useQuizResults = (quizId) =>
   useQuery({

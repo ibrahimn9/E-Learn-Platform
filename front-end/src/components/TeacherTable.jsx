@@ -1,395 +1,161 @@
-import { useState, useRef } from "react";
-import images from "../constants/images";
-import { IoSearchOutline } from "react-icons/io5";
-import { RxReset } from "react-icons/rx";
-import { FaChevronLeft } from "react-icons/fa";
-import { FaChevronRight } from "react-icons/fa";
-import { FaChevronUp } from "react-icons/fa";
-import { FaChevronDown } from "react-icons/fa";
+import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useModules, useUsers } from "../queries";
-import { TableStatus } from "./ui/QueryState";
-import useClickOutside from "../hooks/useClickOutside";
-import { notifyError, notifySuccess } from "../utils/notify";
-
 import admin from "../services/admin";
+import { notifyError, notifySuccess } from "../utils/notify";
+import useConfirm from "../hooks/useConfirm";
+import usePagination from "../hooks/usePagination";
+import { TableStatus } from "./ui/QueryState";
+import FilterBar from "./ui/FilterBar";
+import SelectMenu from "./ui/SelectMenu";
+import SearchInput from "./ui/SearchInput";
+import Pagination from "./ui/Pagination";
+import RowActions from "./ui/RowActions";
 
+const PAGE_SIZE = 7;
+const NO_FILTERS = { status: null, modules: [], role: null };
+const STATUS_OPTIONS = [
+  { value: "active", label: "Active" },
+  { value: "inactive", label: "Inactive" },
+];
+const ROLE_OPTIONS = [
+  { value: "editor", label: "Editor" },
+  { value: "teacher", label: "Not an editor" },
+];
+
+const isEditor = (teacher) => (teacher.modules ?? []).some((module) => module.isEditor);
+
+/** The admin's list of teachers, with filters, search, pagination and delete. */
 const TeacherTable = () => {
+  const queryClient = useQueryClient();
+  const confirm = useConfirm();
   const teachersQuery = useUsers("teacher");
   const teachers = teachersQuery.data ?? [];
-  const queryClient = useQueryClient();
-  // module names, for the module filter
-  const modules = (useModules().data ?? []).map((module) => module.name);
+  const modules = useModules().data ?? [];
 
-  //filter
+  const [filters, setFilters] = useState(NO_FILTERS);
+  const [search, setSearch] = useState("");
+  const setFilter = (name) => (value) => setFilters((current) => ({ ...current, [name]: value }));
 
-  const [filtersToggle, setFiltersToggle] = useState(true);
+  const shown = teachers.filter(
+    (teacher) =>
+      (!search || teacher.fullName.toLowerCase().includes(search.toLowerCase())) &&
+      (!filters.modules.length ||
+        teacher.modules.some((module) => filters.modules.includes(module.moduleId))) &&
+      (!filters.role || isEditor(teacher) === (filters.role === "editor")) &&
+      (!filters.status || (filters.status === "active") === (teacher.isVerified === 1))
+  );
+  const { page, pageCount, pageItems, setPage } = usePagination(shown, PAGE_SIZE);
 
-  // //implement filters
-  const [statusToggle, setStatusToggle] = useState(false);
-  const [moduleToggle, setModuleToggle] = useState(false);
-  const [typeToggle, setTypeToggle] = useState(false);
-
-  const statusRef = useRef();
-  useClickOutside(statusRef, () => {
-    setStatusToggle(false);
-  });
-  const moduleRef = useRef();
-  useClickOutside(moduleRef, () => {
-    setModuleToggle(false);
-  });
-
-  const typeRef = useRef();
-  useClickOutside(typeRef, () => {
-    setTypeToggle(false);
-  });
-
-  // //filter functionnalities
-  const [filters, setFilters] = useState({
-    status: "",
-    modules: [],
-    isEditor: "",
-  });
-
-  const [searchModule, setSearchModule] = useState("");
-
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const handleSearchChange = (event) => {
-    setSearchQuery(event.target.value);
-    setCurrentPage(1);
-  };
-
-  const filtredModules = modules.filter((module) => {
-    return !searchModule || module.toLowerCase().includes(searchModule.toLowerCase());
-  });
-
-  const filteredTeachers = teachers.filter((teacher) => {
-    const matchSearch =
-      !searchQuery || teacher.fullName.toLowerCase().includes(searchQuery.toLowerCase());
-
-    const matchFilters = () => {
-      const matchModules = () => {
-        const teacherModules = teacher.modules.map((module) => module.moduleName);
-        return (
-          !filters.modules.length || filters.modules.some((item) => teacherModules.includes(item))
-        );
-      };
-      const matchEditor = () => {
-        const filter = filters.isEditor === "editor";
-        return !filters.isEditor || isTeacherEditor(teacher) === filter;
-      };
-
-      const matchActive = () => {
-        return (
-          filters.status === "" ||
-          (filters.status === "active" && teacher.isVerified === 1) ||
-          (filters.status === "active" && teacher.isVerified === 0)
-        );
-      };
-      return matchModules() && matchEditor() && matchActive();
-    };
-
-    return matchSearch && matchFilters();
-  });
-
-  //listing
-  const [currentPage, setCurrentPage] = useState(1);
-  const teachersPerPage = 7;
-
-  const indexOfLastTeacher = currentPage * teachersPerPage;
-  const indexOfFirstTeacher = indexOfLastTeacher - teachersPerPage;
-  const currentTeachers = filteredTeachers.slice(indexOfFirstTeacher, indexOfLastTeacher);
-
-  const nextPage = () => {
-    setCurrentPage(currentPage + 1);
-  };
-
-  const prevPage = () => {
-    setCurrentPage(currentPage - 1);
-  };
-
-  //delete teacher
-  const handleDeleteClick = async (id) => {
-    const confirmDelete = window.confirm("Are you sure you want to delete this teacher?");
-    if (confirmDelete) {
-      try {
-        const res = await admin.deleteTeacherById(id);
-        notifySuccess(res.data.message);
-        queryClient.invalidateQueries({ queryKey: keys.users.all });
-        queryClient.invalidateQueries({ queryKey: keys.modules });
-      } catch (error) {
-        notifyError(error, "The teacher could not be deleted.");
-      }
+  const remove = async (teacher) => {
+    const confirmed = await confirm({
+      title: `Delete ${teacher.fullName}?`,
+      message: isEditor(teacher)
+        ? "They edit at least one module: choose another editor for it first."
+        : "Their account is deleted and they are removed from their modules and cohorts.",
+    });
+    if (!confirmed) return;
+    try {
+      const response = await admin.deleteTeacherById(teacher.id);
+      notifySuccess(response.data?.message, "Teacher deleted");
+      queryClient.invalidateQueries({ queryKey: keys.users.all });
+      queryClient.invalidateQueries({ queryKey: keys.modules });
+    } catch (error) {
+      notifyError(error, "The teacher could not be deleted.");
     }
   };
-
-  // Teacher type
-  function isTeacherEditor(teacher) {
-    if (!teacher.modules || teacher.modules.length === 0) {
-      return false;
-    }
-
-    return teacher.modules.some((module) => module.isEditor);
-  }
 
   return (
-    <div className="">
-      {/* Filter options */}
-      <div className="flex justify-between items-center space-x-4 my-4 min-w-[600px]">
-        <div className="flex items-center bg-[#F9F9FB] border border-[#D5D5D5] rounded-lg whitespace-nowrap">
-          {/* Status filter */}
-          <button
-            onClick={() => setFiltersToggle(!filtersToggle)}
-            className="p-2 border-r border-[#D5D5D5] h-[35px]"
-          >
-            <img src={images.filterIcon} alt="filter" />
-          </button>
-          <div className={filtersToggle ? "relative" : "hidden"} ref={statusRef}>
-            <button
-              onClick={() => setStatusToggle(!statusToggle)}
-              className="h-[35px] w-[160px] px-4 py-1 border-[#D5D5D5] font-medium outline-none cursor-pointer flex items-center justify-between"
-            >
-              Status
-              {!statusToggle ? (
-                <FaChevronDown className="text-gray-400 text-sm mt-[2px]" />
-              ) : (
-                <FaChevronUp className="text-gray-400 text-sm mt-[2px]" />
-              )}
-            </button>
-            {statusToggle && (
-              <div
-                className="absolute w-[100%] bg-white rounded-lg z-[150] top-[115%] left-0 overflow-y-auto"
-                style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
-              >
-                <div className="p-1">
-                  <div
-                    onClick={() => {
-                      filters.status === "active"
-                        ? setFilters({ ...filters, status: "" })
-                        : setFilters({ ...filters, status: "active" });
-                    }}
-                    className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
-                  >
-                    {filters.status === "active" ? (
-                      <img src={images.check} alt="check" />
-                    ) : (
-                      <img src={images.notcheck} alt="notcheck" />
-                    )}
-                    <div>Active</div>
-                  </div>
-                  <div
-                    onClick={() => {
-                      filters.status === "inactive"
-                        ? setFilters({ ...filters, status: "" })
-                        : setFilters({ ...filters, status: "inactive" });
-                    }}
-                    className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
-                  >
-                    {filters.status === "inactive" ? (
-                      <img src={images.check} alt="check" />
-                    ) : (
-                      <img src={images.notcheck} alt="notcheck" />
-                    )}
-                    <div>Inactive</div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Module filter */}
-          <div className={filtersToggle ? "relative" : "hidden"} ref={moduleRef}>
-            <button
-              onClick={() => setModuleToggle(!moduleToggle)}
-              className="h-[35px] w-[160px] px-4 py-1 border-l border-[#D5D5D5] font-medium outline-none cursor-pointer flex items-center justify-between"
-            >
-              Module
-              {!moduleToggle ? (
-                <FaChevronDown className="text-gray-400 text-sm mt-[2px]" />
-              ) : (
-                <FaChevronUp className="text-gray-400 text-sm mt-[2px]" />
-              )}
-            </button>
-            {moduleToggle && (
-              <div
-                className="absolute w-[100%] bg-white rounded-lg z-[150] top-[115%] left-0 overflow-y-auto"
-                style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
-              >
-                <div className="p-2">
-                  <div className="flex rounded-md border border-[#D5D5D5] px-2 items-center gap-1 cursor-text text-sm overflow-hidden">
-                    <div className="w-5">
-                      <IoSearchOutline className="text-[#979797] text-xl" />
-                    </div>
-                    <input
-                      placeholder="search module"
-                      value={searchModule}
-                      onChange={(e) => setSearchModule(e.target.value)}
-                      className="h-10 outline-none border-none placeholder:capitalize max-w-[80%]"
-                      autoFocus={moduleToggle}
-                    />
-                  </div>
-                </div>
-                <div className="max-h-[200px] min-h-[180px] overflow-y-auto pt-1">
-                  {filtredModules.map((module) => (
-                    <div
-                      key={module.id}
-                      onClick={() => {
-                        filters.modules?.includes(module)
-                          ? setFilters({
-                              ...filters,
-                              modules: filters.modules.filter((mo) => mo !== module),
-                            })
-                          : setFilters({
-                              ...filters,
-                              modules: filters.modules.concat(module),
-                            });
-                      }}
-                      className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
-                    >
-                      {filters.modules?.includes(module) ? (
-                        <img src={images.check} alt="check" />
-                      ) : (
-                        <img src={images.notcheck} alt="notcheck" />
-                      )}
-                      <div>{module.toUpperCase()}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Type filter */}
-          <div className={filtersToggle ? "relative" : "hidden"} ref={typeRef}>
-            <button
-              onClick={() => setTypeToggle(!typeToggle)}
-              className="h-[35px] w-[160px] px-4 py-1 border-x border-[#D5D5D5] font-medium outline-none cursor-pointer flex items-center justify-between"
-            >
-              Type
-              {!typeToggle ? (
-                <FaChevronDown className="text-gray-400 text-sm mt-[2px]" />
-              ) : (
-                <FaChevronUp className="text-gray-400 text-sm mt-[2px]" />
-              )}
-            </button>
-            {typeToggle && (
-              <div
-                className="absolute w-[100%] bg-white rounded-lg z-[150] top-[115%] left-0 overflow-y-auto"
-                style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
-              >
-                <div className="p-1">
-                  <div
-                    onClick={() => {
-                      filters.isEditor === "editor"
-                        ? setFilters({ ...filters, isEditor: "" })
-                        : setFilters({ ...filters, isEditor: "editor" });
-                    }}
-                    className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
-                  >
-                    {filters.isEditor === "editor" ? (
-                      <img src={images.check} alt="check" />
-                    ) : (
-                      <img src={images.notcheck} alt="notcheck" />
-                    )}
-                    <div>Editor</div>
-                  </div>
-                  <div
-                    onClick={() => {
-                      filters.isEditor === "noneditor"
-                        ? setFilters({ ...filters, isEditor: "" })
-                        : setFilters({ ...filters, isEditor: "noneditor" });
-                    }}
-                    className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
-                  >
-                    {filters.isEditor === "noneditor" ? (
-                      <img src={images.check} alt="check" />
-                    ) : (
-                      <img src={images.notcheck} alt="notcheck" />
-                    )}
-                    <div>Non editor</div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-          {filtersToggle && (
-            <button
-              className="text-[#B34168] bg-white font-medium flex items-center gap-2 px-4"
-              onClick={() => setFilters({ status: "", modules: [], isEditor: "" })}
-            >
-              <RxReset />
-              Reset Filters
-            </button>
-          )}
-        </div>
-
-        {/* Search bar */}
-        <div className="flex items-center bg-white gap-2 border border-[#D5D5D5] px-3 py-2 h-[35px] rounded-md">
-          <IoSearchOutline className="text-[#979797] text-xl" />
-          <input
-            type="text"
-            placeholder="Search teacher name"
-            value={searchQuery}
-            onChange={handleSearchChange}
-            className="outline-none"
+    <div>
+      <FilterBar
+        onReset={() => setFilters(NO_FILTERS)}
+        search={
+          <SearchInput
+            label="Search teacher name"
+            value={search}
+            onChange={(value) => {
+              setSearch(value);
+              setPage(1);
+            }}
           />
-        </div>
-      </div>
+        }
+      >
+        <SelectMenu
+          label="Status"
+          options={STATUS_OPTIONS}
+          value={filters.status}
+          onChange={setFilter("status")}
+        />
+        <SelectMenu
+          label="Module"
+          multiple
+          options={modules.map((module) => ({ value: module.id, label: module.name }))}
+          value={filters.modules}
+          onChange={setFilter("modules")}
+          searchPlaceholder="Search module"
+        />
+        <SelectMenu
+          label="Type"
+          options={ROLE_OPTIONS}
+          value={filters.role}
+          onChange={setFilter("role")}
+        />
+      </FilterBar>
 
-      {/* Teacher table */}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[700px] table-fixed border-collapse border border-transparent shadow-md rounded-md overflow-hidden bg-white">
+        <table className="w-full min-w-[700px] table-fixed border-collapse shadow-md rounded-md overflow-hidden bg-white">
           <thead>
             <tr>
-              <th className="w-1/4 p-2">Teacher Name</th>
-              <th className="w-1/4 p-2">Email Address</th>
-              <th className="w-1/4 p-2">Status</th>
-              <th className="w-1/4 p-2">Module</th>
-              <th className="w-1/4 p-2">Type</th>
-              <th className="w-1/4 p-2">Actions</th>
+              <th scope="col" className="p-2">
+                Teacher
+              </th>
+              <th scope="col" className="p-2">
+                Email
+              </th>
+              <th scope="col" className="p-2">
+                Status
+              </th>
+              <th scope="col" className="p-2">
+                Modules
+              </th>
+              <th scope="col" className="p-2">
+                Type
+              </th>
+              <th scope="col" className="p-2">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody>
-            {/* Table rows */}
-            {currentTeachers?.map((teacher, index) => (
-              <tr key={teacher.id}>
+            {pageItems.map((teacher) => (
+              <tr key={teacher.id} className="text-center">
                 <td className="p-4">{teacher.fullName}</td>
-                <td className="p-4">{teacher.email}</td>
+                <td className="p-4 break-words">{teacher.email}</td>
                 <td className="p-4">{teacher.isVerified === 1 ? "Active" : "Inactive"}</td>
                 <td className="p-4">
                   {teacher.modules.length
                     ? teacher.modules.map((module, index) => (
                         <span
                           key={module.moduleId}
-                          className={`${module.isEditor && "font-medium"}`}
+                          className={module.isEditor ? "font-semibold" : undefined}
+                          title={module.isEditor ? "Editor of this module" : undefined}
                         >
-                          {index + 1 === teacher.modules.length
-                            ? module.moduleName.toUpperCase()
-                            : `${module.moduleName.toUpperCase()}, `}
+                          {index ? ", " : ""}
+                          {module.moduleName}
                         </span>
                       ))
                     : "—"}
                 </td>
-                <td className="p-4">{isTeacherEditor(teacher) ? "Editor" : "Non editor"}</td>
-                <td className="p-4 flex justify-center">
-                  <button
-                    onClick={() => handleDeleteClick(teacher.id)}
-                    className="border border-[#D5D5D5] rounded-lg flex items-center justify-center p-2 text-center"
-                  >
-                    <img
-                      src={images.deleteIcon}
-                      className="w-[16px] aspect-square"
-                      alt="delete-btn"
-                    />
-                  </button>
+                <td className="p-4">{isEditor(teacher) ? "Editor" : "Not an editor"}</td>
+                <td className="p-4">
+                  <RowActions name={teacher.fullName} onDelete={() => remove(teacher)} />
                 </td>
               </tr>
             ))}
             <TableStatus
               query={teachersQuery}
               columns={6}
-              isEmpty={currentTeachers.length === 0}
+              isEmpty={!pageItems.length}
               emptyText={
                 teachers.length
                   ? "No teacher matches the current filters."
@@ -399,24 +165,7 @@ const TeacherTable = () => {
           </tbody>
         </table>
       </div>
-      <div className="mx-auto mt-6 max-w-xl flex items-center justify-center gap-6 mb-8">
-        <button
-          onClick={prevPage}
-          disabled={currentPage === 1}
-          className="flex items-center gap-2 px-4 py-2 bg-[#FAFBFD] border border-[#D5D5D5]  text-gray rounded-md font-semibold hover:opacity-[0.8]"
-        >
-          <FaChevronLeft />
-          Previous List
-        </button>
-        <button
-          onClick={nextPage}
-          disabled={indexOfLastTeacher >= teachers.length}
-          className="flex items-center gap-2 px-4 py-2 bg-[#FAFBFD] border border-[#D5D5D5]  text-gray rounded-md font-semibold hover:opacity-[0.8]"
-        >
-          Next List
-          <FaChevronRight />
-        </button>
-      </div>
+      <Pagination page={page} pageCount={pageCount} onPageChange={setPage} />
     </div>
   );
 };

@@ -8,6 +8,8 @@ const getAll = (teacherId, moduleId) => http.get(baseUrl, { params: { teacherId,
 
 const create = (formData) => http.post(baseUrl, formData, multipart);
 
+const remove = (assignmentId) => http.delete(`${baseUrl}/${assignmentId}`);
+
 // every assignment of the signed-in student, across modules
 const getMyAssignments = () => http.get(`${baseUrl}/mine`);
 
@@ -22,6 +24,7 @@ const evaluateSubmission = (assignmentId, body) =>
 export default {
   getAll,
   create,
+  remove,
   getMyAssignments,
   getStudentAssignments,
   submit,

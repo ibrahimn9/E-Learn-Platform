@@ -1,285 +1,141 @@
-import { useState, useRef } from "react";
-import images from "../constants/images";
-import { IoSearchOutline } from "react-icons/io5";
-import { RxReset } from "react-icons/rx";
-import { FaChevronLeft } from "react-icons/fa";
-import { FaChevronRight } from "react-icons/fa";
-import { FaChevronUp } from "react-icons/fa";
-import { FaChevronDown } from "react-icons/fa";
-import cohort from "../services/cohort";
+import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useClasses, useCohorts } from "../queries";
-import { TableStatus } from "./ui/QueryState";
-import useClickOutside from "../hooks/useClickOutside";
-import { errorMessage } from "../utils/apiError";
+import cohortService from "../services/cohort";
 import { notifyError, notifySuccess } from "../utils/notify";
+import useConfirm from "../hooks/useConfirm";
+import usePagination from "../hooks/usePagination";
+import { TableStatus } from "./ui/QueryState";
+import FilterBar from "./ui/FilterBar";
+import SelectMenu from "./ui/SelectMenu";
+import SearchInput from "./ui/SearchInput";
+import Pagination from "./ui/Pagination";
+import RowActions from "./ui/RowActions";
+import EditCohortModal from "./EditCohortModal";
 
+const PAGE_SIZE = 7;
+const NO_FILTERS = { className: null, specialty: null };
+
+const unique = (values) => [...new Set(values.filter(Boolean))];
+
+/** The admin's list of cohorts, with filters, group search, pagination, edit and delete. */
 const CohortTable = ({ allTeachers }) => {
   const queryClient = useQueryClient();
-  const refreshCohorts = () => queryClient.invalidateQueries({ queryKey: keys.cohorts });
+  const confirm = useConfirm();
   const cohortsQuery = useCohorts();
   const cohorts = cohortsQuery.data ?? [];
-  // class levels (2CS, 3CS...) for the class filter
-  const classes = [...new Set((useClasses().data ?? []).map((cls) => cls.name))];
+  const classes = useClasses().data ?? [];
 
-  // //filter functionnalities
+  const [filters, setFilters] = useState(NO_FILTERS);
+  const [search, setSearch] = useState("");
+  const [editing, setEditing] = useState(null);
+  const refreshCohorts = () => queryClient.invalidateQueries({ queryKey: keys.cohorts });
 
-  const [filters, setFilters] = useState({
-    groupNumber: "",
-    className: "",
-    specialty: "",
-  });
+  const classNames = unique(classes.map((cls) => cls.name));
+  // specialties of the chosen class, or of every class
+  const specialties = unique(
+    classes
+      .filter((cls) => !filters.className || cls.name === filters.className)
+      .map((cls) => cls.specialty)
+  );
+  const teacherName = (id) => allTeachers.find((teacher) => teacher.id === id)?.fullName;
 
-  const handleFilterChange = (e) => {
-    const { name, value } = e.target;
-    if (name === "className") {
-      setFilters((prevFilters) => ({
-        groupNumber: "",
-        specialty: "",
-        [name]: value,
-      }));
-    } else {
-      setFilters((prevFilters) => ({
-        ...prevFilters,
-        [name]: value,
-      }));
-    }
-  };
+  const shown = cohorts.filter(
+    (cohort) =>
+      (!search.trim() || String(cohort.groupNumber) === search.trim()) &&
+      (!filters.className || cohort.name === filters.className) &&
+      (!filters.specialty || cohort.specialty === filters.specialty)
+  );
+  const { page, pageCount, pageItems, setPage } = usePagination(shown, PAGE_SIZE);
 
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const handleSearchChange = (event) => {
-    setSearchQuery(event.target.value);
-    setCurrentPage(1);
-  };
-
-  const filteredCohorts = cohorts.filter((cohort) => {
-    const matchSearch = !searchQuery || String(cohort.groupNumber) === searchQuery.trim();
-
-    const matchFilters = () => {
-      const matchClassName = cohort.name === filters.className || filters.className === "";
-      const matchCohort =
-        String(cohort.id) === String(filters.groupNumber) || filters.groupNumber === "";
-      const matchSpecialty = cohort.specialty === filters.specialty || filters.specialty === "";
-
-      return matchClassName && matchCohort && matchSpecialty;
-    };
-
-    return matchSearch && matchFilters();
-  });
-
-  //listing
-  const [currentPage, setCurrentPage] = useState(1);
-  const cohortsPerPage = 7;
-
-  const indexOfLastCohort = currentPage * cohortsPerPage;
-  const indexOfFirstCohort = indexOfLastCohort - cohortsPerPage;
-  const currentCohorts = filteredCohorts.slice(indexOfFirstCohort, indexOfLastCohort);
-
-  const nextPage = () => {
-    setCurrentPage(currentPage + 1);
-  };
-
-  const prevPage = () => {
-    setCurrentPage(currentPage - 1);
-  };
-
-  //delete teacher
-  const handleDeleteClick = async (id) => {
-    const confirmDelete = window.confirm("Are you sure you want to delete this cohort?");
-    if (confirmDelete) {
-      try {
-        const res = await cohort.deleteCohort(id);
-        notifySuccess(res.data.message);
-        refreshCohorts();
-      } catch (error) {
-        notifyError(error, "The cohort could not be deleted.");
-      }
-    }
-  };
-
-  // edit cohort
-  const [showModal, setShowModal] = useState(false);
-  const [edittedCohort, setEdittedCohort] = useState();
-  const [errorMsg, setErrorMsg] = useState();
-  const [successMsg, setSuccessMsg] = useState();
-
-  const handleEditCohortClick = (cohort) => {
-    setShowModal(true);
-    setEdittedCohort(cohort);
-  };
-
-  const handleCloseModal = () => {
-    setShowModal(false);
-  };
-
-  const handleEditCohortSubmit = async (e) => {
-    e.preventDefault();
-    setErrorMsg();
-    setSuccessMsg();
+  const remove = async (cohort) => {
+    const confirmed = await confirm({
+      title: `Delete ${cohort.name} group ${cohort.groupNumber}?`,
+      message: "Its students stay, without a group, until they are moved to another one.",
+    });
+    if (!confirmed) return;
     try {
-      const response = await cohort.editCohort(edittedCohort.id, {
-        teachers: edittedCohort.teachers,
-        groupNumber: edittedCohort.groupNumber,
-      });
-      if (response.status >= 200 && response.status < 300) {
-        setSuccessMsg(response.data.message);
-        refreshCohorts();
-      }
+      const response = await cohortService.deleteCohort(cohort.id);
+      notifySuccess(response.data?.message, "Cohort deleted");
+      refreshCohorts();
     } catch (error) {
-      setErrorMsg(errorMessage(error));
+      notifyError(error, "The cohort could not be deleted.");
     }
   };
-
-  // filter teachers
-  const [searchTeacher, setSearchTeacher] = useState("");
-
-  const filtredTeachers = allTeachers.filter((teacher) => {
-    return !searchTeacher || teacher.fullName.toLowerCase().includes(searchTeacher.toLowerCase());
-  });
-
-  const [teachersToggle, setTeachersToggle] = useState(false);
-
-  const teachersRef = useRef();
-  useClickOutside(teachersRef, () => {
-    setTeachersToggle(false);
-  });
 
   return (
-    <div className="">
-      {/* Filter options */}
-      <div className="flex justify-between items-center space-x-4 my-4 overflow-x-auto min-w-[600px]">
-        <div className="flex items-center bg-[#F9F9FB] border border-[#D5D5D5] rounded-lg whitespace-nowrap">
-          {/* Status filter */}
-          <button className="p-2 border-r border-[#D5D5D5] h-[35px]">
-            <img src={images.filterIcon} alt="filter" />
-          </button>
-          <select
-            name="className"
-            value={filters.className}
-            onChange={handleFilterChange}
-            className="h-[35px] w-[160px] px-4 py-1 border-[#D5D5D5] font-medium outline-none cursor-pointer"
-          >
-            <option value="">Class name</option>
-            {classes?.map((cl, index) => (
-              <option value={cl} key={cl}>
-                {cl}
-              </option>
-            ))}
-          </select>
-
-          {/* Module filter */}
-          <select
-            name="groupNumber"
-            value={filters.groupNumber}
-            onChange={handleFilterChange}
-            className="h-[35px] w-[160px] px-4 py-1 border-l border-[#D5D5D5] font-medium outline-none cursor-pointer"
-          >
-            <option value="">Group number</option>
-            {cohorts
-              .filter((cohort) => cohort.name === filters.className || filters.className === "")
-              .map((cohort) => (
-                <option value={cohort.id} key={cohort.id}>
-                  {cohort.specialty
-                    ? `${cohort.name}/${cohort.specialty}/${cohort.groupNumber}`
-                    : `${cohort.name}/${cohort.groupNumber}`}
-                </option>
-              ))}
-          </select>
-
-          {/* Type filter */}
-          <select
-            name="specialty"
-            value={filters.specialty}
-            onChange={handleFilterChange}
-            className="h-[35px] w-[160px] px-4 py-1 border-l border-r border-[#D5D5D5] font-medium outline-none cursor-pointer"
-          >
-            <option value="">Specialty</option>
-            {(filters.className === "2CS" || filters.className === "3CS") && (
-              <>
-                <option value="SIW">SIW</option>
-                <option value="ISI">ISI</option>
-                <option value="IASD">IASD</option>
-              </>
-            )}
-            {/* Add module options here */}
-          </select>
-          <button
-            className="text-[#B34168] bg-white font-medium flex items-center gap-2 px-4"
-            onClick={() =>
-              setFilters({
-                groupNumber: "",
-                className: "",
-                specialty: "",
-              })
-            }
-          >
-            <RxReset />
-            Reset Filters
-          </button>
-        </div>
-
-        {/* Search bar */}
-        <div className="flex items-center bg-white gap-2 border border-[#D5D5D5] px-3 py-2 h-[35px] rounded-md">
-          <IoSearchOutline className="text-[#979797] text-xl" />
-          <input
-            type="text"
-            placeholder="Search cohort"
-            value={searchQuery}
-            onChange={handleSearchChange}
-            className="outline-none"
+    <div>
+      <FilterBar
+        onReset={() => setFilters(NO_FILTERS)}
+        search={
+          <SearchInput
+            label="Search group number"
+            inputMode="numeric"
+            value={search}
+            onChange={(value) => {
+              setSearch(value);
+              setPage(1);
+            }}
           />
-        </div>
-      </div>
+        }
+      >
+        <SelectMenu
+          label="Class"
+          options={classNames.map((name) => ({ value: name, label: name }))}
+          value={filters.className}
+          onChange={(className) => setFilters({ className, specialty: null })}
+        />
+        <SelectMenu
+          label="Specialty"
+          options={specialties.map((name) => ({ value: name, label: name }))}
+          value={filters.specialty}
+          onChange={(specialty) => setFilters((current) => ({ ...current, specialty }))}
+        />
+      </FilterBar>
 
-      {/* Teacher table */}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[700px] table-fixed border-collapse border border-transparent shadow-md rounded-md overflow-hidden bg-white">
+        <table className="w-full min-w-[700px] table-fixed border-collapse shadow-md rounded-md overflow-hidden bg-white">
           <thead>
             <tr>
-              <th className="w-1/4 p-2">Class name</th>
-              <th className="w-1/4 p-2">Cohort ID</th>
-              <th className="w-1/4 p-2">Group number</th>
-              <th className="w-1/4 p-2">Teachers</th>
-              <th className="w-1/4 p-2">Specialty</th>
-              <th className="w-1/4 p-2">Actions</th>
+              <th scope="col" className="p-2">
+                Class
+              </th>
+              <th scope="col" className="p-2">
+                Specialty
+              </th>
+              <th scope="col" className="p-2">
+                Group
+              </th>
+              <th scope="col" className="p-2">
+                Teachers
+              </th>
+              <th scope="col" className="p-2">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody>
-            {/* Table rows */}
-            {/* Replace the static data with dynamic data */}
-            {currentCohorts.map((cohort) => (
-              <tr key={cohort.id}>
+            {pageItems.map((cohort) => (
+              <tr key={cohort.id} className="text-center">
                 <td className="p-4">{cohort.name}</td>
-                <td className="p-4">{cohort.id}</td>
+                <td className="p-4">{cohort.specialty ?? "—"}</td>
                 <td className="p-4">{cohort.groupNumber}</td>
-                <td className="p-4">{cohort.teachers.length ? cohort.teachers.join(", ") : "—"}</td>
-                <td className="p-4">{cohort.specialty ? cohort.specialty : "—"}</td>
-                <td className="p-4 flex justify-center">
-                  <div className="border border-[#D5D5D5] rounded-lg flex gap-2 items-center justify-center w-[70px] h-[28px] text-center">
-                    <button onClick={() => handleEditCohortClick(cohort)}>
-                      <img
-                        src={images.editIcon}
-                        className="w-[16px] aspect-square"
-                        alt="edit-btn"
-                      />
-                    </button>
-                    <div className="bg-[#D5D5D5] h-[28px] w-[1px]" />
-                    <button onClick={() => handleDeleteClick(cohort.id)}>
-                      <img
-                        src={images.deleteIcon}
-                        className="w-[16px] aspect-square"
-                        alt="delete-btn"
-                      />
-                    </button>
-                  </div>
+                <td className="p-4">
+                  {cohort.teachers.map(teacherName).filter(Boolean).join(", ") || "—"}
+                </td>
+                <td className="p-4">
+                  <RowActions
+                    name={`${cohort.name} group ${cohort.groupNumber}`}
+                    onEdit={() => setEditing(cohort)}
+                    onDelete={() => remove(cohort)}
+                  />
                 </td>
               </tr>
             ))}
             <TableStatus
               query={cohortsQuery}
-              columns={6}
-              isEmpty={currentCohorts.length === 0}
+              columns={5}
+              isEmpty={!pageItems.length}
               emptyText={
                 cohorts.length
                   ? "No cohort matches the current filters."
@@ -289,145 +145,15 @@ const CohortTable = ({ allTeachers }) => {
           </tbody>
         </table>
       </div>
-      <div className="mx-auto mt-6 max-w-xl flex items-center justify-center gap-6 mb-8">
-        <button
-          onClick={prevPage}
-          disabled={currentPage === 1}
-          className="flex items-center gap-2 px-4 py-2 bg-[#FAFBFD] border border-[#D5D5D5]  text-gray rounded-md font-semibold hover:opacity-[0.8]"
-        >
-          <FaChevronLeft />
-          Previous List
-        </button>
-        <button
-          onClick={nextPage}
-          disabled={indexOfLastCohort >= cohorts.length}
-          className="flex items-center gap-2 px-4 py-2 bg-[#FAFBFD] border border-[#D5D5D5]  text-gray rounded-md font-semibold hover:opacity-[0.8]"
-        >
-          Next List
-          <FaChevronRight />
-        </button>
-      </div>
-      {showModal && (
-        <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-20">
-          <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">Edit Cohort</h2>
-            {errorMsg && (
-              <div
-                className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
-                role="alert"
-              >
-                <span className="block sm:inline text-sm">{errorMsg}</span>
-              </div>
-            )}
-            {successMsg && (
-              <div
-                className="bg-green-100 w-full border border-green-400 text-green-700 px-4 py-2 rounded relative my-2"
-                role="alert"
-              >
-                <span className="block sm:inline text-sm">{successMsg}</span>
-              </div>
-            )}
-            <form onSubmit={handleEditCohortSubmit}>
-              <div className="mb-4">
-                <label htmlFor="email" className="text-[#606060] font-medium block mb-1">
-                  Edit the group number
-                </label>
-                <input
-                  type="text"
-                  id="groupNumber"
-                  value={edittedCohort.groupNumber}
-                  onChange={(e) =>
-                    setEdittedCohort({
-                      ...edittedCohort,
-                      groupNumber: e.target.value,
-                    })
-                  }
-                  placeholder="Edit group number"
-                  className="w-full px-4 py-2 border border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]"
-                />
-              </div>
-              <div className="relative" ref={teachersRef}>
-                <button
-                  onClick={() => setTeachersToggle(!teachersToggle)}
-                  className="w-full px-4 py-2  border flex justify-between items-center mb-8 text-gray border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]"
-                >
-                  Teachers
-                  {!teachersToggle ? (
-                    <FaChevronDown className="text-gray-400 text-sm mt-[2px]" />
-                  ) : (
-                    <FaChevronUp className="text-gray-400 text-sm mt-[2px]" />
-                  )}
-                </button>
-                {teachersToggle && (
-                  <div
-                    className="absolute w-[100%] bg-white rounded-lg z-[150] top-[115%] left-0 overflow-y-auto"
-                    style={{ boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.2)" }}
-                  >
-                    <div className="p-2">
-                      <div className="flex rounded-md border border-[#D5D5D5] px-2 items-center gap-1 cursor-text text-sm overflow-hidden">
-                        <div className="w-5">
-                          <IoSearchOutline className="text-[#979797] text-xl" />
-                        </div>
-                        <input
-                          placeholder="search teacher"
-                          value={searchTeacher}
-                          onChange={(e) => setSearchTeacher(e.target.value)}
-                          className="h-10 outline-none border-none placeholder:capitalize max-w-[80%]"
-                          autoFocus={teachersToggle}
-                        />
-                      </div>
-                    </div>
-                    <div className="max-h-[160px] min-h-[160px] overflow-y-auto pt-1">
-                      {filtredTeachers.map((teacher) => (
-                        <div
-                          key={teacher.id}
-                          onClick={() => {
-                            edittedCohort.teachers?.includes(teacher.id)
-                              ? setEdittedCohort({
-                                  ...edittedCohort,
-                                  teachers: edittedCohort.teachers.filter(
-                                    (teacherId) => teacherId !== teacher.id
-                                  ),
-                                })
-                              : setEdittedCohort({
-                                  ...edittedCohort,
-                                  teachers: edittedCohort.teachers.concat(teacher.id),
-                                });
-                          }}
-                          className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] border-gray-300 cursor-pointer hover:bg-gray5"
-                        >
-                          {edittedCohort.teachers?.includes(teacher.id) ? (
-                            <img src={images.check} alt="check" />
-                          ) : (
-                            <img src={images.notcheck} alt="notcheck" />
-                          )}
-                          <div>
-                            {teacher.id} - {teacher.fullName.toUpperCase()}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+      <Pagination page={page} pageCount={pageCount} onPageChange={setPage} />
 
-              <div className="flex items-center justify-between">
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-blueState text-white rounded-md font-semibold hover:opacity-80"
-                >
-                  Edit
-                </button>
-                <button
-                  className="px-4 py-2 bg-gray-300 text-gray-700 rounded-md font-semibold hover:opacity-80"
-                  onClick={handleCloseModal}
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+      {editing && (
+        <EditCohortModal
+          cohort={editing}
+          teachers={allTeachers}
+          onClose={() => setEditing(null)}
+          onSaved={refreshCohorts}
+        />
       )}
     </div>
   );

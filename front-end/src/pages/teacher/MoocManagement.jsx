@@ -1,89 +1,42 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { TeacherSideBar, TeacherNav } from "../../components";
-import images from "../../constants/images";
-import { useStateContext } from "../../context/StateContext";
-import { keys, useTeacherModules } from "../../queries";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
-import mooc from "../../services/mooc";
-import { fileUrl } from "../../services/http";
+import AddItemCard from "../../components/teacher/AddItemCard";
+import AddMoocModal from "../../components/teacher/AddMoocModal";
+import MoocCard from "../../components/teacher/MoocCard";
+import moocService from "../../services/mooc";
+import { keys, useTeacherModules } from "../../queries";
 import useCurrentUser from "../../hooks/useCurrentUser";
-import { errorMessage } from "../../utils/apiError";
-import MoocStatus from "../../components/MoocStatus";
+import useConfirm from "../../hooks/useConfirm";
 import { notifyError, notifySuccess } from "../../utils/notify";
 
 /** How often the page checks on videos that are still processing. */
 const PROCESSING_POLL_MS = 5000;
 
+const isProcessing = (modules = []) =>
+  modules.some((module) => (module.moocs ?? []).some((video) => video.status === "processing"));
+
+/** Teacher: the videos of each module; the editor uploads and deletes them. */
 const MoocManagement = () => {
-  const { userData } = useStateContext();
   const queryClient = useQueryClient();
+  const confirm = useConfirm();
   const { user } = useCurrentUser();
-  const id = user?.id;
-
   // videos are transcoded in the background: refresh until none is processing
-  const modulesQuery = useTeacherModules(id, "moocs", {
-    refetchInterval: (query) =>
-      (query.state.data ?? []).some((module) =>
-        (module.moocs ?? []).some((video) => video.status === "processing")
-      )
-        ? PROCESSING_POLL_MS
-        : false,
+  const modulesQuery = useTeacherModules(user?.id, "moocs", {
+    refetchInterval: (query) => (isProcessing(query.state.data) ? PROCESSING_POLL_MS : false),
   });
+  const [addingTo, setAddingTo] = useState(null); // module id
+  const refresh = () => queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
 
-  // add mooc
-
-  const [showModal, setShowModal] = useState(false);
-
-  const [moduleId, setModuleId] = useState("");
-
-  const handleAddMoocClick = (id) => {
-    setShowModal(true);
-    setModuleId(id);
-  };
-
-  const handleCloseModal = () => {
-    setShowModal(false);
-  };
-
-  const [errorMsg, setErrorMsg] = useState();
-  const [successMsg, setSuccessMsg] = useState();
-
-  const [videoTitle, setVideoTitle] = useState("");
-  const [videoDescription, setVideoDescription] = useState("");
-  const [file, setFile] = useState();
-
-  const handleAddMooc = async (e) => {
-    e.preventDefault();
-    setErrorMsg();
-    setSuccessMsg();
+  const remove = async (mooc) => {
+    if (!(await confirm({ title: `Delete the video "${mooc.title}"?` }))) return;
     try {
-      const formData = new FormData();
-      formData.append("mooc", file); // Append the file here
-      formData.append("videoTitle", videoTitle); // Append other form data if needed
-      formData.append("videoDescription", videoDescription);
-      formData.append("moduleId", moduleId);
-      const response = await mooc.insertMooc(formData);
-      if (response.status >= 200 && response.status < 300) {
-        setSuccessMsg(response.data.message);
-        queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
-      }
+      const response = await moocService.deleteMooc(mooc.id);
+      notifySuccess(response.data?.message, "Video deleted");
+      refresh();
     } catch (error) {
-      setErrorMsg(errorMessage(error));
-    }
-  };
-
-  // delete chapter
-  const handleDeleteClick = async (id) => {
-    const confirmDelete = window.confirm("Are you sure you want to delete this mooc?");
-    if (confirmDelete) {
-      try {
-        const res = await mooc.deleteMooc(id);
-        notifySuccess(res.data.message);
-        queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
-      } catch (error) {
-        notifyError(error, "The video could not be deleted.");
-      }
+      notifyError(error, "The video could not be deleted.");
     }
   };
 
@@ -92,7 +45,7 @@ const MoocManagement = () => {
       <TeacherSideBar />
       <div className="relative sm:ml-[200px] md:ml-[260px]">
         <TeacherNav />
-        <div className="px-2 md:px-6">
+        <main className="px-2 md:px-6">
           <QueryState
             query={modulesQuery}
             empty={
@@ -103,162 +56,36 @@ const MoocManagement = () => {
             }
           >
             {(modules) =>
-              modules.map((module, index) => (
-                <div key={module.id} className="mt-6 mb-[100px]">
-                  <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                    {module.moocs.map((mooc) => (
-                      <div
-                        key={mooc.id}
-                        className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
-                      >
-                        <div className="relative">
-                          <img
-                            src={
-                              mooc.status === "ready" && mooc.thumbnail
-                                ? fileUrl(mooc.thumbnail)
-                                : images.mooc
-                            }
-                            className="w-full aspect-video object-cover rounded"
-                            alt=""
-                          />
-                          {mooc.status === "ready" && (
-                            <img
-                              src={images.playBtn}
-                              alt=""
-                              className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] pointer-events-none"
-                            />
-                          )}
-                          <div className="absolute right-2 bottom-2">
-                            <MoocStatus mooc={mooc} />
-                          </div>
-                        </div>
-                        <p className="pt-2 font-medium">{mooc.title}</p>
-                        <p className="text-gray4 pb-4 text-sm">{mooc.description}</p>
-                        <div className="flex justify-between items-center">
-                          {mooc.status === "ready" ? (
-                            <a
-                              href={fileUrl(mooc.link)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
-                            >
-                              View
-                            </a>
-                          ) : (
-                            <span
-                              aria-disabled="true"
-                              title="Available once the video is processed"
-                              className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium opacity-40 cursor-not-allowed"
-                            >
-                              View
-                            </span>
-                          )}
-                          {userData.userData?.id === module.editorId && (
-                            <button
-                              onClick={() => handleDeleteClick(mooc.id)}
-                              className="basis-[45%] text-sm py-2 border border-[#B34168] bg-[#B34168] text-white rounded-md font-medium hover:opacity-[0.8]"
-                            >
-                              Delete
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                    {userData.userData.id === module.editorId && (
-                      <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[280px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
-                        <p className="font-medium">Add New MOOC</p>
-                        <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] cursor-pointer">
-                          <img
-                            src={images.addElps}
-                            onClick={() => handleAddMoocClick(module.id)}
-                            alt="add-chapter"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))
+              modules.map((module) => {
+                const isEditor = user?.id === module.editorId;
+                return (
+                  <section key={module.id} className="mt-6 mb-[100px]">
+                    <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
+                      {module.moocs.map((mooc) => (
+                        <MoocCard
+                          key={mooc.id}
+                          mooc={mooc}
+                          canDelete={isEditor}
+                          onDelete={() => remove(mooc)}
+                        />
+                      ))}
+                      {isEditor && (
+                        <AddItemCard label="Add a video" onClick={() => setAddingTo(module.id)} />
+                      )}
+                      {!isEditor && !module.moocs.length && (
+                        <p className="text-gray">No video in this module yet.</p>
+                      )}
+                    </div>
+                  </section>
+                );
+              })
             }
           </QueryState>
-        </div>
+        </main>
       </div>
-      {showModal && (
-        <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-[100]">
-          <div className="bg-white p-8 rounded-md w-[90%] md:w-[40%]">
-            <h2 className="text-2xl font-bold text-primary mb-4">Add Mooc</h2>
-            {errorMsg && (
-              <div
-                className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative my-2 w-full"
-                role="alert"
-              >
-                <span className="block sm:inline text-sm">{errorMsg}</span>
-              </div>
-            )}
-            {successMsg && (
-              <div
-                className="bg-green-100 w-full border border-green-400 text-green-700 px-4 py-2 rounded relative my-2"
-                role="alert"
-              >
-                <span className="block sm:inline text-sm">{successMsg}</span>
-              </div>
-            )}
-            <div className="mb-4">
-              <label htmlFor="title" className="text-[#606060] font-medium block mb-1">
-                Enter the Mooc title
-              </label>
-              <input
-                type="text"
-                id="title"
-                value={videoTitle}
-                onChange={(e) => setVideoTitle(e.target.value)}
-                placeholder="Enter title"
-                className="w-full px-4 py-2 border border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]"
-              />
-            </div>
-            <div className="mb-4">
-              <label htmlFor="description" className="text-[#606060] font-medium block mb-1">
-                Enter the Mooc description
-              </label>
-              <input
-                type="text"
-                id="description"
-                value={videoDescription}
-                onChange={(e) => setVideoDescription(e.target.value)}
-                placeholder="Enter description"
-                className="w-full px-4 py-2 border border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]"
-              />
-            </div>
-            <label className="w-full px-4 py-2  border flex gap-2 items-center mb-8 text-gray border-primary focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 rounded-md bg-[#F5F6FA]">
-              <img src={images.uploadIcon} alt="upload" />
-              Import vidoeo file
-              <input
-                type="file"
-                onChange={(e) => setFile(e.target.files[0])}
-                className="hidden"
-                accept="video/*"
-              />
-            </label>
-            <div className="flex items-center justify-between">
-              <button
-                onClick={(e) => handleAddMooc(e)}
-                disabled={!videoTitle || !videoDescription || !file}
-                className={`px-4 py-2 ${
-                  !videoTitle || !videoDescription || !file ? "opacity-50" : "opacity-100"
-                } bg-blueState text-white rounded-md font-semibold`}
-              >
-                Add
-              </button>
-              <button
-                className="px-4 py-2 bg-gray-300 text-gray-700 rounded-md font-semibold hover:opacity-80"
-                onClick={handleCloseModal}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
+      {addingTo && (
+        <AddMoocModal moduleId={addingTo} onClose={() => setAddingTo(null)} onCreated={refresh} />
       )}
     </div>
   );

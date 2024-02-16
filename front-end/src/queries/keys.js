@@ -27,6 +27,7 @@ export const keys = {
   mySubmissions: ["my-submissions"],
   myResults: (/** @type {number|string} */ moduleId) => ["my-results", String(moduleId)],
   moduleProgress: (/** @type {number|string} */ moduleId) => ["module-progress", String(moduleId)],
+  quizQuestions: (/** @type {number|string} */ quizId) => ["quiz-questions", String(quizId)],
   quizResults: (/** @type {number|string} */ quizId) => ["quiz-results", String(quizId)],
   submissions: (/** @type {number|string} */ assignmentId) => ["submissions", String(assignmentId)],
 };
