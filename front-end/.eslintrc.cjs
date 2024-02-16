@@ -24,5 +24,12 @@ module.exports = {
     // `role` is also a prop of our own components (ProtectedRoute, AddAccountModal)
     "jsx-a11y/aria-role": ["error", { ignoreNonDOM: true }],
   },
-  overrides: [{ files: ["*.config.js", ".eslintrc.cjs"], env: { node: true } }],
+  overrides: [
+    { files: ["*.config.js", ".eslintrc.cjs"], env: { node: true } },
+    // test helpers are never hot-reloaded
+    {
+      files: ["src/test/**", "**/*.test.{js,jsx}"],
+      rules: { "react-refresh/only-export-components": "off" },
+    },
+  ],
 };

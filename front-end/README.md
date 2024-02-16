@@ -12,15 +12,18 @@ npm run dev             # http://localhost:5173
 
 ## Scripts
 
-| Script                 | What it does                                                  |
-| ---------------------- | ------------------------------------------------------------- |
-| `npm run dev`          | Development server with hot reload                            |
-| `npm run build`        | Production build in `dist/`                                   |
-| `npm run preview`      | Serves the production build locally                           |
-| `npm run lint`         | ESLint, warnings included (fails CI)                          |
-| `npm run format`       | Formats `src/` with Prettier                                  |
-| `npm run format:check` | Checks the formatting without writing (run in CI)             |
-| `npm run typecheck`    | Type-checks the services, utils, context and hooks with `tsc` |
+| Script                  | What it does                                                  |
+| ----------------------- | ------------------------------------------------------------- |
+| `npm run dev`           | Development server with hot reload                            |
+| `npm run build`         | Production build in `dist/`                                   |
+| `npm run preview`       | Serves the production build locally                           |
+| `npm run lint`          | ESLint, warnings included (fails CI)                          |
+| `npm run format`        | Formats `src/` with Prettier                                  |
+| `npm run format:check`  | Checks the formatting without writing (run in CI)             |
+| `npm run typecheck`     | Type-checks the services, utils, context and hooks with `tsc` |
+| `npm test`              | Runs the component tests once (Vitest, run in CI)             |
+| `npm run test:watch`    | Reruns the tests touched by each save                         |
+| `npm run test:coverage` | Tests with a coverage report in `coverage/`                   |
 
 ## Conventions
 
@@ -32,21 +35,22 @@ npm run dev             # http://localhost:5173
 - **Accessibility** is linted (`eslint-plugin-jsx-a11y`): anything clickable is a `<button>` or a `<Link>`, never a `<div>`; every field has a `<label>`; decorative images get `alt=""` and icons `aria-hidden`. Text colours from the Tailwind palette keep a 4.5:1 contrast on white and on the page background, so do not lighten `gray` or `blueState`. `SelectMenu` implements the WAI-ARIA listbox keyboard pattern: reuse it rather than building another. Tabs that change the content of a page are links (`TabLinks`), one URL per tab.
 - **Layout** belongs to `AreaLayout` (`src/components/layout/`), the layout route of the admin, teacher and student areas: skip link, sidebar from 640px wide and a drawer behind the menu button below, top bar, and `<main>`. A page renders only its own content. Add a section to an area's menu in `navigation.js`.
 - **Code splitting**: each role's pages are in one lazy chunk (`src/areas/`), and so are the sign-in pages, so a student never downloads the admin charts. Import components from their own file, never through an index file that re-exports many: one import of it would pull all of them into the chunk.
+- **Tests** sit next to what they test (`SignInForm.test.jsx` beside `SignInForm.jsx`) and use Vitest with React Testing Library in jsdom. Render with `renderWithProviders(ui, { url, path })` from `src/test/render.jsx` (a fresh query client and a router opened at `url`), find elements the way a user does (`getByRole`, `getByLabelText`, not CSS classes) and act with `user` from user-event. Mock the service modules (`vi.mock("../services/result")`), never axios; `apiError(status, message, errors)` builds a rejected request. A test of a component that counts time uses fake timers (see `QuizDetail.test.jsx`).
 - **Shared helpers** live in `src/utils/`. A component file exports components only, so fast refresh keeps working.
 
 ## UI kit
 
 Reusable pieces live in `src/components/ui/`. Use them instead of styling a new one inline:
 
-| Component | Use it for |
-| --- | --- |
-| `Modal` | Every dialog: `aria-modal`, focus kept inside, Escape and a backdrop click close it, focus returns to the button that opened it. |
-| `useConfirm()` (`ConfirmProvider`) | Confirming a destructive action: `if (!(await confirm({ title: "Delete this module?" }))) return;`. No `window.confirm`. |
-| `TextField`, `FileField`, `SelectField` | Labelled form fields (input, textarea, native select, file, SelectMenu) with their hint and error linked for screen readers. |
-| `Button`, `Alert` | Buttons (`primary`, `secondary`, `ghost`, `danger`; `type="button"` unless told otherwise) and a form's error message. |
-| `FilterBar`, `SelectMenu`, `SearchInput` | The filters above a table. `SelectMenu` is a keyboard-usable listbox, single or multiple choice, with an optional search. |
-| `usePagination` + `Pagination` | Client-side pages of a filtered list; the page is clamped when the list shrinks. |
-| `RowActions` | The edit and delete buttons of a table row, labelled "Edit X" and "Delete X". |
-| `QueryState`, `EmptyState`, `TableStatus`, `Skeleton` | Loading, error (with a retry) and empty states of a query. |
+| Component                                             | Use it for                                                                                                                       |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `Modal`                                               | Every dialog: `aria-modal`, focus kept inside, Escape and a backdrop click close it, focus returns to the button that opened it. |
+| `useConfirm()` (`ConfirmProvider`)                    | Confirming a destructive action: `if (!(await confirm({ title: "Delete this module?" }))) return;`. No `window.confirm`.         |
+| `TextField`, `FileField`, `SelectField`               | Labelled form fields (input, textarea, native select, file, SelectMenu) with their hint and error linked for screen readers.     |
+| `Button`, `Alert`                                     | Buttons (`primary`, `secondary`, `ghost`, `danger`; `type="button"` unless told otherwise) and a form's error message.           |
+| `FilterBar`, `SelectMenu`, `SearchInput`              | The filters above a table. `SelectMenu` is a keyboard-usable listbox, single or multiple choice, with an optional search.        |
+| `usePagination` + `Pagination`                        | Client-side pages of a filtered list; the page is clamped when the list shrinks.                                                 |
+| `RowActions`                                          | The edit and delete buttons of a table row, labelled "Edit X" and "Delete X".                                                    |
+| `QueryState`, `EmptyState`, `TableStatus`, `Skeleton` | Loading, error (with a retry) and empty states of a query.                                                                       |
 
 Teacher pages are built from cards in `src/components/teacher/` (`ChapterCard`, `MoocCard`, `ResourceCard`, `AssignmentCard`, and `AddItemCard` for the "add" tile) and one modal per form (`AddChapterModal`, `AddDocumentModal`, `AddQuizModal`, `AddMoocModal`, `AddResourceModal`, `AddAssignmentModal`). A page only loads the data, wires the confirm dialogs and invalidates the query after a change.
