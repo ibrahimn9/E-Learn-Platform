@@ -13,9 +13,14 @@ const omit = (object, key) => {
 	return copy;
 };
 
+/** Points of a question when the teacher gives none (the column's default). */
+const DEFAULT_POINTS = 1;
+
 /** Inserts one question and its options with the transaction's connection. */
 const insertQuestion = async (conn, quizId, { text, note, options = [] }) => {
-	const [{ insertId: questionId }] = await new Question(quizId, text, note).save(conn);
+	// the validator lets an empty value through: it means "default points", not 0
+	const points = note === undefined || note === null || note === "" ? DEFAULT_POINTS : note;
+	const [{ insertId: questionId }] = await new Question(quizId, text, points).save(conn);
 	for (const option of options) {
 		await new Option(questionId, option.isCorrect, option.text).save(conn);
 	}

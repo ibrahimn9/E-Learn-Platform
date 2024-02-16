@@ -76,3 +76,26 @@ describe("taking a quiz", () => {
 		expect(res.body.data).toEqual([expect.objectContaining({ email: "student@test.local", score: 2 })]);
 	});
 });
+
+describe("writing questions", () => {
+	test("a question added with an empty note is worth one point", async () => {
+		const endTime = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
+		await as.teacher
+			.post("/api/v1/quizzes")
+			.send({ quizName: "Default points", moduleId: ids.module, duration: 10, endTime })
+			.expect(201);
+		const [[{ id }]] = await db.query("SELECT id FROM quizzes WHERE quiz_name = 'Default points'");
+
+		const res = await as.teacher.post(`/api/v1/quizzes/${id}/questions`).send({
+			questionText: "Is 1 + 1 equal to 2?",
+			note: "",
+			options: [
+				{ text: "Yes", isCorrect: true },
+				{ text: "No", isCorrect: false },
+			],
+		});
+		expect(res.status).toBe(201);
+		const [[question]] = await db.query("SELECT note FROM questions WHERE quiz_id = ?", [id]);
+		expect(question.note).toBe(1);
+	});
+});
