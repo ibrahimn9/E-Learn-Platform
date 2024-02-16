@@ -1,0 +1,13 @@
+{
+  "name": "elearn-e2e",
+  "private": true,
+  "description": "End-to-end tests of the three main journeys, run in a real browser against the API and the front-end",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.40.1"
+  }
+}
