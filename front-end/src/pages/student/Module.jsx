@@ -1,21 +1,33 @@
 import { useState } from "react";
+import { useParams } from "react-router-dom";
 import {
   TeacherNav,
   MoocDetail,
   ResourceDetail,
   QuizDetail,
   AssignmentDetail,
+  CourseSideBar,
+  DocumentDetails,
 } from "../../components";
-import { useParams } from "react-router-dom";
-import { CourseSideBar, DocumentDetails } from "../../components";
 import { useModuleContent } from "../../queries";
 import QueryState from "../../components/ui/QueryState";
+import TabList from "../../components/ui/TabList";
+import { panelId, tabId } from "../../components/ui/tabIds";
 
-const TABS = ["Documents page", "MOOC", "Quiz", "Assignment", "Resources"];
+const TABS = [
+  { id: "documents", label: "Documents" },
+  { id: "moocs", label: "MOOCs" },
+  { id: "quiz", label: "Quiz" },
+  { id: "assignments", label: "Assignments" },
+  { id: "resources", label: "Resources" },
+];
 
+const PREFIX = "module";
+
+/** Student: one module, its content split into tabs. */
 const Module = () => {
   const { moduleId: id } = useParams();
-  const [selectedItem, setSelectedItem] = useState(TABS[0]);
+  const [selected, setSelected] = useState(TABS[0].id);
   const moduleQuery = useModuleContent(id);
   const moduleData = moduleQuery.data ?? null;
 
@@ -24,43 +36,37 @@ const Module = () => {
       <CourseSideBar modules={moduleData ? [moduleData] : []} />
       <div className="relative sm:ml-[200px] md:ml-[260px]">
         <TeacherNav />
-        <div className="px-2 md:px-6">
-          <div className="py-6">
-            <h1 className="text-2xl font-bold text-primary mb-6">{moduleData?.name}</h1>
-            <div className="flex justify-between lg:justify-around  border-gray4 border-b-[3px] w-full">
-              {TABS.map((item) => (
-                <div
-                  key={item}
-                  onClick={() => setSelectedItem(item)}
-                  className={`${
-                    selectedItem === item
-                      ? "text-blueState border-b-[4px] border-blueState pb-2 mb-[-3px]"
-                      : "text-gray"
-                  } cursor-pointer font-medium text-center`}
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
+        <main className="px-2 md:px-6 py-6">
+          <h1 className="text-2xl font-bold text-primary mb-6">{moduleData?.name}</h1>
+          <TabList
+            tabs={TABS}
+            selected={selected}
+            onSelect={setSelected}
+            label="Module content"
+            prefix={PREFIX}
+          />
+          <div
+            role="tabpanel"
+            id={panelId(PREFIX, selected)}
+            aria-labelledby={tabId(PREFIX, selected)}
+            tabIndex={0}
+            className="focus:outline-none"
+          >
             <QueryState query={moduleQuery} errorText="This module could not be loaded.">
-              {(moduleData) => (
+              {(content) => (
                 <>
-                  {selectedItem === "Documents page" && (
-                    <DocumentDetails chapters={moduleData.chapters} />
+                  {selected === "documents" && <DocumentDetails chapters={content.chapters} />}
+                  {selected === "moocs" && <MoocDetail moocs={content.moocs} />}
+                  {selected === "quiz" && <QuizDetail quiz={content.quiz} />}
+                  {selected === "assignments" && (
+                    <AssignmentDetail assignments={content.assignments} />
                   )}
-                  {selectedItem === "MOOC" && <MoocDetail moocs={moduleData.moocs} />}
-                  {selectedItem === "Resources" && (
-                    <ResourceDetail resources={moduleData.resources} />
-                  )}
-                  {selectedItem === "Quiz" && <QuizDetail quiz={moduleData.quiz} />}
-                  {selectedItem === "Assignment" && (
-                    <AssignmentDetail assignments={moduleData.assignments} />
-                  )}
+                  {selected === "resources" && <ResourceDetail resources={content.resources} />}
                 </>
               )}
             </QueryState>
           </div>
-        </div>
+        </main>
       </div>
     </div>
   );

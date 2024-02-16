@@ -1,5 +1,4 @@
 import logo from "../assets/logo.png";
-import logo_w from "../assets/logo_w.png";
 import emailSent from "../assets/email_sent.gif";
 import userPic from "../assets/AMAR-BENSABER-Djamel 1.png";
 import studentIcon from "../assets/studentIcon.svg";
@@ -21,7 +20,6 @@ import file from "../assets/file.svg";
 
 export default {
   logo,
-  logo_w,
   emailSent,
   userPic,
   studentIcon,

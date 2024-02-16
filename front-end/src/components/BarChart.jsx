@@ -1,9 +1,13 @@
+import { useId } from "react";
 import "chart.js/auto"; // registers every chart type and scale
 import { Bar } from "react-chartjs-2";
 
 import { useClasses, useCohorts } from "../queries";
 
+const TITLE = "Active and inactive accounts by year";
+
 const BarChart = ({ users }) => {
+  const tableId = useId();
   const cohorts = useCohorts().data ?? [];
   const classes = useClasses().data ?? [];
   const classLevels = [...new Set(classes.map((cls) => cls.name))];
@@ -70,7 +74,7 @@ const BarChart = ({ users }) => {
       },
       title: {
         display: true,
-        text: "Tracking the Active and Inactive Accounts by Year",
+        text: TITLE,
         font: {
           size: 14,
           weight: "bold",
@@ -103,7 +107,33 @@ const BarChart = ({ users }) => {
   return (
     <div className="text-center sm:col-span-3">
       <div className="rounded-lg overflow-hidden max-h-[450px] shadow-md bg-white px-6 py-2">
-        <Bar data={data} options={options} />
+        {/* the canvas is a picture: the same numbers are in a table for screen readers */}
+        <Bar
+          data={data}
+          options={options}
+          role="img"
+          aria-label={`Bar chart: ${TITLE.toLowerCase()}. The figures follow in a table.`}
+          aria-describedby={tableId}
+        />
+        <table id={tableId} className="sr-only">
+          <caption>{TITLE}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Group</th>
+              <th scope="col">{activeData.label}</th>
+              <th scope="col">{inactiveData.label}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.labels.map((label, index) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{activeData.data[index]}</td>
+                <td>{inactiveData.data[index]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

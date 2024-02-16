@@ -94,7 +94,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                           <IoCheckbox className="text-2xl text-green-600" aria-label="Correct" />
                         ) : (
                           <MdOutlineCheckBoxOutlineBlank
-                            className="text-2xl text-gray4"
+                            className="text-2xl text-gray"
                             aria-hidden="true"
                           />
                         )}

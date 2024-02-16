@@ -1,13 +1,11 @@
 import { IoMdNotificationsOutline } from "react-icons/io";
 import images from "../constants/images";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useStateContext } from "../context/StateContext";
 import UserMenu from "./UserMenu";
 import useLogout from "../hooks/useLogout";
 
 const AdminNav = () => {
-  const navigate = useNavigate();
-
   const { userData } = useStateContext();
   const logout = useLogout();
 
@@ -19,12 +17,16 @@ const AdminNav = () => {
           <div className="flex items-center">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <img
-                onClick={() => navigate(`/admin/${userData.userData.id}`)}
-                className="h-10 w-auto cursor-pointer"
-                src={images.logo}
-                alt="Logo"
-              />
+              <Link
+                to={`/admin/${userData.userData.id}`}
+                className="block rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
+              >
+                <img
+                  className="h-10 w-auto"
+                  src={images.logo}
+                  alt="E-Learn, back to the dashboard"
+                />
+              </Link>
             </div>
           </div>
           {/* Right side */}

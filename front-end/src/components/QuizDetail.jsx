@@ -215,7 +215,7 @@ const QuizDetail = ({ quiz = [] }) => {
                         {checked ? (
                           <IoCheckbox className="text-[24px] text-blueState" />
                         ) : (
-                          <MdOutlineCheckBoxOutlineBlank className="text-[24px] text-gray4" />
+                          <MdOutlineCheckBoxOutlineBlank className="text-[24px] text-gray" />
                         )}
                         <span className="text-darkGray">{option}</span>
                       </button>

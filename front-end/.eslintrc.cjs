@@ -8,6 +8,7 @@ module.exports = {
     "plugin:react/recommended",
     "plugin:react/jsx-runtime",
     "plugin:react-hooks/recommended",
+    "plugin:jsx-a11y/recommended",
     // turns off the rules Prettier takes care of
     "prettier",
   ],
@@ -20,8 +21,8 @@ module.exports = {
     "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     "no-unused-vars": ["error", { args: "none", ignoreRestSiblings: true }],
     eqeqeq: ["error", "smart"],
+    // `role` is also a prop of our own components (ProtectedRoute, AddAccountModal)
+    "jsx-a11y/aria-role": ["error", { ignoreNonDOM: true }],
   },
-  overrides: [
-    { files: ["*.config.js", ".eslintrc.cjs"], env: { node: true } },
-  ],
+  overrides: [{ files: ["*.config.js", ".eslintrc.cjs"], env: { node: true } }],
 };

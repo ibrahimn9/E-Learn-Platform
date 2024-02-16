@@ -52,7 +52,9 @@ const Modal = ({ title, onClose, children, footer, size = "md" }) => {
   const width = { sm: "md:w-[420px]", md: "md:w-[560px]", lg: "md:w-[720px]" }[size];
 
   return (
+    // a click on the backdrop closes the dialog (Escape does it from the keyboard)
     <div
+      role="presentation"
       className="fixed inset-0 z-40 flex items-center justify-center bg-[#00194F80] p-4"
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
     >

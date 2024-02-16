@@ -1,65 +1,63 @@
+import { Link } from "react-router-dom";
 import Dashboard from "./Dashboard";
 import images from "../../constants/images";
-import { useNavigate } from "react-router-dom";
 import { AdminNav } from "../../components";
-import { useStateContext } from "../../context/StateContext";
+import useCurrentUser from "../../hooks/useCurrentUser";
 import { useUsers } from "../../queries";
 
-const Home = () => {
-  const navigate = useNavigate();
-  const { userData } = useStateContext();
+const SECTIONS = [
+  {
+    path: "manage-teachers",
+    title: "Manage teachers",
+    hint: "Add them one by one or import a CSV",
+  },
+  {
+    path: "manage-students",
+    title: "Manage students",
+    hint: "Add them one by one or import a CSV",
+  },
+  { path: "manage-cohorts", title: "Manage cohorts", hint: "Create groups and assign teachers" },
+  {
+    path: "manage-modules",
+    title: "Manage modules",
+    hint: "Create modules, pick editors and teachers",
+  },
+];
 
+/** Admin dashboard: figures, then a link to each management page. */
+const Home = () => {
+  const { user } = useCurrentUser();
   const users = useUsers().data ?? [];
 
   return (
     <div className="h-auto bg-[#EFF5FF]">
       <AdminNav />
-      <Dashboard users={users} />
-      <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
-        <h1 className="text-3xl font-bold text-primary mb-4">Manage Users, Cohorts & Modules</h1>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full pt-6 border-t-[2px] border-gray5">
-          <div
-            onClick={() => navigate(`/admin/${userData.userData.id}/manage-teachers`)}
-            className="bg-white rounded-md px-6 py-4 border border-[#D8D8D8] flex gap-6 items-center cursor-pointer"
-          >
-            <img src={images.addIcon} alt="addIcon" />
-            <div>
-              <p className="text-blueState font-semibold text-lg">Manage teachers</p>
-              <p className="text-primary text-sm">Add by yourself or import from CSV</p>
-            </div>
-          </div>
-          <div
-            onClick={() => navigate(`/admin/${userData.userData.id}/manage-students`)}
-            className="bg-white rounded-md px-6 py-4 border border-[#D8D8D8] flex gap-6 items-center cursor-pointer"
-          >
-            <img src={images.addIcon} alt="addIcon" />
-            <div>
-              <p className="text-blueState font-semibold text-lg">Manage students</p>
-              <p className="text-primary text-sm">Add by yourself or import from CSV</p>
-            </div>
-          </div>
-          <div
-            onClick={() => navigate(`/admin/${userData.userData.id}/manage-cohorts`)}
-            className="bg-white rounded-md px-6 py-4 border border-[#D8D8D8] flex gap-6 items-center cursor-pointer"
-          >
-            <img src={images.addIcon} alt="addIcon" />
-            <div>
-              <p className="text-blueState font-semibold text-lg">Manage cohort</p>
-              <p className="text-primary text-sm">Add or manage cohorts</p>
-            </div>
-          </div>
-          <div
-            onClick={() => navigate(`/admin/${userData.userData.id}/manage-modules`)}
-            className="bg-white rounded-md px-6 py-4 border border-[#D8D8D8] flex gap-6 items-center cursor-pointer"
-          >
-            <img src={images.addIcon} alt="addIcon" />
-            <div>
-              <p className="text-blueState font-semibold text-lg">Manage modules</p>
-              <p className="text-primary text-sm">Add or manage modules</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <main>
+        <Dashboard users={users} />
+        <section className="max-w-7xl mx-auto mt-10 px-4 py-8" aria-labelledby="manage-heading">
+          <h1 id="manage-heading" className="text-3xl font-bold text-primary mb-4">
+            Manage Users, Cohorts & Modules
+          </h1>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full pt-6 border-t-[2px] border-gray5">
+            {SECTIONS.map((section) => (
+              <li key={section.path}>
+                <Link
+                  to={`/admin/${user?.id}/${section.path}`}
+                  className="h-full bg-white rounded-md px-6 py-4 border border-[#D8D8D8] flex gap-6 items-center hover:border-blueState focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
+                >
+                  <img src={images.addIcon} alt="" />
+                  <span>
+                    <span className="block text-blueState font-semibold text-lg">
+                      {section.title}
+                    </span>
+                    <span className="block text-primary text-sm">{section.hint}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
     </div>
   );
 };

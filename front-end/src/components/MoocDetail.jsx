@@ -39,6 +39,8 @@ const MoocDetail = ({ moocs = [] }) => {
     <div className="bg-white px-4 md:px-8 lg:px-[100px] py-6 mt-4 rounded-md h-auto">
       <div className="border border-primary rounded-md p-4 md:p-8">
         {src ? (
+          // uploaded videos have no caption file yet: nothing to put in a <track>
+          // eslint-disable-next-line jsx-a11y/media-has-caption
           <video
             key={selected.id}
             controls

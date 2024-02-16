@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { IoCheckbox } from "react-icons/io5";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
@@ -59,6 +59,40 @@ const SelectMenu = ({
   };
   useClickOutside(rootRef, () => setOpen(false));
 
+  const listRef = useRef(null);
+  const optionNodes = () => [...(listRef.current?.querySelectorAll('[role="option"]') ?? [])];
+
+  // on opening, focus moves into the menu: its search box, else the selected
+  // option, else the first one
+  useEffect(() => {
+    if (!open) return;
+    const root = rootRef.current;
+    (
+      root?.querySelector("input") ??
+      root?.querySelector('[role="option"][aria-selected="true"]') ??
+      root?.querySelector('[role="option"]')
+    )?.focus();
+  }, [open]);
+
+  // listbox keys: arrows, Home and End move, Enter and Space pick
+  const onOptionKey = (event, index, optionValue) => {
+    const nodes = optionNodes();
+    const target = {
+      ArrowDown: Math.min(index + 1, nodes.length - 1),
+      ArrowUp: index - 1,
+      Home: 0,
+      End: nodes.length - 1,
+    }[event.key];
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      pick(optionValue);
+    } else if (target !== undefined) {
+      event.preventDefault();
+      // above the first option is the search box, when there is one
+      (target < 0 ? rootRef.current?.querySelector("input") : nodes[target])?.focus();
+    }
+  };
+
   const isSelected = (optionValue) =>
     multiple ? value.includes(optionValue) : value === optionValue;
 
@@ -72,6 +106,8 @@ const SelectMenu = ({
     } else {
       onChange(isSelected(optionValue) ? null : optionValue);
       setOpen(false);
+      // the option goes away with the menu: keep the focus on the field
+      triggerRef.current?.focus();
     }
   };
 
@@ -84,7 +120,9 @@ const SelectMenu = ({
     !multiple && count ? options.find((option) => option.value === value)?.label : null;
 
   return (
+    // only catches Escape from the button or the list inside it
     <div
+      role="presentation"
       className={`relative ${className}`}
       ref={rootRef}
       onKeyDown={(event) => {
@@ -104,7 +142,6 @@ const SelectMenu = ({
         id={triggerId}
         type="button"
         aria-labelledby={labelledBy ? `${labelledBy} ${triggerId}` : undefined}
-        aria-invalid={errorId ? true : undefined}
         aria-describedby={errorId}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -131,31 +168,44 @@ const SelectMenu = ({
       {open && (
         <div className="absolute min-w-full w-max max-w-[320px] bg-white rounded-lg z-[150] top-[115%] left-0 shadow-[0_0_10px_rgba(0,0,0,0.2)]">
           {searchPlaceholder && (
-            <div className="p-2">
+            // ArrowDown in the search box goes to the first option
+            <div
+              role="presentation"
+              className="p-2"
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowDown") return;
+                event.preventDefault();
+                optionNodes()[0]?.focus();
+              }}
+            >
               <SearchInput
                 label={searchPlaceholder}
                 value={search}
                 onChange={setSearch}
-                autoFocus
                 className="w-full"
               />
             </div>
           )}
-          <ul
-            id={listId}
-            role="listbox"
-            aria-multiselectable={multiple || undefined}
-            aria-label={label}
-            className="max-h-[200px] overflow-y-auto py-1"
-          >
-            {shown.map((option) => {
-              const selected = isSelected(option.value);
-              return (
-                <li key={option.value} role="option" aria-selected={selected}>
-                  <button
-                    type="button"
+          {shown.length ? (
+            <ul
+              ref={listRef}
+              id={listId}
+              role="listbox"
+              aria-multiselectable={multiple || undefined}
+              aria-label={label}
+              className="max-h-[200px] overflow-y-auto py-1"
+            >
+              {shown.map((option, index) => {
+                const selected = isSelected(option.value);
+                return (
+                  <li
+                    key={option.value}
+                    role="option"
+                    aria-selected={selected}
+                    tabIndex={-1}
                     onClick={() => pick(option.value)}
-                    className="w-full flex items-center gap-2 px-4 py-2 text-sm text-left text-[#242B2E] hover:bg-gray5 focus:bg-gray5 focus:outline-none"
+                    onKeyDown={(event) => onOptionKey(event, index, option.value)}
+                    className="flex items-center gap-2 px-4 py-2 text-sm text-[#242B2E] cursor-pointer hover:bg-gray5 focus:bg-gray5 focus:outline-none"
                   >
                     {selected ? (
                       <IoCheckbox className="text-blueState text-lg shrink-0" aria-hidden="true" />
@@ -166,12 +216,13 @@ const SelectMenu = ({
                       />
                     )}
                     <span>{option.label}</span>
-                  </button>
-                </li>
-              );
-            })}
-            {!shown.length && <li className="px-4 py-2 text-sm text-gray">No match</li>}
-          </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="px-4 py-2 text-sm text-gray">No match</p>
+          )}
         </div>
       )}
     </div>

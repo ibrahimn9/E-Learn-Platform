@@ -53,7 +53,7 @@ const AssignmentAnswers = () => {
                     <td className="p-4">
                       <button
                         type="button"
-                        className="py-1 px-4 bg-gray5 text-blueState font-medium rounded-md"
+                        className="py-1 px-4 bg-gray5 text-primary font-medium rounded-md hover:bg-gray4"
                         onClick={() => setEvaluating(st)}
                         aria-label={`Evaluate ${st.fullName}`}
                       >

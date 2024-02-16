@@ -8,10 +8,12 @@ module.exports = {
         secondary: "#FFB256",
         darkGray: "#333333",
         darkGray2: "#4F4F4F",
-        gray: "#828282",
+        // text colours keep a 4.5:1 contrast (WCAG AA) on white and on the #EFF5FF page
+        gray: "#6B6B6B",
         gray4: "#BDBDBD",
         gray5: "#E0E0E0",
-        blueState: "#2E86FB",
+        // also the background of white button text
+        blueState: "#1A6BDB",
       },
     },
   },

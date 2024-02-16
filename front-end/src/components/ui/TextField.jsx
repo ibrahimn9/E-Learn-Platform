@@ -1,7 +1,7 @@
 import { forwardRef, useId } from "react";
 
 export const inputClass =
-  "w-full px-4 py-2 border border-primary rounded-md bg-[#F5F6FA] focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500";
+  "w-full px-4 py-2 border border-primary rounded-md bg-[#F5F6FA] placeholder:text-gray focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500";
 
 const tags = { input: "input", multiline: "textarea", select: "select" };
 
