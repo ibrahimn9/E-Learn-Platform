@@ -9,6 +9,8 @@ import { useNavigate } from "react-router-dom";
 import assignment from "../../services/assignment";
 import { fileUrl } from "../../services/http";
 import useCurrentUser from "../../hooks/useCurrentUser";
+import { notifySuccess } from "../../utils/notify";
+import { errorMessage } from "../../utils/apiError";
 
 const Assignment = () => {
   const navigate = useNavigate();
@@ -26,7 +28,6 @@ const Assignment = () => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-  const [successMsg, setSuccessMsg] = useState("");
 
   const modulesQuery = useTeacherModules(id, "assignments");
   const modules = modulesQuery.data ?? [];
@@ -49,7 +50,6 @@ const Assignment = () => {
     setNewAssignment({ name: "", description: "", timeEnd: "" });
     setSelectedFile(null);
     setErrorMsg("");
-    setSuccessMsg("");
   };
 
   const handleSubmitAssignment = async (e, moduleId) => {
@@ -63,12 +63,12 @@ const Assignment = () => {
       formData.append("file", selectedFile);
 
       await assignment.create(formData);
-      setSuccessMsg("Assignment Created Successfully");
+      notifySuccess("Assignment created");
       setShowModal(false);
       queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
     } catch (error) {
-      console.error("Error creating assignment:", error);
-      setErrorMsg("Error creating assignment");
+      // stays in the form, next to what needs fixing
+      setErrorMsg(errorMessage(error, "The assignment could not be created."));
     }
   };
 
@@ -153,14 +153,6 @@ const Assignment = () => {
                 role="alert"
               >
                 <span className="block sm:inline text-sm">{errorMsg}</span>
-              </div>
-            )}
-            {successMsg && (
-              <div
-                className="bg-green-100 w-full border border-green-400 text-green-700 px-4 py-2 rounded relative my-2"
-                role="alert"
-              >
-                <span className="block sm:inline text-sm">{successMsg}</span>
               </div>
             )}
             <form

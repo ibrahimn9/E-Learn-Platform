@@ -10,6 +10,7 @@ import { fileUrl } from "../../services/http";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { errorMessage } from "../../utils/apiError";
 import MoocStatus from "../../components/MoocStatus";
+import { notifyError, notifySuccess } from "../../utils/notify";
 
 /** How often the page checks on videos that are still processing. */
 const PROCESSING_POLL_MS = 5000;
@@ -72,54 +73,22 @@ const MoocManagement = () => {
     }
   };
 
-  //error handling
-  const [errorText, setErrorText] = useState("");
-  const [errorToggle, setErrorToggle] = useState(false);
-  const handleErrorPopup = (text) => {
-    setErrorText(text);
-    setErrorToggle(true);
-    setTimeout(() => {
-      setErrorToggle(false);
-    }, 3000);
-  };
-
-  //success handling
-  const [successText, setSuccessText] = useState("");
-  const [successToggle, setSuccessToggle] = useState(false);
-  const handleSuccessPopup = (text) => {
-    setSuccessText(text);
-    setSuccessToggle(true);
-    setTimeout(() => {
-      setSuccessToggle(false);
-    }, 3000);
-  };
-
   // delete chapter
   const handleDeleteClick = async (id) => {
     const confirmDelete = window.confirm("Are you sure you want to delete this mooc?");
     if (confirmDelete) {
       try {
         const res = await mooc.deleteMooc(id);
-        handleSuccessPopup(res.data.message);
+        notifySuccess(res.data.message);
         queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
       } catch (error) {
-        handleErrorPopup("Error deleting mooc:", error);
+        notifyError(error, "The video could not be deleted.");
       }
     }
   };
 
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">
-      {errorToggle && (
-        <div className="px-4 py-1 bg-red-200 text-[#242B2E] absolute top-[50%] z-[90] left-[50%] translate-x-[-50%] translate-y-[-50%] rounded-md shadow-md">
-          <p>{errorText}</p>
-        </div>
-      )}
-      {successToggle && (
-        <div className="px-4 py-1 bg-green-200 text-[#242B2E] absolute top-[50%] z-[90] left-[50%] translate-x-[-50%] translate-y-[-50%] rounded-md shadow-lg">
-          <p>{successText}</p>
-        </div>
-      )}
       <TeacherSideBar />
       <div className="relative sm:ml-[200px] md:ml-[260px]">
         <TeacherNav />

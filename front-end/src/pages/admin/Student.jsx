@@ -9,6 +9,7 @@ import { keys, useClasses } from "../../queries";
 import admin from "../../services/admin";
 import useClickOutside from "../../hooks/useClickOutside";
 import { errorMessage } from "../../utils/apiError";
+import { notifyError, notifySuccess } from "../../utils/notify";
 
 const Student = () => {
   const queryClient = useQueryClient();
@@ -71,48 +72,16 @@ const Student = () => {
       const formData = new FormData();
       formData.append("file", file);
       const response = await admin.insertStudents(formData);
-      handleSuccessPopup(response.data.message);
+      notifySuccess(response.data.message);
       refreshStudents();
     } catch (error) {
-      handleErrorPopup(errorMessage(error, "Error uploading the file"));
+      notifyError(error, "The file could not be imported.");
     }
-  };
-
-  //error handling
-  const [errorText, setErrorText] = useState("");
-  const [errorToggle, setErrorToggle] = useState(false);
-  const handleErrorPopup = (text) => {
-    setErrorText(text);
-    setErrorToggle(true);
-    setTimeout(() => {
-      setErrorToggle(false);
-    }, 3000);
-  };
-
-  //success handling
-  const [successText, setSuccessText] = useState("");
-  const [successToggle, setSuccessToggle] = useState(false);
-  const handleSuccessPopup = (text) => {
-    setSuccessText(text);
-    setSuccessToggle(true);
-    setTimeout(() => {
-      setSuccessToggle(false);
-    }, 3000);
   };
 
   return (
     <div className="h-auto min-h-screen bg-[#EFF5FF] overflow-hidden">
       <AdminNav />
-      {errorToggle && (
-        <div className="px-4 py-1 bg-red-200 text-[#242B2E] absolute top-[50%] z-[90] left-[50%] translate-x-[-50%] translate-y-[-50%] rounded-md shadow-md">
-          <p>{errorText}</p>
-        </div>
-      )}
-      {successToggle && (
-        <div className="px-4 py-1 bg-green-200 text-[#242B2E] absolute top-[50%] z-[90] left-[50%] translate-x-[-50%] translate-y-[-50%] rounded-md shadow-lg">
-          <p>{successText}</p>
-        </div>
-      )}
       <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
         <h1 className="text-3xl font-bold text-primary mb-16">Students Management</h1>
         <div className="mx-auto max-w-xl flex items-center justify-center gap-6 mb-8">

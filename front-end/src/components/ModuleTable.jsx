@@ -12,6 +12,7 @@ import { TableStatus } from "./ui/QueryState";
 import useClickOutside from "../hooks/useClickOutside";
 import module from "../services/module";
 import { errorMessage } from "../utils/apiError";
+import { notifyError, notifySuccess } from "../utils/notify";
 
 const ModuleTable = ({ allTeachers, classes }) => {
   const queryClient = useQueryClient();
@@ -148,38 +149,16 @@ const ModuleTable = ({ allTeachers, classes }) => {
     setCurrentPage(currentPage - 1);
   };
 
-  //error handling
-  const [errorText, setErrorText] = useState("");
-  const [errorToggle, setErrorToggle] = useState(false);
-  const handleErrorPopup = (text) => {
-    setErrorText(text);
-    setErrorToggle(true);
-    setTimeout(() => {
-      setErrorToggle(false);
-    }, 3000);
-  };
-
-  //success handling
-  const [successText, setSuccessText] = useState("");
-  const [successToggle, setSuccessToggle] = useState(false);
-  const handleSuccessPopup = (text) => {
-    setSuccessText(text);
-    setSuccessToggle(true);
-    setTimeout(() => {
-      setSuccessToggle(false);
-    }, 3000);
-  };
-
   //delete teacher
   const handleDeleteClick = async (id) => {
     const confirmDelete = window.confirm("Are you sure you want to delete this module?");
     if (confirmDelete) {
       try {
         const res = await module.deleteModule(id);
-        handleSuccessPopup(res.data.message);
+        notifySuccess(res.data.message);
         refreshModules();
       } catch (error) {
-        handleErrorPopup("Error deleting teacher:", error);
+        notifyError(error, "The module could not be deleted.");
       }
     }
   };
@@ -226,16 +205,6 @@ const ModuleTable = ({ allTeachers, classes }) => {
 
   return (
     <div className="">
-      {errorToggle && (
-        <div className="px-4 py-1 bg-red-200 text-[#242B2E] absolute top-[50%] z-[90] left-[50%] translate-x-[-50%] translate-y-[-50%] rounded-md shadow-md">
-          <p>{errorText}</p>
-        </div>
-      )}
-      {successToggle && (
-        <div className="px-4 py-1 bg-green-200 text-[#242B2E] absolute top-[50%] z-[90] left-[50%] translate-x-[-50%] translate-y-[-50%] rounded-md shadow-lg">
-          <p>{successText}</p>
-        </div>
-      )}
       <div className="flex justify-between items-center space-x-4 my-4 min-w-[600px]">
         <div className="flex items-center bg-[#F9F9FB] border border-[#D5D5D5] rounded-lg whitespace-nowrap">
           <button className="p-2 border-r border-[#D5D5D5] h-[35px]">

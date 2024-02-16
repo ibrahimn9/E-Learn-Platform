@@ -8,6 +8,7 @@ import question from "../services/question";
 import result from "../services/result";
 import { errorMessage } from "../utils/apiError";
 import { formatTime } from "../utils/format";
+import { notifyError, notifySuccess } from "../utils/notify";
 
 const QuizDetail = ({ quiz = [] }) => {
   const { moduleId } = useParams();
@@ -25,7 +26,6 @@ const QuizDetail = ({ quiz = [] }) => {
   const [timeLeft, setTimeLeft] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [modalError, setModalError] = useState("");
-  const [notice, setNotice] = useState(null); // { type: "success" | "error", text }
   const submittedRef = useRef(false);
 
   const closeQuiz = () => {
@@ -36,7 +36,6 @@ const QuizDetail = ({ quiz = [] }) => {
   };
 
   const openQuiz = async (selected) => {
-    setNotice(null);
     try {
       // the server starts (or resumes) the attempt and says how long is left
       const res = await question.getQuestionsByQuizStudent(selected.id);
@@ -46,7 +45,7 @@ const QuizDetail = ({ quiz = [] }) => {
       setTimeLeft(res.data.data.secondsLeft ?? null);
       setActiveQuiz(selected);
     } catch (error) {
-      setNotice({ type: "error", text: errorMessage(error, "This quiz cannot be opened") });
+      notifyError(error, "This quiz cannot be opened");
     }
   };
 
@@ -84,7 +83,7 @@ const QuizDetail = ({ quiz = [] }) => {
     try {
       const res = await result.submitResult({ quizId: activeQuiz.id, responses });
       closeQuiz();
-      setNotice({ type: "success", text: res.data.message });
+      notifySuccess(res.data.message);
       queryClient.invalidateQueries({ queryKey: keys.myResults(moduleId) });
     } catch (error) {
       // keep the answers on screen so the student can try again
@@ -110,16 +109,6 @@ const QuizDetail = ({ quiz = [] }) => {
 
   return (
     <div className="mt-12 w-full">
-      {notice && (
-        <p
-          role={notice.type === "error" ? "alert" : "status"}
-          className={`mb-6 ml-2 px-4 py-2 rounded-md ${
-            notice.type === "error" ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"
-          }`}
-        >
-          {notice.text}
-        </p>
-      )}
       {!quiz.length && <p className="ml-2 text-gray">No quiz in this module yet.</p>}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
         {quiz.map((item) => {

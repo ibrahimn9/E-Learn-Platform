@@ -6,6 +6,7 @@ import { keys, useSubmissions } from "../../queries";
 import assignment from "../../services/assignment";
 import { useParams } from "react-router-dom";
 import { fileUrl } from "../../services/http";
+import { notifyError, notifySuccess } from "../../utils/notify";
 
 const AssignmentAnswers = () => {
   const [showModal, setShowModal] = useState(false);
@@ -35,11 +36,11 @@ const AssignmentAnswers = () => {
         studentId: selectedStudent.studentId,
         status,
       });
-      console.log(response); // Handle success
+      notifySuccess(response.data.message);
       queryClient.invalidateQueries({ queryKey: keys.submissions(idAssignment) });
       handleCloseModal();
     } catch (error) {
-      console.error("Failed to add note:", error); // Handle error
+      notifyError(error, "The evaluation could not be saved.");
     }
   };
 
