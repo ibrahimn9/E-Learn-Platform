@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { FaPlus } from "react-icons/fa6";
-import { CohortTable } from "../../components";
+import CohortTable from "../../components/CohortTable";
 import AddCohortModal from "../../components/AddCohortModal";
 import Button from "../../components/ui/Button";
 import { keys, useClasses, useUsers } from "../../queries";

@@ -1,15 +1,15 @@
-import Lottie from "lottie-react";
-import animationData from "../../constants/emailSent.json";
+import { lazy, Suspense } from "react";
+
+// only needed once an email was sent: not part of the sign-in page's download
+const EmailAnimation = lazy(() => import("./EmailAnimation"));
 
 /** "Check your email" with the address and a way to send the email again. */
 const CheckEmail = ({ what, email, onResend, resending = false, children }) => (
   <>
-    <div className="max-w-[180px]" aria-hidden="true">
-      <Lottie
-        animationData={animationData}
-        loop
-        rendererSettings={{ preserveAspectRatio: "xMidYMid slice" }}
-      />
+    <div className="w-[180px] h-[180px]" aria-hidden="true">
+      <Suspense fallback={null}>
+        <EmailAnimation />
+      </Suspense>
     </div>
     <h1 className="text-[36px] font-semibold mt-8">Check your email</h1>
     <p className="text-darkGray2 mt-2">We sent {what} to</p>

@@ -1,5 +1,6 @@
 import images from "../../constants/images";
-import { PercentageCircle, BarChart } from "../../components";
+import PercentageCircle from "../../components/PercentageCircle";
+import BarChart from "../../components/BarChart";
 import { useStats } from "../../queries";
 
 const Dashboard = ({ users }) => {

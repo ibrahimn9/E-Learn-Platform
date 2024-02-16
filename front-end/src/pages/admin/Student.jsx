@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { FaPlus } from "react-icons/fa6";
-import { StudentTable } from "../../components";
+import StudentTable from "../../components/StudentTable";
 import AddAccountModal from "../../components/AddAccountModal";
 import ImportCsvButton from "../../components/ImportCsvButton";
 import Button from "../../components/ui/Button";

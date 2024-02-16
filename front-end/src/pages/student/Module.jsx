@@ -1,12 +1,10 @@
 import { Navigate, useParams } from "react-router-dom";
-import {
-  MoocDetail,
-  ResourceDetail,
-  QuizDetail,
-  AssignmentDetail,
-  DocumentDetails,
-  CourseOutline,
-} from "../../components";
+import MoocDetail from "../../components/MoocDetail";
+import ResourceDetail from "../../components/ResourceDetail";
+import QuizDetail from "../../components/QuizDetail";
+import AssignmentDetail from "../../components/AssignmentDetail";
+import DocumentDetails from "../../components/DocumentDetails";
+import CourseOutline from "../../components/CourseOutline";
 import { useModuleContent } from "../../queries";
 import QueryState from "../../components/ui/QueryState";
 import TabLinks from "../../components/ui/TabLinks";

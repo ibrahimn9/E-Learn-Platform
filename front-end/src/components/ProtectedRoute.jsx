@@ -4,12 +4,13 @@ import Forbidden from "../pages/Forbidden";
 import { homePath } from "../utils/home";
 
 /**
- * Layout route for one role's area (/admin/:id, /teacher/:id, /student/:id):
+ * Guard of one role's area (/admin/:id/*, /teacher/:id/*, /student/:id/*),
+ * rendering the area (its children, or the nested routes) once allowed:
  * - anonymous visitors go to /auth (and come back after signing in),
  * - a signed-in user with another role gets the 403 page,
  * - an :id that is not the user's own is replaced by their id.
  */
-const ProtectedRoute = ({ role }) => {
+const ProtectedRoute = ({ role, children }) => {
   const { authStatus, userData } = useStateContext();
   const { id } = useParams();
   const location = useLocation();
@@ -26,7 +27,7 @@ const ProtectedRoute = ({ role }) => {
     const fixed = `/${role}/${ownId}${location.pathname.slice(prefix.length)}`;
     return <Navigate to={fixed + location.search} replace />;
   }
-  return <Outlet />;
+  return children ?? <Outlet />;
 };
 
 export default ProtectedRoute;
