@@ -9,13 +9,15 @@ import { FaChevronDown } from "react-icons/fa";
 import cohort from "../services/cohort";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useClasses, useCohorts } from "../queries";
+import { TableStatus } from "./ui/QueryState";
 import useClickOutside from "../hooks/useClickOutside";
 import { errorMessage } from "../utils/apiError";
 
 const CohortTable = ({ allTeachers }) => {
   const queryClient = useQueryClient();
   const refreshCohorts = () => queryClient.invalidateQueries({ queryKey: keys.cohorts });
-  const cohorts = useCohorts().data ?? [];
+  const cohortsQuery = useCohorts();
+  const cohorts = cohortsQuery.data ?? [];
   // class levels (2CS, 3CS...) for the class filter
   const classes = [...new Set((useClasses().data ?? []).map((cls) => cls.name))];
 
@@ -305,6 +307,16 @@ const CohortTable = ({ allTeachers }) => {
                 </td>
               </tr>
             ))}
+            <TableStatus
+              query={cohortsQuery}
+              columns={6}
+              isEmpty={currentCohorts.length === 0}
+              emptyText={
+                cohorts.length
+                  ? "No cohort matches the current filters."
+                  : 'No cohort yet: create the first one with "Add cohort".'
+              }
+            />
           </tbody>
         </table>
       </div>

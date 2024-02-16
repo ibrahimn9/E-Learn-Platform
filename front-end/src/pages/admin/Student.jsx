@@ -5,14 +5,13 @@ import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
 import { FaPlus } from "react-icons/fa6";
 import images from "../../constants/images";
-import { keys, useClasses, useUsers } from "../../queries";
+import { keys, useClasses } from "../../queries";
 import admin from "../../services/admin";
 import useClickOutside from "../../hooks/useClickOutside";
 import { errorMessage } from "../../utils/apiError";
 
 const Student = () => {
   const queryClient = useQueryClient();
-  const studentsQuery = useUsers("student");
   const classes = useClasses().data ?? [];
   const refreshStudents = () => queryClient.invalidateQueries({ queryKey: keys.users.all });
 
@@ -130,7 +129,7 @@ const Student = () => {
             <input type="file" onChange={handleFileChange} className="hidden" accept=".csv" />
           </label>
         </div>
-        <StudentTable students={studentsQuery.data ?? []} />
+        <StudentTable />
       </div>
       {showModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-20">

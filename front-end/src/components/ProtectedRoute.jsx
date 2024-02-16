@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation, useParams } from "react-router-dom";
 import { useStateContext } from "../context/StateContext";
 import Forbidden from "../pages/Forbidden";
+import { homePath } from "../utils/home";
 
 /**
  * Layout route for one role's area (/admin/:id, /teacher/:id, /student/:id):
@@ -17,7 +18,7 @@ const ProtectedRoute = ({ role }) => {
     return <Navigate to="/auth" replace state={{ from: location.pathname }} />;
   }
   if (userData.role !== role) {
-    return <Forbidden home={`/${userData.role}/${userData.userData.id}`} />;
+    return <Forbidden home={homePath(userData)} />;
   }
   const ownId = String(userData.userData.id);
   if (id !== undefined && id !== ownId) {

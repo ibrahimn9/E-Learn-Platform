@@ -8,13 +8,15 @@ import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useEditors, useModules } from "../queries";
+import { TableStatus } from "./ui/QueryState";
 import useClickOutside from "../hooks/useClickOutside";
 import module from "../services/module";
 import { errorMessage } from "../utils/apiError";
 
 const ModuleTable = ({ allTeachers, classes }) => {
   const queryClient = useQueryClient();
-  const modules = useModules().data ?? [];
+  const modulesQuery = useModules();
+  const modules = modulesQuery.data ?? [];
   const editors = useEditors().data ?? [];
   // modules, their editors and the teachers' module lists all change together
   const refreshModules = () => {
@@ -554,6 +556,16 @@ const ModuleTable = ({ allTeachers, classes }) => {
                 </td>
               </tr>
             ))}
+            <TableStatus
+              query={modulesQuery}
+              columns={5}
+              isEmpty={!currentModules?.length}
+              emptyText={
+                modules.length
+                  ? "No module matches the current filters."
+                  : 'No module yet: create the first one with "Add module".'
+              }
+            />
           </tbody>
         </table>
       </div>

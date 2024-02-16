@@ -7,13 +7,16 @@ import { FaChevronLeft } from "react-icons/fa";
 import { FaChevronRight } from "react-icons/fa";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
-import { keys, useClasses, useCohorts } from "../queries";
+import { keys, useClasses, useCohorts, useUsers } from "../queries";
+import { TableStatus } from "./ui/QueryState";
 import useClickOutside from "../hooks/useClickOutside";
 
 import admin from "../services/admin";
 import { errorMessage } from "../utils/apiError";
 
-const StudentTable = ({ students }) => {
+const StudentTable = () => {
+  const studentsQuery = useUsers("student");
+  const students = studentsQuery.data ?? [];
   const queryClient = useQueryClient();
   const refreshStudents = () => queryClient.invalidateQueries({ queryKey: keys.users.all });
   const classes = useClasses().data ?? [];
@@ -410,13 +413,16 @@ const StudentTable = ({ students }) => {
                 </td>
               </tr>
             ))}
-            {currentStudents.length === 0 && (
-              <tr>
-                <td colSpan={6} className="p-6 text-center text-gray-500">
-                  No students match the current filters.
-                </td>
-              </tr>
-            )}
+            <TableStatus
+              query={studentsQuery}
+              columns={6}
+              isEmpty={currentStudents.length === 0}
+              emptyText={
+                students.length
+                  ? "No student matches the current filters."
+                  : "No student yet: add one or import a CSV file."
+              }
+            />
           </tbody>
         </table>
       </div>

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { Authentication, Landing, ResetPassword, VerifyEmail } from "./pages";
 import AdminHome from "./pages/admin/Home";
 import TeacherHome from "./pages/teacher/Home";
@@ -18,11 +18,19 @@ import Module from "./pages/student/Module";
 import SessionWatcher from "./components/SessionWatcher";
 import ProtectedRoute from "./components/ProtectedRoute";
 import StudentAssignments from "./pages/student/Assignments";
+import NotFound from "./pages/NotFound";
+import ErrorBoundary from "./components/ui/ErrorBoundary";
 
 // Old links used /student/:id/module/:id (the same param twice)
 const LegacyModuleRedirect = () => {
   const { id, moduleId } = useParams();
   return <Navigate to={`/student/${id}/modules/${moduleId}`} replace />;
+};
+
+/** A crash shows a recovery screen; going to another page clears it. */
+const RouteErrorBoundary = ({ children }) => {
+  const { pathname } = useLocation();
+  return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>;
 };
 
 const App = () => {
@@ -40,39 +48,43 @@ const App = () => {
   return (
     <BrowserRouter>
       <SessionWatcher />
-      <Routes>
-        <Route exact path="/" element={<Landing />} />
+      <RouteErrorBoundary>
+        <Routes>
+          <Route exact path="/" element={<Landing />} />
 
-        <Route path="/auth" element={<Authentication />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/verify-email/:userId/:token" element={<VerifyEmail />} />
+          <Route path="/auth" element={<Authentication />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/verify-email/:userId/:token" element={<VerifyEmail />} />
 
-        <Route path="/admin/:id" element={<ProtectedRoute role="admin" />}>
-          <Route index element={<AdminHome />} />
-          <Route path="manage-teachers" element={<Teacher />} />
-          <Route path="manage-students" element={<Student />} />
-          <Route path="manage-cohorts" element={<CreateCohort />} />
-          <Route path="manage-modules" element={<CreateModules />} />
-        </Route>
+          <Route path="/admin/:id" element={<ProtectedRoute role="admin" />}>
+            <Route index element={<AdminHome />} />
+            <Route path="manage-teachers" element={<Teacher />} />
+            <Route path="manage-students" element={<Student />} />
+            <Route path="manage-cohorts" element={<CreateCohort />} />
+            <Route path="manage-modules" element={<CreateModules />} />
+          </Route>
 
-        <Route path="/teacher/:id" element={<ProtectedRoute role="teacher" />}>
-          <Route index element={<TeacherHome />} />
-          <Route path="course-management" element={<CourseManagement />} />
-          <Route path="mooc-management" element={<MoocManagement />} />
-          <Route path="resource-management" element={<Resource />} />
-          <Route path="quiz-management" element={<CreateQuiz />} />
-          <Route path="quiz-management/:idQuiz" element={<QuizResults />} />
-          <Route path="assignment-management" element={<Assignment />} />
-          <Route path="assignment-management/:idAssignment" element={<AssignmentAnswers />} />
-        </Route>
+          <Route path="/teacher/:id" element={<ProtectedRoute role="teacher" />}>
+            <Route index element={<TeacherHome />} />
+            <Route path="course-management" element={<CourseManagement />} />
+            <Route path="mooc-management" element={<MoocManagement />} />
+            <Route path="resource-management" element={<Resource />} />
+            <Route path="quiz-management" element={<CreateQuiz />} />
+            <Route path="quiz-management/:idQuiz" element={<QuizResults />} />
+            <Route path="assignment-management" element={<Assignment />} />
+            <Route path="assignment-management/:idAssignment" element={<AssignmentAnswers />} />
+          </Route>
 
-        <Route path="/student/:id" element={<ProtectedRoute role="student" />}>
-          <Route index element={<StudentHome />} />
-          <Route path="assignments" element={<StudentAssignments />} />
-          <Route path="modules/:moduleId" element={<Module />} />
-          <Route path="module/:moduleId" element={<LegacyModuleRedirect />} />
-        </Route>
-      </Routes>
+          <Route path="/student/:id" element={<ProtectedRoute role="student" />}>
+            <Route index element={<StudentHome />} />
+            <Route path="assignments" element={<StudentAssignments />} />
+            <Route path="modules/:moduleId" element={<Module />} />
+            <Route path="module/:moduleId" element={<LegacyModuleRedirect />} />
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </RouteErrorBoundary>
     </BrowserRouter>
   );
 };

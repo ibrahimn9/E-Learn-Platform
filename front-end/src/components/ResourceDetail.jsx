@@ -4,14 +4,19 @@ import { BiSolidUserRectangle } from "react-icons/bi";
 import { FaLink } from "react-icons/fa";
 
 import { safeHref } from "../utils/safeUrl";
+import { EmptyState } from "./ui/QueryState";
 
-const ResourceDetail = ({ resources }) => {
+const ResourceDetail = ({ resources = [] }) => {
   const types = [
     { name: "ytVd", icon: <FaYoutube /> },
     { name: "ytPl", icon: <RiPlayList2Fill /> },
     { name: "ytCh", icon: <BiSolidUserRectangle /> },
     { name: "ot", icon: <FaLink /> },
   ];
+
+  if (!resources.length) {
+    return <EmptyState title="No resource has been shared in this module yet" />;
+  }
 
   return (
     <div className="mt-12 w-full">

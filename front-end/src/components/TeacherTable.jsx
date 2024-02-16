@@ -7,12 +7,15 @@ import { FaChevronRight } from "react-icons/fa";
 import { FaChevronUp } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa";
 import { useQueryClient } from "@tanstack/react-query";
-import { keys, useModules } from "../queries";
+import { keys, useModules, useUsers } from "../queries";
+import { TableStatus } from "./ui/QueryState";
 import useClickOutside from "../hooks/useClickOutside";
 
 import admin from "../services/admin";
 
-const TeacherTable = ({ teachers }) => {
+const TeacherTable = () => {
+  const teachersQuery = useUsers("teacher");
+  const teachers = teachersQuery.data ?? [];
   const queryClient = useQueryClient();
   // module names, for the module filter
   const modules = (useModules().data ?? []).map((module) => module.name);
@@ -414,13 +417,16 @@ const TeacherTable = ({ teachers }) => {
                 </td>
               </tr>
             ))}
-            {currentTeachers.length === 0 && (
-              <tr>
-                <td colSpan={6} className="p-6 text-center text-gray-500">
-                  No teachers match the current filters.
-                </td>
-              </tr>
-            )}
+            <TableStatus
+              query={teachersQuery}
+              columns={6}
+              isEmpty={currentTeachers.length === 0}
+              emptyText={
+                teachers.length
+                  ? "No teacher matches the current filters."
+                  : "No teacher yet: add one or import a CSV file."
+              }
+            />
           </tbody>
         </table>
       </div>

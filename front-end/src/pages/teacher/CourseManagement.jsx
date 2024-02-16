@@ -6,6 +6,7 @@ import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import teacher from "../../services/teacher";
 import { keys, useTeacherModules } from "../../queries";
+import QueryState, { EmptyState } from "../../components/ui/QueryState";
 import { fileUrl } from "../../services/http";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { errorMessage } from "../../utils/apiError";
@@ -147,60 +148,77 @@ const CourseManagement = () => {
       <div className="relative sm:ml-[200px] md:ml-[260px]">
         <TeacherNav />
         <div className="px-2 md:px-6">
-          {modules.map((module) => (
-            <div key={module.id} className="mt-6 mb-[100px]">
-              <h1 className="text-2xl font-bold text-primary mb-4 break-words">{module.name}</h1>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                {module.chapters.map((chapter, index) => (
-                  <div key={chapter.id} className="py-4 px-6 sm:px-2 md:px-10 bg-white rounded-md">
-                    <p className="font-medium">{chapter.title}</p>
+          <QueryState
+            query={modulesQuery}
+            empty={
+              <EmptyState
+                title="You are not assigned to any module yet"
+                hint="Modules are created by the administrator, who also chooses their teachers."
+              />
+            }
+          >
+            {(modules) =>
+              modules.map((module) => (
+                <div key={module.id} className="mt-6 mb-[100px]">
+                  <h1 className="text-2xl font-bold text-primary mb-4 break-words">
+                    {module.name}
+                  </h1>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
+                    {module.chapters.map((chapter, index) => (
+                      <div
+                        key={chapter.id}
+                        className="py-4 px-6 sm:px-2 md:px-10 bg-white rounded-md"
+                      >
+                        <p className="font-medium">{chapter.title}</p>
 
-                    <div className="mb-8 mt-4 ml-2 min-h-[120px]">
-                      {chapter.documents.map((doc) => (
-                        <div
-                          key={doc.id}
-                          className="flex items-center gap-2 text-primary text-md cursor-pointer"
-                        >
-                          <FaChevronRight />
-                          <a href={fileUrl(doc.file)} target="_blank" rel="noopener noreferrer">
-                            <p>{doc.title}</p>
-                          </a>
+                        <div className="mb-8 mt-4 ml-2 min-h-[120px]">
+                          {chapter.documents.map((doc) => (
+                            <div
+                              key={doc.id}
+                              className="flex items-center gap-2 text-primary text-md cursor-pointer"
+                            >
+                              <FaChevronRight />
+                              <a href={fileUrl(doc.file)} target="_blank" rel="noopener noreferrer">
+                                <p>{doc.title}</p>
+                              </a>
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                    {userData.userData?.id === module.editorId && (
-                      <div className="flex justify-between items-center">
-                        <button
-                          onClick={() => handleEditClick(chapter.id)}
-                          className="basis-[45%] text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
-                        >
-                          Insert
-                        </button>
-                        <button
-                          onClick={() => handleDeleteClick(chapter.id)}
-                          className="basis-[45%] text-sm py-2 border border-[#B34168]  text-[#B34168] rounded-md font-medium hover:opacity-[0.8]"
-                        >
-                          Delete chapter
-                        </button>
+                        {userData.userData?.id === module.editorId && (
+                          <div className="flex justify-between items-center">
+                            <button
+                              onClick={() => handleEditClick(chapter.id)}
+                              className="basis-[45%] text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
+                            >
+                              Insert
+                            </button>
+                            <button
+                              onClick={() => handleDeleteClick(chapter.id)}
+                              className="basis-[45%] text-sm py-2 border border-[#B34168]  text-[#B34168] rounded-md font-medium hover:opacity-[0.8]"
+                            >
+                              Delete chapter
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                    {userData.userData.id === module.editorId && (
+                      <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[280px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
+                        <p className="font-medium">Add New Chapter</p>
+                        <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] cursor-pointer">
+                          <img
+                            src={images.addElps}
+                            onClick={() => handleAddChapterClick(module.id)}
+                            alt="add-chapter"
+                          />
+                        </div>
                       </div>
                     )}
                   </div>
-                ))}
-                {userData.userData.id === module.editorId && (
-                  <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[280px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
-                    <p className="font-medium">Add New Chapter</p>
-                    <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] cursor-pointer">
-                      <img
-                        src={images.addElps}
-                        onClick={() => handleAddChapterClick(module.id)}
-                        alt="add-chapter"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
+                </div>
+              ))
+            }
+          </QueryState>
         </div>
       </div>
       {showModal && (

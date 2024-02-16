@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { TeacherSideBar, TeacherNav } from "../../components";
+import { TableStatus } from "../../components/ui/QueryState";
 import { keys, useSubmissions } from "../../queries";
 import assignment from "../../services/assignment";
 import { useParams } from "react-router-dom";
@@ -87,6 +88,12 @@ const AssignmentAnswers = () => {
                     </td>
                   </tr>
                 ))}
+                <TableStatus
+                  query={answersQuery}
+                  columns={5}
+                  isEmpty={answers.length === 0}
+                  emptyText="No student has handed in work for this assignment yet."
+                />
               </tbody>
             </table>
           </div>

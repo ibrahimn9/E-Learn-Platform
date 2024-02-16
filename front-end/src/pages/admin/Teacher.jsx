@@ -3,13 +3,12 @@ import { useQueryClient } from "@tanstack/react-query";
 import { AdminNav, TeacherTable } from "../../components";
 import { FaPlus } from "react-icons/fa6";
 import images from "../../constants/images";
-import { keys, useUsers } from "../../queries";
+import { keys } from "../../queries";
 import admin from "../../services/admin";
 import { errorMessage } from "../../utils/apiError";
 
 const Teacher = () => {
   const queryClient = useQueryClient();
-  const teachersQuery = useUsers("teacher");
   const refreshTeachers = () => queryClient.invalidateQueries({ queryKey: keys.users.all });
 
   // add one teacher
@@ -116,7 +115,7 @@ const Teacher = () => {
             <input type="file" onChange={handleFileChange} className="hidden" accept=".csv" />
           </label>
         </div>
-        <TeacherTable teachers={teachersQuery.data ?? []} />
+        <TeacherTable />
       </div>
       {showModal && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] bg-opacity-50 z-20">

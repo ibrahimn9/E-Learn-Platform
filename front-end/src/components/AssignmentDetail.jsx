@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useMySubmissions } from "../queries";
+import { EmptyState } from "./ui/QueryState";
 import submit from "../services/submission";
 import { fileUrl } from "../services/http";
 import { errorMessage } from "../utils/apiError";
 
-const AssignmentDetail = ({ assignments }) => {
+const AssignmentDetail = ({ assignments = [] }) => {
   const [showModal, setShowModal] = useState(false);
   const [selectedAssignment, setSelectedAssignment] = useState(null);
   const [submission, setSubmission] = useState(null);
@@ -54,6 +55,10 @@ const AssignmentDetail = ({ assignments }) => {
       setSuccessMsg("");
     }
   };
+
+  if (!assignments.length) {
+    return <EmptyState title="No assignment in this module yet" />;
+  }
 
   return (
     <div className="mt-12 w-full">

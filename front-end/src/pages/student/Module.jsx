@@ -9,6 +9,7 @@ import {
 import { useParams } from "react-router-dom";
 import { CourseSideBar, DocumentDetails } from "../../components";
 import { useModuleContent } from "../../queries";
+import QueryState from "../../components/ui/QueryState";
 
 const TABS = ["Documents page", "MOOC", "Quiz", "Assignment", "Resources"];
 
@@ -17,10 +18,6 @@ const Module = () => {
   const [selectedItem, setSelectedItem] = useState(TABS[0]);
   const moduleQuery = useModuleContent(id);
   const moduleData = moduleQuery.data ?? null;
-  const loading = moduleQuery.isPending;
-  const error = moduleQuery.error
-    ? moduleQuery.error.response?.data?.message || "This module could not be loaded."
-    : "";
 
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">
@@ -45,31 +42,23 @@ const Module = () => {
                 </div>
               ))}
             </div>
-            {loading && (
-              <p className="mt-10 text-center text-gray" role="status">
-                Loading the module...
-              </p>
-            )}
-            {!loading && error && (
-              <p className="mt-10 text-center text-red-600" role="alert">
-                {error}
-              </p>
-            )}
-            {!loading && moduleData && (
-              <>
-                {selectedItem === "Documents page" && (
-                  <DocumentDetails chapters={moduleData.chapters} />
-                )}
-                {selectedItem === "MOOC" && <MoocDetail moocs={moduleData.moocs} />}
-                {selectedItem === "Resources" && (
-                  <ResourceDetail resources={moduleData.resources} />
-                )}
-                {selectedItem === "Quiz" && <QuizDetail quiz={moduleData.quiz} />}
-                {selectedItem === "Assignment" && (
-                  <AssignmentDetail assignments={moduleData.assignments} />
-                )}
-              </>
-            )}
+            <QueryState query={moduleQuery} errorText="This module could not be loaded.">
+              {(moduleData) => (
+                <>
+                  {selectedItem === "Documents page" && (
+                    <DocumentDetails chapters={moduleData.chapters} />
+                  )}
+                  {selectedItem === "MOOC" && <MoocDetail moocs={moduleData.moocs} />}
+                  {selectedItem === "Resources" && (
+                    <ResourceDetail resources={moduleData.resources} />
+                  )}
+                  {selectedItem === "Quiz" && <QuizDetail quiz={moduleData.quiz} />}
+                  {selectedItem === "Assignment" && (
+                    <AssignmentDetail assignments={moduleData.assignments} />
+                  )}
+                </>
+              )}
+            </QueryState>
           </div>
         </div>
       </div>

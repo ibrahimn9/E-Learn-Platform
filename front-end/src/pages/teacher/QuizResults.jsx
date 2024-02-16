@@ -1,4 +1,5 @@
 import { TeacherSideBar, TeacherNav } from "../../components";
+import { TableStatus } from "../../components/ui/QueryState";
 import { useParams } from "react-router-dom";
 import { useQuizResults } from "../../queries";
 
@@ -34,6 +35,12 @@ const QuizResults = () => {
                     <td className="p-4 flex justify-center">{st.score}</td>
                   </tr>
                 ))}
+                <TableStatus
+                  query={resultsQuery}
+                  columns={4}
+                  isEmpty={studentsResults.length === 0}
+                  emptyText="No student has taken this quiz yet."
+                />
               </tbody>
             </table>
           </div>

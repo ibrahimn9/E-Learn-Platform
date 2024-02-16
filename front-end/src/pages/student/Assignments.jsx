@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { StudentSideBar, TeacherNav } from "../../components";
 import { useMyAssignments } from "../../queries";
-import { errorMessage } from "../../utils/apiError";
+import QueryState, { EmptyState } from "../../components/ui/QueryState";
 import useCurrentUser from "../../hooks/useCurrentUser";
 
 const formatDate = (value) => (value ? new Date(value).toLocaleString() : "No deadline");
@@ -18,11 +18,6 @@ const Assignments = () => {
   const { user } = useCurrentUser();
   const id = user?.id;
   const assignmentsQuery = useMyAssignments();
-  const items = assignmentsQuery.data ?? [];
-  const loading = assignmentsQuery.isPending;
-  const error = assignmentsQuery.error
-    ? errorMessage(assignmentsQuery.error, "Assignments could not be loaded.")
-    : "";
 
   return (
     <div className="relative min-h-screen pb-10 bg-[#EFF5FF] w-full overflow-hidden">
@@ -31,56 +26,54 @@ const Assignments = () => {
         <TeacherNav />
         <div className="px-2 md:px-6 py-6">
           <h1 className="text-2xl font-bold text-primary mb-6">My assignments</h1>
-          {loading && (
-            <p role="status" className="text-gray">
-              Loading...
-            </p>
-          )}
-          {error && (
-            <p role="alert" className="px-4 py-2 rounded-md bg-red-100 text-red-800">
-              {error}
-            </p>
-          )}
-          {!loading && !error && !items.length && (
-            <p className="text-gray">You have no assignment yet.</p>
-          )}
-          {!loading && items.length > 0 && (
-            <div className="bg-white rounded-md shadow-sm overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="text-gray border-b border-gray4">
-                  <tr>
-                    <th className="p-3">Assignment</th>
-                    <th className="p-3">Module</th>
-                    <th className="p-3">Deadline</th>
-                    <th className="p-3">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {items.map((item) => {
-                    const status = statusOf(item);
-                    return (
-                      <tr key={item.id} className="border-b border-gray4 last:border-0">
-                        <td className="p-3">
-                          <p className="font-medium text-primary">{item.name}</p>
-                          {item.description && <p className="text-gray">{item.description}</p>}
-                        </td>
-                        <td className="p-3">
-                          <Link
-                            to={`/student/${id}/modules/${item.moduleId}`}
-                            className="text-blueState hover:underline"
-                          >
-                            {item.moduleName}
-                          </Link>
-                        </td>
-                        <td className="p-3">{formatDate(item.timeEnd)}</td>
-                        <td className={`p-3 font-medium ${status.tone}`}>{status.label}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
+          <QueryState
+            query={assignmentsQuery}
+            errorText="Assignments could not be loaded."
+            empty={
+              <EmptyState
+                title="You have no assignment yet"
+                hint="Assignments published by your teachers will be listed here."
+              />
+            }
+          >
+            {(items) => (
+              <div className="bg-white rounded-md shadow-sm overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="text-gray border-b border-gray4">
+                    <tr>
+                      <th className="p-3">Assignment</th>
+                      <th className="p-3">Module</th>
+                      <th className="p-3">Deadline</th>
+                      <th className="p-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {items.map((item) => {
+                      const status = statusOf(item);
+                      return (
+                        <tr key={item.id} className="border-b border-gray4 last:border-0">
+                          <td className="p-3">
+                            <p className="font-medium text-primary">{item.name}</p>
+                            {item.description && <p className="text-gray">{item.description}</p>}
+                          </td>
+                          <td className="p-3">
+                            <Link
+                              to={`/student/${id}/modules/${item.moduleId}`}
+                              className="text-blueState hover:underline"
+                            >
+                              {item.moduleName}
+                            </Link>
+                          </td>
+                          <td className="p-3">{formatDate(item.timeEnd)}</td>
+                          <td className={`p-3 font-medium ${status.tone}`}>{status.label}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </QueryState>
         </div>
       </div>
     </div>

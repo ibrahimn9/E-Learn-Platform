@@ -4,6 +4,7 @@ import { TeacherSideBar, TeacherNav } from "../../components";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import { keys, useTeacherModules } from "../../queries";
+import QueryState, { EmptyState } from "../../components/ui/QueryState";
 import mooc from "../../services/mooc";
 import { fileUrl } from "../../services/http";
 import useCurrentUser from "../../hooks/useCurrentUser";
@@ -28,7 +29,6 @@ const MoocManagement = () => {
         ? PROCESSING_POLL_MS
         : false,
   });
-  const modules = modulesQuery.data ?? [];
 
   // add mooc
 
@@ -124,83 +124,95 @@ const MoocManagement = () => {
       <div className="relative sm:ml-[200px] md:ml-[260px]">
         <TeacherNav />
         <div className="px-2 md:px-6">
-          {modules.map((module, index) => (
-            <div key={module.id} className="mt-6 mb-[100px]">
-              <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                {module.moocs.map((mooc) => (
-                  <div
-                    key={mooc.id}
-                    className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
-                  >
-                    <div className="relative">
-                      <img
-                        src={
-                          mooc.status === "ready" && mooc.thumbnail
-                            ? fileUrl(mooc.thumbnail)
-                            : images.mooc
-                        }
-                        className="w-full aspect-video object-cover rounded"
-                        alt=""
-                      />
-                      {mooc.status === "ready" && (
-                        <img
-                          src={images.playBtn}
-                          alt=""
-                          className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] pointer-events-none"
-                        />
-                      )}
-                      <div className="absolute right-2 bottom-2">
-                        <MoocStatus mooc={mooc} />
+          <QueryState
+            query={modulesQuery}
+            empty={
+              <EmptyState
+                title="You are not assigned to any module yet"
+                hint="Modules are created by the administrator, who also chooses their teachers."
+              />
+            }
+          >
+            {(modules) =>
+              modules.map((module, index) => (
+                <div key={module.id} className="mt-6 mb-[100px]">
+                  <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
+                    {module.moocs.map((mooc) => (
+                      <div
+                        key={mooc.id}
+                        className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
+                      >
+                        <div className="relative">
+                          <img
+                            src={
+                              mooc.status === "ready" && mooc.thumbnail
+                                ? fileUrl(mooc.thumbnail)
+                                : images.mooc
+                            }
+                            className="w-full aspect-video object-cover rounded"
+                            alt=""
+                          />
+                          {mooc.status === "ready" && (
+                            <img
+                              src={images.playBtn}
+                              alt=""
+                              className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] pointer-events-none"
+                            />
+                          )}
+                          <div className="absolute right-2 bottom-2">
+                            <MoocStatus mooc={mooc} />
+                          </div>
+                        </div>
+                        <p className="pt-2 font-medium">{mooc.title}</p>
+                        <p className="text-gray4 pb-4 text-sm">{mooc.description}</p>
+                        <div className="flex justify-between items-center">
+                          {mooc.status === "ready" ? (
+                            <a
+                              href={fileUrl(mooc.link)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
+                            >
+                              View
+                            </a>
+                          ) : (
+                            <span
+                              aria-disabled="true"
+                              title="Available once the video is processed"
+                              className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium opacity-40 cursor-not-allowed"
+                            >
+                              View
+                            </span>
+                          )}
+                          {userData.userData?.id === module.editorId && (
+                            <button
+                              onClick={() => handleDeleteClick(mooc.id)}
+                              className="basis-[45%] text-sm py-2 border border-[#B34168] bg-[#B34168] text-white rounded-md font-medium hover:opacity-[0.8]"
+                            >
+                              Delete
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    <p className="pt-2 font-medium">{mooc.title}</p>
-                    <p className="text-gray4 pb-4 text-sm">{mooc.description}</p>
-                    <div className="flex justify-between items-center">
-                      {mooc.status === "ready" ? (
-                        <a
-                          href={fileUrl(mooc.link)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
-                        >
-                          View
-                        </a>
-                      ) : (
-                        <span
-                          aria-disabled="true"
-                          title="Available once the video is processed"
-                          className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium opacity-40 cursor-not-allowed"
-                        >
-                          View
-                        </span>
-                      )}
-                      {userData.userData?.id === module.editorId && (
-                        <button
-                          onClick={() => handleDeleteClick(mooc.id)}
-                          className="basis-[45%] text-sm py-2 border border-[#B34168] bg-[#B34168] text-white rounded-md font-medium hover:opacity-[0.8]"
-                        >
-                          Delete
-                        </button>
-                      )}
-                    </div>
+                    ))}
+                    {userData.userData.id === module.editorId && (
+                      <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[280px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
+                        <p className="font-medium">Add New MOOC</p>
+                        <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] cursor-pointer">
+                          <img
+                            src={images.addElps}
+                            onClick={() => handleAddMoocClick(module.id)}
+                            alt="add-chapter"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
-                ))}
-                {userData.userData.id === module.editorId && (
-                  <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[280px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
-                    <p className="font-medium">Add New MOOC</p>
-                    <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] cursor-pointer">
-                      <img
-                        src={images.addElps}
-                        onClick={() => handleAddMoocClick(module.id)}
-                        alt="add-chapter"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
+                </div>
+              ))
+            }
+          </QueryState>
         </div>
       </div>
       {showModal && (

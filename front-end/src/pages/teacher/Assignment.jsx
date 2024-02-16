@@ -4,6 +4,7 @@ import { TeacherSideBar, TeacherNav } from "../../components";
 import images from "../../constants/images";
 import { useStateContext } from "../../context/StateContext";
 import { keys, useTeacherModules } from "../../queries";
+import QueryState, { EmptyState } from "../../components/ui/QueryState";
 import { useNavigate } from "react-router-dom";
 import assignment from "../../services/assignment";
 import { fileUrl } from "../../services/http";
@@ -77,57 +78,69 @@ const Assignment = () => {
       <div className="relative sm:ml-[200px] md:ml-[260px]">
         <TeacherNav />
         <div className="px-2 md:px-6">
-          {modules.map((module, index) => (
-            <div key={module.id} className="mt-6 mb-[100px]">
-              <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
-                {module.assignments.map((assignment) => (
-                  <div
-                    key={assignment.id}
-                    className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
-                  >
-                    <p className="pt-2 font-medium text-xl">{assignment.name}</p>
-                    <div className="py-2">
-                      <div className="">
-                        <p className="text-gray text-sm">
-                          Deadline:
-                          {new Date(assignment.timeEnd).toLocaleDateString()}
-                        </p>
+          <QueryState
+            query={modulesQuery}
+            empty={
+              <EmptyState
+                title="You are not assigned to any module yet"
+                hint="Modules are created by the administrator, who also chooses their teachers."
+              />
+            }
+          >
+            {(modules) =>
+              modules.map((module, index) => (
+                <div key={module.id} className="mt-6 mb-[100px]">
+                  <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
+                    {module.assignments.map((assignment) => (
+                      <div
+                        key={assignment.id}
+                        className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
+                      >
+                        <p className="pt-2 font-medium text-xl">{assignment.name}</p>
+                        <div className="py-2">
+                          <div className="">
+                            <p className="text-gray text-sm">
+                              Deadline:
+                              {new Date(assignment.timeEnd).toLocaleDateString()}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <a
+                            href={fileUrl(assignment.uploadedLink)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
+                          >
+                            Consult
+                          </a>
+                          <button
+                            onClick={() => navigate(`${assignment.id}`)}
+                            className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
+                          >
+                            Student Answers
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <a
-                        href={fileUrl(assignment.uploadedLink)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
-                      >
-                        Consult
-                      </a>
-                      <button
-                        onClick={() => navigate(`${assignment.id}`)}
-                        className="basis-[45%] flex justify-center items-center text-sm py-2 border bg-blueState border-blueState  text-white rounded-md font-medium hover:opacity-[0.8]"
-                      >
-                        Student Answers
-                      </button>
-                    </div>
+                    ))}
+                    {userData.userData.id === module.editorId && (
+                      <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[200px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
+                        <p className="font-medium text-center z-10">Create new Assignment</p>
+                        <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-30%] cursor-pointer">
+                          <img
+                            src={images.addElps}
+                            onClick={handleAddAssignmentClick}
+                            alt="add-chapter"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
-                ))}
-                {userData.userData.id === module.editorId && (
-                  <div className="relative py-4 px-6 sm:px-2 md:px-10 min-h-[200px] bg-white border border-dashed border-gray4 rounded-md flex flex-col items-center">
-                    <p className="font-medium text-center z-10">Create new Assignment</p>
-                    <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-30%] cursor-pointer">
-                      <img
-                        src={images.addElps}
-                        onClick={handleAddAssignmentClick}
-                        alt="add-chapter"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
+                </div>
+              ))
+            }
+          </QueryState>
         </div>
       </div>
       {showModal && (
