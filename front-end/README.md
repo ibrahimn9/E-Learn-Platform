@@ -23,7 +23,7 @@ npm run dev             # http://localhost:5173
 | `npm run typecheck`     | Type-checks the services, utils, context and hooks with `tsc` |
 | `npm test`              | Runs the component tests once (Vitest, run in CI)             |
 | `npm run test:watch`    | Reruns the tests touched by each save                         |
-| `npm run test:coverage` | Tests with a coverage report in `coverage/`                   |
+| `npm run test:coverage` | Tests with a coverage report in `coverage/` (run in CI)       |
 
 ## Conventions
 
@@ -35,7 +35,7 @@ npm run dev             # http://localhost:5173
 - **Accessibility** is linted (`eslint-plugin-jsx-a11y`): anything clickable is a `<button>` or a `<Link>`, never a `<div>`; every field has a `<label>`; decorative images get `alt=""` and icons `aria-hidden`. Text colours from the Tailwind palette keep a 4.5:1 contrast on white and on the page background, so do not lighten `gray` or `blueState`. `SelectMenu` implements the WAI-ARIA listbox keyboard pattern: reuse it rather than building another. Tabs that change the content of a page are links (`TabLinks`), one URL per tab.
 - **Layout** belongs to `AreaLayout` (`src/components/layout/`), the layout route of the admin, teacher and student areas: skip link, sidebar from 640px wide and a drawer behind the menu button below, top bar, and `<main>`. A page renders only its own content. Add a section to an area's menu in `navigation.js`.
 - **Code splitting**: each role's pages are in one lazy chunk (`src/areas/`), and so are the sign-in pages, so a student never downloads the admin charts. Import components from their own file, never through an index file that re-exports many: one import of it would pull all of them into the chunk.
-- **Tests** sit next to what they test (`SignInForm.test.jsx` beside `SignInForm.jsx`) and use Vitest with React Testing Library in jsdom. Render with `renderWithProviders(ui, { url, path })` from `src/test/render.jsx` (a fresh query client and a router opened at `url`), find elements the way a user does (`getByRole`, `getByLabelText`, not CSS classes) and act with `user` from user-event. Mock the service modules (`vi.mock("../services/result")`), never axios; `apiError(status, message, errors)` builds a rejected request. A test of a component that counts time uses fake timers (see `QuizDetail.test.jsx`).
+- **Tests** sit next to what they test (`SignInForm.test.jsx` beside `SignInForm.jsx`) and use Vitest with React Testing Library in jsdom. Render with `renderWithProviders(ui, { url, path })` from `src/test/render.jsx` (a fresh query client and a router opened at `url`), find elements the way a user does (`getByRole`, `getByLabelText`, not CSS classes) and act with `user` from user-event. Mock the service modules (`vi.mock("../services/result")`), never axios; `apiError(status, message, errors)` builds a rejected request. A test of a component that counts time uses fake timers (see `QuizDetail.test.jsx`). To run the real services and query hooks, answer at the http layer instead: `vi.mock("../services/http", () => import("../test/fakeHttp"))`, then `api.on("GET", "/cohorts", { data: [...] })`; `api.calls` holds what was sent. CI fails when coverage falls under the thresholds of `vite.config.js` (lines 80%, branches 82%): raise them when tests are added, never lower them to merge. The pages and areas are left to the end-to-end journeys (`e2e/`) and are not counted.
 - **Shared helpers** live in `src/utils/`. A component file exports components only, so fast refresh keeps working.
 
 ## UI kit

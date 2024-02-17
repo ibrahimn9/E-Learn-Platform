@@ -46,7 +46,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      # fails when coverage drops under the thresholds of package.json
+      - run: npm run test:coverage
 
   front-end:
     name: Front-end (types, tests, build)
@@ -65,7 +66,8 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
-      - run: npm test
+      # fails when coverage drops under the thresholds of vite.config.js
+      - run: npm run test:coverage
       - run: npm run build
         env:
           VITE_API_URL: http://localhost:3000

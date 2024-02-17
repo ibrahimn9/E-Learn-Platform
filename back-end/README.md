@@ -48,6 +48,17 @@ npm run start
 ```
 
 
+## Tests
+
+```bash
+npm run test:unit          # pure functions, no database
+npm run test:integration   # the HTTP API against a MySQL database (TEST_DB_NAME, recreated on each run)
+npm test                   # both
+npm run test:coverage      # both, with a report in coverage/ (run in CI)
+```
+
+Coverage is counted over every source file, tested or not. CI fails when it falls under the thresholds of `package.json` (`jest.coverageThreshold`: lines 65%, branches 38%); raise them as tests are added. The browser journeys are in [`../e2e`](../e2e/README.md).
+
 ## Project structure
 
 A request goes through these layers, each with one job:

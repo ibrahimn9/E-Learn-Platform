@@ -36,6 +36,8 @@ export default defineConfig({
         "src/pages/**",
       ],
       reporter: ["text-summary", "json-summary", "html", "lcov"],
+      // floors, a little under the current figures: raise them as tests are added
+      thresholds: { lines: 80, statements: 80, functions: 72, branches: 82 },
     },
   },
 });

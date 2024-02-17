@@ -17,6 +17,7 @@
     "test": "jest --runInBand",
     "test:unit": "jest --selectProjects unit",
     "test:integration": "jest --selectProjects integration --runInBand",
+    "test:coverage": "jest --runInBand --coverage",
     "lint": "eslint .",
     "typecheck": "tsc -p jsconfig.json",
     "worker": "node worker.js"
@@ -68,6 +69,27 @@
     "typescript": "5.3.3"
   },
   "jest": {
+    "collectCoverageFrom": [
+      "**/*.js",
+      "!**/node_modules/**",
+      "!coverage/**",
+      "!public/**",
+      "!tests/**",
+      "!*.config.js"
+    ],
+    "coverageReporters": [
+      "text-summary",
+      "html",
+      "lcov"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 65,
+        "statements": 64,
+        "functions": 45,
+        "branches": 38
+      }
+    },
     "projects": [
       {
         "displayName": "unit",
