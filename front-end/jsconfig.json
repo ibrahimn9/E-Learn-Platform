@@ -13,5 +13,6 @@
     "types": ["vite/client"]
   },
   "//": "Type-checked so far: everything but the components and pages. Add a component here once it is split into small parts (FE-ARCH-04).",
-  "include": ["src/services/**/*", "src/utils/**/*", "src/context/**/*", "src/hooks/**/*"]
+  "include": ["src/services/**/*", "src/utils/**/*", "src/context/**/*", "src/hooks/**/*"],
+  "exclude": ["src/**/*.test.js", "src/**/*.test.jsx", "src/test/**/*"]
 }

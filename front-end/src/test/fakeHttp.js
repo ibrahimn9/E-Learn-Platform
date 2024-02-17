@@ -29,20 +29,22 @@ export const api = {
   },
 };
 
-const request = (method) => async (url, ...args) => {
-  const withBody = method === "POST" || method === "PUT" || method === "PATCH";
-  const body = withBody ? args[0] : undefined;
-  const config = withBody ? args[1] : args[0];
-  const params = config?.params && new URLSearchParams(config.params).toString();
-  const key = `${method} ${url}${params ? `?${params}` : ""}`;
-  api.calls.push([method, key.slice(method.length + 1), body]);
-  if (!answers.has(key)) {
-    const message = `No fake answer for ${key}`;
-    throw Object.assign(new Error(message), { response: { status: 404, data: { message } } });
-  }
-  const answer = answers.get(key);
-  return { data: typeof answer === "function" ? await answer(body) : answer };
-};
+const request =
+  (method) =>
+  async (url, ...args) => {
+    const withBody = method === "POST" || method === "PUT" || method === "PATCH";
+    const body = withBody ? args[0] : undefined;
+    const config = withBody ? args[1] : args[0];
+    const params = config?.params && new URLSearchParams(config.params).toString();
+    const key = `${method} ${url}${params ? `?${params}` : ""}`;
+    api.calls.push([method, key.slice(method.length + 1), body]);
+    if (!answers.has(key)) {
+      const message = `No fake answer for ${key}`;
+      throw Object.assign(new Error(message), { response: { status: 404, data: { message } } });
+    }
+    const answer = answers.get(key);
+    return { data: typeof answer === "function" ? await answer(body) : answer };
+  };
 
 export default {
   get: request("GET"),
