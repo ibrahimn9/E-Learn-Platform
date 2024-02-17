@@ -40,6 +40,6 @@
 		"isOperational": true
 	},
 	"message": "There is no result ",
-	"stack": "Error: There is no result \n    at /home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/controllers/cohorteController.js:39:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+	"stack": "Error: There is no result \n    at /app/back-end/controllers/cohorteController.js:39:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```

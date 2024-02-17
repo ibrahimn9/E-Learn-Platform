@@ -35,7 +35,7 @@ POST /api/v1/admin/insert-new-teacher
 Content-Type: application/json
 
 {
-  "fullName": "abdelkader amrane",
-  "email": "a.amrane@esi-sba.dz",
+  "fullName": "New Teacher",
+  "email": "new.teacher@example.com",
   "password": "password123"
 }

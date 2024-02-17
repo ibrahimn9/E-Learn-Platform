@@ -60,7 +60,7 @@ User Role Must be :
         "isOperational": true
     },
     "message": "Duplicate entry error: The combination of idClass and groupeNumber already exists.",
-    "stack": "Error: Duplicate entry error: The combination of idClass and groupeNumber already exists.\n    at /home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/controllers/cohorteController.js:70:5\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: Duplicate entry error: The combination of idClass and groupeNumber already exists.\n    at /app/back-end/controllers/cohorteController.js:70:5\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```
 

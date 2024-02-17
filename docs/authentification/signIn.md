@@ -20,7 +20,7 @@
 
 ```json
 {
-	"email": "l.zeddoun@esi-sba.dz",
+	"email": "student@example.com",
 	"password": "abcd1234"
 }
 ```
@@ -36,9 +36,9 @@
 	"message": "Logged in successfully",
 	"userData": {
 		"id": 1,
-		"fullName": "lokmane-student",
+		"fullName": "Demo Student",
 		"password": "$2b$12$YKdTgkrgLN7h30/h84v/..zGEgApu9v2tTtxANCtjjoYWpuAzSuzK",
-		"email": "l.zeddoun@esi-sba.dz",
+		"email": "student@example.com",
 		"adminCreator": 2,
 		"idGroupe": "25e4dd71-cfd4-4850-a584-07271f47cddc",
 		"color": "yellow",
@@ -74,7 +74,7 @@
 		"isOperational": true
 	},
 	"message": "Invalid email or password",
-	"stack": "Error: Invalid email or password\n    at /home/lokmane-zed/Desktop/E-Learn/E-Learn-Platform/back-end/controllers/authController.js:55:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+	"stack": "Error: Invalid email or password\n    at /app/back-end/controllers/authController.js:55:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```
 **Condition** : If Already Email Sent.
@@ -92,7 +92,7 @@
         "isOperational": true
     },
     "message": "Email Already Sent",
-    "stack": "Error: Email Already Sent\n    at /home/lokmane-zed/Desktop/E-Learn/E-Learn-Platform/back-end/controllers/authController.js:75:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: Email Already Sent\n    at /app/back-end/controllers/authController.js:75:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```
 

@@ -32,7 +32,7 @@ User Role Must be :
     "name":"Advanced Database",
     "semester":"S1",
     "description" : "base de donne avance" ,
-    "editor" : "ay.kadri@esi-sba.dz",
+    "editor" : "editor@example.com",
     "classes":[["2CS","SIW"],["2CS","ISI"]],
     "teachers":[1,3,4]
 }
@@ -69,7 +69,7 @@ User Role Must be :
         "status": "Error"
     },
     "message": "Duplicate entry 'Advanced Database' for key 'modules.unique_module_name'",
-    "stack": "Error: Duplicate entry 'Advanced Database' for key 'modules.unique_module_name'\n    at PromisePool.execute (/home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/node_modules/mysql2/promise.js:374:22)\n    at Module.save (/home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/model/module.model.js:11:13)\n    at /home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/controllers/moduleController.js:111:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: Duplicate entry 'Advanced Database' for key 'modules.unique_module_name'\n    at PromisePool.execute (/app/back-end/node_modules/mysql2/promise.js:374:22)\n    at Module.save (/app/back-end/model/module.model.js:11:13)\n    at /app/back-end/controllers/moduleController.js:111:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```
 

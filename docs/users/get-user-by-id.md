@@ -24,7 +24,7 @@
         "fullName": "hakou Teacher",
         "password": "$2b$12$ZLCEARCOOvT72O933LEPdu2Pc0KSeMqVHMwpRu1MMmsWLErmkGufi",
         "isVerified": 1,
-        "email": "h.djerad@esi-sba.dz",
+        "email": "student2@example.com",
         "adminCreator": 1,
         "color": null
     },
@@ -46,6 +46,6 @@
         "isOperational": true
     },
     "message": "No User Found With This Email Or name",
-    "stack": "Error: No User Found With This Email Or name\n    at /home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/controllers/userControllers.js:75:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: No User Found With This Email Or name\n    at /app/back-end/controllers/userControllers.js:75:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```

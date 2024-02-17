@@ -44,7 +44,7 @@
         "isOperational": true
     },
     "message": "User not found",
-    "stack": "Error: User not found\n    at /home/lokmane-zed/Desktop/E-Learn/E-Learn-Platform/back-end/controllers/authController.js:255:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: User not found\n    at /app/back-end/controllers/authController.js:255:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```
 
@@ -62,7 +62,7 @@
     "errors": [
         {
             "type": "field",
-            "value": "lokmane",
+            "value": "not-an-email",
             "msg": "Invalid Email",
             "path": "email",
             "location": "body"

@@ -43,7 +43,7 @@
         "isOperational": true
     },
     "message": "Invalid email",
-    "stack": "Error: Invalid email\n    at /home/lokmane-zed/Desktop/E-Learn/E-Learn-Platform/back-end/controllers/authController.js:387:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: Invalid email\n    at /app/back-end/controllers/authController.js:387:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```
 
@@ -61,7 +61,7 @@
     "errors": [
         {
             "type": "field",
-            "value": "lokmane",
+            "value": "not-an-email",
             "msg": "Invalid Email",
             "path": "email",
             "location": "body"

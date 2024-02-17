@@ -25,9 +25,9 @@
     "data": [
         {
             "id": 1,
-            "fullName": "zeddoun Lokmane",
+            "fullName": "Demo Student",
             "password": "$2b$12$uxw1uvT8CBGqEMKNE1s9c.5drr6fDYjK9.dLKGQw4Sl59hC.eIrIi",
-            "email": "l.zeddoun@esi-sba.dz",
+            "email": "student@example.com",
             "isVerified": 0,
             "adminCreator": 1,
             "idGroupe": null,
@@ -36,20 +36,20 @@
         },
         {
             "id": 1,
-            "fullName": "Zeddoun Teacher ",
+            "fullName": "Demo Teacher",
             "password": "$2b$12$urXhK2.5J1Jm.nRGxUhwHuehipQP43MS/9EXBxPZ8XEmGdRcHZVna",
             "isVerified": 1,
-            "email": "zeddoun.lokmane@gmail.com",
+            "email": "teacher@example.com",
             "adminCreator": 1,
             "color": "brown",
             "role": "teacher"
         },
         {
             "id": 3,
-            "fullName": "Zeddoun Teacher ",
+            "fullName": "Demo Teacher",
             "password": "$2b$12$ED2Ac2rL9uD19laNckg8OeQyKsIb1IBuuhP0CHaVdnSuvKdSp/via",
             "isVerified": 0,
-            "email": "l.zeddoun@esi-sba.dz",
+            "email": "student@example.com",
             "adminCreator": 1,
             "color": "brown",
             "role": "teacher"
@@ -70,6 +70,6 @@
         "isOperational": true
     },
     "message": "No User Found With This Email Or name",
-    "stack": "Error: No User Found With This Email Or name\n    at /home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/controllers/userControllers.js:38:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: No User Found With This Email Or name\n    at /app/back-end/controllers/userControllers.js:38:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```

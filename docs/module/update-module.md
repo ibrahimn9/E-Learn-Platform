@@ -33,7 +33,7 @@ User Role Must be :
 	"name": "Advanced Database",
 	"semester": "S1",
 	"description": "base de donne avance",
-	"editor": "ay.kadri@esi-sba.dz",
+	"editor": "editor@example.com",
 	"teachers": [1, 3, 4]
 }
 ```

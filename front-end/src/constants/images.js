@@ -1,6 +1,4 @@
 import logo from "../assets/logo.png";
-import emailSent from "../assets/email_sent.gif";
-import userPic from "../assets/AMAR-BENSABER-Djamel 1.png";
 import studentIcon from "../assets/studentIcon.svg";
 import teacherIcon from "../assets/teacherIcon.svg";
 import courseIcon from "../assets/courseIcon.svg";
@@ -9,19 +7,14 @@ import editIcon from "../assets/edit.svg";
 import deleteIcon from "../assets/delete.svg";
 import filterIcon from "../assets/filter.svg";
 import uploadIcon from "../assets/uploadIcon.svg";
-import check from "../assets/check.svg";
-import notcheck from "../assets/notcheck.svg";
 import shape from "../assets/shape.svg";
 import addVideo from "../assets/add-video.svg";
-import addElps from "../assets/addEllpse.svg";
 import mooc from "../assets/mooc.svg";
 import playBtn from "../assets/play-btn.svg";
 import file from "../assets/file.svg";
 
 export default {
   logo,
-  emailSent,
-  userPic,
   studentIcon,
   teacherIcon,
   courseIcon,
@@ -30,11 +23,8 @@ export default {
   deleteIcon,
   filterIcon,
   uploadIcon,
-  check,
-  notcheck,
   shape,
   addVideo,
-  addElps,
   mooc,
   playBtn,
   file,

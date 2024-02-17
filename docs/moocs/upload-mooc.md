@@ -68,7 +68,7 @@ User Role Must be :
         "isOperational": true
     },
     "message": "The Upload Can't Finish Your Internet Isn't Working",
-    "stack": "Error: The Upload Can't Finish Internal Error\n    at FfmpegCommand.<anonymous> (/home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/controllers/moocsControllers.js:81:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: The Upload Can't Finish Internal Error\n    at FfmpegCommand.<anonymous> (/app/back-end/controllers/moocsControllers.js:81:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```
 
@@ -89,7 +89,7 @@ User Role Must be :
         "isOperational": true
     },
     "message": "Video Title Or Description Is missed ",
-    "stack": "Error: Video Title Or Description Is missed \n    at /home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/controllers/moocsControllers.js:44:7\n    at done (/home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/node_modules/multer/lib/make-middleware.js:45:7)\n    at indicateDone (/home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/node_modules/multer/lib/make-middleware.js:49:68)\n    at Multipart.<anonymous> (/home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/node_modules/multer/lib/make-middleware.js:166:7)\n    at Multipart.emit (node:events:514:28)\n    at emitCloseNT (node:internal/streams/destroy:132:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:81:21)"
+    "stack": "Error: Video Title Or Description Is missed \n    at /app/back-end/controllers/moocsControllers.js:44:7\n    at done (/app/back-end/node_modules/multer/lib/make-middleware.js:45:7)\n    at indicateDone (/app/back-end/node_modules/multer/lib/make-middleware.js:49:68)\n    at Multipart.<anonymous> (/app/back-end/node_modules/multer/lib/make-middleware.js:166:7)\n    at Multipart.emit (node:events:514:28)\n    at emitCloseNT (node:internal/streams/destroy:132:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:81:21)"
 }
 ```
 **Validation Error** : .
@@ -107,6 +107,6 @@ User Role Must be :
         "isOperational": true
     },
     "message": "You Aren't Allowed To perform This Action ",
-    "stack": "Error: You Aren't Allowed To perform This Action \n    at /home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/controllers/moocsControllers.js:45:7\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: You Aren't Allowed To perform This Action \n    at /app/back-end/controllers/moocsControllers.js:45:7\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```

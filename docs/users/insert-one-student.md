@@ -39,8 +39,8 @@ POST /api/v1/admin/insert-new-student
 Content-Type: application/json
 
 {
-  "fullName": "hamdani ibrahim",
-  "email": "i.hamdani@gmail.com",
+  "fullName": "New Student",
+  "email": "new.student@example.com",
   "password": "password123",
   "idClass": "3",
   "groupeNumber": "3"

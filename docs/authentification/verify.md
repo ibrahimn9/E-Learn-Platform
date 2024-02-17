@@ -6,7 +6,6 @@
 
 **Method** : `GET`
 
-![Email Verification Example](email_verification.png)
 **Auth required** : NO
 
 
@@ -23,9 +22,9 @@
       "message": "Your account verified",
       "userData": {
             "id": 2,
-            "fullName": "lokmane-teacher",
+            "fullName": "Demo Teacher",
             "password": "$2b$12$bBA2uFUMwAeiSZ5MxxnKzuUQ8PZwgtWS7lteBrdleYEQ2FTImd40y",
-            "email": "zeddoun.lokmane@gmail.com",
+            "email": "teacher@example.com",
             "adminCreator": 1,
             "color": "purple",
             "isVerified": true
@@ -53,7 +52,7 @@
             "isOperational": true
       },
       "message": "Invalid Link",
-      "stack": "Error: Invalid Link\n    at /home/lokmane-zed/Desktop/E-Learn/E-Learn-Platform/back-end/controllers/authController.js:131:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+      "stack": "Error: Invalid Link\n    at /app/back-end/controllers/authController.js:131:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 
 }
 ```

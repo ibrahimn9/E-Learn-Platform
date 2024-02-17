@@ -57,7 +57,7 @@ User Role Must be :
         "isOperational": true
     },
     "message": "Duplicate entry error: The combination of name and specialty already exists In class",
-    "stack": "Error: Duplicate entry error: The combination of name and specialty already exists In class\n    at /home/lokmane-zed/Home/E-Learn/E-Learn-Platform/back-end/controllers/classControllers.js:14:6\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+    "stack": "Error: Duplicate entry error: The combination of name and specialty already exists In class\n    at /app/back-end/controllers/classControllers.js:14:6\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```
 

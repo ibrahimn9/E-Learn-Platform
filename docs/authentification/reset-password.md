@@ -43,7 +43,7 @@
 		"isOperational": true
 	},
 	"message": "Invalid Token",
-	"stack": "Error: Invalid Token\n    at /home/lokmane-zed/Desktop/E-Learn/E-Learn-Platform/back-end/controllers/authController.js:326:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+	"stack": "Error: Invalid Token\n    at /app/back-end/controllers/authController.js:326:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
 }
 ```
 
