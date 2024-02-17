@@ -26,8 +26,16 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{js,jsx}"],
-      exclude: ["src/test/**", "src/main.jsx", "src/**/*.test.{js,jsx}"],
-      reporter: ["text-summary", "html", "lcov"],
+      // pages and the routing around them are run by the end-to-end journeys (e2e/)
+      exclude: [
+        "src/test/**",
+        "src/**/*.test.{js,jsx}",
+        "src/main.jsx",
+        "src/App.jsx",
+        "src/areas/**",
+        "src/pages/**",
+      ],
+      reporter: ["text-summary", "json-summary", "html", "lcov"],
     },
   },
 });

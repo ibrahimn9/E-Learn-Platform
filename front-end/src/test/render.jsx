@@ -2,6 +2,8 @@ import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Toaster } from "sonner";
+import ConfirmProvider from "../components/ui/ConfirmProvider";
 
 /** A fresh cache for each test: no retries, nothing shared between tests. */
 export const testQueryClient = () =>
@@ -14,9 +16,9 @@ export const LocationProbe = () => {
 };
 
 /**
- * Renders `ui` the way the app does: inside a query client and a router
- * opened at `url`. With `path`, the element is mounted on that route, so its
- * params (`:moduleId`...) are set.
+ * Renders `ui` the way the app does: inside a query client, the confirmation
+ * dialog host, the toasts and a router opened at `url`. With `path`, the
+ * element is mounted on that route, so its params (`:moduleId`...) are set.
  */
 export const renderWithProviders = (
   ui,
@@ -25,13 +27,16 @@ export const renderWithProviders = (
   const user = userEvent.setup();
   const result = render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={[url]}>
-        <Routes>
-          <Route path={path ?? "*"} element={ui} />
-          {routes}
-        </Routes>
-        <LocationProbe />
-      </MemoryRouter>
+      <ConfirmProvider>
+        <MemoryRouter initialEntries={[url]}>
+          <Routes>
+            <Route path={path ?? "*"} element={ui} />
+            {routes}
+          </Routes>
+          <LocationProbe />
+        </MemoryRouter>
+        <Toaster />
+      </ConfirmProvider>
     </QueryClientProvider>
   );
   return { user, queryClient, ...result };

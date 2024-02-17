@@ -103,6 +103,8 @@ jobs:
       FRONTEND_URL: http://localhost:4173
       EMAIL_HOST: 127.0.0.1
       EMAIL_PORT: 1025
+      # without a sender, SMTP servers refuse the invitation emails
+      EMAIL_FROM: E-Learn <no-reply@elearn.local>
       SEED_ADMIN_PASSWORD: CiAdmin12345
       SEED_TEACHER_PASSWORD: CiTeacher12345
       SEED_STUDENT_PASSWORD: CiStudent12345
