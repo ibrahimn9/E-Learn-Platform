@@ -27,9 +27,13 @@ async function connect() {
 		timezone: "Z", // same UTC handling as the app (config/database.js)
 	};
 	const admin = await mysql.createConnection(base);
-	await admin.query(
-		`CREATE DATABASE IF NOT EXISTS \`${config.db.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-	);
+	const charset = "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
+	await admin.query(`CREATE DATABASE IF NOT EXISTS \`${config.db.database}\` ${charset}`);
+	// A database made beforehand (MYSQL_DATABASE in docker, a hosting panel)
+	// has the server's default collation, utf8mb4_0900_ai_ci on MySQL 8: the
+	// tables of the migrations that name none would get it, and comparing their
+	// text with that of the tables that do fails. Existing tables keep theirs.
+	await admin.query(`ALTER DATABASE \`${config.db.database}\` ${charset}`);
 	await admin.end();
 	const conn = await mysql.createConnection({ ...base, database: config.db.database });
 	await conn.query("SET time_zone = '+00:00'");
