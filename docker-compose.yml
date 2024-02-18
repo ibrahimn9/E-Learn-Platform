@@ -17,6 +17,9 @@ services:
   mysql:
     image: mysql:8.0
     restart: unless-stopped
+    # MySQL 8 logs binary changes, and then lets only SUPER users create the
+    # triggers of migration 007; the app's user is not one
+    command: ["--log-bin-trust-function-creators=1"]
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: elearn
