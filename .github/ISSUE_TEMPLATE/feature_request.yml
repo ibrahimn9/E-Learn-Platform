@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest something E-Learn should do.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Who needs it?
+      multiple: true
+      options:
+        - Students
+        - Teachers
+        - Admins
+        - Developers
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What is hard or impossible today? Describe the situation, not the solution yet.
+      placeholder: As a teacher, I cannot see which students have not opened a chapter, so...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
