@@ -1,14 +1,9 @@
-const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const multer = require("multer");
 const ApiError = require("../utils/ApiError");
 
-const UPLOAD_DIR = path.join(__dirname, "..", "public", "uploads");
-const VIDEO_DIR = path.join(__dirname, "..", "public", "videos");
-const IMG_DIR = path.join(__dirname, "..", "public", "img");
-// make sure every storage folder exists (they are not all tracked by git)
-for (const dir of [UPLOAD_DIR, VIDEO_DIR, IMG_DIR]) fs.mkdirSync(dir, { recursive: true });
+const { UPLOAD_DIR, VIDEO_DIR, IMG_DIR } = require("../utils/storage");
 const MB = 1024 * 1024;
 
 /** Allowed extensions per upload kind. */

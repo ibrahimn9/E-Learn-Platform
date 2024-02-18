@@ -8,7 +8,7 @@ const path = require("path");
 const ffmpegPath = String(require("ffmpeg-static"));
 const { execFileSync } = require("child_process");
 const Mooc = require("../../models/mooc.model");
-const { VIDEO_DIR, IMG_DIR } = require("../../middlewares/multer");
+const { VIDEO_DIR, IMG_DIR } = require("../../utils/storage");
 const { processVideo, parseTimemark } = require("../../jobs/videoProcessor");
 
 describe("parseTimemark", () => {

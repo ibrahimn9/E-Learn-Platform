@@ -9,8 +9,8 @@ const withTransaction = require("../utils/transaction");
 const { removePublicFile } = require("../utils/files");
 const { deleteWithFiles } = require("../utils/storedFiles");
 const { assertModuleAccess } = require("./accessService");
+const { STORAGE_DIR } = require("../utils/storage");
 
-const PUBLIC_DIR = path.join(__dirname, "..", "public");
 
 /** A deadline must be a valid date in the future. */
 const futureDate = (value) => {
@@ -94,7 +94,7 @@ const assignmentsOfStudent = async (studentId) => {
 const attachedFilePath = async (fileId) => {
 	const [[file]] = await File.findById(fileId);
 	if (!file) throw new ApiError("File not found", 404);
-	return path.join(PUBLIC_DIR, file.fileUrl);
+	return path.join(STORAGE_DIR, file.fileUrl);
 };
 
 /**

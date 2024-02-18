@@ -29,6 +29,18 @@ const toInt = (value, fallback) => {
 
 const nodeEnv = env.NODE_ENV || "development";
 
+/**
+ * Express "trust proxy": how many reverse proxies sit in front of the API.
+ * Accepts a hop count, true/false, or a list of addresses/subnets.
+ */
+const parseTrustProxy = (value) => {
+	if (value === undefined || value === "") return false;
+	if (value === "true") return true;
+	if (value === "false") return false;
+	if (/^\d+$/.test(value)) return Number(value);
+	return value.split(",").map((entry) => entry.trim()).filter(Boolean);
+};
+
 const config = {
 	env: nodeEnv,
 	isProduction: nodeEnv === "production",
@@ -46,6 +58,15 @@ const config = {
 		/\/$/,
 		""
 	),
+
+	/** Reverse proxies to trust for the client IP and protocol (TRUST_PROXY). */
+	trustProxy: parseTrustProxy(env.TRUST_PROXY),
+
+	/**
+	 * Folder holding uploaded files (uploads/, videos/, img/). Point it at a
+	 * persistent volume in production; defaults to back-end/public.
+	 */
+	storageDir: path.resolve(env.STORAGE_DIR || path.join(__dirname, "..", "public")),
 
 	/** Origins allowed to call the API (comma separated CORS_ORIGINS, defaults to FRONTEND_URL). */
 	corsOrigins: (env.CORS_ORIGINS || env.FRONTEND_URL || "http://localhost:5173")

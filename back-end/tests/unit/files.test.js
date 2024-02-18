@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { removePublicFile } = require("../../utils/files");
 
-const PUBLIC = path.join(__dirname, "..", "..", "public");
+const { STORAGE_DIR: PUBLIC } = require("../../utils/storage");
 
 describe("removePublicFile", () => {
 	let unlink;
@@ -15,7 +15,7 @@ describe("removePublicFile", () => {
 		["/uploads/a.pdf", path.join(PUBLIC, "uploads", "a.pdf")],
 		["videos/v.mp4", path.join(PUBLIC, "videos", "v.mp4")],
 		["/img/t.png", path.join(PUBLIC, "img", "t.png")],
-	])("deletes %s inside public/", (url, expected) => {
+	])("deletes %s inside the storage folder", (url, expected) => {
 		removePublicFile(url);
 		expect(unlink).toHaveBeenCalledWith(expected);
 	});

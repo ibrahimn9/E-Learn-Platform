@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const PUBLIC_DIR = path.join(__dirname, "..", "public");
+const { STORAGE_DIR } = require("./storage");
 
 /** Delete a file multer stored for a request that is then rejected. */
 const discardUpload = (file) => {
@@ -17,7 +17,7 @@ const removePublicFile = (url) => {
   if (!url) return;
   const match = /^\/?(uploads|videos|img)\/([^/\\]+)$/.exec(url);
   if (!match) return;
-  fs.promises.unlink(path.join(PUBLIC_DIR, match[1], path.basename(match[2]))).catch(() => {});
+  fs.promises.unlink(path.join(STORAGE_DIR, match[1], path.basename(match[2]))).catch(() => {});
 };
 
 module.exports = { discardUpload, removePublicFile };

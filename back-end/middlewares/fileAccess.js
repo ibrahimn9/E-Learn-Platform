@@ -12,8 +12,8 @@ const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError");
 const { protect } = require("./auth");
 const { fileAccess } = require("../services/accessService");
+const { STORAGE_DIR, FOLDERS } = require("../utils/storage");
 
-const PUBLIC_DIR = path.join(__dirname, "..", "public");
 
 const authorizeFile = asyncHandler(async (req, res, next) => {
 	let url = `${req.baseUrl}${req.path}`;
@@ -36,12 +36,12 @@ const authorizeFile = asyncHandler(async (req, res, next) => {
 
 /** Mounts the protected static folders on the app. */
 const mountProtectedFiles = (app) => {
-	["uploads", "videos", "img"].forEach((folder) => {
+	FOLDERS.forEach((folder) => {
 		app.use(
 			`/${folder}`,
 			protect,
 			authorizeFile,
-			express.static(path.join(PUBLIC_DIR, folder), { index: false, dotfiles: "deny" })
+			express.static(path.join(STORAGE_DIR, folder), { index: false, dotfiles: "deny" })
 		);
 	});
 };

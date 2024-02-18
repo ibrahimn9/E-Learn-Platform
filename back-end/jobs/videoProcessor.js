@@ -11,7 +11,7 @@ const path = require("path");
 const ffmpegStatic = require("ffmpeg-static");
 const ffmpeg = require("fluent-ffmpeg");
 const Mooc = require("../models/mooc.model");
-const { VIDEO_DIR, IMG_DIR } = require("../middlewares/multer");
+const { VIDEO_DIR, IMG_DIR } = require("../utils/storage");
 const logger = require("../utils/logger");
 
 ffmpeg.setFfmpegPath(ffmpegStatic);

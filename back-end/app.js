@@ -17,6 +17,10 @@ const requestLogger = require("./middlewares/requestLogger");
 const apiRoutes = require("./routes");
 const app = express();
 
+// Behind a reverse proxy (nginx, a load balancer) the client IP and protocol
+// come from X-Forwarded-*: rate limits and secure cookies depend on them
+app.set("trust proxy", config.trustProxy);
+
 // request id + one structured log line per request (first, so everything is tagged)
 app.use(requestLogger);
 
