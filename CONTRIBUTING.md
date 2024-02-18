@@ -52,6 +52,34 @@ cd e2e       && npm test      # needs a migrated, seeded database (see e2e/READM
 
 7. Open a pull request and fill in its template. CI must be green before review.
 
+## Commit messages
+
+Commits are read in `git log`, in blame and in release notes long after the pull request is closed, so they explain themselves:
+
+- **One subject per commit.** If the message needs "and" to describe two unrelated things, make two commits.
+- **The subject is an order, in plain words**, starting with a capital letter, under 72 characters, without a final period and without a `type(scope):` prefix: "Add a CSV export of the gradebook", "Fix the quiz timer after a page reload", "Let teachers reorder chapters". Name what changes for the user or the developer, not the file you edited.
+- **The body says why**, after a blank line and wrapped at 72 characters: the problem, the chosen fix and what a reviewer might find surprising. Small, obvious changes may skip it.
+- **References go last**: `Closes #12`.
+
+```text
+Keep a student's answers when sending a quiz fails
+
+A network error used to close the quiz and lose every answer, while the
+timer kept running on the server. The answers now stay on screen with
+the error, and sending again is allowed until time is up.
+
+Closes #48
+```
+
+Run `git config commit.template .gitmessage` once to get these reminders in your editor. Messages such as "fix problems", "wip" or "half assignments done" are rejected in review.
+
+## Branches and pull requests
+
+- `master` always builds, passes CI and can be deployed.
+- Work on a short-lived branch named after the change (`gradebook-export`, `fix-quiz-timer`) and merge it through a pull request.
+- Pull requests are merged with **squash and merge** when their commits are work in progress, so the pull request title becomes the commit subject (it follows the rules above); a branch whose commits are each meaningful is merged as is, rebased on `master`.
+- Delete the branch once merged.
+
 ## Style
 
 - The front-end is formatted by Prettier (`npm run format`) and linted with the React, hooks and accessibility rules; the back-end is linted by ESLint and indented with tabs. `.editorconfig` sets your editor up for both.

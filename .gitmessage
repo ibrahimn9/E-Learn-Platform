@@ -1,0 +1,8 @@
+# Subject: what the commit does, as an order, under 72 characters.
+#   "Add ...", "Fix ...", "Let teachers ...", no period, no "type(scope):".
+# Blank line, then the body, wrapped at 72 characters:
+#   why the change was needed, what it changes for users or developers,
+#   and anything surprising a reviewer should know. Not a list of files.
+# End with references: "Closes #12".
+#
+# Use this template with: git config commit.template .gitmessage
