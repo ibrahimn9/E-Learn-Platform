@@ -20,7 +20,15 @@ docker compose up          # MySQL, MailHog, the API on :3000 and the web app on
 
 The API migrates and seeds the database when it starts. Sign in as `admin@elearn.local`, `teacher@elearn.local` or `student@elearn.local`, with the passwords set by `SEED_*_PASSWORD` in `docker-compose.yml`. Every email the API sends lands in MailHog (http://localhost:8025).
 
-To run an app outside Docker, start only the database and mail catcher (`docker compose up mysql mailhog`), then follow [back-end/README.md](back-end/README.md) and [front-end/README.md](front-end/README.md).
+To run the apps outside Docker, start only the database and mail catcher (`docker compose up mysql mailhog`), then, at the root:
+
+```bash
+npm ci                # every app's dependencies, from the one package-lock.json (npm workspaces)
+npm run db:migrate && npm run db:seed
+npm run dev           # the API on :3000 and the web app on :5173, side by side
+```
+
+Each app's README ([back-end](back-end/README.md), [front-end](front-end/README.md)) covers its configuration. Add a dependency with `npm install --save-exact <name> -w <app>` from the root; never run `npm install` inside an app folder, which would create a second lockfile.
 
 ## Where things are
 
@@ -45,9 +53,9 @@ To run an app outside Docker, start only the database and mail catcher (`docker 
 6. Run the checks CI runs:
 
 ```bash
-cd back-end  && npm run lint && npm run typecheck && npm run test:coverage
-cd front-end && npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run build
-cd e2e       && npm test      # needs a migrated, seeded database (see e2e/README.md)
+npm run check         # lint, format, types, unit and component tests, build: API and web app
+npm run test:coverage # the tests again, failing under the coverage floors
+npm run test:e2e      # the browser journeys; needs a migrated, seeded database (see e2e/README.md)
 ```
 
 7. Open a pull request and fill in its template. CI must be green before review.

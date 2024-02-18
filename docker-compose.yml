@@ -42,10 +42,12 @@ services:
       - "8025:8025"
       - "1025:1025"
 
+  # The apps share one lockfile (npm workspaces): each service mounts the whole
+  # repository and installs only its own workspace, in volumes of its own.
   api:
     image: node:20-alpine
-    working_dir: /app
-    command: sh -c "npm ci && npm run db:migrate && npm run db:seed && npm run dev"
+    working_dir: /repo
+    command: sh -c "npm ci -w back-end && npm run db:migrate -w back-end && npm run db:seed -w back-end && npm run dev -w back-end"
     environment:
       NODE_ENV: development
       PORT: 3000
@@ -68,8 +70,9 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./back-end:/app
-      - api-node-modules:/app/node_modules
+      - .:/repo
+      - api-node-modules:/repo/node_modules
+      - api-workspace-modules:/repo/back-end/node_modules
     depends_on:
       mysql:
         condition: service_healthy
@@ -89,10 +92,10 @@ services:
 
   worker:
     image: node:20-alpine
-    working_dir: /app
+    working_dir: /repo
     profiles: ["queue"]
     # the api container installs the dependencies in the shared volume
-    command: sh -c "until [ -f node_modules/.package-lock.json ]; do sleep 2; done; npm run worker"
+    command: sh -c "until [ -f node_modules/.package-lock.json ]; do sleep 2; done; npm run worker -w back-end"
     environment:
       NODE_ENV: development
       DB_HOST: mysql
@@ -103,8 +106,9 @@ services:
       JWT_SECRET_KEY: dev-only-secret-change-me
       REDIS_URL: redis://redis:6379
     volumes:
-      - ./back-end:/app
-      - api-node-modules:/app/node_modules
+      - .:/repo
+      - api-node-modules:/repo/node_modules
+      - api-workspace-modules:/repo/back-end/node_modules
     depends_on:
       redis:
         condition: service_healthy
@@ -113,19 +117,22 @@ services:
 
   web:
     image: node:20-alpine
-    working_dir: /app
-    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    working_dir: /repo
+    command: sh -c "npm ci -w front-end && npm run dev -w front-end -- --host 0.0.0.0"
     environment:
       VITE_API_URL: http://localhost:3000
     ports:
       - "5173:5173"
     volumes:
-      - ./front-end:/app
-      - web-node-modules:/app/node_modules
+      - .:/repo
+      - web-node-modules:/repo/node_modules
+      - web-workspace-modules:/repo/front-end/node_modules
     depends_on:
       - api
 
 volumes:
   mysql-data:
   api-node-modules:
+  api-workspace-modules:
   web-node-modules:
+  web-workspace-modules:

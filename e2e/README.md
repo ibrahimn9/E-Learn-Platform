@@ -16,8 +16,8 @@
 The tests need a migrated and seeded database (`npm run db:migrate && npm run db:seed` in `back-end/`) and an SMTP server for the invitation email (MailHog from the compose file).
 
 ```bash
+npm ci                                          # at the repository root, once for every app
 cd e2e
-npm ci
 npx playwright install chromium
 
 npm test                                        # starts the API and `vite preview` (build the front-end first)

@@ -11,15 +11,13 @@
     git clone https://github.com/ibrahimn9/E-Learn-Platform.git
     ```
 
-2. Navigate to the project directory:
+2. Install the dependencies of every app from the repository root (npm workspaces, one `package-lock.json`):
     ```bash
-    cd back-end
+    cd E-Learn-Platform
+    npm ci
     ```
 
-3. Install dependencies:
-    ```bash
-    npm install
-    ```
+    To add a dependency to the API, run `npm install --save-exact <name> -w back-end` from the root.
 
 ## Configuration
 

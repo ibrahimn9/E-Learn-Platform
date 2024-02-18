@@ -42,8 +42,9 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: back-end/package-lock.json
-      - run: npm ci
+      # one lockfile for the whole repository (npm workspaces): install this app's part
+      - run: npm ci --workspace back-end
+        working-directory: .
       - run: npm run lint
       - run: npm run typecheck
       # fails when coverage drops under the thresholds of package.json
@@ -61,8 +62,8 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: front-end/package-lock.json
-      - run: npm ci
+      - run: npm ci --workspace front-end
+        working-directory: .
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
@@ -116,28 +117,18 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: |
-            back-end/package-lock.json
-            front-end/package-lock.json
-            e2e/package-lock.json
-      - name: Prepare the API and its database
-        working-directory: back-end
+      - run: npm ci
+      - name: Prepare the database
         run: |
-          npm ci
           npm run db:migrate
           npm run db:seed
       - name: Build the front-end
-        working-directory: front-end
-        run: |
-          npm ci
-          npm run build
+        run: npm run build
         env:
           VITE_API_URL: http://localhost:3000
-      - name: Install Playwright and Chromium
+      - name: Install Chromium for Playwright
         working-directory: e2e
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium
       # Playwright starts the API and `vite preview` itself (playwright.config.js)
       - name: Run the journeys
         working-directory: e2e

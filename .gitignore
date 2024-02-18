@@ -1,5 +1,9 @@
 # Dependencies
 node_modules/
+# one lockfile for the whole repository (npm workspaces), at its root
+/back-end/package-lock.json
+/front-end/package-lock.json
+/e2e/package-lock.json
 
 # Environment & secrets
 .env

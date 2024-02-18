@@ -4,11 +4,14 @@ React 18 single-page app built with Vite and Tailwind CSS. It talks to the API i
 
 ## Getting started
 
+The repository is an npm workspace: install once, from its root (`npm ci`), and every app gets its dependencies from the single `package-lock.json`. Then, in this folder:
+
 ```bash
 cp .env.example .env    # VITE_API_URL points at the API, http://localhost:3000 by default
-npm install
 npm run dev             # http://localhost:5173
 ```
+
+To add a dependency, run `npm install --save-exact <name> -w front-end` from the root.
 
 ## Scripts
 
