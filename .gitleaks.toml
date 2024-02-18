@@ -1,0 +1,24 @@
+# Secret scan (https://github.com/gitleaks/gitleaks): the default rules, minus
+# values that look like secrets but are not. Run by the pre-commit hook on
+# staged changes and by CI on every pushed commit.
+title = "E-Learn secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures, documented examples and CI-only values"
+paths = [
+  # passwords of throwaway accounts created by the tests
+  '''(^|/)back-end/tests/''',
+  '''\.test\.jsx?$''',
+  # request and response examples of the API documentation
+  '''(^|/)docs/''',
+]
+regexTarget = "match"
+regexes = [
+  # demo accounts seeded by the end-to-end CI job on a throwaway database
+  '''Ci(Admin|Teacher|Student)12345''',
+]
+# A single line that only looks like a secret can end with a
+# "gitleaks:allow" comment instead.

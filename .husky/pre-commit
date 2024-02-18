@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# lint and format the staged files (lint-staged in package.json)
+npx --no-install lint-staged
+
+# never commit a secret: scan what is staged (CI scans every pushed commit too)
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --no-banner --config .gitleaks.toml
+else
+  echo "pre-commit: gitleaks is not installed, so the staged changes were not scanned for secrets."
+  echo "            Install it (https://github.com/gitleaks/gitleaks#installing); CI scans them anyway."
+fi

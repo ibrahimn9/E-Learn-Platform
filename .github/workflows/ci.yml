@@ -10,6 +10,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  repository:
+    name: Repository (secrets, commit messages)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Commits to check
+        id: range
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then from="$BASE";
+          # a new branch has no previous commit: check the last one
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then from="$HEAD~1";
+          else from="$BEFORE"; fi
+          echo "range=$from..$HEAD" >> "$GITHUB_OUTPUT"
+      # only the new commits: older history still holds leaked credentials (they must be rotated)
+      - name: Scan the new commits for secrets
+        run: >
+          docker run --rm -v "$PWD:/repo" --entrypoint sh zricethezav/gitleaks:v8.18.1 -c
+          'git config --global --add safe.directory /repo &&
+          gitleaks detect --source /repo --config /repo/.gitleaks.toml
+          --log-opts="${{ steps.range.outputs.range }}" --redact --no-banner --verbose'
+      - name: Check the commit messages
+        run: node scripts/check-commit-message.mjs --range "${{ steps.range.outputs.range }}"
+      - name: Test the repository scripts
+        run: npm run test:scripts
+
   back-end:
     name: Back-end (lint, types, test)
     runs-on: ubuntu-22.04

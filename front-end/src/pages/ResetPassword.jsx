@@ -28,7 +28,8 @@ const ResetPassword = () => {
       await auth.resetPassword(token, { newPassword: password });
       setDone(true);
     } catch (error) {
-      showServerErrors(error, form, { newPassword: "password" });
+      // the API's field name, mapped to the form's (not a password)
+      showServerErrors(error, form, { newPassword: "password" }); // gitleaks:allow
     }
   });
 

@@ -49,6 +49,8 @@ services:
     working_dir: /repo
     command: sh -c "npm ci -w back-end && npm run db:migrate -w back-end && npm run db:seed -w back-end && npm run dev -w back-end"
     environment:
+      # the repository is mounted: keep npm ci from installing the git hooks as root
+      HUSKY: "0"
       NODE_ENV: development
       PORT: 3000
       API_URL: http://localhost:3000
@@ -97,6 +99,7 @@ services:
     # the api container installs the dependencies in the shared volume
     command: sh -c "until [ -f node_modules/.package-lock.json ]; do sleep 2; done; npm run worker -w back-end"
     environment:
+      HUSKY: "0"
       NODE_ENV: development
       DB_HOST: mysql
       DB_PORT: 3306
@@ -120,6 +123,7 @@ services:
     working_dir: /repo
     command: sh -c "npm ci -w front-end && npm run dev -w front-end -- --host 0.0.0.0"
     environment:
+      HUSKY: "0"
       VITE_API_URL: http://localhost:3000
     ports:
       - "5173:5173"

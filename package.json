@@ -13,6 +13,7 @@
     "npm": ">=10"
   },
   "scripts": {
+    "prepare": "husky install",
     "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors blue,magenta \"npm run dev -w back-end\" \"npm run dev -w front-end\"",
     "db:migrate": "npm run db:migrate -w back-end",
     "db:seed": "npm run db:seed -w back-end",
@@ -20,14 +21,27 @@
     "format": "npm run format -w front-end",
     "format:check": "npm run format:check -w front-end",
     "typecheck": "npm run typecheck -w back-end -w front-end",
-    "test": "npm test -w back-end -w front-end",
+    "test": "npm run test:scripts && npm test -w back-end -w front-end",
     "test:coverage": "npm run test:coverage -w back-end -w front-end",
     "test:e2e": "npm test -w e2e",
     "build": "npm run build -w front-end",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build",
-    "audit": "npm run audit -w back-end -w front-end"
+    "audit": "npm run audit -w back-end -w front-end",
+    "test:scripts": "node --test scripts/*.test.mjs",
+    "secrets": "gitleaks detect --redact --no-banner --config .gitleaks.toml"
   },
   "devDependencies": {
-    "concurrently": "8.2.2"
+    "concurrently": "8.2.2",
+    "husky": "8.0.3",
+    "lint-staged": "15.2.0"
+  },
+  "lint-staged": {
+    "front-end/src/**/*.{js,jsx}": [
+      "eslint --max-warnings 0",
+      "prettier --write"
+    ],
+    "front-end/src/**/*.css": "prettier --write",
+    "back-end/**/*.js": "eslint",
+    "{e2e,scripts}/**/*.{js,mjs}": "prettier --config front-end/.prettierrc.json --write"
   }
 }

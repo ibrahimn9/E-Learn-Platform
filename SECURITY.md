@@ -38,4 +38,4 @@ Out of scope: denial of service by sheer volume, reports from automated scanners
 ## For maintainers
 
 - Run `npm run audit` in `back-end/` and `front-end/` before deploying: it fails on high and critical advisories of production dependencies. Versions are pinned, so an upgrade is always a deliberate, tested change.
-- Secrets never go in the repository: configuration is read from the environment (see `back-end/.env.example`). If a secret is committed, rotate it first, then remove it from history.
+- Secrets never go in the repository: configuration is read from the environment (see `back-end/.env.example`). The pre-commit hook and CI scan new commits with gitleaks (`.gitleaks.toml`); `npm run secrets` scans the whole history. If a secret is committed anyway, rotate it first, then remove it from history.

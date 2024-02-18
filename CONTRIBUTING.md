@@ -30,6 +30,15 @@ npm run dev           # the API on :3000 and the web app on :5173, side by side
 
 Each app's README ([back-end](back-end/README.md), [front-end](front-end/README.md)) covers its configuration. Add a dependency with `npm install --save-exact <name> -w <app>` from the root; never run `npm install` inside an app folder, which would create a second lockfile.
 
+### Git hooks
+
+`npm ci` also installs two git hooks (husky):
+
+- **pre-commit** lints and formats the staged files (lint-staged), then scans them for secrets with [gitleaks](https://github.com/gitleaks/gitleaks#installing) if it is installed. Install it: CI scans every pushed commit anyway and fails on a leak, which is then already public.
+- **commit-msg** checks the message against the rules below.
+
+A value that only looks like a secret (a test password) belongs in a test file or gets a `gitleaks:allow` comment at the end of its line; `.gitleaks.toml` lists the other exceptions.
+
 ## Where things are
 
 | Folder       | What it holds                                                                                                         |
