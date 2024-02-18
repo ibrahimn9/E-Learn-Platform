@@ -13,7 +13,7 @@
     "npm": ">=10"
   },
   "scripts": {
-    "prepare": "husky install",
+    "prepare": "node -e \"try { require('husky').install() } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e }\"",
     "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors blue,magenta \"npm run dev -w back-end\" \"npm run dev -w front-end\"",
     "db:migrate": "npm run db:migrate -w back-end",
     "db:seed": "npm run db:seed -w back-end",
