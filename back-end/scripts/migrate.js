@@ -17,6 +17,23 @@ const config = require("../config/index");
 
 const MIGRATIONS_DIR = path.join(__dirname, "..", "db", "migrations");
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Connects, retrying while MySQL is still starting (DB_CONNECT_RETRIES). */
+async function connectWithRetry(options) {
+	const { retries, delayMs } = config.db.connect;
+	for (let attempt = 1; ; attempt++) {
+		try {
+			return await mysql.createConnection(options);
+		} catch (err) {
+			const transient = ["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN", "ETIMEDOUT", "PROTOCOL_CONNECTION_LOST"];
+			if (attempt > retries || !transient.includes(err.code)) throw err;
+			console.log(`MySQL not reachable (${err.code}), retry ${attempt}/${retries} in ${delayMs / 1000}s...`);
+			await sleep(delayMs);
+		}
+	}
+}
+
 async function connect() {
 	const base = {
 		host: config.db.host,
@@ -26,7 +43,7 @@ async function connect() {
 		multipleStatements: true,
 		timezone: "Z", // same UTC handling as the app (config/database.js)
 	};
-	const admin = await mysql.createConnection(base);
+	const admin = await connectWithRetry(base);
 	const charset = "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
 	await admin.query(`CREATE DATABASE IF NOT EXISTS \`${config.db.database}\` ${charset}`);
 	// A database made beforehand (MYSQL_DATABASE in docker, a hosting panel)
