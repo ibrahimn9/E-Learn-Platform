@@ -8,6 +8,7 @@
  * again is safe: existing rows (matched by email / unique keys) are reused.
  *
  * Usage: npm run db:seed
+ *        npm run db:seed -- --admin-only   (production: the first admin only)
  */
 const crypto = require("crypto");
 const bcrypt = require("bcrypt");
@@ -15,6 +16,8 @@ const mysql = require("mysql2/promise");
 const config = require("../config/index");
 
 const env = process.env;
+/** Production installs need an admin to sign in with, and no demo data. */
+const adminOnly = process.argv.includes("--admin-only");
 const randomPassword = () => `${crypto.randomBytes(6).toString("base64url")}9a`;
 
 const accounts = {
@@ -78,6 +81,10 @@ async function seed() {
 
 		const admin = await upsertUser(conn, "admin", accounts.admin);
 		if (admin.created) created.push(["admin", accounts.admin]);
+		if (adminOnly) {
+			await conn.commit();
+			return report(created);
+		}
 
 		const classId = await findOrInsert(
 			conn,
@@ -130,13 +137,17 @@ async function seed() {
 		);
 
 		await conn.commit();
+		return report(created);
 	} catch (err) {
 		await conn.rollback();
 		throw err;
 	} finally {
 		await conn.end();
 	}
+}
 
+/** Prints the passwords of the accounts just created. */
+function report(created) {
 	if (!created.length) {
 		console.log("Seed data already present, nothing to do.");
 		return;
