@@ -1,6 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const accountService = require("../services/accountService");
 const moduleService = require("../services/moduleService");
+const courseService = require("../services/courseService");
 const createdMessage = require("./createdMessage");
 
 
@@ -45,12 +46,13 @@ const deleteStudent = asyncHandler(async (req, res) => {
 });
 
 /**
- * @desc    The modules of a student's cohort
+ * @desc    The modules of a student's cohort, each with the student's progress
  * @route   GET /api/v1/students/:studentId/modules
  * @access  the student, admin
  */
 const listStudentModules = asyncHandler(async (req, res) => {
-	res.status(200).json({ data: await moduleService.modulesOfStudent(req.params.studentId) });
+	const modules = await moduleService.modulesOfStudent(req.params.studentId);
+	res.status(200).json({ data: await courseService.withProgress(Number(req.params.studentId), modules) });
 });
 
 module.exports = {

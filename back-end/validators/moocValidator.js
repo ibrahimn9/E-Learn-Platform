@@ -21,6 +21,19 @@ exports.updateMoocValidator = [
   validate,
 ];
 
+// A day of video at most: positions come from the browser's player
+exports.videoProgressValidator = [
+  body("position")
+    .exists({ values: "null" })
+    .withMessage("position is required")
+    .bail()
+    .isFloat({ min: 0, max: 86400 })
+    .withMessage("position must be a number of seconds between 0 and 86400")
+    .toFloat(),
+  body("completed").optional().isBoolean({ strict: true }).withMessage("completed must be true or false"),
+  validate,
+];
+
 exports.searchMoocValidator = [
   ...searchQuery("title", "description"),
   query("moduleId").optional().isInt({ min: 1 }).withMessage("moduleId must be a positive integer"),

@@ -2,6 +2,7 @@
 const Chapter = require("../models/chapter.model");
 const Document = require("../models/document.model");
 const Progress = require("../models/progress.model");
+const Mooc = require("../models/mooc.model");
 const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError");
 const { deleteWithFiles } = require("../utils/storedFiles");
@@ -41,6 +42,70 @@ const finishedDocuments = async (studentId, moduleId) => {
 const setDocumentFinished = (studentId, documentId, finished) =>
 	finished ? Progress.markDocument(studentId, documentId) : Progress.unmarkDocument(studentId, documentId);
 
+/** A video counts as watched once the student reached this share of it. */
+const WATCHED_SHARE = 0.9;
+
+/**
+ * Finished and total items of a module from the counts of
+ * Progress.summaryOfModules; `percent` is rounded down, so 100 means all.
+ */
+const progressSummary = (row) => {
+	const documents = { finished: Number(row?.documentsFinished ?? 0), total: Number(row?.documents ?? 0) };
+	const videos = { finished: Number(row?.videosFinished ?? 0), total: Number(row?.videos ?? 0) };
+	const finished = documents.finished + videos.finished;
+	const total = documents.total + videos.total;
+	return {
+		documents,
+		videos,
+		finished,
+		total,
+		percent: total ? Math.floor((finished * 100) / total) : 0,
+	};
+};
+
+/** What the student finished in a module: document ids, video positions and the totals. */
+const moduleProgress = async (studentId, moduleId) => {
+	const [[documents], [videos], [[summary]]] = await Promise.all([
+		Progress.finishedDocumentsOfModule(studentId, moduleId),
+		Progress.videosOfModule(studentId, moduleId),
+		Progress.summaryOfModules(studentId, [Number(moduleId)]),
+	]);
+	return {
+		documents: documents.map((row) => row.documentId),
+		videos: videos.map((row) => ({
+			moocId: row.moocId,
+			position: row.positionSeconds,
+			completed: row.completedAt !== null,
+		})),
+		summary: progressSummary(summary),
+	};
+};
+
+/** Adds `progress` (see progressSummary) to each module of a student. */
+const withProgress = async (studentId, modules) => {
+	const [rows] = await Progress.summaryOfModules(
+		studentId,
+		modules.map((module) => module.id)
+	);
+	const byModule = new Map(rows.map((row) => [row.moduleId, row]));
+	return modules.map((module) => ({ ...module, progress: progressSummary(byModule.get(module.id)) }));
+};
+
+/**
+ * Records where the student is in a video. It counts as watched when they
+ * say so (the video ended) or reach WATCHED_SHARE of its duration.
+ */
+const saveVideoProgress = async (studentId, moocId, { position, completed = false }) => {
+	const [[mooc]] = await Mooc.findById(moocId);
+	if (!mooc) throw new ApiError("MOOC not found", 404);
+	if (mooc.status !== "ready") throw new ApiError("This video is not ready yet", 409);
+	const duration = mooc.durationSeconds;
+	const seconds = Math.max(0, Math.floor(duration ? Math.min(position, duration) : position));
+	const watched = Boolean(completed) || (duration > 0 && seconds >= duration * WATCHED_SHARE);
+	await Progress.saveVideo(studentId, moocId, seconds, watched);
+	return { moocId: Number(moocId), position: seconds, completed: watched };
+};
+
 module.exports = {
 	createChapter,
 	chaptersOfModule,
@@ -49,4 +114,9 @@ module.exports = {
 	deleteDocument,
 	finishedDocuments,
 	setDocumentFinished,
+	progressSummary,
+	moduleProgress,
+	withProgress,
+	saveVideoProgress,
+	WATCHED_SHARE,
 };

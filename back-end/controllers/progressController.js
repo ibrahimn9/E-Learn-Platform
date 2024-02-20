@@ -2,13 +2,13 @@ const asyncHandler = require("express-async-handler");
 const courseService = require("../services/courseService");
 
 /**
- * @desc    The module's documents the signed-in student finished
+ * @desc    What the signed-in student finished in a module: the ids of the
+ *          documents, the position reached in each video, and the totals
  * @route   GET /api/v1/modules/:moduleId/progress
  * @access  student of the module
  */
 const getModuleProgress = asyncHandler(async (req, res) => {
-	const documents = await courseService.finishedDocuments(req.user.id, req.params.moduleId);
-	res.status(200).json({ data: { documents } });
+	res.status(200).json({ data: await courseService.moduleProgress(req.user.id, req.params.moduleId) });
 });
 
 /**
@@ -29,4 +29,14 @@ const unmarkDocumentFinished = asyncHandler(async (req, res) => {
 	res.status(204).send();
 });
 
-module.exports = { getModuleProgress, markDocumentFinished, unmarkDocumentFinished };
+/**
+ * @desc    Saves where the student is in a video ({ position, completed? })
+ * @route   PUT /api/v1/moocs/:moocId/progress
+ * @access  student of the module
+ */
+const saveVideoProgress = asyncHandler(async (req, res) => {
+	const data = await courseService.saveVideoProgress(req.user.id, req.params.moocId, req.body);
+	res.status(200).json({ data });
+});
+
+module.exports = { getModuleProgress, markDocumentFinished, unmarkDocumentFinished, saveVideoProgress };

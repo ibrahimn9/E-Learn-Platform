@@ -14,7 +14,9 @@ const {
   uploadMoocValidator,
   updateMoocValidator,
   searchMoocValidator,
+  videoProgressValidator,
 } = require("../validators/moocValidator");
+const { saveVideoProgress } = require("../controllers/progressController");
 
 // /api/v1/moocs (a module's videos: GET /modules/:moduleId/moocs)
 const router = validateIdParams(express.Router());
@@ -32,5 +34,8 @@ router
   .get(moocAccess, getMooc)
   .put(allowedTo("teacher"), moocAccess, updateMoocValidator, updateMooc)
   .delete(allowedTo("teacher"), moocAccess, deleteMooc);
+
+// The signed-in student's position in the video
+router.put("/:moocId/progress", allowedTo("student"), moocAccess, videoProgressValidator, saveVideoProgress);
 
 module.exports = router;
