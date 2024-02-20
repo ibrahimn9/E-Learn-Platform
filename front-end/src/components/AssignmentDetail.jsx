@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { keys, useMySubmissions } from "../queries";
 import { EmptyState } from "./ui/QueryState";
 import { fileUrl } from "../services/http";
-import { evaluationLabel } from "../forms/schemas";
+import { gradeLabel } from "../forms/schemas";
 import SubmitWorkModal from "./student/SubmitWorkModal";
 
 const actionClass =
@@ -48,8 +48,21 @@ const AssignmentDetail = ({ assignments = [] }) => {
                   </p>
                 </div>
                 <p className="mt-1">
-                  Evaluation: {submitted?.status ? evaluationLabel(submitted.status) : "none yet"}
+                  Grade:{" "}
+                  {gradeLabel(submitted) ? (
+                    <span className="font-medium text-primary">{gradeLabel(submitted)}</span>
+                  ) : (
+                    "none yet"
+                  )}
                 </p>
+                {submitted?.feedback && (
+                  <blockquote className="mt-2 border-l-4 border-blueState bg-gray5 px-3 py-2 text-primary whitespace-pre-line">
+                    <span className="block text-xs font-medium text-gray">
+                      Feedback from your teacher
+                    </span>
+                    {submitted.feedback}
+                  </blockquote>
+                )}
               </div>
               {submitted ? (
                 <a

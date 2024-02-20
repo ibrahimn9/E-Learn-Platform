@@ -1,6 +1,6 @@
 import assignmentService from "../../services/assignment";
 import useZodForm from "../../hooks/useZodForm";
-import { EVALUATIONS, evaluationSchema } from "../../forms/schemas";
+import { DEFAULT_MAX_GRADE, evaluationLabel, evaluationSchema } from "../../forms/schemas";
 import { showServerErrors } from "../../forms/serverErrors";
 import { notifySuccess } from "../../utils/notify";
 import Modal from "../ui/Modal";
@@ -8,14 +8,13 @@ import Alert from "../ui/Alert";
 import Button from "../ui/Button";
 import TextField from "../ui/TextField";
 
-/** Gives (or changes) the evaluation of one student's submission. */
+/** Gives (or changes) the grade of one student's submission, with feedback. */
 const EvaluateModal = ({ assignmentId, submission, onClose, onSaved }) => {
-  const form = useZodForm(evaluationSchema, {
-    // an older free-text evaluation is not one of the choices: start from none
+  const maxGrade = submission.maxGrade ?? DEFAULT_MAX_GRADE;
+  const form = useZodForm(evaluationSchema(maxGrade), {
     defaultValues: {
-      status: EVALUATIONS.some((evaluation) => evaluation.value === submission.status)
-        ? submission.status
-        : "",
+      grade: submission.grade ?? "",
+      feedback: submission.feedback ?? "",
     },
   });
   const {
@@ -24,38 +23,54 @@ const EvaluateModal = ({ assignmentId, submission, onClose, onSaved }) => {
     formState: { errors, isSubmitting },
   } = form;
 
-  const save = handleSubmit(async (values) => {
+  const save = handleSubmit(async ({ grade, feedback }) => {
     try {
       const response = await assignmentService.evaluateSubmission(assignmentId, {
         studentId: submission.studentId,
-        ...values,
+        grade,
+        feedback,
       });
-      notifySuccess(response.data.message, "Evaluation saved");
+      notifySuccess(response.data.message, "Grade saved");
       onSaved();
       onClose();
     } catch (error) {
-      showServerErrors(error, form, {}, "The evaluation could not be saved.");
+      showServerErrors(error, form, {}, "The grade could not be saved.");
     }
   });
 
   return (
-    <Modal title={`Evaluate ${submission.fullName}`} onClose={onClose}>
+    <Modal title={`Grade ${submission.fullName}`} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
-        <TextField label="Evaluation" select error={errors.status?.message} {...register("status")}>
-          <option value="">Choose an evaluation</option>
-          {EVALUATIONS.map((evaluation) => (
-            <option key={evaluation.value} value={evaluation.value}>
-              {evaluation.label}
-            </option>
-          ))}
-        </TextField>
+        {submission.grade == null && submission.status && (
+          <p className="mb-4 text-sm text-gray">
+            Evaluated before grades existed: {evaluationLabel(submission.status)}.
+          </p>
+        )}
+        <TextField
+          label={`Grade (out of ${maxGrade})`}
+          type="number"
+          inputMode="decimal"
+          min={0}
+          max={maxGrade}
+          step="0.25"
+          error={errors.grade?.message}
+          {...register("grade")}
+        />
+        <TextField
+          label="Feedback"
+          multiline
+          rows={5}
+          hint="What was good, what to improve. The student reads it with the grade."
+          error={errors.feedback?.message}
+          {...register("feedback")}
+        />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Saving..." : "Save evaluation"}
+            {isSubmitting ? "Saving..." : "Save grade"}
           </Button>
         </div>
       </form>

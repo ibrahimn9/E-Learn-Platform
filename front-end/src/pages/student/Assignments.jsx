@@ -2,12 +2,14 @@ import { Link } from "react-router-dom";
 import { useMyAssignments } from "../../queries";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
 import useCurrentUser from "../../hooks/useCurrentUser";
+import { gradeLabel } from "../../forms/schemas";
 
 const formatDate = (value) => (value ? new Date(value).toLocaleString() : "No deadline");
 
 /** Status label of one assignment for the student. */
 const statusOf = (item) => {
-  if (item.evaluation) return { label: `Evaluated: ${item.evaluation}`, tone: "text-green-700" };
+  const grade = gradeLabel({ grade: item.grade, maxGrade: item.maxGrade, status: item.evaluation });
+  if (grade) return { label: `Graded: ${grade}`, tone: "text-green-700" };
   if (item.submitted) return { label: "Submitted", tone: "text-blueState" };
   if (item.deadlinePassed) return { label: "Missed", tone: "text-red-700" };
   return { label: "To do", tone: "text-orange-600" };
@@ -51,6 +53,12 @@ const Assignments = () => {
                         <td className="p-3">
                           <p className="font-medium text-primary">{item.name}</p>
                           {item.description && <p className="text-gray">{item.description}</p>}
+                          {item.feedback && (
+                            <p className="mt-1 text-primary whitespace-pre-line">
+                              <span className="font-medium">Feedback: </span>
+                              {item.feedback}
+                            </p>
+                          )}
                         </td>
                         <td className="p-3">
                           <Link

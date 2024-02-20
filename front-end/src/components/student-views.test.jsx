@@ -122,21 +122,40 @@ describe("AssignmentDetail", () => {
       uploadedLink: "/uploads/old.pdf",
     },
   ];
-  const submissions = [{ assignmentId: 13, submitLink: "/uploads/mine.pdf", status: "good" }];
+  const submissions = [
+    {
+      assignmentId: 13,
+      submitLink: "/uploads/mine.pdf",
+      grade: 15.5,
+      maxGrade: 20,
+      feedback: "Clear diagram.\nName the associations.",
+    },
+  ];
 
-  it("shows what was handed in and its evaluation", async () => {
+  it("shows what was handed in, its grade and the feedback", async () => {
     api.on("GET", "/submissions/mine", { data: submissions });
     renderWithProviders(<AssignmentDetail assignments={assignments} />, inModule);
     const done = card("Class diagram");
     await within(done).findByText("Handed in");
-    expect(done).toHaveTextContent("Evaluation: Good");
+    expect(done).toHaveTextContent("Grade: 15.5 / 20");
+    expect(done).toHaveTextContent("Feedback from your teacherClear diagram.");
     expect(within(done).getByRole("link", { name: "See my work" })).toHaveAttribute(
       "href",
       `${API_URL}/uploads/mine.pdf`
     );
     const todo = card("Use cases");
     expect(todo).toHaveTextContent("Not handed in");
-    expect(todo).toHaveTextContent("Evaluation: none yet");
+    expect(todo).toHaveTextContent("Grade: none yet");
+  });
+
+  it("still shows an evaluation given before grades existed", async () => {
+    api.on("GET", "/submissions/mine", {
+      data: [{ assignmentId: 13, submitLink: "/uploads/mine.pdf", status: "good", grade: null }],
+    });
+    renderWithProviders(<AssignmentDetail assignments={assignments} />, inModule);
+    const done = card("Class diagram");
+    await within(done).findByText("Handed in");
+    expect(done).toHaveTextContent("Grade: Good");
   });
 
   it("hands in a file before the deadline", async () => {

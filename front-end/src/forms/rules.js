@@ -50,6 +50,30 @@ export const wholeNumber = (label, min, max) =>
 
 export const groupNumber = wholeNumber("Group number", 1, 99);
 
+/**
+ * A mark from a number input, from `min` (excluded when `above`) to `max`,
+ * with at most two decimals; an empty input is `undefined`, refused unless
+ * `optional` (with the `required` message).
+ */
+export const mark = (label, { min = 0, max, above = false, optional = false, required }) => {
+  const number = z
+    .number({
+      required_error: required ?? `${label} is required`,
+      invalid_type_error: `${label} must be a number`,
+    })
+    .refine((value) => (above ? value > min : value >= min), {
+      message: above ? `${label} must be above ${min}` : `${label} must be ${min} or more`,
+    })
+    .refine((value) => value <= max, { message: `${label} must be at most ${max}` })
+    .refine((value) => Number.isInteger(Math.round(value * 1e6) / 1e4), {
+      message: `${label} has at most two decimals`,
+    });
+  return z.preprocess(
+    (value) => (value === "" || value === null || value === undefined ? undefined : Number(value)),
+    optional ? number.optional() : number
+  );
+};
+
 /** A choice from a select: its value must be one of `values`. */
 export const oneOf = (values, message) =>
   z.string().refine((value) => values.includes(value), { message });

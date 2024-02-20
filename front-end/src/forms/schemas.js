@@ -8,6 +8,7 @@ import {
   groupNumber,
   httpUrl,
   idList,
+  mark,
   newPassword,
   oneOf,
   optionalText,
@@ -168,10 +169,14 @@ export const resourceSchema = z.object({
   ),
 });
 
+/** What an assignment is marked out of when the teacher leaves it. */
+export const DEFAULT_MAX_GRADE = 20;
+
 export const assignmentSchema = z.object({
   name: requiredText("Name", 255),
   description: optionalText("Description", 5000),
   timeEnd: futureDateTime("Deadline"),
+  maxGrade: mark("The maximum grade", { min: 0, above: true, max: 1000, optional: true }),
   file: file({ label: "Statement", accept: DOCUMENT_ACCEPT, maxMb: DOCUMENT_MAX_MB }),
 });
 
@@ -181,6 +186,7 @@ export const submissionSchema = z.object({
 
 // --- evaluations (evaluationValidator) ---
 
+/** The labels of the evaluations given before grades existed. */
 export const EVALUATIONS = [
   { value: "excellent", label: "Excellent" },
   { value: "good", label: "Good" },
@@ -188,13 +194,19 @@ export const EVALUATIONS = [
   { value: "bad", label: "Bad" },
 ];
 
-/** How an evaluation reads: its label, or the stored text for an older free-text one. */
+/** How an older evaluation reads: its label, or the stored text for a free-text one. */
 export const evaluationLabel = (status) =>
   EVALUATIONS.find((evaluation) => evaluation.value === status)?.label ?? status;
 
-export const evaluationSchema = z.object({
-  status: oneOf(
-    EVALUATIONS.map((evaluation) => evaluation.value),
-    "Choose an evaluation"
-  ),
-});
+/** "15 / 20", or the older evaluation's label, or "" when there is none. */
+export const gradeLabel = ({ grade, maxGrade, status } = {}) => {
+  if (grade !== null && grade !== undefined) return `${grade} / ${maxGrade ?? DEFAULT_MAX_GRADE}`;
+  return status ? evaluationLabel(status) : "";
+};
+
+/** A grade between 0 and the assignment's maximum, and optional feedback. */
+export const evaluationSchema = (maxGrade = DEFAULT_MAX_GRADE) =>
+  z.object({
+    grade: mark("The grade", { max: maxGrade, required: "Give a grade" }),
+    feedback: optionalText("Feedback", 5000),
+  });

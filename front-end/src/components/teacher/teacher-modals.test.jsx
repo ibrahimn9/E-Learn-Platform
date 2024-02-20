@@ -140,6 +140,7 @@ describe("AddAssignmentModal", () => {
     expect(sentForm()).toEqual({
       moduleId: "4",
       timeEnd: new Date("2999-06-01T10:00").toISOString(),
+      maxGrade: "20",
       name: "Use cases",
       description: "Library system",
       file,
@@ -214,29 +215,42 @@ describe("EvaluateModal", () => {
       );
     };
 
-  it("starts from the current evaluation and saves the new one", async () => {
-    api.on("POST", "/assignments/12/evaluations", { message: "Evaluation saved" });
+  it("starts from the current grade and saves the new one with feedback", async () => {
+    api.on("POST", "/assignments/12/evaluations", { message: "Evaluation updated successfully" });
     const { user, dialog, onDone } = setup(
-      evaluate({ studentId: 5, fullName: "Lina Haddad", status: "good" })
+      evaluate({ studentId: 5, fullName: "Lina Haddad", grade: 12, maxGrade: 20, feedback: "" })
     );
-    expect(screen.getByRole("dialog", { name: "Evaluate Lina Haddad" })).toBeVisible();
-    expect(within(dialog).getByLabelText("Evaluation")).toHaveValue("good");
-    await user.selectOptions(within(dialog).getByLabelText("Evaluation"), "excellent");
-    await user.click(within(dialog).getByRole("button", { name: "Save evaluation" }));
+    expect(screen.getByRole("dialog", { name: "Grade Lina Haddad" })).toBeVisible();
+    const grade = within(dialog).getByLabelText("Grade (out of 20)");
+    expect(grade).toHaveValue(12);
+    await user.clear(grade);
+    await user.type(grade, "14.5");
+    await user.type(within(dialog).getByLabelText("Feedback"), "Good use cases.");
+    await user.click(within(dialog).getByRole("button", { name: "Save grade" }));
 
-    expect(await screen.findByText("Evaluation saved")).toBeInTheDocument();
-    expect(api.calls[0][2]).toMatchObject({ studentId: 5, status: "excellent" });
+    expect(await screen.findByText("Evaluation updated successfully")).toBeInTheDocument();
+    expect(api.calls[0][2]).toEqual({ studentId: 5, grade: 14.5, feedback: "Good use cases." });
     expect(onDone).toHaveBeenCalled();
   });
 
-  it("asks for an evaluation when there is none yet", async () => {
+  it("asks for a grade within the assignment's maximum", async () => {
     const { user, dialog } = setup(
-      evaluate({ studentId: 6, fullName: "Amine Kaci", status: "accepted" })
+      evaluate({ studentId: 6, fullName: "Amine Kaci", status: "accepted", maxGrade: 10 })
     );
-    await user.click(within(dialog).getByRole("button", { name: "Save evaluation" }));
-    expect(within(dialog).getByLabelText("Evaluation")).toHaveAccessibleDescription(
-      "Choose an evaluation"
-    );
+    expect(dialog).toHaveTextContent("Evaluated before grades existed: accepted.");
+    const grade = within(dialog).getByLabelText("Grade (out of 10)");
+    await user.click(within(dialog).getByRole("button", { name: "Save grade" }));
+    expect(grade).toHaveAccessibleDescription("Give a grade");
+
+    await user.type(grade, "12");
+    await user.click(within(dialog).getByRole("button", { name: "Save grade" }));
+    expect(grade).toHaveAccessibleDescription("The grade must be at most 10");
+
+    await user.clear(grade);
+    await user.type(grade, "7.125");
+    await user.click(within(dialog).getByRole("button", { name: "Save grade" }));
+    expect(grade).toHaveAccessibleDescription("The grade has at most two decimals");
+    expect(api.calls).toHaveLength(0);
   });
 });
 

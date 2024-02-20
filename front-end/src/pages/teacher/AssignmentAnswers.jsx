@@ -5,7 +5,7 @@ import { keys, useSubmissions } from "../../queries";
 import { useParams } from "react-router-dom";
 import { fileUrl } from "../../services/http";
 import EvaluateModal from "../../components/teacher/EvaluateModal";
-import { evaluationLabel } from "../../forms/schemas";
+import { gradeLabel } from "../../forms/schemas";
 
 const AssignmentAnswers = () => {
   const { idAssignment } = useParams();
@@ -26,7 +26,7 @@ const AssignmentAnswers = () => {
                 <th className="w-1/4 p-2">Email Address</th>
                 <th className="w-1/4 p-2">Group</th>
                 <th className="w-1/4 p-2">Attachment</th>
-                <th className="w-1/4 p-2">Evaluation</th>
+                <th className="w-1/4 p-2">Grade</th>
               </tr>
             </thead>
             <tbody>
@@ -51,9 +51,9 @@ const AssignmentAnswers = () => {
                       type="button"
                       className="py-1 px-4 bg-gray5 text-primary font-medium rounded-md hover:bg-gray4"
                       onClick={() => setEvaluating(st)}
-                      aria-label={`Evaluate ${st.fullName}`}
+                      aria-label={`Grade ${st.fullName}`}
                     >
-                      {st.status ? `${evaluationLabel(st.status)} · change` : "Evaluate"}
+                      {gradeLabel(st) ? `${gradeLabel(st)} · change` : "Grade"}
                     </button>
                   </td>
                 </tr>

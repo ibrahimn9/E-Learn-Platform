@@ -1,6 +1,6 @@
 import assignmentService from "../../services/assignment";
 import useZodForm from "../../hooks/useZodForm";
-import { assignmentSchema } from "../../forms/schemas";
+import { DEFAULT_MAX_GRADE, assignmentSchema } from "../../forms/schemas";
 import { showServerErrors } from "../../forms/serverErrors";
 import { DOCUMENT_ACCEPT, DOCUMENT_MAX_MB } from "../../constants/uploads";
 import { localInputToIso, nowLocalInput } from "../../utils/datetime";
@@ -14,7 +14,7 @@ import FileField from "../ui/FileField";
 /** Publishes an assignment (statement file + deadline) in a module. */
 const AddAssignmentModal = ({ moduleId, onClose, onCreated }) => {
   const form = useZodForm(assignmentSchema, {
-    defaultValues: { name: "", description: "", timeEnd: "", file: undefined },
+    defaultValues: { name: "", description: "", timeEnd: "", maxGrade: "", file: undefined },
   });
   const {
     register,
@@ -22,11 +22,14 @@ const AddAssignmentModal = ({ moduleId, onClose, onCreated }) => {
     formState: { errors, isSubmitting },
   } = form;
 
-  const save = handleSubmit(async ({ timeEnd, ...values }) => {
+  const save = handleSubmit(async ({ timeEnd, maxGrade, ...values }) => {
     const formData = new FormData();
     formData.append("moduleId", moduleId);
     formData.append("timeEnd", localInputToIso(timeEnd));
-    Object.entries(values).forEach(([key, value]) => formData.append(key, value));
+    formData.append("maxGrade", String(maxGrade ?? DEFAULT_MAX_GRADE));
+    Object.entries(values).forEach(([key, value]) => {
+      if (value !== undefined) formData.append(key, value);
+    });
     try {
       const response = await assignmentService.create(formData);
       notifySuccess(response.data?.message, "Assignment created");
@@ -55,6 +58,17 @@ const AddAssignmentModal = ({ moduleId, onClose, onCreated }) => {
           min={nowLocalInput()}
           error={errors.timeEnd?.message}
           {...register("timeEnd")}
+        />
+        <TextField
+          label="Marked out of"
+          type="number"
+          inputMode="decimal"
+          min={1}
+          step="1"
+          placeholder={String(DEFAULT_MAX_GRADE)}
+          hint={`The highest grade; ${DEFAULT_MAX_GRADE} when left empty.`}
+          error={errors.maxGrade?.message}
+          {...register("maxGrade")}
         />
         <FileField
           label="Statement"
