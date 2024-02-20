@@ -22,6 +22,8 @@ const pool = mysql.createPool({
 	waitForConnections: true, // queue requests when all connections are busy
 	queueLimit: 0,
 	timezone: "Z",
+	// DECIMAL columns (grades) as numbers, not strings
+	decimalNumbers: true,
 });
 
 pool.on("connection", (connection) => {

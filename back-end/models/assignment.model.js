@@ -1,17 +1,19 @@
 const db = require("../config/database");
 class Assignment {
   // constructor
-  constructor(name, description, teacherId, moduleId, timeEnd, uploadedLink) {
+  constructor(name, description, teacherId, moduleId, timeEnd, uploadedLink, maxGrade = 20) {
     this.name = name;
     this.description = description;
     this.teacherId = teacherId;
     this.moduleId = moduleId;
     this.timeEnd = timeEnd || null;
     this.uploadedLink = uploadedLink;
+    this.maxGrade = maxGrade;
   }
   save(conn = db) {
     return conn.execute(
-      `INSERT INTO assignments (name,description,teacher_id,module_id,time_end,uploaded_link) VALUES (?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO assignments (name, description, teacher_id, module_id, time_end, uploaded_link, max_grade)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
         this.name,
         this.description,
@@ -19,6 +21,7 @@ class Assignment {
         this.moduleId,
         this.timeEnd,
         this.uploadedLink,
+        this.maxGrade,
       ]
     );
   }
@@ -26,7 +29,7 @@ class Assignment {
     teacherId = teacherId || null;
     moduleId = moduleId || null;
     return db.execute(
-      "SELECT ass.id, ass.name ,ass.description ,ass.time_end,ass.time_begin,ass.uploaded_link, modules.name AS ModuleName ,modules.semester,t.full_name AS TeacherName FROM assignments AS ass LEFT JOIN modules ON ass.module_id =modules.id  LEFT JOIN users t ON t.id = ass.teacher_id  WHERE  (ass.teacher_id  LIKE ? OR ? IS NULL) AND (ass.module_id = ? OR ? IS NULL)",
+      "SELECT ass.id, ass.name ,ass.description ,ass.time_end,ass.time_begin,ass.uploaded_link, ass.max_grade, modules.name AS ModuleName ,modules.semester,t.full_name AS TeacherName FROM assignments AS ass LEFT JOIN modules ON ass.module_id =modules.id  LEFT JOIN users t ON t.id = ass.teacher_id  WHERE  (ass.teacher_id  LIKE ? OR ? IS NULL) AND (ass.module_id = ? OR ? IS NULL)",
       [teacherId, teacherId, moduleId, moduleId]
     );
   }
@@ -41,7 +44,7 @@ class Assignment {
   static findById(id) {
     return db.execute(
       `SELECT ass.id, ass.name, ass.description, ass.time_begin, ass.time_end,
-              ass.uploaded_link, ass.module_id, ass.teacher_id,
+              ass.uploaded_link, ass.module_id, ass.teacher_id, ass.max_grade,
               modules.name AS ModuleName, modules.semester,
               t.full_name AS TeacherName,
               (SELECT f.id FROM files f
@@ -58,23 +61,24 @@ class Assignment {
   static deleteById(id) {
     return db.execute("DELETE FROM  assignments WHERE id = ?", [id]);
   }
-  static updateAssignment(id, name, description, moduleId, endTime) {
-    name = name || null;
-    endTime = endTime || null;
-    description = description || null;
-    moduleId = moduleId || null;
+  static updateAssignment(id, name, description, moduleId, endTime, maxGrade) {
     return db.execute(
-      "UPDATE assignments SET name = IFNULL(?, name),  time_end = IFNULL(?, time_end),description = IFNULL(?, description) ,module_id = IFNULL(?, module_id) WHERE id = ?",
-      [name, endTime, description, moduleId, id]
+      `UPDATE assignments
+          SET name = IFNULL(?, name), time_end = IFNULL(?, time_end),
+              description = IFNULL(?, description), module_id = IFNULL(?, module_id),
+              max_grade = IFNULL(?, max_grade)
+        WHERE id = ?`,
+      [name || null, endTime || null, description || null, moduleId || null, maxGrade ?? null, id]
     );
   }
+
   /** Every assignment of the student's modules, with their submission state. */
   static findForStudent(studentId) {
     return db.execute(
       `SELECT a.id, a.name, a.description, a.time_begin, a.time_end, a.module_id,
               m.name AS moduleName,
               (s.id IS NOT NULL) AS submitted,
-              ar.status AS evaluation,
+              ar.status AS evaluation, ar.grade, ar.feedback, a.max_grade,
               (a.time_end IS NOT NULL AND a.time_end < NOW()) AS deadlinePassed
          FROM student_profiles st
          JOIN module_cohorts mca ON mca.cohort_id = st.cohort_id

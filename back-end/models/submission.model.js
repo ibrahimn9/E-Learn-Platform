@@ -17,8 +17,10 @@ class Submission {
   /** The submissions of one student, with the teacher's evaluation if any. */
   static findByStudentId(studentId) {
     return db.execute(
-      `SELECT sub.id, sub.student_id, sub.assignment_id, sub.taken, sub.submit_link, r.status
+      `SELECT sub.id, sub.student_id, sub.assignment_id, sub.taken, sub.submit_link,
+              r.status, r.grade, r.feedback, a.max_grade
          FROM submissions sub
+         JOIN assignments a ON a.id = sub.assignment_id
          LEFT JOIN assignment_results r
            ON r.assignment_id = sub.assignment_id AND r.student_id = sub.student_id
         WHERE sub.student_id = ?`,
@@ -29,7 +31,7 @@ class Submission {
   static findByAssignmentId(assignmentId) {
     return db.execute(
       `SELECT sub.id, sub.student_id, sub.assignment_id, sub.taken, sub.submit_link,
-              s.full_name, s.email, c.group_number, r.status
+              s.full_name, s.email, c.group_number, r.status, r.grade, r.feedback
          FROM submissions sub
          JOIN users s ON s.id = sub.student_id
          LEFT JOIN student_profiles sp ON sp.user_id = s.id

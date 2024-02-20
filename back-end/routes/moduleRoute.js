@@ -1,4 +1,6 @@
 const express = require("express");
+const { query } = require("express-validator");
+const validate = require("../middlewares/validator");
 const { validateIdParams } = require("../validators/common");
 const { protect, allowedTo } = require("../middlewares/auth");
 const { requireModuleAccess, moduleOf } = require("../middlewares/access");
@@ -16,6 +18,7 @@ const { listModuleQuizzes } = require("../controllers/quizController");
 const { listModuleAssignments } = require("../controllers/assignmentController");
 const { listMyModuleResults } = require("../controllers/resultController");
 const { getModuleProgress } = require("../controllers/progressController");
+const { getGradebook } = require("../controllers/gradebookController");
 const {
   createModuleValidator,
   updateModuleValidator,
@@ -50,6 +53,16 @@ router.get("/:moduleId/moocs", moduleAccess, listModuleMoocs);
 router.get("/:moduleId/resources", moduleAccess, listModuleResources);
 router.get("/:moduleId/quizzes", moduleAccess, listModuleQuizzes);
 router.get("/:moduleId/assignments", moduleAccess, listModuleAssignments);
+
+// Every student's marks, for the module's teachers (?format=csv to download)
+router.get(
+  "/:moduleId/gradebook",
+  allowedTo("teacher", "admin"),
+  moduleAccess,
+  query("format").optional().isIn(["json", "csv"]).withMessage("format must be json or csv"),
+  validate,
+  getGradebook
+);
 
 // The signed-in student's own quiz results and reading progress
 router.get("/:moduleId/results", allowedTo("student"), moduleAccess, listMyModuleResults);

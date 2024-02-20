@@ -31,7 +31,7 @@ const getAssignment = async (id) => {
  * the upload middleware).
  * @returns {Promise<number>} the assignment id
  */
-const createAssignment = async ({ name, description, moduleId, timeEnd }, file, teacherId) => {
+const createAssignment = async ({ name, description, moduleId, timeEnd, maxGrade }, file, teacherId) => {
 	const endDate = futureDate(timeEnd);
 	const uploadedLink = file ? `/uploads/${file.filename}` : null;
 	return withTransaction(async (conn) => {
@@ -41,7 +41,8 @@ const createAssignment = async ({ name, description, moduleId, timeEnd }, file, 
 			teacherId,
 			moduleId,
 			endDate,
-			uploadedLink
+			uploadedLink,
+			maxGrade ?? 20
 		);
 		const [{ insertId }] = await assignment.save(conn);
 		if (file) {
@@ -52,12 +53,18 @@ const createAssignment = async ({ name, description, moduleId, timeEnd }, file, 
 };
 
 /** Moving the assignment to another module needs access to that module too. */
-const updateAssignment = async (id, { name, description, moduleId, timeEnd }, user, role) => {
+const updateAssignment = async (id, { name, description, moduleId, timeEnd, maxGrade }, user, role) => {
 	const endDate = timeEnd ? futureDate(timeEnd) : null;
 	if (moduleId) {
 		await assertModuleAccess(user, role, moduleId, "You do not have access to the target module");
 	}
-	await Assignment.updateAssignment(id, name, description, moduleId, endDate);
+	if (maxGrade !== undefined) {
+		const [[highest]] = await AssignmentResult.highestGrade(id);
+		if (highest?.grade > maxGrade) {
+			throw new ApiError(`A student already has ${highest.grade}: the maximum grade cannot be lower`, 409);
+		}
+	}
+	await Assignment.updateAssignment(id, name, description, moduleId, endDate, maxGrade);
 };
 
 /** Submissions, evaluations and files go with it. */
@@ -142,16 +149,29 @@ const submissionsOfAssignment = async (assignmentId) => {
 };
 
 /**
- * Records (or changes) the evaluation of a student's submission.
+ * Records (or changes) the evaluation of a student's submission: a grade
+ * out of the assignment's maximum, written feedback, or both (an older
+ * free-text status is still accepted).
  * @returns {Promise<{ created: boolean }>}
  */
-const evaluate = async (assignmentId, { studentId, status }) => {
+const evaluate = async (assignmentId, { studentId, grade, feedback, status }, graderId = null) => {
+	const assignment = await getAssignment(assignmentId);
+	if (grade !== undefined && grade !== null && grade > assignment.maxGrade) {
+		const error = new ApiError(`The grade must be at most ${assignment.maxGrade}`, 400);
+		error.details = { errors: [{ field: "grade", message: error.message }] };
+		throw error;
+	}
 	const [[submission]] = await Submission.findByStudentIdAndAssignmentId(assignmentId, studentId);
 	if (!submission) throw new ApiError("There is no submission for that", 404);
 	const [existing] = await AssignmentResult.findByAssignmentAndStudent(assignmentId, studentId);
 	// one evaluation per student and assignment: the upsert stays correct
 	// even when two evaluations of the same pair race each other
-	await new AssignmentResult(assignmentId, studentId, status).upsert();
+	await new AssignmentResult(assignmentId, studentId, {
+		status: status || null,
+		grade: grade ?? null,
+		feedback: feedback?.trim() || null,
+		gradedBy: graderId,
+	}).upsert();
 	return { created: existing.length === 0 };
 };
 

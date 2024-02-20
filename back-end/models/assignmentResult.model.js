@@ -1,24 +1,22 @@
 const db = require("../config/database");
+/** The evaluation of a student's work: a grade, feedback, or an older free-text status. */
 class AssignmentResult {
-  // constructor
-  constructor(assignmentId, studentId, status) {
+  constructor(assignmentId, studentId, { status = null, grade = null, feedback = null, gradedBy = null } = {}) {
     this.assignmentId = assignmentId;
     this.studentId = studentId;
     this.status = status;
+    this.grade = grade;
+    this.feedback = feedback;
+    this.gradedBy = gradedBy;
   }
-  // Insert the evaluation, or replace the status of an existing one
+  /** Insert the evaluation, or replace an existing one. */
   upsert() {
     return db.execute(
-      `INSERT INTO assignment_results (assignment_id, student_id, status) VALUES (?, ?, ?)
-       ON DUPLICATE KEY UPDATE status = VALUES(status)`,
-      [this.assignmentId, this.studentId, this.status]
-    );
-  }
-
-  save() {
-    return db.execute(
-      `INSERT INTO assignment_results (assignment_id,student_id,status) VALUES (?,?,?) `,
-      [this.assignmentId, this.studentId, this.status]
+      `INSERT INTO assignment_results (assignment_id, student_id, status, grade, feedback, graded_by)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE status = VALUES(status), grade = VALUES(grade),
+         feedback = VALUES(feedback), graded_by = VALUES(graded_by)`,
+      [this.assignmentId, this.studentId, this.status, this.grade, this.feedback, this.gradedBy]
     );
   }
 
@@ -31,21 +29,20 @@ class AssignmentResult {
   }
   static findByAssignmentId(id) {
     return db.execute(
-      "SELECT ar.status,ass.name,ass.description,ass.time_begin,ass.time_end,s.full_name FROM assignment_results AS ar LEFT JOIN users AS s ON s.id = ar.student_id LEFT JOIN assignments AS ass ON ar.assignment_id = ass.id  WHERE ar.assignment_id = ? ",
+      "SELECT ar.status, ar.grade, ar.feedback, ass.max_grade, ass.name,ass.description,ass.time_begin,ass.time_end,s.full_name FROM assignment_results AS ar LEFT JOIN users AS s ON s.id = ar.student_id LEFT JOIN assignments AS ass ON ar.assignment_id = ass.id  WHERE ar.assignment_id = ? ",
       [id]
     );
+  }
+  /** The best grade given for an assignment, so its maximum cannot go below it. */
+  static highestGrade(assignmentId) {
+    return db.execute("SELECT MAX(grade) AS grade FROM assignment_results WHERE assignment_id = ?", [
+      assignmentId,
+    ]);
   }
   static findByAssignmentAndStudent(assignmentId, studentId) {
     return db.execute(
       "SELECT * FROM assignment_results WHERE assignment_id = ? AND student_id = ?",
       [assignmentId, studentId]
-    );
-  }
-
-  static updateStatus(assignmentId, studentId, status) {
-    return db.execute(
-      "UPDATE assignment_results SET status = ? WHERE assignment_id = ? AND student_id = ?",
-      [status, assignmentId, studentId]
     );
   }
 }
