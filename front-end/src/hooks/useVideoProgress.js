@@ -24,12 +24,12 @@ const useVideoProgress = (moduleId, mooc, saved) => {
   const lastSaved = useRef(0);
 
   const mutation = useMutation({
-    mutationFn: ({ position, completed }) =>
+    mutationFn: (/** @type {{ position: number, completed: boolean }} */ { position, completed }) =>
       progress.saveVideoProgress(mooc.id, { position, completed }),
     onSuccess: (response) => {
       const entry = response.data.data;
       let newlyWatched = false;
-      queryClient.setQueryData(progressKey, (data) => {
+      queryClient.setQueryData(progressKey, (/** @type {any} */ data) => {
         if (!data) return data;
         const before = data.videos.find((video) => video.moocId === entry.moocId);
         newlyWatched = entry.completed && !before?.completed;
