@@ -1,6 +1,9 @@
 import axios from "axios";
 
-/** Origin of the API, from VITE_API_URL (see .env.example). */
+/**
+ * Origin of the API, from VITE_API_URL (see .env.example). "/" means the
+ * page's own origin, when a web server forwards /api to the API.
+ */
 export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(
   /\/+$/,
   ""

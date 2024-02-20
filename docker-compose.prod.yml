@@ -1,0 +1,144 @@
+# Production stack: built images, no source mounts, no demo data.
+#
+#   cp .env.production.example .env.production   # then fill it in
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+#   web      nginx: the React build, and /api, /uploads, /videos, /img
+#            forwarded to the API (the only port published)
+#   api      Express API (runs as an unprivileged user)
+#   worker   video processing jobs, from the Redis queue
+#   migrate  applies database migrations, then exits; api waits for it
+#   mysql    MySQL 8, data in the mysql-data volume
+#   redis    job queue
+#
+# Uploaded files live in the "storage" volume, shared by api and worker.
+# Put a TLS-terminating proxy (Caddy, Traefik, a cloud load balancer) in
+# front of "web", and see docs/deployment.md for the rest.
+
+x-api-env: &api-env
+  NODE_ENV: production
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  PORT: 3000
+  # the public address of the site: links in emails, CORS and CSRF origin
+  FRONTEND_URL: ${PUBLIC_URL:?set PUBLIC_URL, e.g. https://learn.example.com}
+  API_URL: ${PUBLIC_URL}
+  # nginx in front of the API, plus any proxy in front of nginx
+  TRUST_PROXY: ${TRUST_PROXY:-1}
+  STORAGE_DIR: /data
+  DB_HOST: mysql
+  DB_PORT: 3306
+  DB_USER: ${DB_USER:-elearn}
+  DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+  DB_NAME: ${DB_NAME:-elearn}
+  DB_CONNECT_RETRIES: 15
+  JWT_SECRET_KEY: ${JWT_SECRET_KEY:?set JWT_SECRET_KEY to a long random string}
+  JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+  EMAIL_HOST: ${EMAIL_HOST:?set EMAIL_HOST (SMTP server)}
+  EMAIL_PORT: ${EMAIL_PORT:-587}
+  EMAIL_USER: ${EMAIL_USER:-}
+  EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
+  EMAIL_FROM: ${EMAIL_FROM:?set EMAIL_FROM, e.g. E-Learn <no-reply@example.com>}
+  EMAIL_LOGO_URL: ${EMAIL_LOGO_URL:-}
+  EMAIL_SUPPORT: ${EMAIL_SUPPORT:-}
+  APP_NAME: ${APP_NAME:-E-Learn}
+  REDIS_URL: redis://redis:6379
+  WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-1}
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    # lets the app's (non-SUPER) user create the triggers of migration 007
+    command: ["--log-bin-trust-function-creators=1"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-elearn}
+      MYSQL_USER: ${DB_USER:-elearn}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # over TCP: the socket answers while the init scripts still run with
+      # networking off, before the server other containers reach is up
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: .
+      dockerfile: back-end/Dockerfile
+    image: ${IMAGE_PREFIX:-elearn}-api:${IMAGE_TAG:-latest}
+    command: ["node", "scripts/migrate.js"]
+    environment: *api-env
+    restart: "no"
+    healthcheck:
+      disable: true
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  api:
+    image: ${IMAGE_PREFIX:-elearn}-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment: *api-env
+    volumes:
+      - storage:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  worker:
+    image: ${IMAGE_PREFIX:-elearn}-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    command: ["node", "worker.js"]
+    environment: *api-env
+    volumes:
+      - storage:/data
+    # the image's health check probes the API, which the worker does not
+    # serve: the worker touches a file every 10 s while connected to Redis
+    healthcheck:
+      test: ["CMD-SHELL", "find /tmp/elearn-worker.alive -mmin -1 | grep -q ."]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: front-end/Dockerfile
+    image: ${IMAGE_PREFIX:-elearn}-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: http://api:3000
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
+  redis-data:
+  storage:

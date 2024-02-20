@@ -1,0 +1,28 @@
+# Build context is the repository root (one lockfile for every workspace).
+# Send only what the images need.
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/coverage
+**/dist
+**/*.log
+.git
+.github
+.husky
+.vscode
+.idea
+improvments
+docs
+e2e/test-results
+e2e/playwright-report
+back-end/public/uploads/*
+back-end/public/videos/*
+back-end/public/img/*
+back-end/tests
+front-end/src/test
+**/*.test.js
+**/*.test.jsx
+**/Dockerfile
+**/.dockerignore
+docker-compose*.yml

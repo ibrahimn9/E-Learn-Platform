@@ -21,5 +21,7 @@ To set up the project locally, follow these steps:
 2. Install dependencies using `npm install`.
 3. Start the development server using `npm start`.
 
+To run it in production, see the [deployment guide](docs/deployment.md).
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
