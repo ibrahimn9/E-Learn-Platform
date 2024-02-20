@@ -1,0 +1,94 @@
+# Changelog
+
+Every notable change of E-Learn, newest first. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html): a major version
+for changes that need action from those who run it (a breaking API change, a
+new required variable), a minor one for features, a patch for fixes.
+
+Add a line under **Unreleased** in the pull request that makes the change;
+`npm run release -- <version>` turns that section into the next release (see
+[CONTRIBUTING.md](CONTRIBUTING.md#releases)).
+
+## [Unreleased]
+
+The first versioned release: the prototype of 2024 reworked into a
+maintainable, tested and deployable application.
+
+### Added
+
+- Production Docker images for the API and the web app (nginx serving the
+  build and forwarding the API), `docker-compose.prod.yml` and a
+  [deployment guide](docs/deployment.md).
+- A one-command development stack (`docker compose up`) with MySQL, MailHog
+  and, optionally, Redis and a worker.
+- Versioned SQL migrations (`npm run db:migrate`) and an idempotent seed
+  script, with `--admin-only` for production installs.
+- Video uploads processed in a background job: H.264/AAC MP4 at most 720p,
+  a thumbnail and the duration, through Redis and `npm run worker` in
+  production.
+- Invitations by email for imported students and new teachers, email
+  verification and password reset, with one template per email.
+- Pagination, sorting and filtering on every list endpoint.
+- Server-side quiz rules: time window, duration, a single attempt, scoring
+  of multiple-answer questions as sets.
+- Students can replace a submission until the deadline; a list of all their
+  assignments.
+- Health check at `GET /api/v1/health`, structured JSON logs with a request
+  id, graceful shutdown.
+- An error boundary, 404 and 403 pages, loading skeletons, empty states and
+  toasts in the web app; a responsive layout and a URL for each module tab.
+- Tests: Jest unit and Supertest integration tests for the API, Vitest and
+  Testing Library for the web app, Playwright journeys for the three roles,
+  with coverage floors enforced in CI.
+- GitHub Actions CI: lint, format, type-check, tests, coverage, build,
+  end-to-end tests, a secret scan and a smoke test of the production images.
+- npm workspaces with one lockfile, git hooks (lint-staged, commit message
+  and secret checks), a contributing guide, a security policy, issue and
+  pull request templates.
+
+### Changed
+
+- The API is organised around REST resources under `/api/v1`, with routes,
+  validators, controllers, services and models in separate layers, and one
+  response envelope (`{ message, data }`, errors as
+  `{ status, message, errors }`).
+- One naming convention across the schema and the API, and a single
+  `users` table for every role.
+- Configuration is read and validated in one place; every variable is
+  listed in `.env.example`.
+- The web app fetches data with TanStack Query, validates forms with React
+  Hook Form and Zod, loads each role's area on demand, and works with a
+  keyboard and a screen reader.
+- Files are stored on local disk, in `STORAGE_DIR`, instead of Google Drive.
+- Dependencies are pinned to exact versions.
+
+### Fixed
+
+- Quiz scoring, end time and duration checks, and results for teachers.
+- CSV imports of students and teachers, moving students between cohorts,
+  module and teacher lists that returned a single row.
+- Crashes of the API on database errors, wrong HTTP status codes and
+  internal errors sent to clients.
+- Dates handled in UTC end to end.
+- Files deleted from disk with their records.
+- Many broken calls, crashes and typos in the web app.
+
+### Security
+
+- Removed a leaked Google service-account key, CSV files with plaintext
+  passwords and hard-coded passwords from the repository. **They remain in
+  the git history: rotate those credentials.**
+- Sessions in an httpOnly, SameSite cookie, revoked on sign-out and password
+  reset; CSRF protection on state-changing requests.
+- One-time tokens are hashed, scoped and expire; reset tokens are no longer
+  returned by the API, and the API no longer reveals which emails exist.
+- Every route requires authentication and the right role, and checks that
+  the user belongs to the module the resource is part of; correct answers
+  are hidden from students.
+- Uploaded files are served only to users allowed to see them, with
+  sanitised names and type and size limits.
+- A configured CORS origin, helmet headers, body size limits, rate limits on
+  sign-in and email endpoints, and a password policy.
+
+[Unreleased]: https://github.com/ibrahimn9/E-Learn-Platform/commits/master

@@ -67,7 +67,8 @@ npm run test:coverage # the tests again, failing under the coverage floors
 npm run test:e2e      # the browser journeys; needs a migrated, seeded database (see e2e/README.md)
 ```
 
-7. Open a pull request and fill in its template. CI must be green before review.
+7. Note the change under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) when users or those running E-Learn would notice it.
+8. Open a pull request and fill in its template. CI must be green before review.
 
 ## Commit messages
 
@@ -96,6 +97,21 @@ Run `git config commit.template .gitmessage` once to get these reminders in your
 - Work on a short-lived branch named after the change (`gradebook-export`, `fix-quiz-timer`) and merge it through a pull request.
 - Pull requests are merged with **squash and merge** when their commits are work in progress, so the pull request title becomes the commit subject (it follows the rules above); a branch whose commits are each meaningful is merged as is, rebased on `master`.
 - Delete the branch once merged.
+
+## Releases
+
+Versions follow [Semantic Versioning](https://semver.org): a major version when those who run E-Learn must act (a breaking API change, a new required variable, a migration that needs downtime), a minor one for features, a patch for fixes. Releases are cut from `master` by a maintainer:
+
+```bash
+npm run release -- 1.2.0     # CHANGELOG.md: Unreleased becomes 1.2.0; every package.json gets the version
+git commit -am "Release 1.2.0"
+git tag -a v1.2.0 -m "E-Learn 1.2.0"
+git push origin master v1.2.0
+```
+
+The tag starts the [release workflow](.github/workflows/release.yml): it runs the whole CI pipeline on the tagged commit, pushes the `elearn-api` and `elearn-web` images to the GitHub Container Registry (tagged with the version and `latest`), and publishes a GitHub release with that version's changelog section as notes.
+
+Dependencies stay pinned to exact versions and are updated on purpose, in their own pull request, rather than by a bot; run `npm run audit` before a release to see known vulnerabilities in the production dependencies.
 
 ## Style
 

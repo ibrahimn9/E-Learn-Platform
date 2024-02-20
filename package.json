@@ -1,5 +1,6 @@
 {
   "name": "e-learn-platform",
+  "version": "0.9.0",
   "private": true,
   "description": "E-Learn: courses, quizzes and assignments for a school. API, web app and end-to-end tests in one repository.",
   "license": "MIT",
@@ -28,7 +29,8 @@
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build",
     "audit": "npm run audit -w back-end -w front-end",
     "test:scripts": "node --test scripts/*.test.mjs",
-    "secrets": "gitleaks detect --redact --no-banner --config .gitleaks.toml"
+    "secrets": "gitleaks detect --redact --no-banner --config .gitleaks.toml",
+    "release": "node scripts/release.mjs"
   },
   "devDependencies": {
     "concurrently": "8.2.2",
