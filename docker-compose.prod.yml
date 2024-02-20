@@ -85,6 +85,11 @@ services:
     command: ["node", "scripts/migrate.js"]
     environment: *api-env
     restart: "no"
+    # Docker fills an empty volume from the image when a container first
+    # mounts it; api and worker starting together would both try at once.
+    # Mounting it here, before them, fills it a single time.
+    volumes:
+      - storage:/data
     healthcheck:
       disable: true
     depends_on:
