@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { FaChevronRight, FaChevronDown } from "react-icons/fa";
-import { ImRadioUnchecked } from "react-icons/im";
+import { ImRadioUnchecked, ImCheckmark } from "react-icons/im";
 import { fileUrl } from "../services/http";
 
 /**
  * The outline of one or more modules beside their content: chapters that
- * unfold into their documents. The first chapter starts open.
+ * unfold into their documents. The first chapter starts open; documents
+ * whose id is in `finished` are ticked.
  */
-const CourseOutline = ({ modules = [], className = "" }) => {
+const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
+  const done = new Set(finished);
   // chapters the reader opened or closed; the others follow the default
   const [toggled, setToggled] = useState({});
   const firstChapterId = modules[0]?.chapters?.[0]?.id;
@@ -45,7 +47,12 @@ const CourseOutline = ({ modules = [], className = "" }) => {
                       <ul id={listId} className="mt-1 ml-6 space-y-1">
                         {chapter.documents.map((doc) => (
                           <li key={doc.id} className="flex items-center gap-2">
-                            <ImRadioUnchecked className="text-gray shrink-0" aria-hidden="true" />
+                            {done.has(doc.id) ? (
+                              <ImCheckmark className="text-green-600 shrink-0" aria-hidden="true" />
+                            ) : (
+                              <ImRadioUnchecked className="text-gray shrink-0" aria-hidden="true" />
+                            )}
+                            {done.has(doc.id) && <span className="sr-only">Finished:</span>}
                             <a
                               href={fileUrl(doc.file)}
                               target="_blank"

@@ -3,6 +3,7 @@ import { useStudentModules } from "../../queries";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
 import { Link } from "react-router-dom";
 import useCurrentUser from "../../hooks/useCurrentUser";
+import ProgressBar from "../../components/ui/ProgressBar";
 
 const Home = () => {
   const { user } = useCurrentUser();
@@ -38,6 +39,16 @@ const Home = () => {
                         <span className="block pt-4 pb-2 font-medium text-primary text-center">
                           {module.name}
                         </span>
+                        {module.progress?.total > 0 && (
+                          <ProgressBar
+                            label={
+                              module.progress.percent === 100
+                                ? "Completed"
+                                : `${module.progress.finished} of ${module.progress.total} finished`
+                            }
+                            percent={module.progress.percent}
+                          />
+                        )}
                       </Link>
                     </li>
                   ))}

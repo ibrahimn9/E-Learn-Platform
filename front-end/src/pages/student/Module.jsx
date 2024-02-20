@@ -5,7 +5,8 @@ import QuizDetail from "../../components/QuizDetail";
 import AssignmentDetail from "../../components/AssignmentDetail";
 import DocumentDetails from "../../components/DocumentDetails";
 import CourseOutline from "../../components/CourseOutline";
-import { useModuleContent } from "../../queries";
+import { useModuleContent, useModuleProgress } from "../../queries";
+import ProgressBar from "../../components/ui/ProgressBar";
 import QueryState from "../../components/ui/QueryState";
 import TabLinks from "../../components/ui/TabLinks";
 
@@ -23,6 +24,8 @@ const Module = () => {
   const { id, moduleId, tab = "" } = useParams();
   const moduleQuery = useModuleContent(moduleId);
   const moduleData = moduleQuery.data ?? null;
+  const progress = useModuleProgress(moduleId).data;
+  const summary = progress?.summary;
   const base = `/student/${id}/modules/${moduleId}`;
 
   // an unknown tab in the URL falls back to the module's first page
@@ -31,7 +34,16 @@ const Module = () => {
   return (
     <div className="py-6 xl:grid xl:grid-cols-[minmax(0,1fr)_260px] xl:gap-6 xl:items-start">
       <div>
-        <h1 className="text-2xl font-bold text-primary mb-6">{moduleData?.name}</h1>
+        <h1 className="text-2xl font-bold text-primary mb-2">{moduleData?.name}</h1>
+        {summary?.total > 0 ? (
+          <ProgressBar
+            className="mb-6 max-w-md"
+            label={`${summary.finished} of ${summary.total} documents and videos finished`}
+            percent={summary.percent}
+          />
+        ) : (
+          <div className="mb-4" />
+        )}
         <TabLinks
           label="Module content"
           tabs={TABS.map((item) => ({
@@ -53,6 +65,7 @@ const Module = () => {
       </div>
       <CourseOutline
         modules={moduleData ? [moduleData] : []}
+        finished={progress?.documents}
         className="hidden xl:block sticky top-20"
       />
     </div>

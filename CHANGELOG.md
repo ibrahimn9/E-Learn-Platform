@@ -34,6 +34,9 @@ maintainable, tested and deployable application.
   of multiple-answer questions as sets.
 - Students can replace a submission until the deadline; a list of all their
   assignments.
+- Learning progress kept on the server: finished documents, and the place
+  reached in each video, where playback resumes; a video counts as watched
+  at 90%. Each module shows how much of it a student finished.
 - Health check at `GET /api/v1/health`, structured JSON logs with a request
   id, graceful shutdown.
 - An error boundary, 404 and 403 pages, loading skeletons, empty states and

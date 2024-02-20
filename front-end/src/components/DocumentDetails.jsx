@@ -6,6 +6,7 @@ import { FaChevronDown, FaChevronRight } from "react-icons/fa";
 import images from "../constants/images";
 import progress from "../services/progress";
 import { fileUrl } from "../services/http";
+import ProgressBar from "./ui/ProgressBar";
 
 const DocumentDetails = ({ chapters = [] }) => {
   const { moduleId } = useParams();
@@ -13,7 +14,7 @@ const DocumentDetails = ({ chapters = [] }) => {
   const queryClient = useQueryClient();
   const progressKey = keys.moduleProgress(moduleId);
   // finished documents are stored on the server, per student
-  const finished = new Set(useModuleProgress(moduleId).data ?? []);
+  const finished = new Set(useModuleProgress(moduleId).data?.documents ?? []);
 
   // the first chapter starts open
   useEffect(() => {
@@ -31,13 +32,21 @@ const DocumentDetails = ({ chapters = [] }) => {
     onMutate: async ({ docId, next }) => {
       await queryClient.cancelQueries({ queryKey: progressKey });
       const previous = queryClient.getQueryData(progressKey);
-      queryClient.setQueryData(progressKey, (ids = []) =>
-        next ? [...ids, docId] : ids.filter((id) => id !== docId)
-      );
+      queryClient.setQueryData(progressKey, (data) => {
+        const ids = data?.documents ?? [];
+        return {
+          ...data,
+          documents: next ? [...ids, docId] : ids.filter((id) => id !== docId),
+        };
+      });
       return { previous };
     },
     onError: (_error, _vars, context) => queryClient.setQueryData(progressKey, context.previous),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: progressKey }),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: progressKey });
+      // the percentage on the home page
+      queryClient.invalidateQueries({ queryKey: ["student-modules"] });
+    },
   });
   const toggleFinished = (docId) => toggleMutation.mutate({ docId, next: !finished.has(docId) });
   const error = toggleMutation.isError ? "Your progress could not be saved, please retry." : "";
@@ -59,17 +68,11 @@ const DocumentDetails = ({ chapters = [] }) => {
   return (
     <div className="bg-white p-6 pr-12 mt-4 rounded-md min-h-[500px]">
       {total > 0 && (
-        <div className="ml-3 mb-4">
-          <p className="text-sm text-gray">
-            {done} of {total} documents finished
-          </p>
-          <div className="mt-1 h-2 w-full max-w-md rounded bg-gray4" aria-hidden="true">
-            <div
-              className="h-2 rounded bg-[#57D9A3]"
-              style={{ width: `${Math.round((done / total) * 100)}%` }}
-            />
-          </div>
-        </div>
+        <ProgressBar
+          className="ml-3 mb-4 max-w-md"
+          label={`${done} of ${total} documents finished`}
+          percent={(done / total) * 100}
+        />
       )}
       {error && (
         <p role="alert" className="ml-3 mb-4 px-4 py-2 rounded-md bg-red-100 text-red-800">

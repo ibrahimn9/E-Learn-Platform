@@ -163,9 +163,12 @@ export const useMyResults = (moduleId) =>
     queryFn: async () => body(await result.getUserResults(moduleId)),
   });
 
-/** Ids of the documents the student marked as finished in a module. */
+/**
+ * What the student finished in a module: `documents` (ids), `videos`
+ * ({ moocId, position, completed }) and the `summary` with the percentage.
+ */
 export const useModuleProgress = (moduleId) =>
   useQuery({
     queryKey: keys.moduleProgress(moduleId),
-    queryFn: async () => body(await progress.getModuleProgress(moduleId)).documents,
+    queryFn: async () => body(await progress.getModuleProgress(moduleId)),
   });
