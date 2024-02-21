@@ -11,7 +11,7 @@ how they connect.
 browser ── HTTPS ──> TLS proxy ──> web (nginx :80) ──> api (:3000) ──> mysql
                     (yours)          │ React build        │             redis <── worker
                                      │                    └── storage volume ──┘
-                                     └─ /api /uploads /videos /img forwarded to api
+                                     └─ /api /uploads /videos /img /avatars forwarded to api
 ```
 
 | Service   | Image                     | Role                                                                  |
@@ -124,7 +124,7 @@ Everything that must survive lives in three volumes:
 | Volume       | Content                                   | Back up with                            |
 | ------------ | ----------------------------------------- | --------------------------------------- |
 | `mysql-data` | the database                              | `mysqldump` (below)                     |
-| `storage`    | documents, submissions, videos, thumbnails | a copy of the volume                   |
+| `storage`    | documents, submissions, videos, thumbnails, avatars | a copy of the volume          |
 | `redis-data` | pending video jobs (can be lost)          | not needed                              |
 
 ```bash

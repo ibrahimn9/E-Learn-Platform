@@ -15,7 +15,7 @@ const discardUpload = (file) => {
  */
 const removePublicFile = (url) => {
   if (!url) return;
-  const match = /^\/?(uploads|videos|img)\/([^/\\]+)$/.exec(url);
+  const match = /^\/?(uploads|videos|img|avatars)\/([^/\\]+)$/.exec(url);
   if (!match) return;
   fs.promises.unlink(path.join(STORAGE_DIR, match[1], path.basename(match[2]))).catch(() => {});
 };

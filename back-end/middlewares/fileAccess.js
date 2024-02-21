@@ -12,7 +12,7 @@ const asyncHandler = require("express-async-handler");
 const ApiError = require("../utils/ApiError");
 const { protect } = require("./auth");
 const { fileAccess } = require("../services/accessService");
-const { STORAGE_DIR, FOLDERS } = require("../utils/storage");
+const { STORAGE_DIR, FOLDERS, AVATAR_DIR } = require("../utils/storage");
 
 
 const authorizeFile = asyncHandler(async (req, res, next) => {
@@ -28,11 +28,15 @@ const authorizeFile = asyncHandler(async (req, res, next) => {
 	if (access === "forbidden") {
 		return next(new ApiError("You do not have access to this file", 403));
 	}
-	// Never let an uploaded file run scripts in the API origin
-	res.setHeader("Content-Security-Policy", "default-src 'none'; media-src 'self'; sandbox");
-	res.setHeader("X-Content-Type-Options", "nosniff");
+	noScripts(res);
 	next();
 });
+
+/** Never let an uploaded file run scripts in the API origin. */
+const noScripts = (res) => {
+	res.setHeader("Content-Security-Policy", "default-src 'none'; media-src 'self'; sandbox");
+	res.setHeader("X-Content-Type-Options", "nosniff");
+};
 
 /** Mounts the protected static folders on the app. */
 const mountProtectedFiles = (app) => {
@@ -44,6 +48,16 @@ const mountProtectedFiles = (app) => {
 			express.static(path.join(STORAGE_DIR, folder), { index: false, dotfiles: "deny" })
 		);
 	});
+	// profile pictures are seen by every signed-in user (beside names in lists)
+	app.use(
+		"/avatars",
+		protect,
+		(req, res, next) => {
+			noScripts(res);
+			next();
+		},
+		express.static(AVATAR_DIR, { index: false, dotfiles: "deny", maxAge: "1d", immutable: true })
+	);
 };
 
 module.exports = { mountProtectedFiles };

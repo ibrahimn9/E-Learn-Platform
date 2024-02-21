@@ -3,7 +3,7 @@ const crypto = require("crypto");
 const multer = require("multer");
 const ApiError = require("../utils/ApiError");
 
-const { UPLOAD_DIR, VIDEO_DIR, IMG_DIR } = require("../utils/storage");
+const { UPLOAD_DIR, VIDEO_DIR, IMG_DIR, AVATAR_DIR } = require("../utils/storage");
 const MB = 1024 * 1024;
 
 /** Allowed extensions per upload kind. */
@@ -14,6 +14,8 @@ const FILE_TYPES = {
 	],
 	csv: [".csv"],
 	video: [".mp4", ".webm", ".mkv", ".mov", ".avi"],
+	// no SVG: it can carry scripts
+	image: [".png", ".jpg", ".jpeg", ".webp"],
 };
 
 const diskStorage = (directory, prefix = "") =>
@@ -57,5 +59,16 @@ const upload = createUpload("document", 25);
 const csvUpload = createUpload("csv", 2);
 // MOOC videos are streamed to disk, never buffered in memory
 const videoUpload = createUpload("video", 500, VIDEO_DIR, "mooc-");
+// Profile pictures (their content is checked after the upload, utils/imageType.js)
+const avatarUpload = createUpload("image", 2, AVATAR_DIR, "avatar-");
 
-module.exports = { upload, csvUpload, videoUpload, UPLOAD_DIR, VIDEO_DIR, IMG_DIR, FILE_TYPES };
+module.exports = {
+	upload,
+	csvUpload,
+	videoUpload,
+	avatarUpload,
+	UPLOAD_DIR,
+	VIDEO_DIR,
+	IMG_DIR,
+	FILE_TYPES,
+};

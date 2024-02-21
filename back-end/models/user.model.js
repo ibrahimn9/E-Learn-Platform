@@ -14,6 +14,7 @@ const ROLES = ["admin", "teacher", "student"];
  * @property {number} id
  * @property {string} fullName
  * @property {string} email
+ * @property {string|null} avatar   URL of the profile picture (/avatars/...)
  * @property {Role} role
  * @property {number} isVerified
  * @property {number} [cohortId]     students only
@@ -60,7 +61,7 @@ class User {
    */
   static async findById(id) {
     const [[row]] = await db.execute(
-      `SELECT u.id, u.full_name, u.email, u.role, u.is_verified, u.token_version,
+      `SELECT u.id, u.full_name, u.email, u.avatar, u.role, u.is_verified, u.token_version,
               sp.cohort_id, c.group_number
          FROM users u
          LEFT JOIN student_profiles sp ON sp.user_id = u.id
@@ -134,6 +135,19 @@ class User {
 
   static setVerified(id, isVerified, conn = db) {
     return conn.execute("UPDATE users SET is_verified = ? WHERE id = ?", [isVerified, id]);
+  }
+
+  /** Only the account's own fields: a user edits their name, nothing else. */
+  static setFullName(id, fullName) {
+    return db.execute("UPDATE users SET full_name = ? WHERE id = ?", [fullName, id]);
+  }
+
+  static setAvatar(id, avatar) {
+    return db.execute("UPDATE users SET avatar = ? WHERE id = ?", [avatar, id]);
+  }
+
+  static findPasswordHash(id) {
+    return db.execute("SELECT password FROM users WHERE id = ?", [id]);
   }
 
   static setPasswordHash(id, passwordHash, conn = db) {

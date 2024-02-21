@@ -32,8 +32,8 @@ WORKDIR /app
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
 COPY --chown=node:node package.json ./
 COPY --chown=node:node back-end ./back-end
-# uploads, videos and thumbnails go to a volume that outlives the container
-RUN mkdir -p /data/uploads /data/videos /data/img && chown -R node:node /data
+# uploads, videos, thumbnails and avatars go to a volume that outlives the container
+RUN mkdir -p /data/uploads /data/videos /data/img /data/avatars && chown -R node:node /data
 VOLUME ["/data"]
 
 USER node

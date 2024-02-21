@@ -1,6 +1,7 @@
 const { body } = require("express-validator");
 const validate = require("../middlewares/validator");
 const { passwordValidator } = require("../utils/passwordPolicy");
+const { requiredText } = require("./common");
 
 const email = () =>
   body("email")
@@ -50,6 +51,28 @@ exports.verifyEmailValidator = [
 
 exports.resetPasswordValidator = [
   token(),
+  body("newPassword")
+    .isString()
+    .withMessage("Password is required")
+    .bail()
+    .notEmpty()
+    .withMessage("Password is required")
+    .bail()
+    .custom(passwordValidator),
+  validate,
+];
+
+// --- the signed-in user's own account ---
+
+exports.updateMeValidator = [requiredText("fullName", 255, "Full name"), validate];
+
+exports.changePasswordValidator = [
+  body("currentPassword")
+    .isString()
+    .withMessage("The current password is required")
+    .bail()
+    .notEmpty()
+    .withMessage("The current password is required"),
   body("newPassword")
     .isString()
     .withMessage("Password is required")

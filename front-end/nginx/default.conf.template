@@ -3,7 +3,7 @@
 #
 #   /                      the React app (index.html for every client route)
 #   /assets/               fingerprinted build files, cached for a year
-#   /api/ /uploads/ ...    forwarded to the API
+#   /api/ /uploads/ ...    forwarded to the API (files and avatars included)
 
 server {
     listen 80;
@@ -39,7 +39,7 @@ server {
     }
 
     # API and protected files: the API checks the session for each of them
-    location ~ ^/(api|uploads|videos|img)/ {
+    location ~ ^/(api|uploads|videos|img|avatars)/ {
         proxy_pass ${API_UPSTREAM};
         proxy_http_version 1.1;
         proxy_set_header Host $host;

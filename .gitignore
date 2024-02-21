@@ -33,6 +33,7 @@ pnpm-debug.log*
 back-end/public/uploads/*
 back-end/public/videos/*
 back-end/public/img/*
+back-end/public/avatars/*
 !back-end/public/*/.gitkeep
 
 # OS / editors
