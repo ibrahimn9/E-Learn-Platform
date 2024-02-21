@@ -2,6 +2,7 @@ const asyncHandler = require("express-async-handler");
 const accountService = require("../services/accountService");
 const moduleService = require("../services/moduleService");
 const courseService = require("../services/courseService");
+const { historyOf } = require("../services/historyService");
 const createdMessage = require("./createdMessage");
 
 
@@ -55,7 +56,18 @@ const listStudentModules = asyncHandler(async (req, res) => {
 	res.status(200).json({ data: await courseService.withProgress(Number(req.params.studentId), modules) });
 });
 
+/**
+ * @desc    The quizzes a student took and the work they handed in, newest
+ *          first, with scores, grades and feedback
+ * @route   GET /api/v1/students/:studentId/history
+ * @access  the student, admin
+ */
+const getStudentHistory = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await historyOf(Number(req.params.studentId)) });
+});
+
 module.exports = {
+	getStudentHistory,
 	createStudent,
 	importStudents,
 	updateStudent,

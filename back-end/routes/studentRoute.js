@@ -9,6 +9,7 @@ const {
   updateStudent,
   deleteStudent,
   listStudentModules,
+  getStudentHistory,
 } = require("../controllers/studentController");
 const {
   uploadValidator,
@@ -30,5 +31,6 @@ router
 
 // The modules of a student (the student themself, or an admin)
 router.get("/:studentId/modules", requireSelf("studentId"), listStudentModules);
+router.get("/:studentId/history", requireSelf("studentId"), getStudentHistory);
 
 module.exports = router;
