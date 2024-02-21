@@ -3,6 +3,7 @@ import AreaLayout from "../components/layout/AreaLayout";
 import NotFound from "../pages/NotFound";
 import StudentHome from "../pages/student/Home";
 import StudentAssignments from "../pages/student/Assignments";
+import StudentHistory from "../pages/student/History";
 import Module from "../pages/student/Module";
 
 // Old links used /student/:id/module/:id (the same param twice)
@@ -17,6 +18,7 @@ const StudentArea = () => (
     <Route element={<AreaLayout />}>
       <Route index element={<StudentHome />} />
       <Route path="assignments" element={<StudentAssignments />} />
+      <Route path="history" element={<StudentHistory />} />
       <Route path="modules/:moduleId/:tab?" element={<Module />} />
     </Route>
     <Route path="module/:moduleId" element={<LegacyModuleRedirect />} />

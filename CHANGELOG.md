@@ -33,7 +33,8 @@ maintainable, tested and deployable application.
 - Server-side quiz rules: time window, duration, a single attempt, scoring
   of multiple-answer questions as sets.
 - Students can replace a submission until the deadline; a list of all their
-  assignments.
+  assignments, and a history of the quizzes they took and the work they
+  handed in, with marks and feedback.
 - Grades: assignments are marked out of a maximum (20 by default) with
   written feedback, and each module has a gradebook of quiz scores,
   assignment grades and averages out of 20, which downloads as CSV.

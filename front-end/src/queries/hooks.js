@@ -181,3 +181,11 @@ export const useGradebook = (moduleId) =>
     enabled: Boolean(moduleId),
     queryFn: async () => body(await gradebook.getGradebook(moduleId)),
   });
+
+/** The quizzes a student took and the work they handed in, newest first. */
+export const useStudentHistory = (studentId) =>
+  useQuery({
+    queryKey: keys.studentHistory(studentId),
+    enabled: Boolean(studentId),
+    queryFn: async () => body(await student.getHistory(studentId)),
+  });

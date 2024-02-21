@@ -22,6 +22,7 @@ export const keys = {
     ],
   },
   studentModules: (/** @type {number} */ studentId) => ["student-modules", studentId],
+  studentHistory: (/** @type {number} */ studentId) => ["student-history", studentId],
   moduleContent: (/** @type {number|string} */ moduleId) => ["module-content", String(moduleId)],
   myAssignments: ["my-assignments"],
   mySubmissions: ["my-submissions"],
