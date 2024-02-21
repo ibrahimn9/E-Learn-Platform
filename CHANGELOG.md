@@ -34,6 +34,9 @@ maintainable, tested and deployable application.
   of multiple-answer questions as sets.
 - Students can replace a submission until the deadline; a list of all their
   assignments.
+- Grades: assignments are marked out of a maximum (20 by default) with
+  written feedback, and each module has a gradebook of quiz scores,
+  assignment grades and averages out of 20, which downloads as CSV.
 - Learning progress kept on the server: finished documents, and the place
   reached in each video, where playback resumes; a video counts as watched
   at 90%. Each module shows how much of it a student finished.

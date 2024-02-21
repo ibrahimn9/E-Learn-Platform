@@ -9,6 +9,7 @@ import CreateQuiz from "../pages/teacher/CreateQuiz";
 import QuizResults from "../pages/teacher/QuizResults";
 import Assignment from "../pages/teacher/Assignment";
 import AssignmentAnswers from "../pages/teacher/AssignmentAnswers";
+import Gradebook from "../pages/teacher/Gradebook";
 
 /** The pages below /teacher/:id, loaded on demand as one chunk. */
 const TeacherArea = () => (
@@ -22,6 +23,7 @@ const TeacherArea = () => (
       <Route path="quiz-management/:idQuiz" element={<QuizResults />} />
       <Route path="assignment-management" element={<Assignment />} />
       <Route path="assignment-management/:idAssignment" element={<AssignmentAnswers />} />
+      <Route path="gradebook/:moduleId?" element={<Gradebook />} />
     </Route>
     <Route path="*" element={<NotFound />} />
   </Routes>

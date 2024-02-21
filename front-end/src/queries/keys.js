@@ -30,4 +30,5 @@ export const keys = {
   quizQuestions: (/** @type {number|string} */ quizId) => ["quiz-questions", String(quizId)],
   quizResults: (/** @type {number|string} */ quizId) => ["quiz-results", String(quizId)],
   submissions: (/** @type {number|string} */ assignmentId) => ["submissions", String(assignmentId)],
+  gradebook: (/** @type {number|string} */ moduleId) => ["gradebook", String(moduleId)],
 };

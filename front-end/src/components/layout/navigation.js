@@ -7,6 +7,7 @@ import {
   MdSchool,
   MdGroups,
   MdViewModule,
+  MdGrading,
 } from "react-icons/md";
 import { BsFolderSymlinkFill } from "react-icons/bs";
 import { FaChalkboardTeacher } from "react-icons/fa";
@@ -32,6 +33,7 @@ export const NAVIGATION = {
     { name: "Resources", Icon: BsFolderSymlinkFill, path: "resource-management" },
     { name: "Homework", Icon: MdWorkHistory, path: "assignment-management" },
     { name: "Quiz", Icon: MdQuiz, path: "quiz-management" },
+    { name: "Gradebook", Icon: MdGrading, path: "gradebook" },
   ],
   student: [
     { name: "My courses", Icon: BiSolidDashboard, path: "" },

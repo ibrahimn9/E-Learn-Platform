@@ -14,6 +14,7 @@ import assignment from "../services/assignment";
 import submission from "../services/submission";
 import result from "../services/result";
 import progress from "../services/progress";
+import gradebook from "../services/gradebook";
 
 /** `data` of the API envelope `{ message?, data, meta? }`. */
 const body = (response) => response.data.data;
@@ -171,4 +172,12 @@ export const useModuleProgress = (moduleId) =>
   useQuery({
     queryKey: keys.moduleProgress(moduleId),
     queryFn: async () => body(await progress.getModuleProgress(moduleId)),
+  });
+
+/** A module's gradebook: `quizzes`, `assignments` and the `students` with their marks. */
+export const useGradebook = (moduleId) =>
+  useQuery({
+    queryKey: keys.gradebook(moduleId),
+    enabled: Boolean(moduleId),
+    queryFn: async () => body(await gradebook.getGradebook(moduleId)),
   });
