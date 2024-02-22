@@ -15,6 +15,7 @@ const ROLES = ["admin", "teacher", "student"];
  * @property {string} fullName
  * @property {string} email
  * @property {string|null} avatar   URL of the profile picture (/avatars/...)
+ * @property {number} emailNotifications  1 when notifications are also emailed
  * @property {Role} role
  * @property {number} isVerified
  * @property {number} [cohortId]     students only
@@ -61,7 +62,7 @@ class User {
    */
   static async findById(id) {
     const [[row]] = await db.execute(
-      `SELECT u.id, u.full_name, u.email, u.avatar, u.role, u.is_verified, u.token_version,
+      `SELECT u.id, u.full_name, u.email, u.avatar, u.email_notifications, u.role, u.is_verified, u.token_version,
               sp.cohort_id, c.group_number
          FROM users u
          LEFT JOIN student_profiles sp ON sp.user_id = u.id
@@ -140,6 +141,10 @@ class User {
   /** Only the account's own fields: a user edits their name, nothing else. */
   static setFullName(id, fullName) {
     return db.execute("UPDATE users SET full_name = ? WHERE id = ?", [fullName, id]);
+  }
+
+  static setEmailNotifications(id, enabled) {
+    return db.execute("UPDATE users SET email_notifications = ? WHERE id = ?", [enabled ? 1 : 0, id]);
   }
 
   static setAvatar(id, avatar) {

@@ -1,6 +1,6 @@
 /**
  * What signed-in users change about their own account: their name, their
- * password and their profile picture.
+ * password, their profile picture and the notification emails.
  */
 const bcrypt = require("bcrypt");
 const User = require("../models/user.model");
@@ -22,8 +22,10 @@ const fieldError = (status, field, message) => {
 /** The account as the session sees it. */
 const publicAccount = async (userId) => toPublicUser(await User.findById(userId));
 
-const updateProfile = async (userId, { fullName }) => {
-	await User.setFullName(userId, fullName.trim());
+/** Changes the name and whether notifications are also sent by email. */
+const updateProfile = async (userId, { fullName, emailNotifications }) => {
+	if (fullName !== undefined) await User.setFullName(userId, fullName.trim());
+	if (emailNotifications !== undefined) await User.setEmailNotifications(userId, emailNotifications);
 	return publicAccount(userId);
 };
 

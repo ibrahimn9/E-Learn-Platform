@@ -13,6 +13,7 @@ export const keys = {
   modules: ["modules"],
   editors: ["modules", "editors"],
   stats: ["stats"],
+  notifications: ["notifications"],
   teacherDashboard: {
     all: ["teacher-dashboard"],
     of: (/** @type {number} */ teacherId) => ["teacher-dashboard", teacherId],

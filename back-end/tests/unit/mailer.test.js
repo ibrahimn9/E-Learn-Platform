@@ -23,7 +23,9 @@ describe("email templates", () => {
     expiresIn: "30 minutes",
   };
 
-  test.each(TEMPLATES)("%s renders HTML and text with the link", async (template) => {
+  const ACCOUNT_TEMPLATES = TEMPLATES.filter((template) => template !== "notification");
+
+  test.each(ACCOUNT_TEMPLATES)("%s renders HTML and text with the link", async (template) => {
     const { html, text } = await renderEmail(template, data);
     expect(html).toContain(data.actionUrl);
     expect(text).toContain(data.actionUrl);
@@ -38,6 +40,23 @@ describe("email templates", () => {
     const reset = await renderEmail("reset-password", data);
     expect(verify.text).toMatch(/activate your account/);
     expect(reset.text).toMatch(/reset the password/);
+  });
+
+  test("a notification shows its text, its link and how to turn the emails off", async () => {
+    const { html, text } = await renderEmail("notification", {
+      fullName: "Ada <Lovelace>",
+      title: "New quiz in Databases: <Joins>",
+      body: "10 minutes, to take before Mon 26 Feb.",
+      actionUrl: "https://app.example/student/5/modules/4/quiz",
+      settingsUrl: "https://app.example/student/5/profile",
+    });
+    for (const version of [html, text]) {
+      expect(version).toContain("https://app.example/student/5/modules/4/quiz");
+      expect(version).toContain("https://app.example/student/5/profile");
+      expect(version).toContain("10 minutes, to take before Mon 26 Feb.");
+    }
+    expect(html).toContain("New quiz in Databases: &lt;Joins&gt;");
+    expect(text).toContain("New quiz in Databases: <Joins>");
   });
 
   test("an unknown template is refused", async () => {

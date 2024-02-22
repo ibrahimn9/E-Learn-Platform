@@ -18,7 +18,7 @@ browser ── HTTPS ──> TLS proxy ──> web (nginx :80) ──> api (:300
 | --------- | ------------------------- | --------------------------------------------------------------------- |
 | `web`     | `front-end/Dockerfile`    | nginx serving the production build, forwarding API and file requests |
 | `api`     | `back-end/Dockerfile`     | Express API, as an unprivileged user                                  |
-| `worker`  | `back-end/Dockerfile`     | transcodes uploaded videos, taking jobs from Redis                    |
+| `worker`  | `back-end/Dockerfile`     | transcodes uploaded videos and sends notification emails (Redis jobs) |
 | `migrate` | `back-end/Dockerfile`     | applies pending migrations, then exits; `api` starts after it         |
 | `mysql`   | `mysql:8.0`               | database (`mysql-data` volume)                                        |
 | `redis`   | `redis:7.2-alpine`        | job queue (`redis-data` volume)                                       |
@@ -125,7 +125,7 @@ Everything that must survive lives in three volumes:
 | ------------ | ----------------------------------------- | --------------------------------------- |
 | `mysql-data` | the database                              | `mysqldump` (below)                     |
 | `storage`    | documents, submissions, videos, thumbnails, avatars | a copy of the volume          |
-| `redis-data` | pending video jobs (can be lost)          | not needed                              |
+| `redis-data` | pending jobs: videos, emails (can be lost)| not needed                              |
 
 ```bash
 # database

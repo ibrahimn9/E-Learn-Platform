@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { toast } from "sonner";
 import { errorMessage, fieldErrors } from "./apiError";
-import { localInputToIso, nowLocalInput, weekLabel } from "./datetime";
+import { localInputToIso, nowLocalInput, timeAgo, weekLabel } from "./datetime";
 import { formatDuration, formatTime } from "./format";
 import { homePath } from "./home";
 import { notifyError, notifySuccess } from "./notify";
@@ -115,6 +115,15 @@ describe("dates", () => {
 
   it("turns a local value into the instant the API expects", () => {
     expect(localInputToIso("2024-02-16T09:41")).toBe(new Date(2024, 1, 16, 9, 41).toISOString());
+  });
+
+  it("says how long ago something happened", () => {
+    const now = new Date("2024-02-22T12:00:00Z");
+    expect(timeAgo("2024-02-22T11:59:30Z", now)).toBe("just now");
+    expect(timeAgo("2024-02-22T11:55:00Z", now)).toBe("5 minutes ago");
+    expect(timeAgo("2024-02-22T09:00:00Z", now)).toBe("3 hours ago");
+    expect(timeAgo("2024-02-21T10:00:00Z", now)).toBe("yesterday");
+    expect(timeAgo("2024-02-01T10:00:00Z", now)).toBe("3 weeks ago");
   });
 
   it("names a week by its Monday, whatever the time zone", () => {

@@ -7,6 +7,7 @@ const StudentQuiz = require("../models/studentQuiz.model");
 const ApiError = require("../utils/ApiError");
 const withTransaction = require("../utils/transaction");
 const { checkQuizTiming, parseDuration, MAX_DURATION_MINUTES } = require("../utils/quizTiming");
+const notifications = require("./notificationService");
 
 const getQuiz = async (id) => {
 	const [[quiz]] = await Quiz.findById(id);
@@ -16,7 +17,7 @@ const getQuiz = async (id) => {
 
 /**
  * Creates a quiz and assigns it to every student of the module's cohorts,
- * in one transaction.
+ * in one transaction, then notifies them.
  */
 const createQuiz = async ({ quizName, moduleId, duration, endTime }, teacherId) => {
 	const timingError = checkQuizTiming({ duration, endTime });
@@ -29,6 +30,7 @@ const createQuiz = async ({ quizName, moduleId, duration, endTime }, teacherId) 
 			await new StudentQuiz(studentId, quizId).save(conn);
 		}
 	});
+	await notifications.quizCreated({ quizName, moduleId, timeEnd: endTime, duration: Number(duration) });
 };
 
 /**

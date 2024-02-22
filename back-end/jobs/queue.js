@@ -9,9 +9,13 @@ const logger = require("../utils/logger");
 const path = require("path");
 const Mooc = require("../models/mooc.model");
 const { processVideo } = require("./videoProcessor");
+const { sendNotificationEmails } = require("./notificationEmails");
 
-const QUEUE_NAME = "video-processing";
-const handlers = { "process-video": processVideo };
+const QUEUE_NAME = "background-jobs";
+const handlers = {
+  "process-video": processVideo,
+  "send-notification-emails": sendNotificationEmails,
+};
 
 let queue = null;
 let inlineChain = Promise.resolve();
@@ -40,7 +44,7 @@ const getQueue = () => {
 
 /**
  * Schedules a job.
- * @param {"process-video"} name
+ * @param {"process-video" | "send-notification-emails"} name
  * @param {object} data
  */
 const enqueue = async (name, data) => {
@@ -56,7 +60,9 @@ const enqueue = async (name, data) => {
   }
   pendingInline += 1;
   inlineChain = inlineChain
-    .then(() => handlers[name](data))
+    .then(async () => {
+      await handlers[name](data);
+    })
     .catch((err) => logger.error({ err, job: name }, "Background job failed"))
     .finally(() => {
       pendingInline -= 1;

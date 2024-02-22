@@ -70,7 +70,7 @@ A request goes through these layers, each with one job:
 | Services | `services/` | Business rules and authorization. Throw `ApiError`, know nothing about HTTP |
 | Models | `models/` | SQL only (the repository layer). Rows come back in camelCase |
 
-Background jobs (video processing) live in `jobs/`, shared helpers in `utils/`.
+Background jobs (video processing, notification emails) live in `jobs/`, shared helpers in `utils/`.
 ESLint fails if a controller, route, middleware or service imports the database
 directly, or if a service imports Express.
 

@@ -47,6 +47,9 @@ maintainable, tested and deployable application.
   course content, activated accounts by class and weekly activity; for
   teachers, the work handed in and the quiz average of each module, the
   work waiting for a grade and the deadlines of the next two weeks.
+- Notifications for students: a new quiz or assignment in their modules and
+  the grade of their work appear under the bell of the top bar and are sent
+  by email, which each student can turn off in their profile.
 - Health check at `GET /api/v1/health`, structured JSON logs with a request
   id, graceful shutdown.
 - An error boundary, 404 and 403 pages, loading skeletons, empty states and

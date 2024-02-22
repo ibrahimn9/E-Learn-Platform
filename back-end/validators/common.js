@@ -15,6 +15,7 @@ const ID_PARAMS = [
   "quizId",
   "questionId",
   "assignmentId",
+  "notificationId",
   "fileId",
   "moocId",
   "resourceId",

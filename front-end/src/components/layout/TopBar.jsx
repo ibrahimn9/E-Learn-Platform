@@ -1,10 +1,15 @@
 import { Link } from "react-router-dom";
 import { HiMenuAlt2 } from "react-icons/hi";
 import UserMenu from "../UserMenu";
+import NotificationBell from "./NotificationBell";
+import { NOTIFIED_ROLES } from "./navigation";
 import useLogout from "../../hooks/useLogout";
 import { displayName } from "../../utils/user";
 
-/** The bar above every page: the menu button (small screens), a greeting and the user menu. */
+/**
+ * The bar above every page: the menu button (small screens), a greeting,
+ * the notifications (students) and the user menu.
+ */
 const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
   const logOut = useLogout();
   return (
@@ -25,23 +30,26 @@ const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
             Welcome back, {displayName(user)}
           </p>
         </div>
-        <UserMenu user={user} role={role}>
-          <Link
-            to={`/${role}/${user?.id}/profile`}
-            role="menuitem"
-            className="block px-4 py-2 text-sm text-primary hover:bg-gray-100"
-          >
-            My profile
-          </Link>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => logOut()}
-            className="w-full text-left px-4 py-2 text-sm text-red-700 hover:bg-gray-100"
-          >
-            Log out
-          </button>
-        </UserMenu>
+        <div className="flex items-center gap-1 sm:gap-3">
+          {NOTIFIED_ROLES.includes(role) && <NotificationBell user={user} role={role} />}
+          <UserMenu user={user} role={role}>
+            <Link
+              to={`/${role}/${user?.id}/profile`}
+              role="menuitem"
+              className="block px-4 py-2 text-sm text-primary hover:bg-gray-100"
+            >
+              My profile
+            </Link>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => logOut()}
+              className="w-full text-left px-4 py-2 text-sm text-red-700 hover:bg-gray-100"
+            >
+              Log out
+            </button>
+          </UserMenu>
+        </div>
       </div>
     </header>
   );

@@ -8,7 +8,7 @@ const logger = require("./logger");
 const EMAILS_DIR = path.join(__dirname, "..", "views", "emails");
 
 /** Templates in views/emails: <name>.html.ejs and <name>.txt.ejs. */
-const TEMPLATES = ["verify-email", "reset-password", "invitation"];
+const TEMPLATES = ["verify-email", "reset-password", "invitation", "notification"];
 
 /** Branding shared by every email, from the configuration. */
 const brand = () => ({

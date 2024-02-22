@@ -111,4 +111,36 @@ describe("Profile", () => {
     );
     expect(api.calls).toHaveLength(0);
   });
+
+  it("lets a student turn the notification emails off", async () => {
+    const student = { ...user, id: 21, emailNotifications: 1 };
+    vi.mocked(useStateContext).mockReturnValue({
+      userData: { userData: student, role: "student" },
+      setUserData,
+    });
+    api.on("PATCH", "/auth/me", (body) => ({
+      message: "Profile updated",
+      data: {
+        user: { ...student, emailNotifications: body.emailNotifications ? 1 : 0 },
+        role: "student",
+      },
+    }));
+    const { user: person } = renderWithProviders(<Profile />);
+    const box = within(section("Notifications")).getByRole("checkbox", {
+      name: /Also send them to tess@school.test/,
+    });
+    expect(box).toBeChecked();
+    await person.click(box);
+
+    expect(await screen.findByText("Notification emails turned off")).toBeInTheDocument();
+    expect(api.calls).toContainEqual(["PATCH", "/auth/me", { emailNotifications: false }]);
+    expect(setUserData).toHaveBeenCalledWith(
+      expect.objectContaining({ userData: expect.objectContaining({ emailNotifications: 0 }) })
+    );
+  });
+
+  it("has no notification setting for teachers", () => {
+    renderWithProviders(<Profile />);
+    expect(screen.queryByRole("heading", { name: "Notifications" })).not.toBeInTheDocument();
+  });
 });

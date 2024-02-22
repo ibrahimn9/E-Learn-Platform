@@ -10,6 +10,7 @@ const { removePublicFile } = require("../utils/files");
 const { deleteWithFiles } = require("../utils/storedFiles");
 const { assertModuleAccess } = require("./accessService");
 const { STORAGE_DIR } = require("../utils/storage");
+const notifications = require("./notificationService");
 
 
 /** A deadline must be a valid date in the future. */
@@ -28,13 +29,13 @@ const getAssignment = async (id) => {
 
 /**
  * Creates an assignment with an optional attached file (already stored by
- * the upload middleware).
+ * the upload middleware), then notifies the module's students.
  * @returns {Promise<number>} the assignment id
  */
 const createAssignment = async ({ name, description, moduleId, timeEnd, maxGrade }, file, teacherId) => {
 	const endDate = futureDate(timeEnd);
 	const uploadedLink = file ? `/uploads/${file.filename}` : null;
-	return withTransaction(async (conn) => {
+	const id = await withTransaction(async (conn) => {
 		const assignment = new Assignment(
 			name.trim(),
 			(description || "").trim() || null,
@@ -50,6 +51,8 @@ const createAssignment = async ({ name, description, moduleId, timeEnd, maxGrade
 		}
 		return insertId;
 	});
+	await notifications.assignmentCreated({ name: name.trim(), moduleId, timeEnd: endDate });
+	return id;
 };
 
 /** Moving the assignment to another module needs access to that module too. */
@@ -172,6 +175,13 @@ const evaluate = async (assignmentId, { studentId, grade, feedback, status }, gr
 		feedback: feedback?.trim() || null,
 		gradedBy: graderId,
 	}).upsert();
+	await notifications.workGraded({
+		studentId,
+		assignment,
+		grade: grade ?? null,
+		feedback: feedback?.trim() || null,
+		regraded: existing.length > 0,
+	});
 	return { created: existing.length === 0 };
 };
 

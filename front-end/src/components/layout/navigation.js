@@ -49,3 +49,6 @@ export const navigationOf = (role, userId) =>
     ...item,
     route: item.path ? `/${role}/${userId}/${item.path}` : `/${role}/${userId}`,
   }));
+
+/** Roles that get notifications: students, about their quizzes, assignments and grades. */
+export const NOTIFIED_ROLES = ["student"];

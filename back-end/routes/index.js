@@ -26,5 +26,6 @@ router.use("/questions", require("./questionRoute"));
 router.use("/assignments", require("./assignmentRoute"));
 router.use("/submissions", require("./submissionRoute"));
 router.use("/stats", require("./statsRoute"));
+router.use("/notifications", require("./notificationRoute"));
 
 module.exports = router;

@@ -1,5 +1,6 @@
 /**
- * Background worker: runs the jobs queued by the API (video processing).
+ * Background worker: runs the jobs queued by the API (video processing,
+ * notification emails).
  * Needs REDIS_URL; start one or more with `npm run worker`.
  *
  * While it is connected to Redis it touches HEARTBEAT_FILE every 10 seconds:

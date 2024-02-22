@@ -15,6 +15,7 @@ import submission from "../services/submission";
 import result from "../services/result";
 import progress from "../services/progress";
 import gradebook from "../services/gradebook";
+import notifications from "../services/notifications";
 
 /** `data` of the API envelope `{ message?, data, meta? }`. */
 const body = (response) => response.data.data;
@@ -200,4 +201,21 @@ export const useStudentHistory = (studentId) =>
     queryKey: keys.studentHistory(studentId),
     enabled: Boolean(studentId),
     queryFn: async () => body(await student.getHistory(studentId)),
+  });
+
+// -------------------------------------------------------- notifications
+
+/** How often the bell asks for new notifications. */
+export const NOTIFICATIONS_POLL_MS = 60 * 1000;
+
+/** The latest notifications and the unread count (`{ items, unread }`), refreshed every minute. */
+export const useNotifications = ({ enabled = true } = {}) =>
+  useQuery({
+    queryKey: keys.notifications,
+    enabled,
+    refetchInterval: NOTIFICATIONS_POLL_MS,
+    queryFn: async () => {
+      const response = await notifications.list({ limit: 20 });
+      return { items: response.data.data, unread: response.data.meta.unread };
+    },
   });

@@ -64,7 +64,22 @@ exports.resetPasswordValidator = [
 
 // --- the signed-in user's own account ---
 
-exports.updateMeValidator = [requiredText("fullName", 255, "Full name"), validate];
+// Either or both of the name and the notification emails setting
+exports.updateMeValidator = [
+  body().custom((value) => {
+    if (value?.fullName === undefined && value?.emailNotifications === undefined) {
+      throw new Error("Nothing to change");
+    }
+    return true;
+  }),
+  requiredText("fullName", 255, "Full name").optional(),
+  body("emailNotifications")
+    .optional()
+    .isBoolean({ strict: true })
+    .withMessage("emailNotifications must be true or false")
+    .toBoolean(),
+  validate,
+];
 
 exports.changePasswordValidator = [
   body("currentPassword")
