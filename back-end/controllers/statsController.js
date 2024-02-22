@@ -1,13 +1,24 @@
 const asyncHandler = require("express-async-handler");
-const Stats = require("../models/stats.model");
+const statsService = require("../services/statsService");
 
 /**
- * @desc    Platform counters for the admin dashboard
+ * @desc    The admin dashboard: accounts, content, students by class and
+ *          the activity of the last weeks
  * @route   GET /api/v1/stats
  * @access  admin
  */
 const getStats = asyncHandler(async (req, res) => {
-	res.status(200).json({ data: await Stats.counts() });
+	res.status(200).json({ data: await statsService.adminDashboard() });
 });
 
-module.exports = { getStats };
+/**
+ * @desc    A teacher's dashboard: their modules' figures, the work waiting
+ *          for a grade and the deadlines coming up
+ * @route   GET /api/v1/teachers/:teacherId/dashboard
+ * @access  the teacher, admin
+ */
+const getTeacherDashboard = asyncHandler(async (req, res) => {
+	res.status(200).json({ data: await statsService.teacherDashboard(Number(req.params.teacherId)) });
+});
+
+module.exports = { getStats, getTeacherDashboard };
