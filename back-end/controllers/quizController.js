@@ -24,8 +24,8 @@ const searchQuizzes = asyncHandler(async (req, res) => {
  * @access  teacher of the module
  */
 const createQuiz = asyncHandler(async (req, res) => {
-	await quizService.createQuiz(req.body, req.user.id);
-	res.status(201).json({ message: "Quiz created successfully" });
+	const id = await quizService.createQuiz(req.body, req.user.id);
+	res.status(201).json({ message: "Quiz created successfully", data: { id } });
 });
 
 /**

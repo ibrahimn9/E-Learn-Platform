@@ -1,4 +1,4 @@
-const { body } = require("express-validator");
+const { body, query } = require("express-validator");
 const validate = require("../middlewares/validator");
 
 exports.submitResultValidator = [
@@ -24,5 +24,14 @@ exports.submitResultValidator = [
     .bail()
     .isLength({ max: 1000 })
     .withMessage("answer must be at most 1000 characters"),
+  validate,
+];
+
+// teachers and admins name the student; students review their own
+exports.reviewValidator = [
+  query("studentId")
+    .if((value, { req }) => req.role !== "student")
+    .isInt({ min: 1 })
+    .withMessage("studentId must be a positive integer"),
   validate,
 ];

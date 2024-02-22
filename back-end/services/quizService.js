@@ -19,25 +19,37 @@ const getQuiz = async (id) => {
  * Creates a quiz and assigns it to every student of the module's cohorts,
  * in one transaction, then notifies them.
  */
-const createQuiz = async ({ quizName, moduleId, duration, endTime }, teacherId) => {
+const createQuiz = async (
+	{ quizName, moduleId, duration, endTime, shuffleQuestions, shuffleOptions, reviewAfterDeadline },
+	teacherId
+) => {
 	const timingError = checkQuizTiming({ duration, endTime });
 	if (timingError) throw new ApiError(timingError, 400);
 	const [students] = await ModuleCohort.getStudentIds(moduleId);
-	await withTransaction(async (conn) => {
-		const quiz = new Quiz(quizName, teacherId, moduleId, new Date(endTime), Number(duration));
+	const id = await withTransaction(async (conn) => {
+		const quiz = new Quiz(quizName, teacherId, moduleId, new Date(endTime), Number(duration), {
+			shuffleQuestions,
+			shuffleOptions,
+			reviewAfterDeadline,
+		});
 		const [{ insertId: quizId }] = await quiz.save(conn);
 		for (const { id: studentId } of students) {
 			await new StudentQuiz(studentId, quizId).save(conn);
 		}
+		return quizId;
 	});
 	await notifications.quizCreated({ quizName, moduleId, timeEnd: endTime, duration: Number(duration) });
+	return id;
 };
 
 /**
- * Changes the name, the duration or the deadline. The deadline must
- * always leave the whole duration from now.
+ * Changes the name, the duration, the deadline or the settings. The
+ * deadline must always leave the whole duration from now.
  */
-const updateQuiz = async (id, { quizName, duration: rawDuration, timeEnd }) => {
+const updateQuiz = async (
+	id,
+	{ quizName, duration: rawDuration, timeEnd, shuffleQuestions, shuffleOptions, reviewAfterDeadline }
+) => {
 	const quiz = await getQuiz(id);
 	const hasDuration = rawDuration !== undefined && rawDuration !== "";
 	const duration = hasDuration ? parseDuration(rawDuration) : quiz.duration;
@@ -57,7 +69,14 @@ const updateQuiz = async (id, { quizName, duration: rawDuration, timeEnd }) => {
 			throw new ApiError(`The current end time leaves less than ${duration} minute(s)`, 400);
 		}
 	}
-	await Quiz.updateQuiz(id, quizName, hasDuration ? duration : null, timeEnd ? new Date(timeEnd) : null);
+	await Quiz.updateQuiz(id, {
+		quizName,
+		duration: hasDuration ? duration : null,
+		endTime: timeEnd ? new Date(timeEnd) : null,
+		shuffleQuestions,
+		shuffleOptions,
+		reviewAfterDeadline,
+	});
 };
 
 /** Questions, options, attempts and results go with it (FK cascade). */

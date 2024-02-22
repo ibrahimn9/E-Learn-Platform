@@ -45,4 +45,18 @@ const listMyModuleResults = asyncHandler(async (req, res) => {
 	res.status(200).json({ data });
 });
 
-module.exports = { startAttempt, submitResult, listQuizResults, listMyModuleResults };
+/**
+ * @desc    The answers given in a quiz next to the right ones. A student
+ *          reviews their own once the deadline has passed (if the quiz
+ *          allows it); a teacher or admin gives ?studentId=
+ * @route   GET /api/v1/quizzes/:quizId/review
+ * @access  student assigned to the quiz, teacher of the module, admin
+ */
+const getReview = asyncHandler(async (req, res) => {
+	const asTeacher = req.role !== "student";
+	const studentId = asTeacher ? Number(req.query.studentId) : req.user.id;
+	const data = await attemptService.reviewOf(Number(req.params.quizId), studentId, { asTeacher });
+	res.status(200).json({ data });
+});
+
+module.exports = { startAttempt, submitResult, listQuizResults, listMyModuleResults, getReview };

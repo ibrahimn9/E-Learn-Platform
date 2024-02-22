@@ -11,7 +11,7 @@ const {
   listMyQuizzes,
 } = require("../controllers/quizController");
 const { listQuestions, addQuestion, addQuestions } = require("../controllers/questionController");
-const { startAttempt, submitResult, listQuizResults } = require("../controllers/resultController");
+const { startAttempt, submitResult, listQuizResults, getReview } = require("../controllers/resultController");
 const {
   createQuizValidator,
   editQuizValidator,
@@ -21,7 +21,7 @@ const {
   addQuestionValidator,
   addQuestionsValidator,
 } = require("../validators/questionValidator");
-const { submitResultValidator } = require("../validators/resultValidator");
+const { submitResultValidator, reviewValidator } = require("../validators/resultValidator");
 
 // /api/v1/quizzes (a module's quizzes: GET /modules/:moduleId/quizzes)
 const router = validateIdParams(express.Router());
@@ -63,5 +63,9 @@ router
   .route("/:quizId/results")
   .get(allowedTo("teacher", "admin"), listQuizResults)
   .post(allowedTo("student"), submitResultValidator, submitResult);
+
+// The answers next to the right ones: a student's own after the deadline,
+// any student's for the teacher (?studentId=)
+router.get("/:quizId/review", allowedTo("student", "teacher", "admin"), reviewValidator, getReview);
 
 module.exports = router;

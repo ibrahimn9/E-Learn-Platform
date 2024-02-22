@@ -10,6 +10,16 @@ const duration = () =>
     .withMessage(`duration must be a whole number of minutes between 1 and ${MAX_DURATION_MINUTES}`)
     .toInt();
 
+/** The quiz settings: shuffling for each student, review after the deadline. */
+const settings = () =>
+  ["shuffleQuestions", "shuffleOptions", "reviewAfterDeadline"].map((field) =>
+    body(field)
+      .optional()
+      .isBoolean({ strict: true })
+      .withMessage(`${field} must be true or false`)
+      .toBoolean()
+  );
+
 // The "end time leaves the full duration from now" rule needs the clock and,
 // on edit, the stored quiz: the controller checks it.
 exports.createQuizValidator = [
@@ -17,6 +27,7 @@ exports.createQuizValidator = [
   bodyId("moduleId"),
   duration(),
   bodyDate("endTime"),
+  ...settings(),
   validate,
 ];
 
@@ -24,6 +35,7 @@ exports.editQuizValidator = [
   optionalText("quizName", 255, "Quiz name"),
   duration().optional({ values: "falsy" }),
   bodyDate("timeEnd", { optional: true }),
+  ...settings(),
   validate,
 ];
 

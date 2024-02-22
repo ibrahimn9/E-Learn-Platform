@@ -3,17 +3,34 @@ const { containsPattern } = require("../utils/sqlLike");
 const { findPage, teacherModuleCondition } = require("../utils/listQuery");
 class Quiz {
 	// constructor
-	constructor(name, teacherId, moduleId, timeEnd, duration) {
+	/**
+	 * @param {{ shuffleQuestions?: boolean, shuffleOptions?: boolean, reviewAfterDeadline?: boolean }} [settings]
+	 */
+	constructor(name, teacherId, moduleId, timeEnd, duration, settings = {}) {
 		this.name = name;
 		this.teacherId = teacherId;
 		this.moduleId = moduleId;
 		this.timeEnd = timeEnd || null;
 		this.duration = duration || null;
+		this.shuffleQuestions = Boolean(settings.shuffleQuestions);
+		this.shuffleOptions = Boolean(settings.shuffleOptions);
+		this.reviewAfterDeadline = settings.reviewAfterDeadline ?? true;
 	}
 	async save(conn = db) {
 		return conn.execute(
-			`INSERT INTO quizzes (quiz_name,teacher_id,duration,time_end,module_id) VALUES (?, ?, ?, ?, ?)`,
-			[this.name, this.teacherId, this.duration, this.timeEnd, this.moduleId]
+			`INSERT INTO quizzes (quiz_name, teacher_id, duration, shuffle_questions, shuffle_options,
+			                      review_after_deadline, time_end, module_id)
+			 VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+			[
+				this.name,
+				this.teacherId,
+				this.duration,
+				this.shuffleQuestions ? 1 : 0,
+				this.shuffleOptions ? 1 : 0,
+				this.reviewAfterDeadline ? 1 : 0,
+				this.timeEnd,
+				this.moduleId,
+			]
 		);
 	}
 	/** `sort` keys of GET /quizzes. */
@@ -43,7 +60,9 @@ class Quiz {
 	static getStudentQuiz(studentId) {
 		return db.execute(
 			`SELECT q.id, q.quiz_name, q.module_id, q.teacher_id, q.time_begin, q.time_end,
-			        q.duration, sq.quiz_taken, sq.started_at, sq.submitted_at
+			        q.duration, sq.quiz_taken, sq.started_at, sq.submitted_at,
+			        (q.review_after_deadline = 1 AND
+			         ((q.time_end IS NOT NULL AND NOW() > q.time_end) OR (q.time_end IS NULL AND sq.quiz_taken = 1))) AS review_available
 			   FROM student_quizzes sq
 			   JOIN quizzes q ON q.id = sq.quiz_id
 			  WHERE sq.student_id = ?
@@ -54,13 +73,24 @@ class Quiz {
 	static findById(id) {
 		return db.execute("SELECT * FROM quizzes  WHERE id = ?", [id]);
 	}
-	static updateQuiz(id, quizName, duration, endTime) {
-		quizName = quizName || null;
-		endTime = endTime || null;
-		duration = duration || null;
+	/** Changes what is given; null or undefined keeps the current value. */
+	static updateQuiz(id, { quizName, duration, endTime, shuffleQuestions, shuffleOptions, reviewAfterDeadline }) {
+		const flag = (value) => (value === undefined || value === null ? null : Number(Boolean(value)));
 		return db.execute(
-			"UPDATE quizzes SET quiz_name = IFNULL(?, quiz_name),  time_end = IFNULL(?, time_end),duration = IFNULL(?, duration) WHERE id = ?",
-			[quizName, endTime, duration, id]
+			`UPDATE quizzes
+			    SET quiz_name = IFNULL(?, quiz_name), time_end = IFNULL(?, time_end), duration = IFNULL(?, duration),
+			        shuffle_questions = IFNULL(?, shuffle_questions), shuffle_options = IFNULL(?, shuffle_options),
+			        review_after_deadline = IFNULL(?, review_after_deadline)
+			  WHERE id = ?`,
+			[
+				quizName || null,
+				endTime || null,
+				duration || null,
+				flag(shuffleQuestions),
+				flag(shuffleOptions),
+				flag(reviewAfterDeadline),
+				id,
+			]
 		);
 	}
 	/** 1 when the quiz's end time is at least `minutes` from now (or unset). */
@@ -79,7 +109,9 @@ class Quiz {
 	/** Quizzes of a module with this student's attempt state. */
 	static findByIdModuleForStudent(moduleId, studentId) {
 		return db.execute(
-			`SELECT q.*, sq.quiz_taken, sq.started_at, sq.submitted_at
+			`SELECT q.*, sq.quiz_taken, sq.started_at, sq.submitted_at,
+			        (q.review_after_deadline = 1 AND
+			         ((q.time_end IS NOT NULL AND NOW() > q.time_end) OR (q.time_end IS NULL AND sq.quiz_taken = 1))) AS review_available
 			   FROM quizzes q
 			   JOIN student_quizzes sq ON sq.quiz_id = q.id AND sq.student_id = ?
 			  WHERE q.module_id = ?
@@ -91,6 +123,22 @@ class Quiz {
 		return db.execute(
 			"SELECT * FROM quizzes WHERE teacher_id = ? ORDER BY time_begin DESC",
 			[id]
+		);
+	}
+	/**
+	 * Whether a student may review their answers now: the quiz allows it and
+	 * its deadline has passed (or, without a deadline, they submitted).
+	 * Returns [[row]] with reviewAfterDeadline, deadlinePassed, assigned, quizTaken.
+	 */
+	static reviewState(quizId, studentId) {
+		return db.execute(
+			`SELECT q.review_after_deadline, q.time_end,
+			        (q.time_end IS NOT NULL AND NOW() > q.time_end) AS deadline_passed,
+			        (sq.id IS NOT NULL) AS assigned, COALESCE(sq.quiz_taken, 0) AS quiz_taken
+			   FROM quizzes q
+			   LEFT JOIN student_quizzes sq ON sq.quiz_id = q.id AND sq.student_id = ?
+			  WHERE q.id = ?`,
+			[studentId, quizId]
 		);
 	}
 	static deleteById(id) {
