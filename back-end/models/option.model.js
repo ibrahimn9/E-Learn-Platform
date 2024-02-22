@@ -23,10 +23,10 @@ class Option {
 	static deleteByQuestionId(id, conn = db) {
 		return conn.execute("DELETE FROM options WHERE question_id = ?", [id]);
 	}
-	/** Correct option ids of every question of a quiz, in one query. */
+	/** Correct options of every question of a quiz (ids, and texts for short answers), in one query. */
 	static getRightOptionsOfQuiz(quizId) {
 		return db.execute(
-			`SELECT o.id, o.question_id FROM options o
+			`SELECT o.id, o.question_id, o.option_text FROM options o
 			   JOIN questions q ON q.id = o.question_id
 			  WHERE q.quiz_id = ? AND o.is_correct = true`,
 			[quizId]

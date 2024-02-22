@@ -32,3 +32,33 @@ describe("isCorrectAnswer", () => {
 		expect(isCorrectAnswer([], [4])).toBe(false);
 	});
 });
+
+const { isAcceptedAnswer, isQuestionAnswered } = require("../../utils/quizScoring");
+
+describe("short answers", () => {
+  test.each([
+    ["Paris", true],
+    ["  paris ", true],
+    ["PARIS", true],
+    ["Pàris", true],
+    ["New   York", true],
+    ["Lyon", false],
+    ["", false],
+    [undefined, false],
+  ])("%p is accepted: %p", (answer, expected) => {
+    expect(isAcceptedAnswer(["Paris", "New York"], answer)).toBe(expected);
+  });
+});
+
+describe("isQuestionAnswered", () => {
+  const right = [{ id: 5, optionText: "Paris" }];
+  test("a short answer is compared by text, options are ignored", () => {
+    expect(isQuestionAnswered({ type: "short_answer" }, right, { answer: "paris" })).toBe(true);
+    expect(isQuestionAnswered({ type: "short_answer" }, right, { userOptions: [5] })).toBe(false);
+  });
+  test("other types by the options chosen", () => {
+    expect(isQuestionAnswered({ type: "single" }, right, { userOptions: [5] })).toBe(true);
+    expect(isQuestionAnswered({ type: "true_false" }, right, { userOptions: [6] })).toBe(false);
+    expect(isQuestionAnswered({ type: "multiple" }, right, undefined)).toBe(false);
+  });
+});

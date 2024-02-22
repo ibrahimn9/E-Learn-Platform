@@ -5,6 +5,7 @@ const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError");
 const withTransaction = require("../utils/transaction");
 const { getQuiz } = require("./quizService");
+const { DEFAULT_TYPE, checkOptions } = require("../utils/questionTypes");
 
 /** Copy of `object` without `key`. */
 const omit = (object, key) => {
@@ -16,19 +17,32 @@ const omit = (object, key) => {
 /** Points of a question when the teacher gives none (the column's default). */
 const DEFAULT_POINTS = 1;
 
+/** Options checked against the question's type, or a 400 on the options field. */
+const validOptions = (type, options) => {
+	const checked = checkOptions(type, options);
+	if ("error" in checked) {
+		const error = new ApiError(checked.error, 400);
+		error.details = { errors: [{ field: "options", message: checked.error }] };
+		throw error;
+	}
+	return checked.options;
+};
+
 /** Inserts one question and its options with the transaction's connection. */
-const insertQuestion = async (conn, quizId, { text, note, options = [] }) => {
+const insertQuestion = async (conn, quizId, { text, note, type = DEFAULT_TYPE, options = [] }) => {
 	// the validator lets an empty value through: it means "default points", not 0
 	const points = note === undefined || note === null || note === "" ? DEFAULT_POINTS : note;
-	const [{ insertId: questionId }] = await new Question(quizId, text, points).save(conn);
+	const [{ insertId: questionId }] = await new Question(quizId, text, points, type).save(conn);
 	for (const option of options) {
 		await new Option(questionId, option.isCorrect, option.text).save(conn);
 	}
 };
 
-const addQuestion = async (quizId, { questionText, note, options }) => {
+const addQuestion = async (quizId, { questionText, note, type = DEFAULT_TYPE, options }) => {
 	await getQuiz(quizId);
-	await withTransaction((conn) => insertQuestion(conn, quizId, { text: questionText, note, options }));
+	await withTransaction((conn) =>
+		insertQuestion(conn, quizId, { text: questionText, note, type, options: validOptions(type, options) })
+	);
 };
 
 /** All questions or none. options[i] are the options of questions[i]. */
@@ -36,7 +50,8 @@ const addQuestions = async (quizId, { questions, options = [] }) => {
 	await getQuiz(quizId);
 	await withTransaction(async (conn) => {
 		for (const [index, question] of questions.entries()) {
-			await insertQuestion(conn, quizId, { ...question, options: options[index] || [] });
+			const type = question.type ?? DEFAULT_TYPE;
+			await insertQuestion(conn, quizId, { ...question, type, options: validOptions(type, options[index] || []) });
 		}
 	});
 };
@@ -47,17 +62,28 @@ const getQuestion = async (id) => {
 	return question;
 };
 
-/** Updates the text and note; a list of options replaces all the old ones. */
-const updateQuestion = async (id, { note, questionText, options }) => {
-	await getQuestion(id);
+/**
+ * Updates the text, the points and the type; a list of options replaces
+ * all the old ones. A new type needs options that suit it.
+ */
+const updateQuestion = async (id, { note, questionText, type, options }) => {
+	const question = await getQuestion(id);
+	const newType = type ?? question.type;
+	if (type && type !== question.type && !options) {
+		const message = "Give the options of the new type of question";
+		const error = new ApiError(message, 400);
+		error.details = { errors: [{ field: "options", message }] };
+		throw error;
+	}
+	const newOptions = options ? validOptions(newType, options) : null;
 	await withTransaction(async (conn) => {
-		if (options) {
+		if (newOptions) {
 			await Option.deleteByQuestionId(id, conn);
-			for (const option of options) {
+			for (const option of newOptions) {
 				await new Option(id, option.isCorrect, option.text).save(conn);
 			}
 		}
-		await Question.updateQuestion(id, note, questionText, conn);
+		await Question.updateQuestion(id, { note, text: questionText, type: type ?? null }, conn);
 	});
 };
 

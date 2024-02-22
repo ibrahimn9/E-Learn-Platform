@@ -1,15 +1,16 @@
 const db = require("../config/database");
 class Question {
 	// constructor
-	constructor(quizId, questionText, note) {
+	constructor(quizId, questionText, note, type = "multiple") {
 		this.quizId = quizId;
 		this.questionText = questionText;
 		this.note = note;
+		this.type = type;
 	}
 	save(conn = db) {
 		return conn.execute(
-			`INSERT INTO questions (note,quiz_id,question_text) VALUES (?,?,?) `,
-			[this.note, this.quizId, this.questionText]
+			`INSERT INTO questions (note, quiz_id, type, question_text) VALUES (?, ?, ?, ?)`,
+			[this.note, this.quizId, this.type, this.questionText]
 		);
 	}
 
@@ -22,12 +23,12 @@ class Question {
 	}
 	static findQuestionsByQuiz(id) {
 		return db.execute(
-			"SELECT question_text , note , id FROM questions WHERE quiz_id = ?",
+			"SELECT question_text, note, type, id FROM questions WHERE quiz_id = ? ORDER BY id",
 			[id]
 		);
 	}
 	static getQuestionsIdsAndNote(id) {
-		return db.execute("SELECT  id,note FROM questions WHERE quiz_id = ?", [id]);
+		return db.execute("SELECT id, note, type FROM questions WHERE quiz_id = ? ORDER BY id", [id]);
 	}
 
 	/** Options of several questions in one query, in insertion order. */
@@ -39,12 +40,13 @@ class Question {
 		);
 	}
 
-	static updateQuestion(id, note, text, conn = db) {
-		note = note || null;
-		text = text || null;
+	/** Changes what is given; null keeps the current value. */
+	static updateQuestion(id, { note = null, text = null, type = null }, conn = db) {
 		return conn.execute(
-			"UPDATE questions SET note = IFNULL(?, note),  question_text = IFNULL(?, question_text)WHERE id = ?",
-			[note, text, id]
+			`UPDATE questions
+			    SET note = IFNULL(?, note), question_text = IFNULL(?, question_text), type = IFNULL(?, type)
+			  WHERE id = ?`,
+			[note || null, text || null, type, id]
 		);
 	}
 }

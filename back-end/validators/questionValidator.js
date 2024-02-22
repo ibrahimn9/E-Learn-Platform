@@ -1,38 +1,34 @@
 const { body } = require("express-validator");
 const validate = require("../middlewares/validator");
 const { requiredText, optionalText } = require("./common");
+const { QUESTION_TYPES, DEFAULT_TYPE, checkOptions } = require("../utils/questionTypes");
 
-const MAX_OPTIONS = 10;
-
-/** 2..10 options with a text each and at least one correct answer. */
-const optionList = (field, label = field) =>
+/**
+ * The options of a question, checked against its type (see
+ * utils/questionTypes) and cleaned up. `typeOf` finds the type in the
+ * request; without one (an edit that keeps the type), the service checks
+ * the options against the stored type.
+ */
+const optionList = (field, typeOf) =>
   body(field)
-    .isArray({ min: 2, max: MAX_OPTIONS })
-    .withMessage(`${label} must hold between 2 and ${MAX_OPTIONS} options`)
-    .bail()
-    .custom((options) => {
-      for (const option of options) {
-        if (!option || typeof option.text !== "string" || !option.text.trim()) {
-          throw new Error("Every option needs a text");
-        }
-        if (option.text.length > 1000) {
-          throw new Error("An option text must be at most 1000 characters");
-        }
-        if (![true, false, 0, 1, "true", "false"].includes(option.isCorrect)) {
-          throw new Error("isCorrect must be true or false on every option");
-        }
-      }
-      if (!options.some((option) => [true, 1, "true"].includes(option.isCorrect))) {
-        throw new Error("At least one option must be correct");
-      }
+    .custom((options, { req, path }) => {
+      const type = typeOf(req, path);
+      const checked = checkOptions(type ?? DEFAULT_TYPE, options);
+      if ("error" in checked && (type || !Array.isArray(options))) throw new Error(checked.error);
       return true;
     })
-    .customSanitizer((options) =>
-      options.map((option) => ({
-        text: option.text.trim(),
-        isCorrect: [true, 1, "true"].includes(option.isCorrect),
-      }))
-    );
+    .customSanitizer((options, { req, path }) => {
+      const type = typeOf(req, path);
+      if (!type) return options;
+      const checked = checkOptions(type, options);
+      return "options" in checked ? checked.options : options;
+    });
+
+const type = (field) =>
+  body(field)
+    .optional()
+    .isIn(QUESTION_TYPES)
+    .withMessage(`type must be one of ${QUESTION_TYPES.join(", ")}`);
 
 const note = (field) =>
   body(field)
@@ -41,10 +37,14 @@ const note = (field) =>
     .withMessage("note must be a number between 0 and 100")
     .toFloat();
 
+/** "options[3]" -> 3 */
+const indexIn = (path) => Number(/\[(\d+)\]/.exec(path)?.[1]);
+
 exports.addQuestionValidator = [
   requiredText("questionText", 5000, "Question text"),
+  type("type"),
   note("note"),
-  optionList("options"),
+  optionList("options", (req) => req.body.type ?? DEFAULT_TYPE),
   validate,
 ];
 
@@ -53,6 +53,7 @@ exports.addQuestionsValidator = [
     .isArray({ min: 1, max: 100 })
     .withMessage("questions must hold between 1 and 100 questions"),
   requiredText("questions.*.text", 5000, "Question text"),
+  type("questions.*.type"),
   note("questions.*.note"),
   body("options")
     .isArray()
@@ -64,13 +65,14 @@ exports.addQuestionsValidator = [
       }
       return true;
     }),
-  optionList("options.*", "Each question"),
+  optionList("options.*", (req, path) => req.body.questions?.[indexIn(path)]?.type ?? DEFAULT_TYPE),
   validate,
 ];
 
 exports.updateQuestionValidator = [
   optionalText("questionText", 5000, "Question text"),
+  type("type"),
   note("note"),
-  optionList("options").optional(),
+  optionList("options", (req) => req.body.type ?? null).optional(),
   validate,
 ];

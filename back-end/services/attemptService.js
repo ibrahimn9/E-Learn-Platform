@@ -10,7 +10,7 @@ const StudentQuiz = require("../models/studentQuiz.model");
 const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError");
 const withTransaction = require("../utils/transaction");
-const { isCorrectAnswer } = require("../utils/quizScoring");
+const { isQuestionAnswered } = require("../utils/quizScoring");
 const { questionsOfQuiz } = require("./questionService");
 
 const ALREADY_SUBMITTED = "You already submitted this quiz";
@@ -49,12 +49,21 @@ const startAttempt = async (quizId, user, role) => {
 	}
 	const { questions, scoreTotal } = await questionsOfQuiz(quizId, { showAnswers: false });
 	for (const question of questions) {
-		question.options = question.options.map((option) => option.optionText);
+		// the accepted answers of a short answer are not shown, they are typed
+		if (question.type === "short_answer") {
+			question.options = [];
+			question.optionsIds = [];
+		} else {
+			question.options = question.options.map((option) => option.optionText);
+		}
 	}
 	return { questions, scoreTotal, secondsLeft };
 };
 
-/** Score of the responses: a question counts when exactly its right options are picked. */
+/**
+ * Score of the responses: a question counts when exactly its right options
+ * are picked, or, for a short answer, when the text matches an accepted one.
+ */
 const scoreResponses = async (quizId, responses) => {
 	const [questions] = await Question.getQuestionsIdsAndNote(quizId);
 	if (!questions.length) throw new ApiError("This quiz has no questions to answer", 400);
@@ -63,8 +72,9 @@ const scoreResponses = async (quizId, responses) => {
 	let score = 0;
 	for (const question of questions) {
 		const response = responses.find((r) => Number(r.questionId) === question.id);
-		const rightIds = (rightByQuestion.get(question.id) || []).map((option) => option.id);
-		if (response && isCorrectAnswer(rightIds, response.userOptions)) score += question.note;
+		if (isQuestionAnswered(question, rightByQuestion.get(question.id) || [], response)) {
+			score += question.note;
+		}
 	}
 	return score;
 };

@@ -16,5 +16,13 @@ exports.submitResultValidator = [
   body("responses.*.userOptions.*")
     .isInt({ min: 1 })
     .withMessage("userOptions must only hold option ids"),
+  // the text of a short answer
+  body("responses.*.answer")
+    .optional({ values: "null" })
+    .isString()
+    .withMessage("answer must be text")
+    .bail()
+    .isLength({ max: 1000 })
+    .withMessage("answer must be at most 1000 characters"),
   validate,
 ];
