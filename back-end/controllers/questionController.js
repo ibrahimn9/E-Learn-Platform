@@ -52,4 +52,25 @@ const deleteQuestion = asyncHandler(async (req, res) => {
 	res.status(204).send();
 });
 
-module.exports = { listQuestions, addQuestion, addQuestions, updateQuestion, deleteQuestion };
+/**
+ * @desc    The question bank of a module: the questions of all its quizzes
+ *          with their answers (?search= filters by text)
+ * @route   GET /api/v1/modules/:moduleId/questions
+ * @access  teacher of the module
+ */
+const listQuestionBank = asyncHandler(async (req, res) => {
+	const data = await questionService.bankOfModule(req.params.moduleId, { search: req.query.search });
+	res.status(200).json({ data });
+});
+
+/**
+ * @desc    Copy questions of the bank into the quiz ({ questionIds })
+ * @route   POST /api/v1/quizzes/:quizId/questions/import
+ * @access  teacher of the quiz's module and of the questions' modules
+ */
+const importQuestions = asyncHandler(async (req, res) => {
+	const count = await questionService.importQuestions(req.params.quizId, req.body.questionIds, req.user, req.role);
+	res.status(201).json({ message: `${count} question${count === 1 ? "" : "s"} added`, data: { count } });
+});
+
+module.exports = { listQuestions, addQuestion, addQuestions, updateQuestion, deleteQuestion, listQuestionBank, importQuestions };

@@ -31,6 +31,35 @@ class Question {
 		return db.execute("SELECT id, note, type FROM questions WHERE quiz_id = ? ORDER BY id", [id]);
 	}
 
+	/**
+	 * The question bank of a module: every question of its quizzes, with the
+	 * quiz it comes from, optionally only those whose text contains `pattern`.
+	 */
+	static bankOfModule(moduleId, pattern, limit) {
+		return db.query(
+			`SELECT qu.id, qu.type, qu.question_text, qu.note, q.id AS quiz_id, q.quiz_name
+			   FROM questions qu
+			   JOIN quizzes q ON q.id = qu.quiz_id
+			  WHERE q.module_id = ? AND (qu.question_text LIKE ? OR ? IS NULL)
+			  ORDER BY q.created_at DESC, qu.id
+			  LIMIT ?`,
+			[moduleId, pattern, pattern, limit]
+		);
+	}
+
+	/** Questions by id with the module of their quiz, to copy them. */
+	static findWithModule(questionIds) {
+		if (!questionIds.length) return Promise.resolve([[]]);
+		return db.query(
+			`SELECT qu.id, qu.type, qu.question_text, qu.note, q.module_id
+			   FROM questions qu
+			   JOIN quizzes q ON q.id = qu.quiz_id
+			  WHERE qu.id IN (?)
+			  ORDER BY qu.id`,
+			[questionIds]
+		);
+	}
+
 	/** Options of several questions in one query, in insertion order. */
 	static findOptionsForQuestions(questionIds) {
 		if (!questionIds.length) return Promise.resolve([[]]);

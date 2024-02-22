@@ -19,6 +19,8 @@ const { listModuleAssignments } = require("../controllers/assignmentController")
 const { listMyModuleResults } = require("../controllers/resultController");
 const { getModuleProgress } = require("../controllers/progressController");
 const { getGradebook } = require("../controllers/gradebookController");
+const { listQuestionBank } = require("../controllers/questionController");
+const { questionBankValidator } = require("../validators/questionValidator");
 const {
   createModuleValidator,
   updateModuleValidator,
@@ -63,6 +65,9 @@ router.get(
   validate,
   getGradebook
 );
+
+// The question bank: the questions of all the module's quizzes, to reuse
+router.get("/:moduleId/questions", allowedTo("teacher"), moduleAccess, questionBankValidator, listQuestionBank);
 
 // The signed-in student's own quiz results and reading progress
 router.get("/:moduleId/results", allowedTo("student"), moduleAccess, listMyModuleResults);

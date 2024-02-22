@@ -10,7 +10,12 @@ const {
   deleteQuiz,
   listMyQuizzes,
 } = require("../controllers/quizController");
-const { listQuestions, addQuestion, addQuestions } = require("../controllers/questionController");
+const {
+  listQuestions,
+  addQuestion,
+  addQuestions,
+  importQuestions,
+} = require("../controllers/questionController");
 const { startAttempt, submitResult, listQuizResults, getReview } = require("../controllers/resultController");
 const {
   createQuizValidator,
@@ -20,6 +25,7 @@ const {
 const {
   addQuestionValidator,
   addQuestionsValidator,
+  importQuestionsValidator,
 } = require("../validators/questionValidator");
 const { submitResultValidator, reviewValidator } = require("../validators/resultValidator");
 
@@ -54,6 +60,8 @@ router
   .get(allowedTo("teacher", "admin"), listQuestions)
   .post(allowedTo("teacher"), addQuestionValidator, addQuestion);
 router.post("/:quizId/questions/bulk", allowedTo("teacher"), addQuestionsValidator, addQuestions);
+// copies of questions from the bank (GET /modules/:moduleId/questions)
+router.post("/:quizId/questions/import", allowedTo("teacher"), importQuestionsValidator, importQuestions);
 
 // A student starts (or resumes) an attempt: the questions without answers
 // and the seconds left. A teacher may preview the student view.

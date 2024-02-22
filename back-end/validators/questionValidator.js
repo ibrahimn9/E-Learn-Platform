@@ -1,4 +1,4 @@
-const { body } = require("express-validator");
+const { body, query } = require("express-validator");
 const validate = require("../middlewares/validator");
 const { requiredText, optionalText } = require("./common");
 const { QUESTION_TYPES, DEFAULT_TYPE, checkOptions } = require("../utils/questionTypes");
@@ -74,5 +74,24 @@ exports.updateQuestionValidator = [
   type("type"),
   note("note"),
   optionList("options", (req) => req.body.type ?? null).optional(),
+  validate,
+];
+
+exports.importQuestionsValidator = [
+  body("questionIds")
+    .isArray({ min: 1, max: 100 })
+    .withMessage("questionIds must hold between 1 and 100 question ids"),
+  body("questionIds.*").isInt({ min: 1 }).withMessage("questionIds must only hold question ids").toInt(),
+  validate,
+];
+
+exports.questionBankValidator = [
+  query("search")
+    .optional()
+    .isString()
+    .bail()
+    .trim()
+    .isLength({ max: 100 })
+    .withMessage("search must be at most 100 characters"),
   validate,
 ];

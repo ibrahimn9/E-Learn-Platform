@@ -6,6 +6,11 @@ const ApiError = require("../utils/ApiError");
 const withTransaction = require("../utils/transaction");
 const { getQuiz } = require("./quizService");
 const { DEFAULT_TYPE, checkOptions } = require("../utils/questionTypes");
+const { containsPattern } = require("../utils/sqlLike");
+const { assertModuleAccess } = require("./accessService");
+
+/** How many questions the bank lists at most. */
+const BANK_LIMIT = 200;
 
 /** Copy of `object` without `key`. */
 const omit = (object, key) => {
@@ -111,4 +116,62 @@ const questionsOfQuiz = async (quizId, { showAnswers }) => {
 	return { questions, scoreTotal };
 };
 
-module.exports = { addQuestion, addQuestions, updateQuestion, deleteQuestion, questionsOfQuiz };
+/** The options of `questions`, with their answers, attached to each question. */
+const withOptions = async (questions) => {
+	const [optionRows] = await Question.findOptionsForQuestions(questions.map((q) => q.id));
+	const optionsByQuestion = groupBy(optionRows, "questionId");
+	return questions.map((question) => ({
+		...question,
+		options: (optionsByQuestion.get(question.id) || []).map((o) => omit(o, "questionId")),
+	}));
+};
+
+/**
+ * The question bank of a module: the questions of all its quizzes, newest
+ * quiz first, to reuse in another quiz.
+ */
+const bankOfModule = async (moduleId, { search = undefined } = {}) => {
+	const [questions] = await Question.bankOfModule(moduleId, containsPattern(search), BANK_LIMIT);
+	return withOptions(questions);
+};
+
+/**
+ * Copies questions (and their options) into a quiz, all or none. The
+ * teacher needs access to the module of every question copied.
+ * @returns {Promise<number>} how many were copied
+ */
+const importQuestions = async (quizId, questionIds, user, role) => {
+	await getQuiz(quizId);
+	const ids = [...new Set(questionIds.map(Number))];
+	const [found] = await Question.findWithModule(ids);
+	if (found.length !== ids.length) {
+		const missing = ids.filter((id) => !found.some((q) => q.id === id));
+		throw new ApiError(`No question for the id(s) ${missing.join(", ")}`, 404);
+	}
+	for (const moduleId of new Set(found.map((q) => q.moduleId))) {
+		await assertModuleAccess(user, role, moduleId, "You can only copy questions from your modules");
+	}
+	const questions = await withOptions(found);
+	await withTransaction(async (conn) => {
+		for (const question of questions) {
+			await insertQuestion(conn, quizId, {
+				text: question.questionText,
+				note: question.note,
+				type: question.type,
+				options: question.options.map((o) => ({ text: o.optionText, isCorrect: Boolean(o.isCorrect) })),
+			});
+		}
+	});
+	return questions.length;
+};
+
+module.exports = {
+	addQuestion,
+	addQuestions,
+	updateQuestion,
+	deleteQuestion,
+	questionsOfQuiz,
+	bankOfModule,
+	importQuestions,
+	BANK_LIMIT,
+};
