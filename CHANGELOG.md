@@ -35,6 +35,8 @@ maintainable, tested and deployable application.
 - Students can replace a submission until the deadline; a list of all their
   assignments, and a history of the quizzes they took and the work they
   handed in, with marks and feedback.
+- A profile page for every role: name, password (the current one is
+  asked, and other sessions end) and a profile picture shown in the top bar.
 - Grades: assignments are marked out of a maximum (20 by default) with
   written feedback, and each module has a gradebook of quiz scores,
   assignment grades and averages out of 20, which downloads as CSV.

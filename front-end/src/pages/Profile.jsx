@@ -1,0 +1,215 @@
+import { useState } from "react";
+import { useStateContext } from "../context/StateContext";
+import useCurrentUser from "../hooks/useCurrentUser";
+import useZodForm from "../hooks/useZodForm";
+import authService from "../services/auth";
+import {
+  AVATAR_ACCEPT,
+  AVATAR_MAX_MB,
+  avatarSchema,
+  changePasswordSchema,
+  profileSchema,
+} from "../forms/schemas";
+import { showServerErrors } from "../forms/serverErrors";
+import { notifyError, notifySuccess } from "../utils/notify";
+import { sessionFrom } from "../utils/user";
+import Avatar from "../components/ui/Avatar";
+import Alert from "../components/ui/Alert";
+import Button from "../components/ui/Button";
+import FileField from "../components/ui/FileField";
+import TextField from "../components/ui/TextField";
+
+const Section = ({ title, description, children }) => (
+  <section className="rounded-md bg-white p-6 shadow-sm">
+    <h2 className="text-lg font-medium text-primary">{title}</h2>
+    {description && <p className="mb-4 text-sm text-gray">{description}</p>}
+    {children}
+  </section>
+);
+
+/** The profile picture: upload a new one or go back to the initials. */
+const PictureForm = ({ user, onSaved }) => {
+  const [removing, setRemoving] = useState(false);
+  const form = useZodForm(avatarSchema, { defaultValues: { avatar: undefined } });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = form;
+
+  const upload = handleSubmit(async ({ avatar }) => {
+    const formData = new FormData();
+    formData.append("avatar", avatar);
+    try {
+      const response = await authService.uploadAvatar(formData);
+      onSaved(response);
+      reset();
+      notifySuccess(response.data.message, "Profile picture updated");
+    } catch (error) {
+      showServerErrors(error, form, {}, "The picture could not be saved.");
+    }
+  });
+
+  const remove = async () => {
+    setRemoving(true);
+    try {
+      const response = await authService.deleteAvatar();
+      onSaved(response);
+      notifySuccess(response.data.message, "Profile picture removed");
+    } catch (error) {
+      notifyError(error, "The picture could not be removed.");
+    } finally {
+      setRemoving(false);
+    }
+  };
+
+  return (
+    <Section title="Profile picture" description="Shown beside your name across the platform.">
+      <div className="flex flex-wrap items-start gap-6">
+        <Avatar user={user} size="lg" />
+        <form onSubmit={upload} noValidate className="min-w-[240px] flex-1">
+          <Alert>{errors.root?.server?.message}</Alert>
+          <FileField
+            label="New picture"
+            accept={AVATAR_ACCEPT}
+            hint={`PNG, JPEG or WebP, up to ${AVATAR_MAX_MB} MB.`}
+            error={errors.avatar?.message}
+            {...register("avatar")}
+          />
+          <div className="flex flex-wrap gap-3">
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "Uploading..." : "Upload"}
+            </Button>
+            {user?.avatar && (
+              <Button variant="ghost" onClick={remove} disabled={removing}>
+                {removing ? "Removing..." : "Use my initials"}
+              </Button>
+            )}
+          </div>
+        </form>
+      </div>
+    </Section>
+  );
+};
+
+const NameForm = ({ user, onSaved }) => {
+  const form = useZodForm(profileSchema, { defaultValues: { fullName: user?.fullName ?? "" } });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting, isDirty },
+  } = form;
+
+  const save = handleSubmit(async (values) => {
+    try {
+      const response = await authService.updateMe(values);
+      onSaved(response);
+      form.reset({ fullName: response.data.data.user.fullName });
+      notifySuccess(response.data.message, "Profile updated");
+    } catch (error) {
+      showServerErrors(error, form, {}, "Your name could not be saved.");
+    }
+  });
+
+  return (
+    <Section
+      title="Name"
+      description={`Your email address, ${user?.email}, is changed by an administrator.`}
+    >
+      <form onSubmit={save} noValidate>
+        <Alert>{errors.root?.server?.message}</Alert>
+        <TextField
+          label="Full name"
+          autoComplete="name"
+          error={errors.fullName?.message}
+          {...register("fullName")}
+        />
+        <Button type="submit" disabled={isSubmitting || !isDirty}>
+          {isSubmitting ? "Saving..." : "Save"}
+        </Button>
+      </form>
+    </Section>
+  );
+};
+
+const PasswordForm = ({ onSaved }) => {
+  const form = useZodForm(changePasswordSchema, {
+    defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
+  });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = form;
+
+  const save = handleSubmit(async ({ currentPassword, newPassword }) => {
+    try {
+      const response = await authService.changePassword({ currentPassword, newPassword });
+      onSaved(response);
+      reset();
+      notifySuccess(response.data.message, "Password changed");
+    } catch (error) {
+      showServerErrors(error, form, {}, "Your password could not be changed.");
+    }
+  });
+
+  return (
+    <Section
+      title="Password"
+      description="Changing it signs you out everywhere else: other browsers and devices."
+    >
+      <form onSubmit={save} noValidate>
+        <Alert>{errors.root?.server?.message}</Alert>
+        <TextField
+          label="Current password"
+          type="password"
+          autoComplete="current-password"
+          error={errors.currentPassword?.message}
+          {...register("currentPassword")}
+        />
+        <TextField
+          label="New password"
+          type="password"
+          autoComplete="new-password"
+          hint="At least 10 characters, with a letter and a digit."
+          error={errors.newPassword?.message}
+          {...register("newPassword")}
+        />
+        <TextField
+          label="Confirm the new password"
+          type="password"
+          autoComplete="new-password"
+          error={errors.confirmPassword?.message}
+          {...register("confirmPassword")}
+        />
+        <Button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Changing..." : "Change password"}
+        </Button>
+      </form>
+    </Section>
+  );
+};
+
+/** Any role: their picture, name and password. */
+const Profile = () => {
+  const { user, role } = useCurrentUser();
+  const { setUserData } = useStateContext();
+  // the API answers with the updated account: it becomes the session's
+  const onSaved = (response) => setUserData(sessionFrom(response));
+
+  return (
+    <div className="max-w-3xl space-y-6 py-6">
+      <div>
+        <h1 className="text-2xl font-bold text-primary">My profile</h1>
+        <p className="text-gray capitalize">{role}</p>
+      </div>
+      <PictureForm user={user} onSaved={onSaved} />
+      <NameForm user={user} onSaved={onSaved} />
+      <PasswordForm onSaved={onSaved} />
+    </div>
+  );
+};
+
+export default Profile;

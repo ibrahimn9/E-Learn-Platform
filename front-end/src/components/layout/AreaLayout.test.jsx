@@ -25,6 +25,7 @@ const renderArea = (url = "/teacher/2/quiz-management") => {
           <Route path="quiz-management" element={<h1>Quiz page</h1>} />
           <Route path="quiz-management/:quizId" element={<h1>Quiz results page</h1>} />
           <Route path="course-management" element={<h1>Courses page</h1>} />
+          <Route path="profile" element={<h1>Profile page</h1>} />
         </Route>
         <Route path="/auth" element={<h1>Sign in page</h1>} />
       </Routes>
@@ -88,6 +89,17 @@ describe("AreaLayout", () => {
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog", { name: "Menu" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Open the menu" })).toHaveFocus();
+  });
+
+  it("lights no section on the profile, opened from the user menu", async () => {
+    const { user } = renderArea();
+    await user.click(screen.getByRole("button", { name: "User menu" }));
+    await user.click(screen.getByRole("menuitem", { name: "My profile" }));
+    expect(screen.getByRole("main")).toHaveTextContent("Profile page");
+    const menu = screen.getByRole("navigation", { name: "Main" });
+    for (const link of within(menu).getAllByRole("link")) {
+      expect(link).not.toHaveAttribute("aria-current");
+    }
   });
 
   it("logs out from the user menu", async () => {

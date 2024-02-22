@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { displayName, initials } from "../utils/user";
+import { displayName } from "../utils/user";
+import Avatar from "./ui/Avatar";
 
 /** Avatar with the user's name and role, opening a small dropdown. */
 const UserMenu = ({ user, role, children }) => {
@@ -33,9 +34,7 @@ const UserMenu = ({ user, role, children }) => {
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
-        <div className="h-10 w-10 rounded-full bg-gray4 flex justify-center items-center">
-          {initials(name)}
-        </div>
+        <Avatar user={user} />
         <div className="px-4 py-2 text-sm text-gray-700 text-left">
           <p className="font-semibold">{name}</p>
           <p className="text-xs text-gray-500 capitalize">{role}</p>

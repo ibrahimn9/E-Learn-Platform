@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import AreaLayout from "../components/layout/AreaLayout";
 import NotFound from "../pages/NotFound";
+import Profile from "../pages/Profile";
 import TeacherHome from "../pages/teacher/Home";
 import CourseManagement from "../pages/teacher/CourseManagement";
 import MoocManagement from "../pages/teacher/MoocManagement";
@@ -15,6 +16,7 @@ import Gradebook from "../pages/teacher/Gradebook";
 const TeacherArea = () => (
   <Routes>
     <Route element={<AreaLayout />}>
+      <Route path="profile" element={<Profile />} />
       <Route index element={<TeacherHome />} />
       <Route path="course-management" element={<CourseManagement />} />
       <Route path="mooc-management" element={<MoocManagement />} />

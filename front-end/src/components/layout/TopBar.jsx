@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { HiMenuAlt2 } from "react-icons/hi";
 import UserMenu from "../UserMenu";
 import useLogout from "../../hooks/useLogout";
@@ -25,6 +26,13 @@ const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
           </p>
         </div>
         <UserMenu user={user} role={role}>
+          <Link
+            to={`/${role}/${user?.id}/profile`}
+            role="menuitem"
+            className="block px-4 py-2 text-sm text-primary hover:bg-gray-100"
+          >
+            My profile
+          </Link>
           <button
             type="button"
             role="menuitem"

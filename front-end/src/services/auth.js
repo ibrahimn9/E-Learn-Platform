@@ -20,7 +20,20 @@ const logout = () => http.post(`${baseUrl}/sign-out`, null);
 // Returns the user of the current session (httpOnly cookie).
 const me = () => http.get(`${baseUrl}/me`);
 
+// The signed-in user's own account
+const updateMe = (body) => http.patch(`${baseUrl}/me`, body);
+const changePassword = (body) => http.put(`${baseUrl}/password`, body);
+const uploadAvatar = (formData) =>
+  http.put(`${baseUrl}/me/avatar`, formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+const deleteAvatar = () => http.delete(`${baseUrl}/me/avatar`);
+
 export default {
+  updateMe,
+  changePassword,
+  uploadAvatar,
+  deleteAvatar,
   signIn,
   resendEmail,
   forgetPassword,

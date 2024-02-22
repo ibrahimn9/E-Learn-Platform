@@ -10,12 +10,21 @@ const itemClass = (isActive) =>
     isActive ? "bg-blueState text-white" : "text-darkGray2"
   }`;
 
-/** The longest route that prefixes the URL: a page below a section keeps it lit. */
-const activeRoute = (items, pathname) =>
-  items
+/** Pages of the area that belong to no section of the menu. */
+const OUTSIDE_SECTIONS = ["profile"];
+
+/**
+ * The longest route that prefixes the URL: a page below a section keeps it
+ * lit. The profile, below the home route, lights none.
+ */
+const activeRoute = (items, pathname) => {
+  const home = items.find((item) => item.path === "")?.route;
+  if (home && OUTSIDE_SECTIONS.some((page) => pathname === `${home}/${page}`)) return undefined;
+  return items
     .map((item) => item.route)
     .filter((route) => pathname === route || pathname.startsWith(`${route}/`))
     .sort((a, b) => b.length - a.length)[0];
+};
 
 /**
  * The content of the sidebar and of the mobile menu: the logo (back to the

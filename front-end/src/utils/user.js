@@ -6,6 +6,7 @@
  * @property {number} id
  * @property {string} fullName
  * @property {string} email
+ * @property {string|null} [avatar]  URL of the profile picture (/avatars/...)
  * @property {Role} role
  * @property {number} [cohortId]     students only
  * @property {number} [groupNumber]  students only

@@ -38,6 +38,28 @@ export const resetPasswordSchema = z
     path: ["confirmPassword"],
   });
 
+// --- the signed-in user's own account (authValidator) ---
+
+export const profileSchema = z.object({ fullName: requiredText("Full name", 255) });
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "The current password is required"),
+    newPassword,
+    confirmPassword: z.string(),
+  })
+  .refine((values) => values.newPassword === values.confirmPassword, {
+    message: "The passwords do not match",
+    path: ["confirmPassword"],
+  });
+
+export const AVATAR_ACCEPT = ".png,.jpg,.jpeg,.webp";
+export const AVATAR_MAX_MB = 2;
+
+export const avatarSchema = z.object({
+  avatar: file({ label: "Picture", accept: AVATAR_ACCEPT, maxMb: AVATAR_MAX_MB }),
+});
+
 // --- accounts (userValidator) ---
 
 const accountFields = {
