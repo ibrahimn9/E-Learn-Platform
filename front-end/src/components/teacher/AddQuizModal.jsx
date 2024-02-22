@@ -9,10 +9,35 @@ import Alert from "../ui/Alert";
 import Button from "../ui/Button";
 import TextField from "../ui/TextField";
 
-/** Creates a quiz in a module: name, duration in minutes and deadline. */
+const SETTINGS = [
+  {
+    name: "shuffleQuestions",
+    label: "Shuffle the questions",
+    hint: "Each student gets the questions in their own order.",
+  },
+  {
+    name: "shuffleOptions",
+    label: "Shuffle the options",
+    hint: "The options of each question are mixed for each student (not true or false).",
+  },
+  {
+    name: "reviewAfterDeadline",
+    label: "Let students review their answers after the deadline",
+    hint: "They see what they answered next to the right answers.",
+  },
+];
+
+/** Creates a quiz in a module: name, duration in minutes, deadline and settings. */
 const AddQuizModal = ({ moduleId, onClose, onCreated }) => {
   const form = useZodForm(quizSchema, {
-    defaultValues: { quizName: "", duration: "", endTime: "" },
+    defaultValues: {
+      quizName: "",
+      duration: "",
+      endTime: "",
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      reviewAfterDeadline: true,
+    },
   });
   const {
     register,
@@ -56,6 +81,22 @@ const AddQuizModal = ({ moduleId, onClose, onCreated }) => {
           error={errors.endTime?.message}
           {...register("endTime")}
         />
+        <fieldset className="space-y-3">
+          <legend className="text-[#606060] font-medium mb-2">Settings</legend>
+          {SETTINGS.map((setting) => (
+            <label key={setting.name} className="flex items-start gap-3">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4 accent-blueState"
+                {...register(setting.name)}
+              />
+              <span>
+                <span className="block text-darkGray">{setting.label}</span>
+                <span className="block text-sm text-gray">{setting.hint}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
             Cancel

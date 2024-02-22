@@ -97,7 +97,7 @@ describe("question", () => {
       note: "",
       options: [options[0], { text: " ", isCorrect: false }],
     });
-    expect(result).toEqual({ "options.1.text": "Option is required" });
+    expect(result).toEqual({ "options.1.text": "Text is required" });
   });
 
   it("refuses points above 100", () => {

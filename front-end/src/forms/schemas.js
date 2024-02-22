@@ -143,36 +143,81 @@ export const quizSchema = z.object({
   quizName: requiredText("Name", 255),
   duration: wholeNumber("Duration", 1, MAX_QUIZ_MINUTES),
   endTime: futureDateTime("Deadline"),
+  shuffleQuestions: z.boolean(),
+  shuffleOptions: z.boolean(),
+  reviewAfterDeadline: z.boolean(),
 });
 
 export const MIN_OPTIONS = 2;
 export const MAX_OPTIONS = 10;
 
+/** The kinds of question (questionTypes.js on the API), as the forms name them. */
+export const QUESTION_TYPES = [
+  { value: "multiple", label: "Several right answers" },
+  { value: "single", label: "One right answer" },
+  { value: "true_false", label: "True or false" },
+  { value: "short_answer", label: "Short answer" },
+];
+
+export const questionTypeLabel = (type) =>
+  QUESTION_TYPES.find((item) => item.value === type)?.label ?? QUESTION_TYPES[0].label;
+
 /*
- * "At least one correct option" is checked on the question, not on the
- * options array, and reported under its own key: an error on the array
- * itself makes @hookform/resolvers (3.3.x) compact the per-option errors,
- * so the message of option 2 would show under option 1.
+ * The rules of each type are checked on the question, not on the options
+ * array, and reported under their own key: an error on the array itself
+ * makes @hookform/resolvers (3.3.x) compact the per-option errors, so the
+ * message of option 2 would show under option 1.
+ * A true or false question has no option rows: `trueFalseAnswer` holds
+ * the right answer. Short answers keep their accepted answers as options.
  */
 export const questionSchema = z
   .object({
     questionText: requiredText("Question", 5000),
+    type: oneOf(
+      QUESTION_TYPES.map((item) => item.value),
+      "Choose the type of question"
+    ).default("multiple"),
     note: z.coerce
       .number({ invalid_type_error: "Points must be a number" })
       .min(0, "Points must be between 0 and 100")
       .max(100, "Points must be between 0 and 100"),
-    // the form keeps between MIN_OPTIONS and MAX_OPTIONS rows
-    options: z.array(z.object({ text: requiredText("Option", 1000), isCorrect: z.boolean() })),
+    options: z.array(z.object({ text: requiredText("Text", 1000), isCorrect: z.boolean() })),
+    trueFalseAnswer: z.string().default(""),
   })
   .superRefine((question, ctx) => {
-    if (!question.options.some((option) => option.isCorrect)) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["correctAnswer"],
-        message: "Mark at least one option as correct",
-      });
+    const problem = (message) =>
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["correctAnswer"], message });
+    const correct = question.options.filter((option) => option.isCorrect).length;
+    if (question.type === "true_false") {
+      if (!["true", "false"].includes(question.trueFalseAnswer)) problem("Choose True or False");
+    } else if (question.type === "short_answer") {
+      if (question.options.length === 0) problem("Give at least one accepted answer");
+    } else if (question.type === "single") {
+      if (correct !== 1) problem("Mark the right option");
+    } else if (correct === 0) {
+      problem("Mark at least one option as correct");
     }
   });
+
+/** What the API expects for a question of the form. */
+export const questionPayload = ({ trueFalseAnswer, ...question }) => {
+  if (question.type === "true_false") {
+    return {
+      ...question,
+      options: [
+        { text: "True", isCorrect: trueFalseAnswer === "true" },
+        { text: "False", isCorrect: trueFalseAnswer === "false" },
+      ],
+    };
+  }
+  if (question.type === "short_answer") {
+    return {
+      ...question,
+      options: question.options.map(({ text }) => ({ text, isCorrect: true })),
+    };
+  }
+  return question;
+};
 
 // --- videos, links, assignments (moocValidator, resourceValidator, assignmentValidator) ---
 

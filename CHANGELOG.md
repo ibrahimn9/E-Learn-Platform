@@ -50,6 +50,12 @@ maintainable, tested and deployable application.
 - Notifications for students: a new quiz or assignment in their modules and
   the grade of their work appear under the bell of the top bar and are sent
   by email, which each student can turn off in their profile.
+- Quizzes: questions with one right answer, true or false and short answers
+  (compared without case, accents or extra spaces) besides several right
+  answers; questions and options shuffled for each student; a question
+  bank to copy questions from the module's other quizzes; students review
+  their answers next to the right ones after the deadline, and teachers
+  see each student's answers.
 - Health check at `GET /api/v1/health`, structured JSON logs with a request
   id, graceful shutdown.
 - An error boundary, 404 and 403 pages, loading skeletons, empty states and

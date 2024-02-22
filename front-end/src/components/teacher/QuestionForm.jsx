@@ -2,7 +2,13 @@ import { useFieldArray } from "react-hook-form";
 import { IoMdAdd } from "react-icons/io";
 import questionService from "../../services/question";
 import useZodForm from "../../hooks/useZodForm";
-import { MAX_OPTIONS, MIN_OPTIONS, questionSchema } from "../../forms/schemas";
+import {
+  MAX_OPTIONS,
+  MIN_OPTIONS,
+  QUESTION_TYPES,
+  questionPayload,
+  questionSchema,
+} from "../../forms/schemas";
 import { showServerErrors } from "../../forms/serverErrors";
 import { notifySuccess } from "../../utils/notify";
 import Alert from "../ui/Alert";
@@ -10,13 +16,31 @@ import Button from "../ui/Button";
 import TextField from "../ui/TextField";
 
 const blankOption = () => ({ text: "", isCorrect: false });
+const blankOptions = () => Array.from({ length: MIN_OPTIONS }, blankOption);
 const emptyQuestion = () => ({
   questionText: "",
+  type: "multiple",
   note: 1,
-  options: Array.from({ length: MIN_OPTIONS }, blankOption),
+  options: blankOptions(),
+  trueFalseAnswer: "",
 });
 
-/** Adds a multiple-choice question (2 to 10 options, at least one correct) to a quiz. */
+/** The option rows each type starts with when the teacher switches to it. */
+const rowsFor = (type, current) => {
+  if (type === "true_false") return [];
+  if (type === "short_answer") {
+    const texts = current.filter((option) => option.text.trim());
+    return texts.length ? texts.map(({ text }) => ({ text, isCorrect: true })) : [blankOption()];
+  }
+  return current.length >= MIN_OPTIONS
+    ? current.map((option) => ({ ...option, isCorrect: false }))
+    : blankOptions();
+};
+
+/**
+ * Adds a question to a quiz: several right options, exactly one, true or
+ * false, or a short answer typed by the student (with the answers accepted).
+ */
 const QuestionForm = ({ quizId, onAdded }) => {
   const form = useZodForm(questionSchema, { defaultValues: emptyQuestion() });
   const {
@@ -24,16 +48,33 @@ const QuestionForm = ({ quizId, onAdded }) => {
     control,
     handleSubmit,
     reset,
+    watch,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = form;
   // useFieldArray keys each row, so an input stays bound to its option when another is removed
-  const { fields, append, remove } = useFieldArray({ control, name: "options" });
-  const optionsError = errors.correctAnswer?.message;
+  const { fields, append, remove, replace } = useFieldArray({ control, name: "options" });
+  const type = watch("type");
+  const options = watch("options");
+  const answerError = errors.correctAnswer?.message;
+  const shortAnswer = type === "short_answer";
+  const minRows = shortAnswer ? 1 : MIN_OPTIONS;
+
+  const changeType = (next) => {
+    setValue("type", next);
+    replace(rowsFor(next, getValues("options")));
+    setValue("trueFalseAnswer", "");
+  };
+
+  /** One right option: picking one unmarks the others. */
+  const pickSingle = (index) =>
+    options.forEach((_, i) => setValue(`options.${i}.isCorrect`, i === index));
 
   const save = handleSubmit(async (values) => {
     try {
       // the API calls a question's points its "note"
-      const response = await questionService.create({ quizId, ...values });
+      const response = await questionService.create({ quizId, ...questionPayload(values) });
       notifySuccess(response.data.message, "Question added");
       reset(emptyQuestion());
       onAdded();
@@ -54,6 +95,28 @@ const QuestionForm = ({ quizId, onAdded }) => {
         error={errors.questionText?.message}
         {...register("questionText")}
       />
+      <fieldset className="mb-4">
+        <legend className="text-[#606060] font-medium mb-2">Kind of answer</legend>
+        <div className="flex flex-wrap gap-2">
+          {QUESTION_TYPES.map((item) => (
+            <label
+              key={item.value}
+              className={`flex items-center gap-2 border rounded-md px-3 py-2 cursor-pointer text-sm ${
+                type === item.value ? "border-blueState bg-[#EFF5FF]" : "border-gray4"
+              }`}
+            >
+              <input
+                type="radio"
+                name="question-type"
+                value={item.value}
+                checked={type === item.value}
+                onChange={() => changeType(item.value)}
+              />
+              {item.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <TextField
         label="Points"
         type="number"
@@ -64,48 +127,87 @@ const QuestionForm = ({ quizId, onAdded }) => {
         error={errors.note?.message}
         {...register("note")}
       />
-      <fieldset aria-describedby={optionsError ? "question-options-error" : undefined}>
-        <legend className="text-[#606060] font-medium mb-2">Options</legend>
-        {fields.map((field, index) => (
-          <div key={field.id} className="flex items-start gap-3 mb-3">
-            <TextField
-              label={`Option ${index + 1}`}
-              className="flex-1 !mb-0"
-              error={errors.options?.[index]?.text?.message}
-              {...register(`options.${index}.text`)}
-            />
-            <label className="flex items-center gap-2 mt-9 whitespace-nowrap">
-              <input type="checkbox" {...register(`options.${index}.isCorrect`)} />
-              Correct
-            </label>
-            {fields.length > MIN_OPTIONS && (
-              <button
-                type="button"
-                onClick={() => remove(index)}
-                className="mt-8 px-2 py-1 text-sm text-red-700 hover:underline"
-                aria-label={`Remove option ${index + 1}`}
-              >
-                Remove
-              </button>
-            )}
+
+      {type === "true_false" ? (
+        <fieldset aria-describedby={answerError ? "question-answer-error" : undefined}>
+          <legend className="text-[#606060] font-medium mb-2">Right answer</legend>
+          <div className="flex gap-6">
+            {["true", "false"].map((value) => (
+              <label key={value} className="flex items-center gap-2">
+                <input type="radio" value={value} {...register("trueFalseAnswer")} />
+                {value === "true" ? "True" : "False"}
+              </label>
+            ))}
           </div>
-        ))}
-        {optionsError && (
-          <p id="question-options-error" className="text-sm text-red-700">
-            {optionsError}
-          </p>
-        )}
-      </fieldset>
+        </fieldset>
+      ) : (
+        <fieldset aria-describedby={answerError ? "question-answer-error" : undefined}>
+          <legend className="text-[#606060] font-medium mb-2">
+            {shortAnswer ? "Accepted answers" : "Options"}
+          </legend>
+          {shortAnswer && (
+            <p className="text-sm text-gray mb-2">
+              Case, accents and extra spaces are ignored when answers are compared.
+            </p>
+          )}
+          {fields.map((field, index) => (
+            <div key={field.id} className="flex items-start gap-3 mb-3">
+              <TextField
+                label={shortAnswer ? `Accepted answer ${index + 1}` : `Option ${index + 1}`}
+                className="flex-1 !mb-0"
+                error={errors.options?.[index]?.text?.message}
+                {...register(`options.${index}.text`)}
+              />
+              {type === "multiple" && (
+                <label className="flex items-center gap-2 mt-9 whitespace-nowrap">
+                  <input type="checkbox" {...register(`options.${index}.isCorrect`)} />
+                  Correct
+                </label>
+              )}
+              {type === "single" && (
+                <label className="flex items-center gap-2 mt-9 whitespace-nowrap">
+                  <input
+                    type="radio"
+                    name="single-correct"
+                    checked={Boolean(options[index]?.isCorrect)}
+                    onChange={() => pickSingle(index)}
+                  />
+                  Correct
+                </label>
+              )}
+              {fields.length > minRows && (
+                <button
+                  type="button"
+                  onClick={() => remove(index)}
+                  className="mt-8 px-2 py-1 text-sm text-red-700 hover:underline"
+                  aria-label={`Remove ${shortAnswer ? "accepted answer" : "option"} ${index + 1}`}
+                >
+                  Remove
+                </button>
+              )}
+            </div>
+          ))}
+        </fieldset>
+      )}
+      {answerError && (
+        <p id="question-answer-error" className="text-sm text-red-700">
+          {answerError}
+        </p>
+      )}
       <div className="flex items-center justify-between mt-4">
-        <Button
-          variant="ghost"
-          onClick={() => append(blankOption())}
-          disabled={fields.length >= MAX_OPTIONS}
-          className="flex items-center gap-1"
-        >
-          <IoMdAdd aria-hidden="true" />
-          Add option
-        </Button>
+        {type === "true_false" ? (
+          <span />
+        ) : (
+          <Button
+            variant="ghost"
+            onClick={() => append(shortAnswer ? { text: "", isCorrect: true } : blankOption())}
+            disabled={fields.length >= MAX_OPTIONS}
+            className="flex items-center gap-1"
+          >
+            <IoMdAdd aria-hidden="true" />
+            {shortAnswer ? "Add an accepted answer" : "Add option"}
+          </Button>
+        )}
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Adding..." : "Add question"}
         </Button>

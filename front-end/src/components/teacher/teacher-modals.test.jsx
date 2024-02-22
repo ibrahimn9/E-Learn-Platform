@@ -104,12 +104,14 @@ describe("AddQuizModal", () => {
     expect(api.calls).toEqual([]);
   });
 
-  it("creates the quiz with its deadline as an instant", async () => {
+  it("creates the quiz with its deadline as an instant and its settings", async () => {
     api.on("POST", "/quizzes", { message: "Quiz created" });
     const { user, dialog, onDone } = setup(addQuiz);
     await user.type(within(dialog).getByLabelText("Name"), "Midterm");
     await user.type(within(dialog).getByLabelText("Duration (minutes)"), "30");
     setDate(within(dialog).getByLabelText("Deadline"), "2999-06-01T10:00");
+    expect(within(dialog).getByRole("checkbox", { name: /review their answers/ })).toBeChecked();
+    await user.click(within(dialog).getByRole("checkbox", { name: /Shuffle the questions/ }));
     await user.click(within(dialog).getByRole("button", { name: "Add quiz" }));
 
     expect(await screen.findByText("Quiz created")).toBeInTheDocument();
@@ -118,6 +120,9 @@ describe("AddQuizModal", () => {
       duration: 30,
       moduleId: 4,
       endTime: new Date("2999-06-01T10:00").toISOString(),
+      shuffleQuestions: true,
+      shuffleOptions: false,
+      reviewAfterDeadline: true,
     });
     expect(onDone).toHaveBeenCalled();
   });
@@ -260,6 +265,7 @@ describe("QuizQuestionsModal", () => {
       {
         id: 31,
         questionText: "Which diagram shows actors?",
+        type: "single",
         note: 1,
         options: [
           { id: 1, optionText: "Use case", isCorrect: 1 },
@@ -275,15 +281,41 @@ describe("QuizQuestionsModal", () => {
           { id: 4, optionText: "Merge", isCorrect: false },
         ],
       },
+      {
+        id: 33,
+        questionText: "The language of class diagrams",
+        type: "short_answer",
+        note: 1,
+        options: [
+          { id: 5, optionText: "UML", isCorrect: 1 },
+          { id: 6, optionText: "Unified Modeling Language", isCorrect: 1 },
+        ],
+      },
     ],
   };
-  const quiz = { id: 7, quizName: "Midterm" };
+  const quiz = {
+    id: 7,
+    moduleId: 4,
+    quizName: "Midterm",
+    shuffleQuestions: 1,
+    reviewAfterDeadline: 1,
+  };
 
   it("lists the questions with their points and right answers", async () => {
     api.on("GET", "/quizzes/7/questions", { data: questions });
     setup(({ onClose }) => <QuizQuestionsModal quiz={quiz} canEdit={false} onClose={onClose} />);
-    expect(await screen.findByText(/Which diagram shows actors\?/)).toHaveTextContent("(1 point)");
-    expect(screen.getByText(/Name two UML relations/)).toHaveTextContent("(2.5 points)");
+    expect(await screen.findByText(/Which diagram shows actors\?/)).toHaveTextContent(
+      "(One right answer, 1 point)"
+    );
+    expect(screen.getByText(/Name two UML relations/)).toHaveTextContent(
+      "(Several right answers, 2.5 points)"
+    );
+    expect(screen.getByText(/Accepted answers:/).closest("p")).toHaveTextContent(
+      "UML · Unified Modeling Language"
+    );
+    expect(
+      screen.getByText("Settings: questions shuffled, review after the deadline.")
+    ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Add question" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Delete question/ })).not.toBeInTheDocument();
   });
@@ -308,5 +340,64 @@ describe("QuizQuestionsModal", () => {
     await user.click(screen.getByRole("button", { name: "Add question" }));
     expect(screen.getByRole("heading", { name: "New question" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Hide the form" })).toBeVisible();
+  });
+
+  it("copies questions from the bank, leaving out this quiz's own", async () => {
+    api.on("GET", "/quizzes/7/questions", { data: { questions: [] } });
+    api.on("GET", "/modules/4/questions", {
+      data: [
+        {
+          id: 91,
+          quizId: 2,
+          quizName: "Week 1",
+          questionText: "What is a use case?",
+          type: "single",
+          note: 1,
+          options: [],
+        },
+        {
+          id: 92,
+          quizId: 7,
+          quizName: "Midterm",
+          questionText: "Already here",
+          type: "multiple",
+          note: 1,
+          options: [],
+        },
+        {
+          id: 93,
+          quizId: 2,
+          quizName: "Week 1",
+          questionText: "Name an actor",
+          type: "short_answer",
+          note: 2,
+          options: [],
+        },
+      ],
+    });
+    api.on("POST", "/quizzes/7/questions/import", {
+      message: "2 questions added",
+      data: { count: 2 },
+    });
+    const { user } = setup(({ onClose }) => (
+      <QuizQuestionsModal quiz={quiz} canEdit onClose={onClose} />
+    ));
+    await user.click(screen.getByRole("button", { name: "From the question bank" }));
+    const bank = screen.getByRole("region", { name: "Question bank" });
+    expect(await within(bank).findByText("What is a use case?")).toBeInTheDocument();
+    expect(within(bank).queryByText("Already here")).not.toBeInTheDocument();
+    expect(within(bank).getByText(/Short answer · 2 points · from Week 1/)).toBeInTheDocument();
+
+    expect(within(bank).getByRole("button", { name: "Add questions" })).toBeDisabled();
+    await user.click(within(bank).getByRole("checkbox", { name: /What is a use case/ }));
+    await user.click(within(bank).getByRole("checkbox", { name: /Name an actor/ }));
+    await user.click(within(bank).getByRole("button", { name: "Add 2 questions" }));
+
+    expect(await screen.findByText("2 questions added")).toBeInTheDocument();
+    expect(api.calls).toContainEqual([
+      "POST",
+      "/quizzes/7/questions/import",
+      { questionIds: [91, 93] },
+    ]);
   });
 });

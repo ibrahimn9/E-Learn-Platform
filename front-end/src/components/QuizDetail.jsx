@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { IoCheckbox, IoClose } from "react-icons/io5";
-import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
+import { IoClose } from "react-icons/io5";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useMyResults } from "../queries";
@@ -9,6 +8,48 @@ import result from "../services/result";
 import { errorMessage } from "../utils/apiError";
 import { formatTime } from "../utils/format";
 import { notifyError, notifySuccess } from "../utils/notify";
+import QuizReviewModal from "./quiz/QuizReviewModal";
+
+/** One question, answered the way its type asks: ticks, one choice, or a typed answer. */
+const AnswerField = ({ question, chosen = [], text = "", onToggle, onPick, onType }) => {
+  if (question.type === "short_answer") {
+    return (
+      <label className="block mt-2">
+        <span className="sr-only">Your answer</span>
+        <input
+          type="text"
+          value={text}
+          maxLength={1000}
+          onChange={(event) => onType(event.target.value)}
+          placeholder="Your answer"
+          className="w-full md:w-[80%] border border-gray4 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blueState"
+        />
+      </label>
+    );
+  }
+  const single = question.type === "single" || question.type === "true_false";
+  return question.options.map((option, index) => {
+    const optionId = question.optionsIds[index];
+    const checked = chosen.includes(optionId);
+    return (
+      <label
+        key={optionId}
+        className={`w-full md:w-[80%] border rounded-md py-2 px-3 mt-2 flex items-center gap-3 cursor-pointer ${
+          checked ? "border-blueState bg-[#EFF5FF]" : "border-gray4"
+        }`}
+      >
+        <input
+          type={single ? "radio" : "checkbox"}
+          name={`question-${question.id}`}
+          checked={checked}
+          onChange={() => (single ? onPick(optionId) : onToggle(optionId))}
+          className="h-4 w-4 accent-blueState"
+        />
+        <span className="text-darkGray">{option}</span>
+      </label>
+    );
+  });
+};
 
 const QuizDetail = ({ quiz = [] }) => {
   const { moduleId } = useParams();
@@ -23,6 +64,9 @@ const QuizDetail = ({ quiz = [] }) => {
   const [activeQuiz, setActiveQuiz] = useState(null);
   const [questionsData, setQuestionsData] = useState(null);
   const [answers, setAnswers] = useState({});
+  // typed answers of short-answer questions
+  const [texts, setTexts] = useState({});
+  const [reviewing, setReviewing] = useState(null);
   const [timeLeft, setTimeLeft] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [modalError, setModalError] = useState("");
@@ -41,6 +85,7 @@ const QuizDetail = ({ quiz = [] }) => {
       const res = await question.getQuestionsByQuizStudent(selected.id);
       submittedRef.current = false;
       setAnswers({});
+      setTexts({});
       setQuestionsData(res.data.data);
       setTimeLeft(res.data.data.secondsLeft ?? null);
       setActiveQuiz(selected);
@@ -71,15 +116,25 @@ const QuizDetail = ({ quiz = [] }) => {
     });
   };
 
+  const pickAnswer = (questionId, optionId) =>
+    setAnswers((prev) => ({ ...prev, [questionId]: [optionId] }));
+
+  const typeAnswer = (questionId, text) => setTexts((prev) => ({ ...prev, [questionId]: text }));
+
   const submitQuiz = useCallback(async () => {
     if (!activeQuiz || submittedRef.current) return;
     submittedRef.current = true;
     setSubmitting(true);
     setModalError("");
-    const responses = Object.keys(answers).map((questionId) => ({
-      questionId,
-      userOptions: answers[questionId],
-    }));
+    const responses = [
+      ...Object.keys(answers).map((questionId) => ({
+        questionId,
+        userOptions: answers[questionId],
+      })),
+      ...Object.keys(texts)
+        .filter((questionId) => texts[questionId].trim())
+        .map((questionId) => ({ questionId, answer: texts[questionId].trim() })),
+    ];
     try {
       const res = await result.submitResult({ quizId: activeQuiz.id, responses });
       closeQuiz();
@@ -92,7 +147,7 @@ const QuizDetail = ({ quiz = [] }) => {
     } finally {
       setSubmitting(false);
     }
-  }, [activeQuiz, answers, moduleId, queryClient]);
+  }, [activeQuiz, answers, texts, moduleId, queryClient]);
 
   // time is up: send what was answered, once
   useEffect(() => {
@@ -137,12 +192,22 @@ const QuizDetail = ({ quiz = [] }) => {
                   </p>
                 </div>
               </div>
-              <div className="pt-2">
-                {done ? (
+              <div className="pt-2 space-y-2">
+                {done && (
                   <p className="w-full text-center text-sm py-2 rounded-md bg-green-50 text-green-800 font-medium">
                     Score: {done.score}
                   </p>
-                ) : (
+                )}
+                {item.reviewAvailable === 1 || item.reviewAvailable === true ? (
+                  <button
+                    type="button"
+                    onClick={() => setReviewing(item)}
+                    className="w-full text-sm py-2 border border-blueState text-blueState rounded-md font-medium hover:bg-[#EFF5FF]"
+                  >
+                    Review the answers<span className="sr-only"> of {item.quizName}</span>
+                  </button>
+                ) : null}
+                {!done && !(item.reviewAvailable === 1 || item.reviewAvailable === true) && (
                   <button
                     type="button"
                     onClick={() => openQuiz(item)}
@@ -151,11 +216,27 @@ const QuizDetail = ({ quiz = [] }) => {
                     {item.startedAt ? "Resume" : "Start"}
                   </button>
                 )}
+                {done &&
+                  !item.reviewAvailable &&
+                  item.timeEnd &&
+                  item.reviewAfterDeadline !== 0 && (
+                    <p className="text-center text-xs text-gray">
+                      Answers can be reviewed after the deadline.
+                    </p>
+                  )}
               </div>
             </div>
           );
         })}
       </div>
+
+      {reviewing && (
+        <QuizReviewModal
+          quizId={reviewing.id}
+          quizName={reviewing.quizName}
+          onClose={() => setReviewing(null)}
+        />
+      )}
 
       {activeQuiz && (
         <div
@@ -200,27 +281,17 @@ const QuizDetail = ({ quiz = [] }) => {
                   <legend className="text-darkGray text-md font-medium">
                     Q{index + 1}. {q.questionText}
                   </legend>
-                  {q.options.map((option, optionIndex) => {
-                    const optionId = q.optionsIds[optionIndex];
-                    const checked = answers[q.id]?.includes(optionId);
-                    return (
-                      <button
-                        type="button"
-                        key={optionId}
-                        role="checkbox"
-                        aria-checked={!!checked}
-                        onClick={() => toggleAnswer(q.id, optionId)}
-                        className="w-[80%] border border-gray4 rounded-md py-2 px-2 mt-2 flex items-center gap-2 text-left"
-                      >
-                        {checked ? (
-                          <IoCheckbox className="text-[24px] text-blueState" />
-                        ) : (
-                          <MdOutlineCheckBoxOutlineBlank className="text-[24px] text-gray" />
-                        )}
-                        <span className="text-darkGray">{option}</span>
-                      </button>
-                    );
-                  })}
+                  {q.type === "multiple" || !q.type ? (
+                    <p className="text-xs text-gray mt-1">Tick every right answer.</p>
+                  ) : null}
+                  <AnswerField
+                    question={q}
+                    chosen={answers[q.id]}
+                    text={texts[q.id]}
+                    onToggle={(optionId) => toggleAnswer(q.id, optionId)}
+                    onPick={(optionId) => pickAnswer(q.id, optionId)}
+                    onType={(text) => typeAnswer(q.id, text)}
+                  />
                 </fieldset>
               ))}
             </div>

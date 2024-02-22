@@ -16,6 +16,7 @@ import result from "../services/result";
 import progress from "../services/progress";
 import gradebook from "../services/gradebook";
 import notifications from "../services/notifications";
+import questionService from "../services/question";
 
 /** `data` of the API envelope `{ message?, data, meta? }`. */
 const body = (response) => response.data.data;
@@ -108,6 +109,22 @@ export const useQuizResults = (quizId) =>
   useQuery({
     queryKey: keys.quizResults(quizId),
     queryFn: async () => body(await result.getPassedStudents(quizId)),
+  });
+
+/** A quiz's answers next to the right ones: the student's own, or `studentId`'s for a teacher. */
+export const useQuizReview = (quizId, studentId) =>
+  useQuery({
+    queryKey: keys.quizReview(quizId, studentId),
+    enabled: Boolean(quizId),
+    queryFn: async () => body(await result.getReview(quizId, studentId)),
+  });
+
+/** The module's question bank, filtered by `search`. */
+export const useQuestionBank = (moduleId, search = "") =>
+  useQuery({
+    queryKey: keys.questionBank(moduleId, search),
+    enabled: Boolean(moduleId),
+    queryFn: async () => body(await questionService.getBank(moduleId, search || undefined)),
   });
 
 /** Work handed in for one assignment. */

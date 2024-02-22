@@ -9,7 +9,7 @@ import QuizDetail from "./QuizDetail";
 
 vi.mock("../services/question", () => ({ default: { getQuestionsByQuizStudent: vi.fn() } }));
 vi.mock("../services/result", () => ({
-  default: { getUserResults: vi.fn(), submitResult: vi.fn() },
+  default: { getUserResults: vi.fn(), submitResult: vi.fn(), getReview: vi.fn() },
 }));
 vi.mock("../utils/notify", () => ({ notifySuccess: vi.fn(), notifyError: vi.fn() }));
 
@@ -130,5 +130,83 @@ describe("QuizDetail", () => {
         responses: [{ questionId: "11", userOptions: [21] }],
       });
     });
+  });
+
+  it("answers each type of question its own way", async () => {
+    vi.mocked(question.getQuestionsByQuizStudent).mockResolvedValue({
+      data: {
+        data: {
+          scoreTotal: 3,
+          secondsLeft: 600,
+          questions: [
+            {
+              id: 11,
+              type: "single",
+              questionText: "First index?",
+              options: ["0", "1"],
+              optionsIds: [21, 22],
+            },
+            {
+              id: 12,
+              type: "true_false",
+              questionText: "Arrays grow",
+              options: ["True", "False"],
+              optionsIds: [23, 24],
+            },
+            {
+              id: 13,
+              type: "short_answer",
+              questionText: "Name the operator",
+              options: [],
+              optionsIds: [],
+            },
+          ],
+        },
+      },
+    });
+    const { user } = renderQuizzes();
+    await user.click(await screen.findByRole("button", { name: "Start" }));
+    const dialog = await screen.findByRole("dialog", { name: "Arrays" });
+
+    await user.click(within(dialog).getByRole("radio", { name: "0" }));
+    await user.click(within(dialog).getByRole("radio", { name: "1" }));
+    expect(within(dialog).getByRole("radio", { name: "0" })).not.toBeChecked();
+    await user.click(within(dialog).getByRole("radio", { name: "False" }));
+    await user.type(within(dialog).getByRole("textbox", { name: "Your answer" }), " sizeof ");
+    await user.click(within(dialog).getByRole("button", { name: "Send Answers" }));
+
+    expect(result.submitResult).toHaveBeenCalledWith({
+      quizId: 1,
+      responses: [
+        { questionId: "11", userOptions: [22] },
+        { questionId: "12", userOptions: [24] },
+        { questionId: "13", answer: "sizeof" },
+      ],
+    });
+  });
+
+  it("offers the review once it is open", async () => {
+    vi.mocked(result.getReview).mockResolvedValue({
+      data: {
+        data: {
+          quiz: { id: 1, name: "Arrays" },
+          submitted: true,
+          score: 2,
+          total: 3,
+          questions: [],
+        },
+      },
+    });
+    vi.mocked(result.getUserResults).mockResolvedValue({
+      data: { data: [{ quizId: 1, score: 2 }] },
+    });
+    const { user } = renderWithProviders(
+      <QuizDetail quiz={[{ ...quizzes[0], reviewAvailable: 1 }]} />,
+      { url: "/student/5/modules/4/quiz", path: "/student/:id/modules/:moduleId/:tab" }
+    );
+    await user.click(await screen.findByRole("button", { name: "Review the answers of Arrays" }));
+    const dialog = await screen.findByRole("dialog", { name: "Arrays: your answers" });
+    expect(await within(dialog).findByText("Score: 2 of 3")).toBeInTheDocument();
+    expect(result.getReview).toHaveBeenCalledWith(1, undefined);
   });
 });

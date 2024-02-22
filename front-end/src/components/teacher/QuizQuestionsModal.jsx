@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { IoMdAdd } from "react-icons/io";
+import { MdLibraryBooks } from "react-icons/md";
 import { MdDelete } from "react-icons/md";
 import { IoCheckbox } from "react-icons/io5";
 import { MdOutlineCheckBoxOutlineBlank } from "react-icons/md";
@@ -12,13 +13,30 @@ import Modal from "../ui/Modal";
 import Button from "../ui/Button";
 import QueryState from "../ui/QueryState";
 import QuestionForm from "./QuestionForm";
+import QuestionBankPicker from "./QuestionBankPicker";
+import { questionTypeLabel } from "../../forms/schemas";
 
-/** A quiz's questions with their correct answers; the module editor can add and delete them. */
+/** The settings of a quiz, as a short sentence. */
+const settingsText = (quiz) =>
+  [
+    quiz.shuffleQuestions ? "questions shuffled" : null,
+    quiz.shuffleOptions ? "options shuffled" : null,
+    quiz.reviewAfterDeadline === 0 ? "no review after the deadline" : "review after the deadline",
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+/**
+ * A quiz's questions with their correct answers; the module editor can
+ * write new ones, copy some from the question bank, and delete them.
+ */
 const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
   const queryClient = useQueryClient();
   const confirm = useConfirm();
   const questionsQuery = useQuizQuestions(quiz.id);
-  const [adding, setAdding] = useState(false);
+  // "write", "bank" or null: which panel is open above the questions
+  const [panel, setPanel] = useState(null);
+  const togglePanel = (name) => setPanel((current) => (current === name ? null : name));
   const refresh = () => queryClient.invalidateQueries({ queryKey: keys.quizQuestions(quiz.id) });
 
   const remove = async (question, number) => {
@@ -43,16 +61,33 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
         </Button>
       }
     >
-      <div className="flex items-center justify-between mb-2">
+      <p className="text-sm text-gray mb-4">Settings: {settingsText(quiz)}.</p>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h3 className="text-darkGray text-lg font-medium">Questions</h3>
         {canEdit && (
-          <Button onClick={() => setAdding(!adding)} className="flex items-center gap-1 text-sm">
-            <IoMdAdd aria-hidden="true" />
-            {adding ? "Hide the form" : "Add question"}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="ghost"
+              onClick={() => togglePanel("bank")}
+              aria-expanded={panel === "bank"}
+              className="flex items-center gap-1 text-sm"
+            >
+              <MdLibraryBooks aria-hidden="true" />
+              From the question bank
+            </Button>
+            <Button
+              onClick={() => togglePanel("write")}
+              aria-expanded={panel === "write"}
+              className="flex items-center gap-1 text-sm"
+            >
+              <IoMdAdd aria-hidden="true" />
+              {panel === "write" ? "Hide the form" : "Add question"}
+            </Button>
+          </div>
         )}
       </div>
-      {adding && <QuestionForm quizId={quiz.id} onAdded={refresh} />}
+      {panel === "write" && <QuestionForm quizId={quiz.id} onAdded={refresh} />}
+      {panel === "bank" && <QuestionBankPicker quiz={quiz} onImported={refresh} />}
       <QueryState
         query={questionsQuery}
         isEmpty={(data) => !data.questions.length}
@@ -66,7 +101,8 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                   <h4 className="text-darkGray font-medium">
                     {index + 1}. {question.questionText}
                     <span className="ml-2 text-sm font-normal text-gray">
-                      ({question.note} {Number(question.note) === 1 ? "point" : "points"})
+                      ({questionTypeLabel(question.type)}, {question.note}{" "}
+                      {Number(question.note) === 1 ? "point" : "points"})
                     </span>
                   </h4>
                   {canEdit && (
@@ -80,29 +116,36 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                     </button>
                   )}
                 </div>
-                <ul className="space-y-2">
-                  {question.options.map((option) => {
-                    const correct = option.isCorrect === 1 || option.isCorrect === true;
-                    return (
-                      <li
-                        key={option.id}
-                        className={`w-full md:w-[80%] border rounded-md p-2 flex items-center gap-2 ${
-                          correct ? "border-green-400 bg-green-50" : "border-gray4"
-                        }`}
-                      >
-                        {correct ? (
-                          <IoCheckbox className="text-2xl text-green-600" aria-label="Correct" />
-                        ) : (
-                          <MdOutlineCheckBoxOutlineBlank
-                            className="text-2xl text-gray"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="text-darkGray">{option.optionText}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
+                {question.type === "short_answer" ? (
+                  <p className="text-darkGray">
+                    <span className="text-gray">Accepted answers: </span>
+                    {question.options.map((option) => option.optionText).join(" · ")}
+                  </p>
+                ) : (
+                  <ul className="space-y-2">
+                    {question.options.map((option) => {
+                      const correct = option.isCorrect === 1 || option.isCorrect === true;
+                      return (
+                        <li
+                          key={option.id}
+                          className={`w-full md:w-[80%] border rounded-md p-2 flex items-center gap-2 ${
+                            correct ? "border-green-400 bg-green-50" : "border-gray4"
+                          }`}
+                        >
+                          {correct ? (
+                            <IoCheckbox className="text-2xl text-green-600" aria-label="Correct" />
+                          ) : (
+                            <MdOutlineCheckBoxOutlineBlank
+                              className="text-2xl text-gray"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span className="text-darkGray">{option.optionText}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>
