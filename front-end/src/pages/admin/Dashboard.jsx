@@ -1,106 +1,110 @@
 import images from "../../constants/images";
 import PercentageCircle from "../../components/PercentageCircle";
 import BarChart from "../../components/BarChart";
+import ActivityChart from "../../components/dashboard/ActivityChart";
+import StatCard from "../../components/dashboard/StatCard";
+import QueryState from "../../components/ui/QueryState";
 import { useStats } from "../../queries";
 
-const Dashboard = ({ users }) => {
-  const counts = useStats().data ?? { documentsCount: 0, resourcesCount: 0 };
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+
+/** Videos still being converted or that failed, next to the ready ones. */
+const videoHint = ({ processing, failed }) =>
+  [processing && `${processing} processing`, failed && `${failed} failed`]
+    .filter(Boolean)
+    .join(", ") || undefined;
+
+/** Platform figures, all counted by the server (GET /stats). */
+const Dashboard = () => {
+  const stats = useStats();
 
   return (
-    <div className="bg-[#EFF5FF] min-h-screen">
+    <div className="bg-[#EFF5FF]">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Dashboard Title */}
         <h1 className="text-3xl font-bold text-primary mb-8">Dashboard</h1>
+        <QueryState query={stats} errorText="The figures could not be loaded.">
+          {({ accounts, content, classes, activity }) => {
+            const total = accounts.students + accounts.teachers + accounts.admins;
+            const activated = total > 0 ? ((total - accounts.pending) * 100) / total : 0;
+            return (
+              <>
+                <section aria-labelledby="accounts-heading">
+                  <h2 id="accounts-heading" className="sr-only">
+                    Accounts
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <StatCard
+                      label="Students"
+                      value={accounts.students}
+                      icon={images.studentIcon}
+                    />
+                    <StatCard
+                      label="Teachers"
+                      value={accounts.teachers}
+                      icon={images.teacherIcon}
+                    />
+                    <StatCard
+                      label="Modules"
+                      value={content.modules}
+                      hint={[
+                        plural(content.classes, "class", "classes"),
+                        plural(content.cohorts, "cohort", "cohorts"),
+                      ].join(", ")}
+                      icon={images.courseIcon}
+                    />
+                    <StatCard
+                      label="Accounts not activated"
+                      value={accounts.pending}
+                      hint="Waiting for the first sign-in"
+                    />
+                  </div>
+                </section>
 
-        {/* States */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {/* Total Students */}
-          <div className="bg-white max-h-[130px] p-6 rounded-lg shadow-md flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-semibold text-gray mb-4">Total Students</h2>
-              <p className="text-3xl font-bold">
-                {users?.filter((user) => user.role === "student").length}
-              </p>
-            </div>
-            <img src={images.studentIcon} className="w-[60px] h-[60px]" alt="" />
-          </div>
-
-          {/* Total Teachers */}
-          <div className="bg-white max-h-[130px] p-6 rounded-lg shadow-md flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-semibold text-gray mb-4">Total Teachers</h2>
-              <p className="text-3xl font-bold">
-                {users?.filter((user) => user.role === "teacher").length}
-              </p>
-            </div>
-            <img src={images.teacherIcon} className="w-[60px] h-[60px]" alt="" />
-          </div>
-
-          {/* Total Courses */}
-          <div className="bg-white max-h-[130px] p-6 rounded-lg shadow-md flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-semibold text-gray mb-4">Total Documents</h2>
-              <p className="text-3xl font-bold">{counts.documentsCount}</p>
-            </div>
-            <img src={images.courseIcon} className="w-[60px] h-[60px]" alt="" />
-          </div>
-
-          <div className="bg-white max-h-[130px] p-6 rounded-lg shadow-md flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-semibold text-gray mb-4">Total Resources</h2>
-              <p className="text-3xl font-bold">{counts.resourcesCount}</p>
-            </div>
-            <img src={images.courseIcon} className="w-[60px] h-[60px]" alt="" />
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-6 w-full mt-8">
-          <BarChart users={users} />
-          <div className="bg-white p-4 rounded-lg shadow-md h-[300px] sm:h-auto relative">
-            <p className="text-primary font-semibold">Active Users</p>
-            <div className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%]">
-              <PercentageCircle
-                circleSize={120}
-                percent={
-                  (users.filter((user) => user.isVerified === 1).length * 100) / users.length
-                }
-                duration={1000}
-                offset={100}
-                fontColor="rgba(0,0,0,.5)"
-                circleColor="#2E86FB"
-                circleInnerColor="#DEEBFF"
-                circleThickness={140}
-              />
-            </div>
-            <div className="absolute top-[80%] left-1/2 translate-x-[-50%] flex w-full justify-around ">
-              <div>
-                <div>
-                  <span className="w-[8px] h-[8px] bg-[#2E86FB] rounded-full inline-block mr-1" />{" "}
-                  <span className="text-gray font-medium">Active</span>
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-8">
+                  <BarChart classes={classes} className="lg:col-span-3" />
+                  <div className="bg-white p-4 rounded-lg shadow-md flex flex-col items-center">
+                    <p className="self-start text-primary font-semibold">Activated accounts</p>
+                    <div className="my-auto py-6">
+                      <PercentageCircle
+                        circleSize={120}
+                        percent={Math.round(activated)}
+                        duration={1000}
+                        offset={100}
+                        fontColor="rgba(0,0,0,.5)"
+                        circleColor="#2E86FB"
+                        circleInnerColor="#DEEBFF"
+                        circleThickness={140}
+                      />
+                    </div>
+                    <p className="text-gray text-sm">
+                      {total - accounts.pending} of {total} accounts
+                    </p>
+                  </div>
                 </div>
-                <p className="text-gray font-medium text-center">
-                  {(
-                    (users.filter((user) => user.isVerified === 1).length * 100) /
-                    users.length
-                  ).toFixed(2)}{" "}
-                  %
-                </p>
-              </div>
-              <div>
-                <div>
-                  <span className="w-[8px] h-[8px] bg-[#DEEBFF] rounded-full inline-block mr-1" />{" "}
-                  <span className="text-gray font-medium">Inactive</span>
-                </div>
-                <p className="text-gray font-medium text-center">
-                  {(
-                    (users.filter((user) => user.isVerified === 0).length * 100) /
-                    users.length
-                  ).toFixed(2)}{" "}
-                  %
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+
+                <section className="mt-8" aria-labelledby="content-heading">
+                  <h2 id="content-heading" className="text-xl font-semibold text-primary mb-4">
+                    Course content
+                  </h2>
+                  <div className="grid grid-cols-2 lg:grid-cols-6 gap-6">
+                    <StatCard label="Chapters" value={content.chapters} />
+                    <StatCard label="Documents" value={content.documents} />
+                    <StatCard
+                      label="Videos"
+                      value={content.videos.ready}
+                      hint={videoHint(content.videos)}
+                    />
+                    <StatCard label="Resources" value={content.resources} />
+                    <StatCard label="Quizzes" value={content.quizzes} />
+                    <StatCard label="Assignments" value={content.assignments} />
+                  </div>
+                </section>
+
+                <ActivityChart activity={activity} className="mt-8" />
+              </>
+            );
+          }}
+        </QueryState>
       </div>
     </div>
   );

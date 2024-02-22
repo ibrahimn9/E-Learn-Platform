@@ -14,8 +14,15 @@ const deleteDocument = (documentId) => http.delete(`/documents/${documentId}`);
 
 const getChaptersByModuleId = (moduleId) => http.get(`/modules/${moduleId}/chapters`);
 
+/**
+ * The teacher's dashboard: per module `submissionRate` and `quizAverage`,
+ * the work waiting for a grade (`toGrade`) and the deadlines `upcoming`.
+ */
+const getDashboard = (teacherId) => http.get(`/teachers/${teacherId}/dashboard`);
+
 export default {
   getMyModules,
+  getDashboard,
   insertChapter,
   deleteChapter,
   insertDocument,

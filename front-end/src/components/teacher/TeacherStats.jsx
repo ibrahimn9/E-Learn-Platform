@@ -1,0 +1,164 @@
+import { Link } from "react-router-dom";
+import StatCard from "../dashboard/StatCard";
+import ProgressBar from "../ui/ProgressBar";
+import QueryState from "../ui/QueryState";
+import { SkeletonCards } from "../ui/Skeleton";
+import { useTeacherDashboard } from "../../queries";
+
+const percentText = (value) => (value === null ? "No data yet" : `${value}%`);
+
+const deadline = (value) =>
+  new Date(value).toLocaleString(undefined, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+const listClass = "mt-3 bg-white rounded-md divide-y divide-gray5";
+const rowLink =
+  "flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#EFF5FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState";
+
+/**
+ * The teacher's figures: how much work was handed in and the quiz average
+ * of each module, the work waiting for a grade and the deadlines coming up.
+ */
+const TeacherStats = ({ teacherId, base }) => {
+  const dashboard = useTeacherDashboard(teacherId);
+
+  return (
+    <QueryState
+      query={dashboard}
+      skeleton={<SkeletonCards />}
+      errorText="Your figures could not be loaded."
+    >
+      {({ modules, toGrade, upcoming }) => {
+        const waiting = toGrade.reduce((sum, item) => sum + item.waiting, 0);
+        return (
+          <>
+            <section aria-labelledby="overview-heading">
+              <h2 id="overview-heading" className="sr-only">
+                Overview
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <StatCard label="Modules you teach" value={modules.length} />
+                <StatCard
+                  label="Work to grade"
+                  value={waiting}
+                  hint={
+                    waiting
+                      ? `in ${toGrade.length} assignment${toGrade.length === 1 ? "" : "s"}`
+                      : "All caught up"
+                  }
+                />
+                <StatCard label="Deadlines in the next 2 weeks" value={upcoming.length} />
+              </div>
+            </section>
+
+            {modules.length > 0 && (
+              <section className="mt-10" aria-labelledby="modules-heading">
+                <h2 id="modules-heading" className="text-gray font-medium">
+                  Your modules
+                </h2>
+                <ul className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {modules.map((module) => (
+                    <li key={module.id} className="bg-white rounded-md p-4">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h3 className="text-primary font-semibold">{module.name}</h3>
+                        <Link
+                          to={`${base}/gradebook/${module.id}`}
+                          className="text-sm text-blueState hover:underline"
+                        >
+                          Gradebook
+                          <span className="sr-only"> of {module.name}</span>
+                        </Link>
+                      </div>
+                      <p className="text-sm text-gray">
+                        {module.students} students · {module.assignments} assignments ·{" "}
+                        {module.quizzes} quizzes
+                      </p>
+                      {module.submissionRate === null ? (
+                        <p className="mt-3 text-sm text-gray">Work handed in: no data yet</p>
+                      ) : (
+                        <ProgressBar
+                          className="mt-3"
+                          percent={module.submissionRate}
+                          label="Work handed in"
+                        />
+                      )}
+                      <p className="mt-3 text-sm text-gray flex justify-between">
+                        <span>Quiz average</span>
+                        <span className="font-medium text-primary">
+                          {percentText(module.quizAverage)}
+                        </span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <section aria-labelledby="to-grade-heading">
+                <h2 id="to-grade-heading" className="text-gray font-medium">
+                  Waiting for a grade
+                </h2>
+                {toGrade.length === 0 ? (
+                  <p className="mt-3 bg-white rounded-md px-4 py-3 text-gray">Nothing to grade.</p>
+                ) : (
+                  <ul className={listClass}>
+                    {toGrade.map((item) => (
+                      <li key={item.id}>
+                        <Link to={`${base}/assignment-management/${item.id}`} className={rowLink}>
+                          <span>
+                            <span className="block text-primary">{item.name}</span>
+                            <span className="block text-sm text-gray">{item.moduleName}</span>
+                          </span>
+                          <span className="shrink-0 rounded-full bg-[#FFF4CC] px-3 py-1 text-sm font-medium text-primary">
+                            {item.waiting} to grade
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <section aria-labelledby="upcoming-heading">
+                <h2 id="upcoming-heading" className="text-gray font-medium">
+                  Coming up
+                </h2>
+                {upcoming.length === 0 ? (
+                  <p className="mt-3 bg-white rounded-md px-4 py-3 text-gray">
+                    No deadline in the next two weeks.
+                  </p>
+                ) : (
+                  <ul className={listClass}>
+                    {upcoming.map((item) => (
+                      <li key={`${item.type}-${item.id}`}>
+                        <Link to={`${base}/${item.type}-management/${item.id}`} className={rowLink}>
+                          <span>
+                            <span className="block text-primary">{item.name}</span>
+                            <span className="block text-sm text-gray">
+                              {item.type === "quiz" ? "Quiz" : "Assignment"} · {item.moduleName}
+                            </span>
+                          </span>
+                          <time dateTime={item.timeEnd} className="shrink-0 text-sm text-gray">
+                            {deadline(item.timeEnd)}
+                          </time>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </div>
+          </>
+        );
+      }}
+    </QueryState>
+  );
+};
+
+export default TeacherStats;

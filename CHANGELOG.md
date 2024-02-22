@@ -43,6 +43,10 @@ maintainable, tested and deployable application.
 - Learning progress kept on the server: finished documents, and the place
   reached in each video, where playback resumes; a video counts as watched
   at 90%. Each module shows how much of it a student finished.
+- Dashboards with figures counted by the server: for admins, accounts,
+  course content, activated accounts by class and weekly activity; for
+  teachers, the work handed in and the quiz average of each module, the
+  work waiting for a grade and the deadlines of the next two weeks.
 - Health check at `GET /api/v1/health`, structured JSON logs with a request
   id, graceful shutdown.
 - An error boundary, 404 and 403 pages, loading skeletons, empty states and

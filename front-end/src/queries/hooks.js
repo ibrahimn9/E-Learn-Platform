@@ -45,10 +45,22 @@ export const useModules = () =>
 export const useEditors = () =>
   useQuery({ queryKey: keys.editors, queryFn: async () => (await users.getAll("editor")).data });
 
+/**
+ * The admin dashboard: `accounts`, `content`, the students of each class
+ * and the weekly `activity` (quizzes taken, work handed in).
+ */
 export const useStats = () =>
   useQuery({ queryKey: keys.stats, queryFn: async () => body(await http.get("/stats")) });
 
 // -------------------------------------------------------------- teacher
+
+/** A teacher's figures: their modules, the work to grade, the deadlines coming up. */
+export const useTeacherDashboard = (teacherId) =>
+  useQuery({
+    queryKey: keys.teacherDashboard.of(teacherId),
+    enabled: Boolean(teacherId),
+    queryFn: async () => body(await teacher.getDashboard(teacherId)),
+  });
 
 /** What each teacher page loads for every one of its modules. */
 const moduleParts = {

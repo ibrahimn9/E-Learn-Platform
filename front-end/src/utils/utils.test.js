@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { toast } from "sonner";
 import { errorMessage, fieldErrors } from "./apiError";
-import { localInputToIso, nowLocalInput } from "./datetime";
+import { localInputToIso, nowLocalInput, weekLabel } from "./datetime";
 import { formatDuration, formatTime } from "./format";
 import { homePath } from "./home";
 import { notifyError, notifySuccess } from "./notify";
@@ -115,6 +115,10 @@ describe("dates", () => {
 
   it("turns a local value into the instant the API expects", () => {
     expect(localInputToIso("2024-02-16T09:41")).toBe(new Date(2024, 1, 16, 9, 41).toISOString());
+  });
+
+  it("names a week by its Monday, whatever the time zone", () => {
+    expect(weekLabel("2024-02-19")).toBe("19 Feb");
   });
 });
 

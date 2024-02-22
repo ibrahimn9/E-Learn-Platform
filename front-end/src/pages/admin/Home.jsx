@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import Dashboard from "./Dashboard";
 import images from "../../constants/images";
 import useCurrentUser from "../../hooks/useCurrentUser";
-import { useUsers } from "../../queries";
 
 const SECTIONS = [
   {
@@ -26,12 +25,11 @@ const SECTIONS = [
 /** Admin dashboard: figures, then a link to each management page. */
 const Home = () => {
   const { user } = useCurrentUser();
-  const users = useUsers().data ?? [];
 
   return (
     <>
       <div>
-        <Dashboard users={users} />
+        <Dashboard />
         <section className="max-w-7xl mx-auto mt-10 px-4 py-8" aria-labelledby="manage-heading">
           <h1 id="manage-heading" className="text-3xl font-bold text-primary mb-4">
             Manage Users, Cohorts & Modules

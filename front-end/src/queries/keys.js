@@ -13,6 +13,10 @@ export const keys = {
   modules: ["modules"],
   editors: ["modules", "editors"],
   stats: ["stats"],
+  teacherDashboard: {
+    all: ["teacher-dashboard"],
+    of: (/** @type {number} */ teacherId) => ["teacher-dashboard", teacherId],
+  },
   teacherModules: {
     all: ["teacher-modules"],
     list: (/** @type {number} */ teacherId, /** @type {string} */ part) => [

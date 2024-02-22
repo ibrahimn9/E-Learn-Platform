@@ -74,9 +74,10 @@ const AssignmentAnswers = () => {
           assignmentId={idAssignment}
           submission={evaluating}
           onClose={() => setEvaluating(null)}
-          onSaved={() =>
-            queryClient.invalidateQueries({ queryKey: keys.submissions(idAssignment) })
-          }
+          onSaved={() => {
+            queryClient.invalidateQueries({ queryKey: keys.submissions(idAssignment) });
+            queryClient.invalidateQueries({ queryKey: keys.teacherDashboard.all });
+          }}
         />
       )}
     </>

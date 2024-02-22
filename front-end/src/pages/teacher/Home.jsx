@@ -2,21 +2,23 @@ import { Link } from "react-router-dom";
 import { CiSquarePlus } from "react-icons/ci";
 import images from "../../constants/images";
 import useCurrentUser from "../../hooks/useCurrentUser";
+import TeacherStats from "../../components/teacher/TeacherStats";
 
 const focusRing = "focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState";
 // looks like a button, but the whole card is the link
 const fakeButton =
   "inline-flex justify-center px-3 py-1 bg-blueState border border-blueState text-white rounded-md font-semibold group-hover:opacity-[0.8]";
 
-/** Teacher dashboard: shortcuts to each kind of content. */
+/** Teacher dashboard: their figures, then shortcuts to each kind of content. */
 const Home = () => {
   const { user } = useCurrentUser();
   const base = `/teacher/${user?.id}`;
 
   return (
     <>
-      <div className="mt-6 lg:max-w-[70%]">
-        <h1 className="text-3xl font-bold text-primary mb-4">Teacher Dashboard</h1>
+      <div className="mt-6 lg:max-w-[80%]">
+        <h1 className="text-3xl font-bold text-primary mb-6">Teacher Dashboard</h1>
+        <TeacherStats teacherId={user?.id} base={base} />
 
         <section className="mt-10" aria-labelledby="materials-heading">
           <h2 id="materials-heading" className="text-gray font-medium">
