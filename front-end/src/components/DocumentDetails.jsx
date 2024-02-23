@@ -53,7 +53,7 @@ const DocumentDetails = ({ chapters = [] }) => {
 
   if (!chapters.length) {
     return (
-      <div className="bg-white p-10 mt-4 rounded-md text-center text-gray">
+      <div className="bg-surface p-10 mt-4 rounded-md text-center text-gray">
         No chapter has been published in this module yet.
       </div>
     );
@@ -66,7 +66,7 @@ const DocumentDetails = ({ chapters = [] }) => {
   );
 
   return (
-    <div className="bg-white p-6 pr-12 mt-4 rounded-md min-h-[500px]">
+    <div className="bg-surface p-6 pr-12 mt-4 rounded-md min-h-[500px]">
       {total > 0 && (
         <ProgressBar
           className="ml-3 mb-4 max-w-md"

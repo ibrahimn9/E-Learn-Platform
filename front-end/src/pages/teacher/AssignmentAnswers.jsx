@@ -19,7 +19,7 @@ const AssignmentAnswers = () => {
       <div className="mt-4">
         <h1 className="text-2xl font-bold text-primary mb-4">Students Answers</h1>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[700px] table-fixed border-collapse border border-transparent shadow-md rounded-md overflow-hidden bg-white">
+          <table className="w-full min-w-[700px] table-fixed border-collapse border border-transparent shadow-md rounded-md overflow-hidden bg-surface">
             <thead>
               <tr>
                 <th className="w-1/4 p-2">Student Name</th>

@@ -3,7 +3,7 @@ import { SkeletonCards, SkeletonRows } from "./Skeleton";
 
 /** A friendly box for "nothing here yet", with an optional hint or action. */
 export const EmptyState = ({ title, hint, children }) => (
-  <div className="bg-white rounded-md p-10 mt-6 text-center">
+  <div className="bg-surface rounded-md p-10 mt-6 text-center">
     <p className="text-lg font-medium text-darkGray">{title}</p>
     {hint && <p className="mt-2 text-gray">{hint}</p>}
     {children}
@@ -21,7 +21,7 @@ export const ErrorState = ({ error, onRetry, fallback = "This content could not 
       <button
         type="button"
         onClick={onRetry}
-        className="mt-4 py-2 px-5 rounded-md bg-white border border-red-300 font-medium hover:bg-red-100"
+        className="mt-4 py-2 px-5 rounded-md bg-surface border border-red-300 font-medium hover:bg-red-100"
       >
         Try again
       </button>

@@ -20,7 +20,7 @@ const CheckEmail = ({ what, email, onResend, resending = false, children }) => (
         type="button"
         onClick={onResend}
         disabled={resending}
-        className="text-blueState font-semibold hover:underline disabled:opacity-50"
+        className="text-link font-semibold hover:underline disabled:opacity-50"
       >
         {resending ? "Sending..." : "Click to resend"}
       </button>

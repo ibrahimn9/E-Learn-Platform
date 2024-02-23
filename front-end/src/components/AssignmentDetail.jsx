@@ -32,7 +32,7 @@ const AssignmentDetail = ({ assignments = [] }) => {
           return (
             <article
               key={assignment.id}
-              className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between min-h-[160px]"
+              className="p-4 bg-surface rounded-md shadow-md flex flex-col justify-between min-h-[160px]"
             >
               <h2 className="pt-2 font-medium text-xl">{assignment.name}</h2>
               <div className="py-2 text-gray text-sm">

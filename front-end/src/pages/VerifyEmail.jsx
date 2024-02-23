@@ -40,7 +40,7 @@ const VerifyEmail = () => {
           <>
             <h3 className="text-2xl font-semibold">Verification failed</h3>
             <p className="text-darkGray2 mt-2">{errorMsg}</p>
-            <Link to="/auth" className="text-blueState font-semibold mt-6">
+            <Link to="/auth" className="text-link font-semibold mt-6">
               Back to sign in
             </Link>
           </>

@@ -53,7 +53,7 @@ const SubmitWorkModal = ({ assignment, onClose, onSubmitted }) => {
         href={fileUrl(assignment.uploadedLink)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-block mb-6 text-blueState underline"
+        className="inline-block mb-6 text-link underline"
       >
         Download the statement
       </a>

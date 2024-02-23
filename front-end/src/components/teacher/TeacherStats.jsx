@@ -16,9 +16,9 @@ const deadline = (value) =>
     minute: "2-digit",
   });
 
-const listClass = "mt-3 bg-white rounded-md divide-y divide-gray5";
+const listClass = "mt-3 bg-surface rounded-md divide-y divide-gray5";
 const rowLink =
-  "flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#EFF5FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState";
+  "flex items-center justify-between gap-4 px-4 py-3 hover:bg-page focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState";
 
 /**
  * The teacher's figures: how much work was handed in and the quiz average
@@ -63,12 +63,12 @@ const TeacherStats = ({ teacherId, base }) => {
                 </h2>
                 <ul className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-6">
                   {modules.map((module) => (
-                    <li key={module.id} className="bg-white rounded-md p-4">
+                    <li key={module.id} className="bg-surface rounded-md p-4">
                       <div className="flex items-baseline justify-between gap-2">
                         <h3 className="text-primary font-semibold">{module.name}</h3>
                         <Link
                           to={`${base}/gradebook/${module.id}`}
-                          className="text-sm text-blueState hover:underline"
+                          className="text-sm text-link hover:underline"
                         >
                           Gradebook
                           <span className="sr-only"> of {module.name}</span>
@@ -105,7 +105,9 @@ const TeacherStats = ({ teacherId, base }) => {
                   Waiting for a grade
                 </h2>
                 {toGrade.length === 0 ? (
-                  <p className="mt-3 bg-white rounded-md px-4 py-3 text-gray">Nothing to grade.</p>
+                  <p className="mt-3 bg-surface rounded-md px-4 py-3 text-gray">
+                    Nothing to grade.
+                  </p>
                 ) : (
                   <ul className={listClass}>
                     {toGrade.map((item) => (
@@ -130,7 +132,7 @@ const TeacherStats = ({ teacherId, base }) => {
                   Coming up
                 </h2>
                 {upcoming.length === 0 ? (
-                  <p className="mt-3 bg-white rounded-md px-4 py-3 text-gray">
+                  <p className="mt-3 bg-surface rounded-md px-4 py-3 text-gray">
                     No deadline in the next two weeks.
                   </p>
                 ) : (

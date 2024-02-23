@@ -23,7 +23,7 @@ const ResourceDetail = ({ resources = [] }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
         {resources.map((resource) => (
           <div key={resource.id} className="relative">
-            <div className="absolute flex justify-center items-center w-[50px] h-[50px] rounded-full bg-primary text-white text-[25px] left-[95%] top-0 translate-x-[-50%] translate-y-[-50%]">
+            <div className="absolute flex justify-center items-center w-[50px] h-[50px] rounded-full bg-navy text-white text-[25px] left-[95%] top-0 translate-x-[-50%] translate-y-[-50%]">
               {types.find((type) => type.name === resource.type)?.icon}
             </div>
             <div className="bg-blueState rounded-t-md p-4 h-1/2 w-full">
@@ -33,7 +33,7 @@ const ResourceDetail = ({ resources = [] }) => {
                 </p>
               </a>
             </div>
-            <div className="bg-white rounded-b-md p-4 h-1/2 w-full">
+            <div className="bg-surface rounded-b-md p-4 h-1/2 w-full">
               <p>{resource.description}</p>
             </div>
           </div>

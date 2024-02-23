@@ -94,7 +94,7 @@ const CohortTable = ({ allTeachers }) => {
       </FilterBar>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[700px] table-fixed border-collapse shadow-md rounded-md overflow-hidden bg-white">
+        <table className="w-full min-w-[700px] table-fixed border-collapse shadow-md rounded-md overflow-hidden bg-surface">
           <thead>
             <tr>
               <th scope="col" className="p-2">

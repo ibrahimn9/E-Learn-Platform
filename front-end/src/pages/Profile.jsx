@@ -21,7 +21,7 @@ import TextField from "../components/ui/TextField";
 import { NOTIFIED_ROLES } from "../components/layout/navigation";
 
 const Section = ({ title, description, children }) => (
-  <section className="rounded-md bg-white p-6 shadow-sm">
+  <section className="rounded-md bg-surface p-6 shadow-sm">
     <h2 className="text-lg font-medium text-primary">{title}</h2>
     {description && <p className="mb-4 text-sm text-gray">{description}</p>}
     {children}

@@ -12,7 +12,7 @@ import { timeAgo } from "../../utils/datetime";
 const NO_FILTERS = { entityType: null, action: null, from: "", to: "" };
 
 const dateInputClass =
-  "h-[35px] px-3 border-l border-[#D5D5D5] bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-blueState";
+  "h-[35px] px-3 border-l border-line bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-blueState";
 
 const formatWhen = (date) =>
   new Date(date).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
@@ -104,7 +104,7 @@ const ActivityLog = () => {
         </p>
       )}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px] border-collapse shadow-md rounded-md overflow-hidden bg-white">
+        <table className="w-full min-w-[760px] border-collapse shadow-md rounded-md overflow-hidden bg-surface">
           <thead>
             <tr className="text-left">
               <th scope="col" className="p-3 w-48">

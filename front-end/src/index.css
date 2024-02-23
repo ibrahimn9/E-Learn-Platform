@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme colours as "r g b", read by tailwind.config.js. */
+:root {
+  --color-primary: 0 25 79; /* #00194F */
+  --color-dark-gray: 51 51 51; /* #333333 */
+  --color-dark-gray-2: 79 79 79; /* #4F4F4F */
+  --color-gray: 107 107 107; /* #6B6B6B */
+  --color-gray-4: 189 189 189; /* #BDBDBD */
+  --color-gray-5: 224 224 224; /* #E0E0E0 */
+  --color-link: 26 107 219; /* #1A6BDB */
+  --color-page: 239 245 255; /* #EFF5FF */
+  --color-surface: 255 255 255;
+  --color-subtle: 245 246 250; /* #F5F6FA */
+  --color-line: 213 213 213; /* #D5D5D5 */
+  --color-table-text: 32 34 36; /* #202224 */
+}
+
 body {
   font-family: "Barlow", sans-serif;
   font-style: normal;
@@ -19,11 +35,11 @@ body {
 }
 
 tr {
-  border-bottom: 1px solid #d5d5d5;
-  border-top: 1px solid #d5d5d5;
+  border-bottom: 1px solid rgb(var(--color-line));
+  border-top: 1px solid rgb(var(--color-line));
   border-collapse: collapse;
   text-align: center;
-  color: #202224;
+  color: rgb(var(--color-table-text));
 }
 
 .teacher-name {
@@ -41,7 +57,7 @@ tr {
   height: 100%;
   left: 0;
   top: 0;
-  background-color: #00194f;
+  background-color: rgb(var(--color-primary));
 }
 
 .top-border {
@@ -55,5 +71,5 @@ tr {
   height: 6px;
   left: 0;
   top: 0;
-  background-color: #00194f;
+  background-color: rgb(var(--color-primary));
 }

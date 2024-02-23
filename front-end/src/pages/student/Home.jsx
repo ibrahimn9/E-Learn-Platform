@@ -33,7 +33,7 @@ const Home = () => {
                     <li key={module.id}>
                       <Link
                         to={`/student/${id}/modules/${module.id}`}
-                        className="block h-full p-4 bg-white rounded-md shadow-md hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
+                        className="block h-full p-4 bg-surface rounded-md shadow-md hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
                       >
                         <img src={images.mooc} className="w-full" alt="" />
                         <span className="block pt-4 pb-2 font-medium text-primary text-center">

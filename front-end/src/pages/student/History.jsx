@@ -30,7 +30,7 @@ const meanPercent = (pairs) => {
 };
 
 const Summary = ({ label, value, detail }) => (
-  <div className="rounded-md bg-white p-4 shadow-sm">
+  <div className="rounded-md bg-surface p-4 shadow-sm">
     <p className="text-sm text-gray">{label}</p>
     <p className="text-2xl font-bold text-primary">{value}</p>
     {detail && <p className="text-sm text-gray">{detail}</p>}
@@ -44,8 +44,8 @@ const Entry = ({ item, studentId }) => {
   const mark = isQuiz ? `${item.score} / ${item.total}` : gradeLabel(item) || "Not graded yet";
   const tab = isQuiz ? "quiz" : "assignments";
   return (
-    <li className="flex gap-4 rounded-md bg-white p-4 shadow-sm">
-      <Icon className="mt-1 shrink-0 text-2xl text-blueState" aria-hidden="true" />
+    <li className="flex gap-4 rounded-md bg-surface p-4 shadow-sm">
+      <Icon className="mt-1 shrink-0 text-2xl text-link" aria-hidden="true" />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-medium text-primary">
@@ -65,7 +65,7 @@ const Entry = ({ item, studentId }) => {
           <time dateTime={item.date}>{new Date(item.date).toLocaleString()}</time> ·{" "}
           <Link
             to={`/student/${studentId}/modules/${item.moduleId}/${tab}`}
-            className="text-blueState hover:underline"
+            className="text-link hover:underline"
           >
             {item.moduleName}
           </Link>

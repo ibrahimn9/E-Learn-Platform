@@ -2,7 +2,7 @@ import images from "../../constants/images";
 
 /** The edit and delete buttons of a table row; `name` makes their labels specific for screen readers. */
 const RowActions = ({ name, onEdit, onDelete }) => (
-  <div className="border border-[#D5D5D5] rounded-lg flex items-center justify-center min-w-[36px] w-fit h-[28px] mx-auto">
+  <div className="border border-line rounded-lg flex items-center justify-center min-w-[36px] w-fit h-[28px] mx-auto">
     {onEdit && (
       <button
         type="button"
@@ -13,7 +13,7 @@ const RowActions = ({ name, onEdit, onDelete }) => (
         <img src={images.editIcon} className="w-[16px] aspect-square" alt="" />
       </button>
     )}
-    {onEdit && onDelete && <div className="bg-[#D5D5D5] h-[28px] w-[1px]" />}
+    {onEdit && onDelete && <div className="bg-line h-[28px] w-[1px]" />}
     {onDelete && (
       <button
         type="button"

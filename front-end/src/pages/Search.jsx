@@ -105,12 +105,12 @@ const Search = () => {
                         {more ? "+" : ""})
                       </span>
                     </h2>
-                    <ul className="mt-2 bg-white rounded-md divide-y divide-gray5">
+                    <ul className="mt-2 bg-surface rounded-md divide-y divide-gray5">
                       {items.map((item) => (
                         <li key={item.id}>
                           <Link
                             to={searchResultPath(section.kind, item, role, user?.id)}
-                            className="block px-4 py-3 hover:bg-[#EFF5FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
+                            className="block px-4 py-3 hover:bg-page focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
                           >
                             <span className="block text-primary font-medium">
                               {section.name(item)}

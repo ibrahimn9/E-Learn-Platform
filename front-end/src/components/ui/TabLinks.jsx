@@ -20,8 +20,8 @@ const TabLinks = ({ tabs, label }) => (
             className={({ isActive }) =>
               `block px-2 pb-2 mb-[-3px] border-b-[4px] font-medium text-center whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState rounded-t ${
                 isActive
-                  ? "text-blueState border-blueState"
-                  : "text-darkGray2 border-transparent hover:text-blueState"
+                  ? "text-link border-blueState"
+                  : "text-darkGray2 border-transparent hover:text-link"
               }`
             }
           >

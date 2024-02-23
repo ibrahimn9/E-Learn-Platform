@@ -1,7 +1,7 @@
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const buttonClass =
-  "flex items-center gap-2 px-4 py-2 bg-[#FAFBFD] border border-[#D5D5D5] text-gray rounded-md font-semibold hover:opacity-[0.8] disabled:opacity-40 disabled:cursor-not-allowed";
+  "flex items-center gap-2 px-4 py-2 bg-subtle border border-line text-gray rounded-md font-semibold hover:opacity-[0.8] disabled:opacity-40 disabled:cursor-not-allowed";
 
 /** Previous / next buttons and "page x of y" under a paginated table. */
 const Pagination = ({ page, pageCount, onPageChange }) => {

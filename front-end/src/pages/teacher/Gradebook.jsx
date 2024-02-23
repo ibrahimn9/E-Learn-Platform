@@ -41,12 +41,12 @@ const GradebookTable = ({ moduleId }) => {
           </a>
         </div>
       )}
-      <div className="overflow-x-auto rounded-md bg-white shadow-md">
+      <div className="overflow-x-auto rounded-md bg-surface shadow-md">
         <table className="w-full text-sm">
           <caption className="sr-only">Gradebook of {book?.module.name ?? "the module"}</caption>
           <thead className="border-b border-gray4 text-gray">
             <tr>
-              <th scope="col" className="sticky left-0 bg-white px-3 py-2 text-left">
+              <th scope="col" className="sticky left-0 bg-surface px-3 py-2 text-left">
                 Student
               </th>
               <th scope="col" className={cell}>
@@ -72,7 +72,10 @@ const GradebookTable = ({ moduleId }) => {
           <tbody>
             {book?.students.map((student) => (
               <tr key={student.id} className="border-b border-gray4 last:border-0">
-                <th scope="row" className="sticky left-0 bg-white px-3 py-2 text-left font-normal">
+                <th
+                  scope="row"
+                  className="sticky left-0 bg-surface px-3 py-2 text-left font-normal"
+                >
                   <span className="block font-medium text-primary">{student.fullName}</span>
                   <span className="block text-xs text-gray">{student.email}</span>
                 </th>
@@ -137,7 +140,7 @@ const Gradebook = () => {
                 <select
                   value={moduleId}
                   onChange={(event) => navigate(`${base}/${event.target.value}`)}
-                  className="rounded-md border border-gray4 bg-white px-3 py-2"
+                  className="rounded-md border border-gray4 bg-surface px-3 py-2"
                 >
                   {modules.map((module) => (
                     <option key={module.id} value={module.id}>

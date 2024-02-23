@@ -16,7 +16,7 @@ const QuizResults = () => {
       <div className="mt-4">
         <h1 className="text-2xl font-bold text-primary mb-4">Students results</h1>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[800px] table-fixed border-collapse border border-transparent shadow-md rounded-md overflow-hidden bg-white">
+          <table className="w-full min-w-[800px] table-fixed border-collapse border border-transparent shadow-md rounded-md overflow-hidden bg-surface">
             <thead>
               <tr>
                 <th className="w-[28%] p-2">Student Name</th>
@@ -37,7 +37,7 @@ const QuizResults = () => {
                     <button
                       type="button"
                       onClick={() => setReviewing(st)}
-                      className="text-blueState hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState rounded"
+                      className="text-link hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState rounded"
                     >
                       See answers<span className="sr-only"> of {st.fullName}</span>
                     </button>

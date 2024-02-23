@@ -39,13 +39,11 @@ const Home = () => {
               <li key={section.path}>
                 <Link
                   to={`/admin/${user?.id}/${section.path}`}
-                  className="h-full bg-white rounded-md px-6 py-4 border border-[#D8D8D8] flex gap-6 items-center hover:border-blueState focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
+                  className="h-full bg-surface rounded-md px-6 py-4 border border-line flex gap-6 items-center hover:border-blueState focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
                 >
                   <img src={images.addIcon} alt="" />
                   <span>
-                    <span className="block text-blueState font-semibold text-lg">
-                      {section.title}
-                    </span>
+                    <span className="block text-link font-semibold text-lg">{section.title}</span>
                     <span className="block text-primary text-sm">{section.hint}</span>
                   </span>
                 </Link>

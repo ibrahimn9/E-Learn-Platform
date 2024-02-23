@@ -8,7 +8,7 @@ const ResourceCard = ({ resource, canDelete, onDelete }) => {
   return (
     <article className="relative flex flex-col rounded-md shadow-md overflow-hidden min-h-[200px]">
       <span
-        className="absolute right-3 top-3 flex justify-center items-center w-10 h-10 rounded-full bg-primary text-white text-xl"
+        className="absolute right-3 top-3 flex justify-center items-center w-10 h-10 rounded-full bg-navy text-white text-xl"
         title={label}
       >
         <Icon aria-hidden="true" />
@@ -24,7 +24,7 @@ const ResourceCard = ({ resource, canDelete, onDelete }) => {
           {resource.link}
         </a>
       </div>
-      <div className="bg-white p-4 flex-1 flex justify-between items-start gap-3">
+      <div className="bg-surface p-4 flex-1 flex justify-between items-start gap-3">
         <p>{resource.description}</p>
         {canDelete && (
           <button

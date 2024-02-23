@@ -27,7 +27,7 @@ class ErrorBoundary extends Component {
     return (
       <main
         role="alert"
-        className="min-h-screen flex flex-col items-center justify-center bg-[#EFF5FF] px-4 text-center"
+        className="min-h-screen flex flex-col items-center justify-center bg-page px-4 text-center"
       >
         <h1 className="text-2xl font-semibold text-primary">Something went wrong</h1>
         <p className="mt-2 text-gray max-w-md">
@@ -44,7 +44,7 @@ class ErrorBoundary extends Component {
           </button>
           <a
             href="/"
-            className="py-2 px-6 rounded-md border border-blueState text-blueState font-medium hover:opacity-[0.8]"
+            className="py-2 px-6 rounded-md border border-blueState text-link font-medium hover:opacity-[0.8]"
           >
             Go to the start page
           </a>

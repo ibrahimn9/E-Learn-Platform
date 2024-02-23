@@ -40,7 +40,7 @@ const CreateQuiz = () => {
                     {module.quiz.map((quiz) => (
                       <article
                         key={quiz.id}
-                        className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
+                        className="p-4 bg-surface rounded-md shadow-md flex flex-col justify-between"
                       >
                         <h2 className="pt-2 font-medium text-xl">{quiz.quizName}</h2>
                         <div className="py-2 flex w-full items-center justify-between text-gray text-sm">

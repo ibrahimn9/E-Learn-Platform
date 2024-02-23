@@ -18,7 +18,7 @@ const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
     setToggled((current) => ({ ...current, [chapterId]: !isOpen(chapterId) }));
 
   return (
-    <aside className={`bg-white rounded-md shadow-sm p-4 ${className}`}>
+    <aside className={`bg-surface rounded-md shadow-sm p-4 ${className}`}>
       <nav aria-label="Course outline" className="max-h-[70vh] overflow-y-auto">
         {modules.map((module) => (
           <section key={module.id}>
@@ -57,7 +57,7 @@ const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
                               href={fileUrl(doc.file)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-darkGray2 hover:text-blueState hover:underline"
+                              className="text-darkGray2 hover:text-link hover:underline"
                             >
                               {doc.title}
                             </a>

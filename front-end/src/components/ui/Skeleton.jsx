@@ -23,7 +23,7 @@ export const SkeletonCards = ({ count = 3 }) => (
     aria-label="Loading"
   >
     {Array.from({ length: count }, (_, index) => (
-      <div key={index} className="bg-white rounded-md p-6">
+      <div key={index} className="bg-surface rounded-md p-6">
         <Bar className="h-5 w-1/2 mb-4" />
         <Bar className="h-4 w-full mb-2" />
         <Bar className="h-4 w-5/6 mb-2" />

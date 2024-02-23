@@ -10,7 +10,7 @@ const AssignmentCard = ({ assignment, canDelete, onDelete }) => {
   const deadline = new Date(assignment.timeEnd);
   const closed = deadline < new Date();
   return (
-    <article className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between gap-3">
+    <article className="p-4 bg-surface rounded-md shadow-md flex flex-col justify-between gap-3">
       <div className="flex justify-between items-start gap-3">
         <h2 className="pt-2 font-medium text-xl">{assignment.name}</h2>
         {canDelete && (

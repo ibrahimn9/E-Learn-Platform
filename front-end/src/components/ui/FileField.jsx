@@ -10,7 +10,7 @@ const FileField = forwardRef(function FileField({ label, hint, error, ...props }
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
   return (
     <div className="mb-4">
-      <label htmlFor={id} className="text-[#606060] font-medium block mb-1">
+      <label htmlFor={id} className="text-gray font-medium block mb-1">
         {label}
       </label>
       <input

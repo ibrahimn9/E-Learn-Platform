@@ -1,7 +1,7 @@
 import { forwardRef, useId } from "react";
 
 export const inputClass =
-  "w-full px-4 py-2 border border-primary rounded-md bg-[#F5F6FA] placeholder:text-gray focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500";
+  "w-full px-4 py-2 border border-primary rounded-md bg-subtle placeholder:text-gray focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500";
 
 const tags = { input: "input", multiline: "textarea", select: "select" };
 
@@ -19,7 +19,7 @@ const TextField = forwardRef(function TextField(
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
   return (
     <div className={`mb-4 ${className}`}>
-      <label htmlFor={id} className="text-[#606060] font-medium block mb-1">
+      <label htmlFor={id} className="text-gray font-medium block mb-1">
         {label}
       </label>
       <Tag

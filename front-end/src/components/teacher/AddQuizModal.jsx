@@ -82,7 +82,7 @@ const AddQuizModal = ({ moduleId, onClose, onCreated }) => {
           {...register("endTime")}
         />
         <fieldset className="space-y-3">
-          <legend className="text-[#606060] font-medium mb-2">Settings</legend>
+          <legend className="text-gray font-medium mb-2">Settings</legend>
           {SETTINGS.map((setting) => (
             <label key={setting.name} className="flex items-start gap-3">
               <input

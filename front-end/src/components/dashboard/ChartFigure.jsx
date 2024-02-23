@@ -7,7 +7,7 @@ import { useId } from "react";
 const ChartFigure = ({ title, columns, rows, className = "", children }) => {
   const tableId = useId();
   return (
-    <figure className={`bg-white rounded-lg shadow-md p-4 ${className}`}>
+    <figure className={`bg-surface rounded-lg shadow-md p-4 ${className}`}>
       <figcaption className="text-primary font-semibold">{title}</figcaption>
       <div className="mt-2 h-[260px]">
         {children({

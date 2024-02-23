@@ -4,7 +4,7 @@
  * so screen readers read "Students: 120".
  */
 const StatCard = ({ label, value, hint, icon }) => (
-  <div className="bg-white p-5 rounded-lg shadow-md flex items-center justify-between gap-4">
+  <div className="bg-surface p-5 rounded-lg shadow-md flex items-center justify-between gap-4">
     <dl>
       <dt className="text-sm font-semibold text-gray">{label}</dt>
       <dd className="mt-2 text-3xl font-bold text-primary">{value ?? "–"}</dd>

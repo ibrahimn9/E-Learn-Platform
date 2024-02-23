@@ -5,7 +5,7 @@ import Button from "../ui/Button";
 
 /** A chapter and its documents; the module editor can add or delete documents and the chapter. */
 const ChapterCard = ({ chapter, canEdit, onAddDocument, onDeleteDocument, onDeleteChapter }) => (
-  <article className="py-4 px-6 sm:px-4 md:px-8 bg-white rounded-md flex flex-col">
+  <article className="py-4 px-6 sm:px-4 md:px-8 bg-surface rounded-md flex flex-col">
     <h2 className="font-medium">{chapter.title}</h2>
     <ul className="mb-6 mt-4 ml-2 min-h-[120px] space-y-1">
       {chapter.documents.map((doc) => (

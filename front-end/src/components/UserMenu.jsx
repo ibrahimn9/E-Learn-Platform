@@ -42,7 +42,7 @@ const UserMenu = ({ user, role, children }) => {
       </button>
       {isOpen && (
         <div
-          className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-20"
+          className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-surface ring-1 ring-black ring-opacity-5 z-20"
           role="menu"
           aria-orientation="vertical"
           aria-labelledby="user-menu"

@@ -14,7 +14,7 @@ import { displayName } from "../../utils/user";
 const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
   const logOut = useLogout();
   return (
-    <header className="sticky top-0 z-10 bg-white border-b border-gray4">
+    <header className="sticky top-0 z-10 bg-surface border-b border-gray4">
       <div className="px-2 md:px-6 flex justify-between items-center h-16 gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <button

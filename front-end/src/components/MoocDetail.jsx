@@ -58,7 +58,7 @@ const MoocDetail = ({ moocs = [] }) => {
 
   if (!moocs.length) {
     return (
-      <div className="bg-white px-4 md:px-8 py-10 mt-4 rounded-md text-center text-gray">
+      <div className="bg-surface px-4 md:px-8 py-10 mt-4 rounded-md text-center text-gray">
         No video has been published in this module yet.
       </div>
     );
@@ -71,7 +71,7 @@ const MoocDetail = ({ moocs = [] }) => {
   const watched = moocs.filter((mooc) => savedOf(mooc.id)?.completed).length;
 
   return (
-    <div className="bg-white px-4 md:px-8 lg:px-[100px] py-6 mt-4 rounded-md h-auto">
+    <div className="bg-surface px-4 md:px-8 lg:px-[100px] py-6 mt-4 rounded-md h-auto">
       <ProgressBar
         className="mb-4 max-w-md"
         label={`${watched} of ${moocs.length} videos watched`}
@@ -127,7 +127,7 @@ const MoocDetail = ({ moocs = [] }) => {
                       <MoocStatus mooc={mooc} />
                     </span>
                     {saved?.completed && (
-                      <span className="absolute left-1 top-1 inline-flex items-center gap-1 rounded bg-white/90 px-1.5 py-0.5 text-xs font-medium text-green-700">
+                      <span className="absolute left-1 top-1 inline-flex items-center gap-1 rounded bg-surface/90 px-1.5 py-0.5 text-xs font-medium text-green-700">
                         <FaCheckCircle aria-hidden="true" /> Watched
                       </span>
                     )}
@@ -139,7 +139,7 @@ const MoocDetail = ({ moocs = [] }) => {
                       />
                     )}
                   </div>
-                  <div className="bg-white h-[30%] flex justify-center items-center px-2">
+                  <div className="bg-surface h-[30%] flex justify-center items-center px-2">
                     <p className="text-primary font-medium truncate">{mooc.title}</p>
                   </div>
                 </button>

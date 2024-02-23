@@ -61,7 +61,7 @@ const NotificationBell = ({ user, role }) => {
         aria-expanded={isOpen}
         aria-controls={panelId}
         aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}
-        className="relative p-2 text-2xl text-primary rounded-full hover:bg-[#EFF5FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
+        className="relative p-2 text-2xl text-primary rounded-full hover:bg-page focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
       >
         <IoNotificationsOutline aria-hidden="true" />
         {unread > 0 && (
@@ -79,7 +79,7 @@ const NotificationBell = ({ user, role }) => {
           id={panelId}
           role="region"
           aria-label="Notifications"
-          className="absolute right-0 mt-2 w-[min(22rem,calc(100vw-1rem))] rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-20"
+          className="absolute right-0 mt-2 w-[min(22rem,calc(100vw-1rem))] rounded-md shadow-lg bg-surface ring-1 ring-black ring-opacity-5 z-20"
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray5">
             <p className="font-semibold text-primary">Notifications</p>
@@ -87,7 +87,7 @@ const NotificationBell = ({ user, role }) => {
               <button
                 type="button"
                 onClick={readAll}
-                className="text-sm text-blueState hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState rounded"
+                className="text-sm text-link hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState rounded"
               >
                 Mark all as read
               </button>
@@ -100,7 +100,7 @@ const NotificationBell = ({ user, role }) => {
               <button
                 type="button"
                 onClick={() => refetch()}
-                className="mt-2 text-blueState hover:underline"
+                className="mt-2 text-link hover:underline"
               >
                 Try again
               </button>
@@ -118,8 +118,8 @@ const NotificationBell = ({ user, role }) => {
                   <Link
                     to={notification.link ? `${area}/${notification.link}` : area}
                     onClick={() => open(notification)}
-                    className={`flex gap-3 px-4 py-3 hover:bg-[#EFF5FF] focus:outline-none focus-visible:bg-[#EFF5FF] ${
-                      notification.readAt ? "" : "bg-[#F5F9FF]"
+                    className={`flex gap-3 px-4 py-3 hover:bg-page focus:outline-none focus-visible:bg-page ${
+                      notification.readAt ? "" : "bg-subtle"
                     }`}
                   >
                     <span

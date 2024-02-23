@@ -20,7 +20,7 @@ const SelectField = ({ control, name, label, placeholder, className = "", ...men
       name={name}
       render={({ field, fieldState }) => (
         <div className={`mb-4 ${className}`}>
-          <span id={`${id}-label`} className="text-[#606060] font-medium block mb-1">
+          <span id={`${id}-label`} className="text-gray font-medium block mb-1">
             {label}
           </span>
           <SelectMenu

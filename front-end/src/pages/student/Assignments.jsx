@@ -10,7 +10,7 @@ const formatDate = (value) => (value ? new Date(value).toLocaleString() : "No de
 const statusOf = (item) => {
   const grade = gradeLabel({ grade: item.grade, maxGrade: item.maxGrade, status: item.evaluation });
   if (grade) return { label: `Graded: ${grade}`, tone: "text-green-700" };
-  if (item.submitted) return { label: "Submitted", tone: "text-blueState" };
+  if (item.submitted) return { label: "Submitted", tone: "text-link" };
   if (item.deadlinePassed) return { label: "Missed", tone: "text-red-700" };
   return { label: "To do", tone: "text-orange-600" };
 };
@@ -35,7 +35,7 @@ const Assignments = () => {
           }
         >
           {(items) => (
-            <div className="bg-white rounded-md shadow-sm overflow-x-auto">
+            <div className="bg-surface rounded-md shadow-sm overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="text-gray border-b border-gray4">
                   <tr>
@@ -63,7 +63,7 @@ const Assignments = () => {
                         <td className="p-3">
                           <Link
                             to={`/student/${id}/modules/${item.moduleId}/assignments`}
-                            className="text-blueState hover:underline"
+                            className="text-link hover:underline"
                           >
                             {item.moduleName}
                           </Link>

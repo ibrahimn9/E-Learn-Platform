@@ -10,7 +10,7 @@ const linkClass =
 const MoocCard = ({ mooc, canDelete, onDelete }) => {
   const ready = mooc.status === "ready";
   return (
-    <article className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between">
+    <article className="p-4 bg-surface rounded-md shadow-md flex flex-col justify-between">
       <div className="relative">
         <img
           src={ready && mooc.thumbnail ? fileUrl(mooc.thumbnail) : images.mooc}

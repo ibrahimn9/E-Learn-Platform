@@ -29,7 +29,7 @@ const ImportCsvButton = ({ upload, onImported }) => {
 
   return (
     <label
-      className={`flex items-center gap-2 px-4 py-2 text-blueState border border-blueState rounded-md font-semibold focus-within:ring-2 focus-within:ring-blueState ${
+      className={`flex items-center gap-2 px-4 py-2 text-link border border-blueState rounded-md font-semibold focus-within:ring-2 focus-within:ring-blueState ${
         busy ? "opacity-50 cursor-wait" : "cursor-pointer hover:bg-blue-50"
       }`}
     >

@@ -19,7 +19,7 @@ const Dashboard = () => {
   const stats = useStats();
 
   return (
-    <div className="bg-[#EFF5FF]">
+    <div className="bg-page">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold text-primary mb-8">Dashboard</h1>
         <QueryState query={stats} errorText="The figures could not be loaded.">
@@ -62,7 +62,7 @@ const Dashboard = () => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-8">
                   <BarChart classes={classes} className="lg:col-span-3" />
-                  <div className="bg-white p-4 rounded-lg shadow-md flex flex-col items-center">
+                  <div className="bg-surface p-4 rounded-lg shadow-md flex flex-col items-center">
                     <p className="self-start text-primary font-semibold">Activated accounts</p>
                     <div className="my-auto py-6">
                       <PercentageCircle

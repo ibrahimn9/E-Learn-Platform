@@ -35,7 +35,7 @@ const AnswerField = ({ question, chosen = [], text = "", onToggle, onPick, onTyp
       <label
         key={optionId}
         className={`w-full md:w-[80%] border rounded-md py-2 px-3 mt-2 flex items-center gap-3 cursor-pointer ${
-          checked ? "border-blueState bg-[#EFF5FF]" : "border-gray4"
+          checked ? "border-blueState bg-page" : "border-gray4"
         }`}
       >
         <input
@@ -171,7 +171,7 @@ const QuizDetail = ({ quiz = [] }) => {
           return (
             <div
               key={item.id}
-              className="p-4 bg-white rounded-md shadow-md flex flex-col justify-between"
+              className="p-4 bg-surface rounded-md shadow-md flex flex-col justify-between"
             >
               <p className="pt-2 font-medium text-xl">{item.quizName}</p>
               <div className="py-2">
@@ -202,7 +202,7 @@ const QuizDetail = ({ quiz = [] }) => {
                   <button
                     type="button"
                     onClick={() => setReviewing(item)}
-                    className="w-full text-sm py-2 border border-blueState text-blueState rounded-md font-medium hover:bg-[#EFF5FF]"
+                    className="w-full text-sm py-2 border border-blueState text-link rounded-md font-medium hover:bg-page"
                   >
                     Review the answers<span className="sr-only"> of {item.quizName}</span>
                   </button>
@@ -245,7 +245,7 @@ const QuizDetail = ({ quiz = [] }) => {
           aria-modal="true"
           aria-labelledby="quiz-title"
         >
-          <div className="relative bg-white p-8 rounded-md w-[90%] md:w-[70%] max-h-[80%] overflow-y-auto">
+          <div className="relative bg-surface p-8 rounded-md w-[90%] md:w-[70%] max-h-[80%] overflow-y-auto">
             <button
               type="button"
               onClick={closeQuiz}

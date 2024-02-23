@@ -26,7 +26,7 @@ const Modal = ({ title, onClose, children, footer, size = "md" }) => {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`bg-white rounded-md w-full ${width} max-h-[90vh] overflow-y-auto p-6 md:p-8 outline-none`}
+        className={`bg-surface rounded-md w-full ${width} max-h-[90vh] overflow-y-auto p-6 md:p-8 outline-none`}
       >
         <h2 id={titleId} className="text-2xl font-bold text-primary mb-4">
           {title}

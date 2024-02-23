@@ -101,7 +101,7 @@ const signInClass =
 const Preview = () => (
   <div aria-hidden="true" className="relative mx-auto w-full max-w-md">
     <div className="absolute -inset-4 rounded-3xl bg-blueState/10 rotate-2" />
-    <div className="relative rounded-2xl bg-white shadow-xl border border-gray5 p-6">
+    <div className="relative rounded-2xl bg-surface shadow-xl border border-gray5 p-6">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-gray">2CS · ISI · G1</p>
@@ -128,7 +128,7 @@ const Preview = () => (
               <span className="block font-semibold text-darkGray">{title}</span>
               <span className="block text-gray">{detail}</span>
             </span>
-            <span className="text-xs font-medium text-blueState">{state}</span>
+            <span className="text-xs font-medium text-link">{state}</span>
           </li>
         ))}
       </ul>
@@ -154,14 +154,14 @@ const Landing = () => {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#EFF5FF] text-darkGray">
+    <div className="min-h-screen overflow-x-hidden bg-page text-darkGray">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <img src={images.logo} alt="E-Learn" className="h-[44px] w-auto" />
         <nav aria-label="Site" className="flex items-center gap-6">
-          <a href="#features" className="hidden sm:inline font-medium hover:text-blueState">
+          <a href="#features" className="hidden sm:inline font-medium hover:text-link">
             Features
           </a>
-          <a href="#how-it-works" className="hidden sm:inline font-medium hover:text-blueState">
+          <a href="#how-it-works" className="hidden sm:inline font-medium hover:text-link">
             How it works
           </a>
           <Link to="/auth" className={signInClass}>
@@ -173,7 +173,7 @@ const Landing = () => {
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-16 px-6 pb-20 pt-10 lg:grid-cols-2 lg:pt-16">
           <div>
-            <p className="font-semibold text-blueState">The learning platform of your school</p>
+            <p className="font-semibold text-link">The learning platform of your school</p>
             <h1 className="mt-4 text-4xl font-bold leading-tight text-primary sm:text-5xl">
               Courses, quizzes and homework, all in one place.
             </h1>
@@ -189,7 +189,7 @@ const Landing = () => {
               </Link>
               <a
                 href="#how-it-works"
-                className="rounded-md px-5 py-2.5 font-semibold text-primary hover:bg-white/60"
+                className="rounded-md px-5 py-2.5 font-semibold text-primary hover:bg-surface/60"
               >
                 No account yet?
               </a>
@@ -198,7 +198,7 @@ const Landing = () => {
           <Preview />
         </section>
 
-        <section aria-labelledby="roles-heading" className="bg-white py-20">
+        <section aria-labelledby="roles-heading" className="bg-surface py-20">
           <div className="mx-auto max-w-6xl px-6">
             <h2 id="roles-heading" className="text-3xl font-bold text-primary">
               One platform, three points of view
@@ -206,12 +206,12 @@ const Landing = () => {
             <ul className="mt-10 grid gap-6 md:grid-cols-3">
               {ROLES.map(({ Icon, title, points }) => (
                 <li key={title} className="rounded-xl border border-gray5 p-6">
-                  <Icon aria-hidden="true" className="text-3xl text-blueState" />
+                  <Icon aria-hidden="true" className="text-3xl text-link" />
                   <h3 className="mt-4 text-xl font-bold text-primary">{title}</h3>
                   <ul className="mt-4 space-y-2 text-darkGray2">
                     {points.map((point) => (
                       <li key={point} className="flex gap-2">
-                        <span aria-hidden="true" className="text-blueState">
+                        <span aria-hidden="true" className="text-link">
                           •
                         </span>
                         {point}
@@ -231,9 +231,9 @@ const Landing = () => {
             </h2>
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {FEATURES.map(({ Icon, title, text }) => (
-                <li key={title} className="rounded-xl bg-white p-6 shadow-sm">
+                <li key={title} className="rounded-xl bg-surface p-6 shadow-sm">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-blueState/10">
-                    <Icon aria-hidden="true" className="text-2xl text-blueState" />
+                    <Icon aria-hidden="true" className="text-2xl text-link" />
                   </span>
                   <h3 className="mt-4 text-lg font-bold text-primary">{title}</h3>
                   <p className="mt-2 text-darkGray2">{text}</p>
@@ -243,7 +243,7 @@ const Landing = () => {
           </div>
         </section>
 
-        <section id="how-it-works" aria-labelledby="how-heading" className="bg-white py-20">
+        <section id="how-it-works" aria-labelledby="how-heading" className="bg-surface py-20">
           <div className="mx-auto max-w-6xl px-6">
             <h2 id="how-heading" className="text-3xl font-bold text-primary">
               How you get an account
@@ -253,7 +253,7 @@ const Landing = () => {
                 <li key={title} className="flex gap-4">
                   <span
                     aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy font-bold text-white"
                   >
                     {index + 1}
                   </span>
@@ -266,7 +266,7 @@ const Landing = () => {
             </ol>
             <p className="mt-10 text-darkGray2">
               Already invited?{" "}
-              <Link to="/auth" className="font-semibold text-blueState hover:underline">
+              <Link to="/auth" className="font-semibold text-link hover:underline">
                 Sign in
               </Link>{" "}
               or use &ldquo;Forgot password&rdquo; if the invitation has expired.
@@ -277,7 +277,7 @@ const Landing = () => {
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-10 text-sm text-gray">
         <span>© {new Date().getFullYear()} E-Learn</span>
-        <Link to="/auth" className="font-medium hover:text-blueState">
+        <Link to="/auth" className="font-medium hover:text-link">
           Sign in
         </Link>
       </footer>

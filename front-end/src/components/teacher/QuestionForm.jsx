@@ -96,13 +96,13 @@ const QuestionForm = ({ quizId, onAdded }) => {
         {...register("questionText")}
       />
       <fieldset className="mb-4">
-        <legend className="text-[#606060] font-medium mb-2">Kind of answer</legend>
+        <legend className="text-gray font-medium mb-2">Kind of answer</legend>
         <div className="flex flex-wrap gap-2">
           {QUESTION_TYPES.map((item) => (
             <label
               key={item.value}
               className={`flex items-center gap-2 border rounded-md px-3 py-2 cursor-pointer text-sm ${
-                type === item.value ? "border-blueState bg-[#EFF5FF]" : "border-gray4"
+                type === item.value ? "border-blueState bg-page" : "border-gray4"
               }`}
             >
               <input
@@ -130,7 +130,7 @@ const QuestionForm = ({ quizId, onAdded }) => {
 
       {type === "true_false" ? (
         <fieldset aria-describedby={answerError ? "question-answer-error" : undefined}>
-          <legend className="text-[#606060] font-medium mb-2">Right answer</legend>
+          <legend className="text-gray font-medium mb-2">Right answer</legend>
           <div className="flex gap-6">
             {["true", "false"].map((value) => (
               <label key={value} className="flex items-center gap-2">
@@ -142,7 +142,7 @@ const QuestionForm = ({ quizId, onAdded }) => {
         </fieldset>
       ) : (
         <fieldset aria-describedby={answerError ? "question-answer-error" : undefined}>
-          <legend className="text-[#606060] font-medium mb-2">
+          <legend className="text-gray font-medium mb-2">
             {shortAnswer ? "Accepted answers" : "Options"}
           </legend>
           {shortAnswer && (

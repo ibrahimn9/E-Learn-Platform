@@ -32,7 +32,7 @@ const Home = () => {
               <Link
                 key={card.to}
                 to={card.to}
-                className={`group bg-white text-primary rounded-[3px] overflow-hidden left-border flex p-4 md:justify-center items-center gap-10 ${focusRing}`}
+                className={`group bg-surface text-primary rounded-[3px] overflow-hidden left-border flex p-4 md:justify-center items-center gap-10 ${focusRing}`}
               >
                 <img src={card.image} alt="" />
                 <span className="flex flex-col items-center gap-2">
@@ -52,7 +52,7 @@ const Home = () => {
           </h2>
           <Link
             to={`${base}/resource-management`}
-            className={`group mt-3 bg-white rounded-md flex px-10 py-3 items-center justify-between ${focusRing}`}
+            className={`group mt-3 bg-surface rounded-md flex px-10 py-3 items-center justify-between ${focusRing}`}
           >
             <span className="flex items-center gap-4 text-primary text-lg">
               <CiSquarePlus className="text-[28px]" aria-hidden="true" />
@@ -84,7 +84,7 @@ const Home = () => {
               <Link
                 key={card.to}
                 to={card.to}
-                className={`group bg-white text-primary rounded-[3px] overflow-hidden top-border flex flex-col items-start gap-4 p-4 ${focusRing}`}
+                className={`group bg-surface text-primary rounded-[3px] overflow-hidden top-border flex flex-col items-start gap-4 p-4 ${focusRing}`}
               >
                 {card.label}
                 <span className="text-gray text-sm">{card.hint}</span>

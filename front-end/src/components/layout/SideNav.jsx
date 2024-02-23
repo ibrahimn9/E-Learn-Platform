@@ -64,7 +64,7 @@ const SideNav = ({ homeRoute, items }) => {
       <button
         type="button"
         onClick={() => logOut()}
-        className={`mt-auto mb-[6vh] py-2 px-4 flex items-center justify-center rounded-md gap-3 font-medium text-darkGray2 hover:text-blueState ${focusRing}`}
+        className={`mt-auto mb-[6vh] py-2 px-4 flex items-center justify-center rounded-md gap-3 font-medium text-darkGray2 hover:text-link ${focusRing}`}
       >
         <IoLogOut aria-hidden="true" />
         Log out
