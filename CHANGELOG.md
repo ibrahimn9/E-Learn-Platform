@@ -58,6 +58,8 @@ maintainable, tested and deployable application.
   see each student's answers.
 - Search from the top bar across the modules, documents and videos each
   user can open.
+- A landing page for visitors: what E-Learn offers students, teachers and
+  administrators, and how accounts are created.
 - An activity log for admins: who added, changed or deleted which account,
   cohort, class or module and when, with filters by record, action, dates
   and text (`GET /api/v1/audit-log`).
