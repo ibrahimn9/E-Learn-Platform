@@ -1,4 +1,5 @@
 const express = require("express");
+const { audited, describe } = require("../middlewares/audit");
 const { validateIdParams } = require("../validators/common");
 const ApiError = require("../utils/ApiError");
 const { protect, allowedTo } = require("../middlewares/auth");
@@ -32,11 +33,39 @@ router.get("/:cohortId/modules", allowedTo("admin", "student"), requireOwnCohort
 
 // Managing cohorts is reserved to admins
 router.use(allowedTo("admin"));
-router.route("/").get(searchCohortValidator, listCohorts).post(createCohortValidator, createCohort);
+const cohortName = (body) => [body.className, body.specialty, `G${body.groupNumber}`].filter(Boolean).join(" ");
+router
+  .route("/")
+  .get(searchCohortValidator, listCohorts)
+  .post(
+    createCohortValidator,
+    audited("cohort.create", {
+      entityType: "cohort",
+      describe: ({ body }) => `Created cohort ${cohortName(body)}`,
+    }),
+    createCohort
+  );
 router
   .route("/:cohortId")
   .get(getCohort)
-  .put(editCohortValidator, updateCohort)
-  .delete(deleteCohort);
+  .put(
+    editCohortValidator,
+    audited("cohort.update", {
+      entityType: "cohort",
+      label: "cohort",
+      idParam: "cohortId",
+      describe: describe.updated("cohort"),
+    }),
+    updateCohort
+  )
+  .delete(
+    audited("cohort.delete", {
+      entityType: "cohort",
+      label: "cohort",
+      idParam: "cohortId",
+      describe: describe.deleted("cohort"),
+    }),
+    deleteCohort
+  );
 
 module.exports = router;

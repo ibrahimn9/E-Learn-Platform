@@ -1,4 +1,5 @@
 const express = require("express");
+const { audited, describe } = require("../middlewares/audit");
 const { query } = require("express-validator");
 const validate = require("../middlewares/validator");
 const { validateIdParams } = require("../validators/common");
@@ -35,7 +36,12 @@ router.use(protect);
 router
   .route("/")
   .get(allowedTo("admin", "teacher"), searchModuleValidator, listModules)
-  .post(allowedTo("admin"), createModuleValidator, createModule);
+  .post(
+    allowedTo("admin"),
+    createModuleValidator,
+    audited("module.create", { entityType: "module", describe: ({ body }) => `Created module ${body.name}` }),
+    createModule
+  );
 
 // Everything below /:moduleId needs access to that module
 const moduleAccess = requireModuleAccess(moduleOf.param("moduleId"));
@@ -43,8 +49,27 @@ const moduleAccess = requireModuleAccess(moduleOf.param("moduleId"));
 router
   .route("/:moduleId")
   .get(moduleAccess, getModule)
-  .put(allowedTo("admin"), updateModuleValidator, updateModule)
-  .delete(allowedTo("admin"), deleteModule);
+  .put(
+    allowedTo("admin"),
+    updateModuleValidator,
+    audited("module.update", {
+      entityType: "module",
+      label: "module",
+      idParam: "moduleId",
+      describe: describe.updated("module"),
+    }),
+    updateModule
+  )
+  .delete(
+    allowedTo("admin"),
+    audited("module.delete", {
+      entityType: "module",
+      label: "module",
+      idParam: "moduleId",
+      describe: describe.deleted("module"),
+    }),
+    deleteModule
+  );
 
 router
   .route("/:moduleId/chapters")
