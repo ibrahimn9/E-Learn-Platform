@@ -11,7 +11,7 @@ const itemClass = (isActive) =>
   }`;
 
 /** Pages of the area that belong to no section of the menu. */
-const OUTSIDE_SECTIONS = ["profile"];
+const OUTSIDE_SECTIONS = ["profile", "search"];
 
 /**
  * The longest route that prefixes the URL: a page below a section keeps it

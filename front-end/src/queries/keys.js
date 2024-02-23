@@ -14,6 +14,7 @@ export const keys = {
   editors: ["modules", "editors"],
   stats: ["stats"],
   notifications: ["notifications"],
+  search: (/** @type {string} */ q) => ["search", q],
   teacherDashboard: {
     all: ["teacher-dashboard"],
     of: (/** @type {number} */ teacherId) => ["teacher-dashboard", teacherId],

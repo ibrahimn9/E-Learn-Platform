@@ -17,6 +17,7 @@ import progress from "../services/progress";
 import gradebook from "../services/gradebook";
 import notifications from "../services/notifications";
 import questionService from "../services/question";
+import searchService from "../services/search";
 
 /** `data` of the API envelope `{ message?, data, meta? }`. */
 const body = (response) => response.data.data;
@@ -235,4 +236,14 @@ export const useNotifications = ({ enabled = true } = {}) =>
       const response = await notifications.list({ limit: 20 });
       return { items: response.data.data, unread: response.data.meta.unread };
     },
+  });
+
+// --------------------------------------------------------------- search
+
+/** Modules, documents and videos matching `q` (2 characters at least). */
+export const useSearch = (q) =>
+  useQuery({
+    queryKey: keys.search(q),
+    enabled: q.trim().length >= 2,
+    queryFn: async () => body(await searchService.search(q.trim())),
   });

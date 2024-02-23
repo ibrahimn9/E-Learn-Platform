@@ -56,6 +56,8 @@ maintainable, tested and deployable application.
   bank to copy questions from the module's other quizzes; students review
   their answers next to the right ones after the deadline, and teachers
   see each student's answers.
+- Search from the top bar across the modules, documents and videos each
+  user can open.
 - Health check at `GET /api/v1/health`, structured JSON logs with a request
   id, graceful shutdown.
 - An error boundary, 404 and 403 pages, loading skeletons, empty states and

@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import AreaLayout from "../components/layout/AreaLayout";
 import NotFound from "../pages/NotFound";
 import Profile from "../pages/Profile";
+import Search from "../pages/Search";
 import AdminHome from "../pages/admin/Home";
 import Teacher from "../pages/admin/Teacher";
 import Student from "../pages/admin/Student";
@@ -13,6 +14,7 @@ const AdminArea = () => (
   <Routes>
     <Route element={<AreaLayout />}>
       <Route path="profile" element={<Profile />} />
+      <Route path="search" element={<Search />} />
       <Route index element={<AdminHome />} />
       <Route path="manage-teachers" element={<Teacher />} />
       <Route path="manage-students" element={<Student />} />
