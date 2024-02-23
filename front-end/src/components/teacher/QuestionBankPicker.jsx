@@ -1,21 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { questionTypeLabel } from "../../forms/schemas";
 import { useQuestionBank } from "../../queries";
+import useDebounced from "../../hooks/useDebounced";
 import questionService from "../../services/question";
 import { notifyError, notifySuccess } from "../../utils/notify";
 import Button from "../ui/Button";
 import QueryState from "../ui/QueryState";
 import SearchInput from "../ui/SearchInput";
-
-/** Waits until the user stops typing before searching. */
-const useDebounced = (value, delay = 300) => {
-  const [debounced, setDebounced] = useState(value);
-  useEffect(() => {
-    const timer = setTimeout(() => setDebounced(value), delay);
-    return () => clearTimeout(timer);
-  }, [value, delay]);
-  return debounced;
-};
 
 /**
  * The module's question bank: the questions of its other quizzes, to tick

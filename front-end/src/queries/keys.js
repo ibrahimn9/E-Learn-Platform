@@ -13,6 +13,10 @@ export const keys = {
   modules: ["modules"],
   editors: ["modules", "editors"],
   stats: ["stats"],
+  auditLog: {
+    all: ["audit-log"],
+    page: (/** @type {object} */ params) => ["audit-log", params],
+  },
   notifications: ["notifications"],
   search: (/** @type {string} */ q) => ["search", q],
   teacherDashboard: {

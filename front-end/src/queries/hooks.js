@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { keys } from "./keys";
 import http from "../services/http";
 import users from "../services/users";
@@ -18,11 +18,23 @@ import gradebook from "../services/gradebook";
 import notifications from "../services/notifications";
 import questionService from "../services/question";
 import searchService from "../services/search";
+import auditLog from "../services/auditLog";
 
 /** `data` of the API envelope `{ message?, data, meta? }`. */
 const body = (response) => response.data.data;
 
 // ---------------------------------------------------------------- admin
+
+/**
+ * One page of the audit log, `{ data, meta }`. The previous page stays on
+ * screen while the next one loads, so the table does not flash empty.
+ */
+export const useAuditLog = (params) =>
+  useQuery({
+    queryKey: keys.auditLog.page(params),
+    queryFn: async () => (await auditLog.list(params)).data,
+    placeholderData: keepPreviousData,
+  });
 
 /** Accounts created by the admin; without a role, students and teachers together. */
 export const useUsers = (role) =>

@@ -8,6 +8,7 @@ import Teacher from "../pages/admin/Teacher";
 import Student from "../pages/admin/Student";
 import CreateCohort from "../pages/admin/CreateCohort";
 import CreateModules from "../pages/admin/CreateModules";
+import ActivityLog from "../pages/admin/ActivityLog";
 
 /** The pages below /admin/:id, loaded on demand as one chunk (with the dashboard charts). */
 const AdminArea = () => (
@@ -20,6 +21,7 @@ const AdminArea = () => (
       <Route path="manage-students" element={<Student />} />
       <Route path="manage-cohorts" element={<CreateCohort />} />
       <Route path="manage-modules" element={<CreateModules />} />
+      <Route path="activity-log" element={<ActivityLog />} />
     </Route>
     <Route path="*" element={<NotFound />} />
   </Routes>

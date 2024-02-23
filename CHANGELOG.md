@@ -58,6 +58,9 @@ maintainable, tested and deployable application.
   see each student's answers.
 - Search from the top bar across the modules, documents and videos each
   user can open.
+- An activity log for admins: who added, changed or deleted which account,
+  cohort, class or module and when, with filters by record, action, dates
+  and text (`GET /api/v1/audit-log`).
 - Health check at `GET /api/v1/health`, structured JSON logs with a request
   id, graceful shutdown.
 - An error boundary, 404 and 403 pages, loading skeletons, empty states and

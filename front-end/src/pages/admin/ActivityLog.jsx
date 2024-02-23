@@ -1,0 +1,157 @@
+import { useState } from "react";
+import FilterBar from "../../components/ui/FilterBar";
+import Pagination from "../../components/ui/Pagination";
+import SearchInput from "../../components/ui/SearchInput";
+import SelectMenu from "../../components/ui/SelectMenu";
+import { TableStatus } from "../../components/ui/QueryState";
+import useDebounced from "../../hooks/useDebounced";
+import { useAuditLog } from "../../queries";
+import { ENTITY_TYPES, actionLabel, actionsOf, auditLogParams } from "../../utils/auditLog";
+import { timeAgo } from "../../utils/datetime";
+
+const NO_FILTERS = { entityType: null, action: null, from: "", to: "" };
+
+const dateInputClass =
+  "h-[35px] px-3 border-l border-[#D5D5D5] bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-blueState";
+
+const formatWhen = (date) =>
+  new Date(date).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+
+/** Admin: who added, changed or deleted which account, cohort, class or module, and when. */
+const ActivityLog = () => {
+  const [filters, setFilters] = useState(NO_FILTERS);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const q = useDebounced(search.trim());
+  const logQuery = useAuditLog(auditLogParams({ ...filters, q }, page));
+  const entries = logQuery.data?.data ?? [];
+  const meta = logQuery.data?.meta;
+
+  const setFilter = (name) => (value) => {
+    setFilters((current) => ({
+      ...current,
+      [name]: value,
+      // an action of another kind of record would match nothing
+      ...(name === "entityType" && { action: null }),
+    }));
+    setPage(1);
+  };
+  const filtered = Boolean(q || Object.values(filters).some(Boolean));
+
+  return (
+    <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
+      <h1 className="text-3xl font-bold text-primary">Activity log</h1>
+      <p className="mt-2 mb-10 text-gray">
+        Every account, cohort, class and module an admin added, changed or deleted.
+      </p>
+
+      <FilterBar
+        onReset={() => {
+          setFilters(NO_FILTERS);
+          setSearch("");
+          setPage(1);
+        }}
+        search={
+          <SearchInput
+            label="Search the log"
+            value={search}
+            onChange={(value) => {
+              setSearch(value);
+              setPage(1);
+            }}
+          />
+        }
+      >
+        <SelectMenu
+          label="Record"
+          options={ENTITY_TYPES}
+          value={filters.entityType}
+          onChange={setFilter("entityType")}
+        />
+        <SelectMenu
+          label="Action"
+          options={actionsOf(filters.entityType)}
+          value={filters.action}
+          onChange={setFilter("action")}
+        />
+        <label className="flex items-center">
+          <span className="sr-only">From</span>
+          <input
+            type="date"
+            className={dateInputClass}
+            value={filters.from}
+            max={filters.to || undefined}
+            onChange={(event) => setFilter("from")(event.target.value)}
+            aria-label="From"
+          />
+        </label>
+        <label className="flex items-center">
+          <span className="sr-only">To</span>
+          <input
+            type="date"
+            className={dateInputClass}
+            value={filters.to}
+            min={filters.from || undefined}
+            onChange={(event) => setFilter("to")(event.target.value)}
+            aria-label="To"
+          />
+        </label>
+      </FilterBar>
+
+      {meta && (
+        <p className="mb-2 text-sm text-gray" aria-live="polite">
+          {meta.total === 1 ? "1 entry" : `${meta.total} entries`}
+        </p>
+      )}
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[760px] border-collapse shadow-md rounded-md overflow-hidden bg-white">
+          <thead>
+            <tr className="text-left">
+              <th scope="col" className="p-3 w-48">
+                When
+              </th>
+              <th scope="col" className="p-3 w-48">
+                Admin
+              </th>
+              <th scope="col" className="p-3 w-48">
+                Action
+              </th>
+              <th scope="col" className="p-3">
+                Details
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {entries.map((entry) => (
+              <tr key={entry.id} className="border-t border-gray5 align-top text-left">
+                <td className="p-3">
+                  <time dateTime={entry.createdAt} title={timeAgo(entry.createdAt)}>
+                    {formatWhen(entry.createdAt)}
+                  </time>
+                </td>
+                <td className="p-3">{entry.actorName}</td>
+                <td className="p-3 font-medium text-darkGray">{actionLabel(entry.action)}</td>
+                <td className="p-3 break-words">{entry.summary}</td>
+              </tr>
+            ))}
+            <TableStatus
+              query={logQuery}
+              columns={4}
+              isEmpty={!entries.length}
+              emptyText={
+                filtered ? "No entry matches the current filters." : "Nothing has been changed yet."
+              }
+            />
+          </tbody>
+        </table>
+      </div>
+      <Pagination
+        page={meta?.page ?? page}
+        pageCount={meta?.totalPages ?? 1}
+        onPageChange={setPage}
+      />
+    </div>
+  );
+};
+
+export default ActivityLog;
