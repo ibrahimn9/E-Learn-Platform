@@ -9,7 +9,7 @@ const searchService = require("../services/searchService");
  * @access  signed in
  */
 const search = asyncHandler(async (req, res) => {
-	res.status(200).json({ data: await searchService.search(req.query.q, req.user, req.role) });
+	res.status(200).json({ data: await searchService.search(String(req.query.q), req.user, req.role) });
 });
 
 module.exports = { search };
