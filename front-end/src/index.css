@@ -16,6 +16,7 @@
   --color-subtle: 245 246 250; /* #F5F6FA */
   --color-line: 213 213 213; /* #D5D5D5 */
   --color-table-text: 32 34 36; /* #202224 */
+  --color-text: 0 0 0; /* text without a colour of its own */
 }
 
 /* Text keeps a 4.5:1 contrast on the surface and the page here too. */
@@ -32,9 +33,12 @@
   --color-subtle: 30 41 59; /* #1E293B */
   --color-line: 51 65 85; /* #334155 */
   --color-table-text: 226 232 240; /* #E2E8F0 */
+  --color-text: 241 245 249; /* #F1F5F9 */
 }
 
 body {
+  background-color: rgb(var(--color-page));
+  color: rgb(var(--color-text));
   font-family: "Barlow", sans-serif;
   font-style: normal;
   padding: 0;
