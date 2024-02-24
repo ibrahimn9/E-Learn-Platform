@@ -9,6 +9,16 @@
       content="E-Learn is a learning platform for schools: courses, videos, quizzes and assignments for students, with management tools for teachers and administrators."
     />
     <meta name="theme-color" content="#00194F" />
+    <script>
+      // the stored theme before the first paint, as src/utils/theme.js applies it
+      try {
+        var theme = localStorage.getItem("elearn-theme");
+        if (theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+          document.documentElement.style.colorScheme = "dark";
+        }
+      } catch (error) {}
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
