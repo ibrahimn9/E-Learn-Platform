@@ -12,6 +12,7 @@ import {
 } from "react-icons/md";
 import images from "../constants/images";
 import { useStateContext } from "../context/StateContext";
+import ThemeToggle from "../components/ui/ThemeToggle";
 
 const ROLES = [
   {
@@ -164,6 +165,7 @@ const Landing = () => {
           <a href="#how-it-works" className="hidden sm:inline font-medium hover:text-link">
             How it works
           </a>
+          <ThemeToggle />
           <Link to="/auth" className={signInClass}>
             Sign in
           </Link>
