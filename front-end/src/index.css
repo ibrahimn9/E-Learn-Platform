@@ -18,6 +18,22 @@
   --color-table-text: 32 34 36; /* #202224 */
 }
 
+/* Text keeps a 4.5:1 contrast on the surface and the page here too. */
+.dark {
+  --color-primary: 226 236 255; /* #E2ECFF */
+  --color-dark-gray: 229 231 235; /* #E5E7EB */
+  --color-dark-gray-2: 203 213 225; /* #CBD5E1 */
+  --color-gray: 148 163 184; /* #94A3B8 */
+  --color-gray-4: 71 85 105; /* #475569 */
+  --color-gray-5: 51 65 85; /* #334155 */
+  --color-link: 122 176 255; /* #7AB0FF */
+  --color-page: 11 18 32; /* #0B1220 */
+  --color-surface: 22 30 46; /* #161E2E */
+  --color-subtle: 30 41 59; /* #1E293B */
+  --color-line: 51 65 85; /* #334155 */
+  --color-table-text: 226 232 240; /* #E2E8F0 */
+}
+
 body {
   font-family: "Barlow", sans-serif;
   font-style: normal;

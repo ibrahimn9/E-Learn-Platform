@@ -8,6 +8,8 @@ const themed = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{html,js,jsx}"],
+  // the `dark` class on <html> (src/utils/theme.js)
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
