@@ -19,6 +19,7 @@ import Button from "../components/ui/Button";
 import FileField from "../components/ui/FileField";
 import TextField from "../components/ui/TextField";
 import { NOTIFIED_ROLES } from "../components/layout/navigation";
+import useTheme from "../hooks/useTheme";
 
 const Section = ({ title, description, children }) => (
   <section className="rounded-md bg-surface p-6 shadow-sm">
@@ -236,6 +237,42 @@ const EmailSettings = ({ user, onSaved }) => {
   );
 };
 
+const APPEARANCES = [
+  { value: "system", label: "Same as the device", hint: "Light or dark, as the system is set" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
+
+/** Light, dark or the device's choice; kept in this browser. */
+const AppearanceSettings = () => {
+  const { preference, setPreference } = useTheme();
+  return (
+    <Section title="Appearance" description="Saved in this browser.">
+      <fieldset>
+        <legend className="sr-only">Theme</legend>
+        <div className="space-y-2">
+          {APPEARANCES.map((option) => (
+            <label key={option.value} className="flex items-start gap-3 text-primary">
+              <input
+                type="radio"
+                name="theme"
+                value={option.value}
+                checked={preference === option.value}
+                onChange={() => setPreference(option.value)}
+                className="mt-1 h-4 w-4 accent-blueState"
+              />
+              <span>
+                {option.label}
+                {option.hint && <span className="block text-sm text-gray">{option.hint}</span>}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </Section>
+  );
+};
+
 /** Any role: their picture, name and password; students also their notification emails. */
 const Profile = () => {
   const { user, role } = useCurrentUser();
@@ -253,6 +290,7 @@ const Profile = () => {
       <NameForm user={user} onSaved={onSaved} />
       <PasswordForm onSaved={onSaved} />
       {NOTIFIED_ROLES.includes(role) && <EmailSettings user={user} onSaved={onSaved} />}
+      <AppearanceSettings />
     </div>
   );
 };

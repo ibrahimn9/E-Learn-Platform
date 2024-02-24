@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { api } from "../test/fakeHttp";
 import { apiError, renderWithProviders } from "../test/render";
 import { useStateContext } from "../context/StateContext";
+import { setThemePreference } from "../utils/theme";
 import Profile from "./Profile";
 
 vi.mock("../services/http", () => import("../test/fakeHttp"));
@@ -142,5 +143,17 @@ describe("Profile", () => {
   it("has no notification setting for teachers", () => {
     renderWithProviders(<Profile />);
     expect(screen.queryByRole("heading", { name: "Notifications" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the theme the user picks", async () => {
+    const actor = userEvent.setup();
+    renderWithProviders(<Profile />);
+    const appearance = within(section("Appearance"));
+    expect(appearance.getByRole("radio", { name: /same as the device/i })).toBeChecked();
+
+    await actor.click(appearance.getByRole("radio", { name: "Dark" }));
+    expect(document.documentElement).toHaveClass("dark");
+    expect(localStorage.getItem("elearn-theme")).toBe("dark");
+    setThemePreference("system");
   });
 });
