@@ -3,13 +3,15 @@ import { HiMenuAlt2 } from "react-icons/hi";
 import UserMenu from "../UserMenu";
 import NotificationBell from "./NotificationBell";
 import TopSearch from "./TopSearch";
+import ThemeToggle from "../ui/ThemeToggle";
 import { NOTIFIED_ROLES } from "./navigation";
 import useLogout from "../../hooks/useLogout";
 import { displayName } from "../../utils/user";
 
 /**
  * The bar above every page: the menu button (small screens), a greeting,
- * the search box, the notifications (students) and the user menu.
+ * the search box, the theme switch, the notifications (students) and the
+ * user menu.
  */
 const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
   const logOut = useLogout();
@@ -33,6 +35,7 @@ const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
         </div>
         <div className="flex items-center gap-1 sm:gap-3">
           <TopSearch role={role} userId={user?.id} />
+          <ThemeToggle />
           {NOTIFIED_ROLES.includes(role) && <NotificationBell user={user} role={role} />}
           <UserMenu user={user} role={role}>
             <Link
