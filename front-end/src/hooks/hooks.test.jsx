@@ -7,6 +7,7 @@ import { renderWithProviders } from "../test/render";
 import useCurrentUser from "./useCurrentUser";
 import useLogout from "./useLogout";
 import usePagination from "./usePagination";
+import useTheme from "./useTheme";
 
 vi.mock("../services/auth", () => ({ default: { logout: vi.fn() } }));
 vi.mock("../context/StateContext", () => ({ useStateContext: vi.fn() }));
@@ -81,5 +82,21 @@ describe("useLogout", () => {
     await waitFor(() => expect(screen.getByTestId("location")).toHaveTextContent("/auth"));
     expect(auth.logout).toHaveBeenCalledTimes(1);
     expect(resetState).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("useTheme", () => {
+  it("updates every user of the hook when the theme changes", () => {
+    const first = renderHook(() => useTheme());
+    const second = renderHook(() => useTheme());
+    expect(first.result.current.preference).toBe("system");
+
+    act(() => first.result.current.toggle());
+    expect(second.result.current.theme).toBe("dark");
+    expect(second.result.current.preference).toBe("dark");
+    expect(document.documentElement).toHaveClass("dark");
+
+    act(() => second.result.current.setPreference("system"));
+    expect(first.result.current.theme).toBe("light");
   });
 });
