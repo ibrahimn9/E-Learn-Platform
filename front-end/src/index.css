@@ -36,6 +36,13 @@
   --color-text: 241 245 249; /* #F1F5F9 */
 }
 
+/* the gap of focus rings matches the card behind them, not white */
+.dark *,
+.dark ::before,
+.dark ::after {
+  --tw-ring-offset-color: rgb(var(--color-surface));
+}
+
 body {
   background-color: rgb(var(--color-page));
   color: rgb(var(--color-text));
