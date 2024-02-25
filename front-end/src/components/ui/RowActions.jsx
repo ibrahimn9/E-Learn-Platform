@@ -19,7 +19,7 @@ const RowActions = ({ name, onEdit, onDelete }) => (
         type="button"
         onClick={onDelete}
         aria-label={`Delete ${name}`}
-        className={`w-[34px] h-full flex items-center justify-center hover:bg-red-50 ${
+        className={`w-[34px] h-full flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-950/40 ${
           onEdit ? "rounded-r-lg" : "rounded-lg"
         }`}
       >
