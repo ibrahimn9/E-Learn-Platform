@@ -25,7 +25,7 @@ const TextField = forwardRef(function TextField(
       <Tag
         ref={ref}
         id={id}
-        className={`${inputClass} ${error ? "border-red-500" : ""}`}
+        className={`${inputClass} ${error ? "border-red-500 dark:border-red-400" : ""}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
         {...props}
@@ -38,7 +38,7 @@ const TextField = forwardRef(function TextField(
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-red-700">
+        <p id={`${id}-error`} className="mt-1 text-sm text-red-700 dark:text-red-300">
           {error}
         </p>
       )}

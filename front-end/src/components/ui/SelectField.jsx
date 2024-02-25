@@ -35,7 +35,7 @@ const SelectField = ({ control, name, label, placeholder, className = "", ...men
             {...menuProps}
           />
           {fieldState.error && (
-            <p id={`${id}-error`} className="mt-1 text-sm text-red-700">
+            <p id={`${id}-error`} className="mt-1 text-sm text-red-700 dark:text-red-300">
               {fieldState.error.message}
             </p>
           )}
