@@ -43,7 +43,11 @@ const SideNav = ({ homeRoute, items }) => {
   return (
     <div className="h-full flex flex-col items-center">
       <Link to={homeRoute} className={`rounded ${focusRing}`}>
-        <img src={images.logo} className="h-[50px] w-auto" alt="E-Learn, back to the dashboard" />
+        <img
+          src={images.logo}
+          className="h-[50px] w-auto dark:brightness-0 dark:invert"
+          alt="E-Learn, back to the dashboard"
+        />
       </Link>
       <nav aria-label="Main" className="mt-[8vh] w-full">
         <ul className="space-y-4">

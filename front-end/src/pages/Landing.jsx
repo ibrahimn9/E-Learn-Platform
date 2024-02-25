@@ -157,7 +157,11 @@ const Landing = () => {
   return (
     <div className="min-h-screen overflow-x-hidden bg-page text-darkGray">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <img src={images.logo} alt="E-Learn" className="h-[44px] w-auto" />
+        <img
+          src={images.logo}
+          alt="E-Learn"
+          className="h-[44px] w-auto dark:brightness-0 dark:invert"
+        />
         <nav aria-label="Site" className="flex items-center gap-6">
           <a href="#features" className="hidden sm:inline font-medium hover:text-link">
             Features

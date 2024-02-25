@@ -74,7 +74,12 @@ const Authentication = () => {
     <AuthLayout>
       {screen === "signin" && (
         <>
-          <img src={images.logo} alt="E-Learn" width="120" />
+          <img
+            src={images.logo}
+            alt="E-Learn"
+            width="120"
+            className="dark:brightness-0 dark:invert"
+          />
           <h1 className="sr-only">Sign in</h1>
           <SignInForm signIn={signIn} onForgotPassword={() => setScreen("forgotPassword")} />
         </>

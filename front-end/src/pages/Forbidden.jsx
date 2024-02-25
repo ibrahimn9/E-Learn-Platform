@@ -4,7 +4,11 @@ import images from "../constants/images";
 /** 403: signed in, but this area belongs to another role. */
 const Forbidden = ({ home = "/" }) => (
   <main className="min-h-screen flex flex-col items-center justify-center bg-page px-4 text-center">
-    <img src={images.logo} alt="E-Learn" className="h-[60px] w-auto mb-8" />
+    <img
+      src={images.logo}
+      alt="E-Learn"
+      className="h-[60px] w-auto mb-8 dark:brightness-0 dark:invert"
+    />
     <p className="text-6xl font-bold text-primary">403</p>
     <h1 className="mt-4 text-2xl font-semibold text-primary">
       You do not have access to this page

@@ -8,7 +8,11 @@ const NotFound = () => {
   const { userData } = useStateContext();
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-page px-4 text-center">
-      <img src={images.logo} alt="E-Learn" className="h-[60px] w-auto mb-8" />
+      <img
+        src={images.logo}
+        alt="E-Learn"
+        className="h-[60px] w-auto mb-8 dark:brightness-0 dark:invert"
+      />
       <p className="text-6xl font-bold text-primary">404</p>
       <h1 className="mt-4 text-2xl font-semibold text-primary">This page does not exist</h1>
       <p className="mt-2 text-gray">The link may be broken, or the page may have been removed.</p>
