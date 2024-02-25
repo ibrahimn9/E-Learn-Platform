@@ -148,7 +148,7 @@ const SelectMenu = ({
         aria-controls={listId}
         onClick={() => setOpen(!open)}
         className={`${triggerStyles[variant]} ${
-          errorId ? "!border-red-500" : ""
+          errorId ? "!border-red-500 dark:!border-red-400" : ""
         } focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState`}
       >
         <span className="truncate">

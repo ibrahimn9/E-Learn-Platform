@@ -35,9 +35,9 @@ const UserMenu = ({ user, role, children }) => {
         aria-expanded={isOpen}
       >
         <Avatar user={user} />
-        <div className="px-4 py-2 text-sm text-gray-700 text-left">
+        <div className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 text-left">
           <p className="font-semibold">{name}</p>
-          <p className="text-xs text-gray-500 capitalize">{role}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{role}</p>
         </div>
       </button>
       {isOpen && (
@@ -47,9 +47,9 @@ const UserMenu = ({ user, role, children }) => {
           aria-orientation="vertical"
           aria-labelledby="user-menu"
         >
-          <div className="px-4 py-2 text-sm text-gray-700">
+          <div className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">
             <p className="font-semibold">{name}</p>
-            <p className="text-xs text-gray-500 capitalize">{role}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{role}</p>
           </div>
           {children}
         </div>
