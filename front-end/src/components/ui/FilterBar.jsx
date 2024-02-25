@@ -6,7 +6,7 @@ const FilterBar = ({ children, onReset, search }) => (
   <div className="flex flex-wrap justify-between items-center gap-4 my-4">
     <div className="flex flex-wrap items-center bg-subtle border border-line rounded-lg whitespace-nowrap">
       <span className="p-2 h-[35px] flex items-center">
-        <img src={images.filterIcon} alt="" />
+        <img src={images.filterIcon} alt="" className="dark:invert" />
         <span className="sr-only">Filters</span>
       </span>
       {children}
