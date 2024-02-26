@@ -108,7 +108,7 @@ const Preview = () => (
           <p className="text-xs font-semibold uppercase tracking-wide text-gray">2CS · ISI · G1</p>
           <p className="mt-1 text-xl font-bold text-primary">Databases</p>
         </div>
-        <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+        <span className="rounded-full bg-green-50 dark:bg-green-950/40 px-3 py-1 text-xs font-semibold text-green-700 dark:text-green-300">
           68% done
         </span>
       </div>
