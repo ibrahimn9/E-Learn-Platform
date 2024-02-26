@@ -41,9 +41,9 @@ const AssignmentDetail = ({ assignments = [] }) => {
                   <p>
                     Status:{" "}
                     {submitted ? (
-                      <span className="text-green-700">Handed in</span>
+                      <span className="text-green-700 dark:text-green-300">Handed in</span>
                     ) : (
-                      <span className="text-red-700">Not handed in</span>
+                      <span className="text-red-700 dark:text-red-300">Not handed in</span>
                     )}
                   </p>
                 </div>

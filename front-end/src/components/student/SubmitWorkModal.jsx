@@ -39,7 +39,7 @@ const SubmitWorkModal = ({ assignment, onClose, onSubmitted }) => {
 
   return (
     <Modal title={assignment.name} onClose={onClose}>
-      <p className={`mb-4 ${closed ? "text-red-700" : "text-darkGray"}`}>
+      <p className={`mb-4 ${closed ? "text-red-700 dark:text-red-300" : "text-darkGray"}`}>
         {closed ? "Closed on " : "Due "}
         <time dateTime={deadline.toISOString()}>{formatDeadline(deadline)}</time>
       </p>
