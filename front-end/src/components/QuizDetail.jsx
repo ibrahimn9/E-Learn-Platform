@@ -178,13 +178,13 @@ const QuizDetail = ({ quiz = [] }) => {
                 <p className="text-gray text-sm">
                   Status:{" "}
                   {done ? (
-                    <span className="text-green-700">Completed</span>
+                    <span className="text-green-700 dark:text-green-300">Completed</span>
                   ) : (
-                    <span className="text-red-700">Not completed</span>
+                    <span className="text-red-700 dark:text-red-300">Not completed</span>
                   )}
                 </p>
                 <div className="flex w-full items-center justify-between">
-                  <p className="text-red-700 text-sm">
+                  <p className="text-red-700 dark:text-red-300 text-sm">
                     Deadline: {item.timeEnd ? new Date(item.timeEnd).toLocaleString() : "none"}
                   </p>
                   <p className="text-gray text-sm">
@@ -194,7 +194,7 @@ const QuizDetail = ({ quiz = [] }) => {
               </div>
               <div className="pt-2 space-y-2">
                 {done && (
-                  <p className="w-full text-center text-sm py-2 rounded-md bg-green-50 text-green-800 font-medium">
+                  <p className="w-full text-center text-sm py-2 rounded-md bg-green-50 dark:bg-green-950/40 text-green-800 dark:text-green-200 font-medium">
                     Score: {done.score}
                   </p>
                 )}
@@ -266,7 +266,7 @@ const QuizDetail = ({ quiz = [] }) => {
               {timeLeft !== null && (
                 <h4
                   className={`text-lg font-medium ${
-                    timeLeft <= 60 ? "text-red-700" : "text-darkGray"
+                    timeLeft <= 60 ? "text-red-700 dark:text-red-300" : "text-darkGray"
                   }`}
                   aria-live="polite"
                 >
@@ -296,7 +296,10 @@ const QuizDetail = ({ quiz = [] }) => {
               ))}
             </div>
             {modalError && (
-              <p role="alert" className="mt-6 px-4 py-2 rounded-md bg-red-100 text-red-800">
+              <p
+                role="alert"
+                className="mt-6 px-4 py-2 rounded-md bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-200"
+              >
                 {modalError}
               </p>
             )}

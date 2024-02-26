@@ -10,8 +10,9 @@ const points = (value) => `${value} ${Number(value) === 1 ? "point" : "points"}`
 /** One option of a reviewed question: ticked or not, right or not. */
 const ReviewOption = ({ option }) => {
   let tone = "border-gray4";
-  if (option.isCorrect) tone = "border-green-400 bg-green-50";
-  else if (option.chosen) tone = "border-red-300 bg-red-50";
+  if (option.isCorrect)
+    tone = "border-green-400 dark:border-green-600 bg-green-50 dark:bg-green-950/40";
+  else if (option.chosen) tone = "border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40";
   return (
     <li className={`border rounded-md px-3 py-2 flex items-center justify-between gap-3 ${tone}`}>
       <span className="text-darkGray">{option.optionText}</span>
@@ -44,7 +45,9 @@ export const QuizReview = ({ review }) => (
             </h3>
             <p
               className={`flex items-center gap-1 text-sm whitespace-nowrap ${
-                question.isCorrect ? "text-green-700" : "text-red-700"
+                question.isCorrect
+                  ? "text-green-700 dark:text-green-300"
+                  : "text-red-700 dark:text-red-300"
               }`}
             >
               {question.isCorrect ? (
