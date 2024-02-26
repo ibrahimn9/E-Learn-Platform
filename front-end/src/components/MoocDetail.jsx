@@ -92,12 +92,14 @@ const MoocDetail = ({ moocs = [] }) => {
             />
           )
         ) : (
-          <p className="text-center text-red-700 py-10">This video link is not valid.</p>
+          <p className="text-center text-red-700 dark:text-red-300 py-10">
+            This video link is not valid.
+          </p>
         )}
       </div>
       <p className="text-center text-xl font-semibold text-primary mt-4">{selected.title}</p>
       {savedOf(selected.id)?.completed && (
-        <p className="flex justify-center items-center gap-1 text-sm text-green-700">
+        <p className="flex justify-center items-center gap-1 text-sm text-green-700 dark:text-green-300">
           <FaCheckCircle aria-hidden="true" /> Watched
         </p>
       )}
@@ -127,7 +129,7 @@ const MoocDetail = ({ moocs = [] }) => {
                       <MoocStatus mooc={mooc} />
                     </span>
                     {saved?.completed && (
-                      <span className="absolute left-1 top-1 inline-flex items-center gap-1 rounded bg-surface/90 px-1.5 py-0.5 text-xs font-medium text-green-700">
+                      <span className="absolute left-1 top-1 inline-flex items-center gap-1 rounded bg-surface/90 px-1.5 py-0.5 text-xs font-medium text-green-700 dark:text-green-300">
                         <FaCheckCircle aria-hidden="true" /> Watched
                       </span>
                     )}

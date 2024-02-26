@@ -48,7 +48,10 @@ const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
                         {chapter.documents.map((doc) => (
                           <li key={doc.id} className="flex items-center gap-2">
                             {done.has(doc.id) ? (
-                              <ImCheckmark className="text-green-600 shrink-0" aria-hidden="true" />
+                              <ImCheckmark
+                                className="text-green-600 dark:text-green-400 shrink-0"
+                                aria-hidden="true"
+                              />
                             ) : (
                               <ImRadioUnchecked className="text-gray shrink-0" aria-hidden="true" />
                             )}
