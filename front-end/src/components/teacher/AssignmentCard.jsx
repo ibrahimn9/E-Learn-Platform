@@ -18,7 +18,7 @@ const AssignmentCard = ({ assignment, canDelete, onDelete }) => {
             type="button"
             onClick={onDelete}
             aria-label={`Delete the assignment ${assignment.name}`}
-            className="text-red-600 text-2xl hover:opacity-80 shrink-0"
+            className="text-red-600 dark:text-red-400 text-2xl hover:opacity-80 shrink-0"
           >
             <MdDeleteOutline aria-hidden="true" />
           </button>

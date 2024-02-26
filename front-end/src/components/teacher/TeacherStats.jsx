@@ -117,7 +117,7 @@ const TeacherStats = ({ teacherId, base }) => {
                             <span className="block text-primary">{item.name}</span>
                             <span className="block text-sm text-gray">{item.moduleName}</span>
                           </span>
-                          <span className="shrink-0 rounded-full bg-[#FFF4CC] px-3 py-1 text-sm font-medium text-primary">
+                          <span className="shrink-0 rounded-full bg-[#FFF4CC] dark:bg-amber-900/40 px-3 py-1 text-sm font-medium text-primary">
                             {item.waiting} to grade
                           </span>
                         </Link>

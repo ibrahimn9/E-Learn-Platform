@@ -24,7 +24,7 @@ const ChapterCard = ({ chapter, canEdit, onAddDocument, onDeleteDocument, onDele
               type="button"
               onClick={() => onDeleteDocument(doc)}
               aria-label={`Delete document ${doc.title}`}
-              className="ml-auto text-lg text-gray hover:text-red-700"
+              className="ml-auto text-lg text-gray hover:text-red-700 dark:hover:text-red-300"
             >
               <MdDelete aria-hidden="true" />
             </button>
@@ -40,7 +40,7 @@ const ChapterCard = ({ chapter, canEdit, onAddDocument, onDeleteDocument, onDele
         </Button>
         <Button
           variant="secondary"
-          className="flex-1 text-sm !border-[#B34168] !text-[#B34168] hover:!bg-red-50"
+          className="flex-1 text-sm !border-[#B34168] !text-[#B34168] hover:!bg-red-50 dark:hover:!bg-red-950/40"
           onClick={onDeleteChapter}
         >
           Delete chapter
