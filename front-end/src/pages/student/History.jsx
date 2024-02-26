@@ -54,7 +54,9 @@ const Entry = ({ item, studentId }) => {
           </h3>
           <span
             className={`font-medium ${
-              !isQuiz && item.grade == null && !item.status ? "text-gray" : "text-green-700"
+              !isQuiz && item.grade == null && !item.status
+                ? "text-gray"
+                : "text-green-700 dark:text-green-300"
             }`}
           >
             {mark}

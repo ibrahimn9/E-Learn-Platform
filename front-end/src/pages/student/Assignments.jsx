@@ -9,9 +9,9 @@ const formatDate = (value) => (value ? new Date(value).toLocaleString() : "No de
 /** Status label of one assignment for the student. */
 const statusOf = (item) => {
   const grade = gradeLabel({ grade: item.grade, maxGrade: item.maxGrade, status: item.evaluation });
-  if (grade) return { label: `Graded: ${grade}`, tone: "text-green-700" };
+  if (grade) return { label: `Graded: ${grade}`, tone: "text-green-700 dark:text-green-300" };
   if (item.submitted) return { label: "Submitted", tone: "text-link" };
-  if (item.deadlinePassed) return { label: "Missed", tone: "text-red-700" };
+  if (item.deadlinePassed) return { label: "Missed", tone: "text-red-700 dark:text-red-300" };
   return { label: "To do", tone: "text-orange-600" };
 };
 

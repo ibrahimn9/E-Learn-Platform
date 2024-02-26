@@ -8,7 +8,7 @@ const MoocStatus = ({ mooc }) => {
   if (mooc.status === "processing") {
     return (
       <span
-        className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800"
+        className="inline-flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-900/40 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-200"
         role="status"
       >
         <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" aria-hidden="true" />
@@ -18,7 +18,7 @@ const MoocStatus = ({ mooc }) => {
   }
   if (mooc.status === "failed") {
     return (
-      <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">
+      <span className="rounded-full bg-red-100 dark:bg-red-900/40 px-2 py-0.5 text-xs font-medium text-red-800 dark:text-red-200">
         Processing failed: delete it and upload again
       </span>
     );
