@@ -179,7 +179,7 @@ const QuestionForm = ({ quizId, onAdded }) => {
                 <button
                   type="button"
                   onClick={() => remove(index)}
-                  className="mt-8 px-2 py-1 text-sm text-red-700 hover:underline"
+                  className="mt-8 px-2 py-1 text-sm text-red-700 dark:text-red-300 hover:underline"
                   aria-label={`Remove ${shortAnswer ? "accepted answer" : "option"} ${index + 1}`}
                 >
                   Remove
@@ -190,7 +190,7 @@ const QuestionForm = ({ quizId, onAdded }) => {
         </fieldset>
       )}
       {answerError && (
-        <p id="question-answer-error" className="text-sm text-red-700">
+        <p id="question-answer-error" className="text-sm text-red-700 dark:text-red-300">
           {answerError}
         </p>
       )}

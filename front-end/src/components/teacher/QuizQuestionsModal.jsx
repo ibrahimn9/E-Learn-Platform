@@ -110,7 +110,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                       type="button"
                       onClick={() => remove(question, index + 1)}
                       aria-label={`Delete question ${index + 1}`}
-                      className="text-xl text-darkGray hover:text-red-700"
+                      className="text-xl text-darkGray hover:text-red-700 dark:hover:text-red-300"
                     >
                       <MdDelete aria-hidden="true" />
                     </button>
@@ -129,11 +129,16 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                         <li
                           key={option.id}
                           className={`w-full md:w-[80%] border rounded-md p-2 flex items-center gap-2 ${
-                            correct ? "border-green-400 bg-green-50" : "border-gray4"
+                            correct
+                              ? "border-green-400 dark:border-green-600 bg-green-50 dark:bg-green-950/40"
+                              : "border-gray4"
                           }`}
                         >
                           {correct ? (
-                            <IoCheckbox className="text-2xl text-green-600" aria-label="Correct" />
+                            <IoCheckbox
+                              className="text-2xl text-green-600 dark:text-green-400"
+                              aria-label="Correct"
+                            />
                           ) : (
                             <MdOutlineCheckBoxOutlineBlank
                               className="text-2xl text-gray"
