@@ -12,7 +12,7 @@ const SearchInput = ({ label, value, onChange, className = "", ...props }) => (
       placeholder={label}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="outline-none w-full text-sm"
+      className="outline-none w-full text-sm bg-transparent"
       {...props}
     />
   </div>
