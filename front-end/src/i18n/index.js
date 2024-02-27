@@ -1,0 +1,40 @@
+/*
+ * Translations. The English text is the key: `t("Sign in")` shows
+ * "Sign in" until a catalogue has a translation, so a missing one never
+ * shows a raw key. Plurals use the `_one` / `_other` suffixes of i18next.
+ *
+ * The language is the one picked last (localStorage), else the browser's,
+ * else English.
+ */
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
+
+export const LANGUAGE_KEY = "elearn-language";
+
+/** The languages offered, with their writing direction. */
+export const LANGUAGES = [{ code: "en", label: "English", dir: "ltr" }];
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources: { en: { translation: {} } },
+    supportedLngs: LANGUAGES.map((language) => language.code),
+    fallbackLng: "en",
+    // keys are sentences: dots and colons are text, not paths
+    keySeparator: false,
+    nsSeparator: false,
+    // React escapes what it renders
+    interpolation: { escapeValue: false },
+    returnEmptyString: false,
+    detection: {
+      order: ["localStorage", "navigator"],
+      lookupLocalStorage: LANGUAGE_KEY,
+      caches: ["localStorage"],
+    },
+    // the catalogues are bundled: ready before the first render
+    initImmediate: false,
+  });
+
+export default i18n;
