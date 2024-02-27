@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { IoLogOut } from "react-icons/io5";
+import { useTranslation } from "react-i18next";
 import images from "../../constants/images";
 import useLogout from "../../hooks/useLogout";
 
@@ -36,6 +37,7 @@ const activeRoute = (items, pathname) => {
  * @param {{ name: string, Icon: import("react-icons").IconType, route: string }[]} props.items
  */
 const SideNav = ({ homeRoute, items }) => {
+  const { t } = useTranslation();
   const logOut = useLogout();
   const { pathname } = useLocation();
   const active = activeRoute(items, pathname);
@@ -46,10 +48,10 @@ const SideNav = ({ homeRoute, items }) => {
         <img
           src={images.logo}
           className="h-[50px] w-auto dark:brightness-0 dark:invert"
-          alt="E-Learn, back to the dashboard"
+          alt={t("E-Learn, back to the dashboard")}
         />
       </Link>
-      <nav aria-label="Main" className="mt-[8vh] w-full">
+      <nav aria-label={t("Main")} className="mt-[8vh] w-full">
         <ul className="space-y-4">
           {items.map(({ name, Icon, route }) => (
             <li key={route}>
@@ -59,7 +61,7 @@ const SideNav = ({ homeRoute, items }) => {
                 aria-current={route !== active ? undefined : route === pathname ? "page" : "true"}
               >
                 <Icon aria-hidden="true" />
-                {name}
+                {t(name)}
               </Link>
             </li>
           ))}
@@ -71,7 +73,7 @@ const SideNav = ({ homeRoute, items }) => {
         className={`mt-auto mb-[6vh] py-2 px-4 flex items-center justify-center rounded-md gap-3 font-medium text-darkGray2 hover:text-link ${focusRing}`}
       >
         <IoLogOut aria-hidden="true" />
-        Log out
+        {t("Log out")}
       </button>
     </div>
   );

@@ -13,3 +13,13 @@ describe("i18n", () => {
     expect(directionOf("unknown")).toBe("ltr");
   });
 });
+
+describe("French", () => {
+  it("translates the menu and falls back to English for the rest", async () => {
+    await i18n.changeLanguage("fr");
+    expect(i18n.t("Dashboard")).toBe("Tableau de bord");
+    expect(i18n.t("A sentence nobody translated")).toBe("A sentence nobody translated");
+    expect(document.documentElement.lang).toBe("fr");
+    await i18n.changeLanguage("en");
+  });
+});

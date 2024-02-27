@@ -9,17 +9,21 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
+import fr from "./fr.json";
 
 export const LANGUAGE_KEY = "elearn-language";
 
 /** The languages offered, with their writing direction. */
-export const LANGUAGES = [{ code: "en", label: "English", dir: "ltr" }];
+export const LANGUAGES = [
+  { code: "en", label: "English", dir: "ltr" },
+  { code: "fr", label: "Français", dir: "ltr" },
+];
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: { en: { translation: {} } },
+    resources: { en: { translation: {} }, fr: { translation: fr } },
     supportedLngs: LANGUAGES.map((language) => language.code),
     fallbackLng: "en",
     // "fr-FR" and "fr-CA" read the French catalogue
