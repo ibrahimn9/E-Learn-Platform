@@ -2,6 +2,7 @@ import ReactDOM from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import App from "./App.jsx";
 import "./index.css";
+import "./i18n";
 import { StateContext } from "./context/StateContext.jsx";
 import { queryClient } from "./queries";
 import ConfirmProvider from "./components/ui/ConfirmProvider";

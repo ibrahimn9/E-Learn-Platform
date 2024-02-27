@@ -22,6 +22,8 @@ i18n
     resources: { en: { translation: {} } },
     supportedLngs: LANGUAGES.map((language) => language.code),
     fallbackLng: "en",
+    // "fr-FR" and "fr-CA" read the French catalogue
+    load: "languageOnly",
     // keys are sentences: dots and colons are text, not paths
     keySeparator: false,
     nsSeparator: false,
