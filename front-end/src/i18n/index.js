@@ -39,4 +39,15 @@ i18n
     initImmediate: false,
   });
 
+/** The page's language and writing direction, for screen readers and right-to-left text. */
+export const directionOf = (code) =>
+  LANGUAGES.find((language) => language.code === code)?.dir ?? "ltr";
+
+const markPage = (code) => {
+  document.documentElement.lang = code;
+  document.documentElement.dir = directionOf(code);
+};
+i18n.on("languageChanged", (code) => markPage(i18n.resolvedLanguage ?? code));
+markPage(i18n.resolvedLanguage ?? "en");
+
 export default i18n;
