@@ -60,6 +60,8 @@ maintainable, tested and deployable application.
   user can open.
 - A landing page for visitors: what E-Learn offers students, teachers and
   administrators, and how accounts are created.
+- A dark theme: a switch in the top bar, on the landing and sign-in pages,
+  and a choice in the profile between light, dark and the device's setting.
 - An activity log for admins: who added, changed or deleted which account,
   cohort, class or module and when, with filters by record, action, dates
   and text (`GET /api/v1/audit-log`).
