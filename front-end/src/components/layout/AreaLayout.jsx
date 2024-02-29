@@ -34,11 +34,11 @@ const AreaLayout = () => {
     <div className="min-h-screen bg-page">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[300] focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:text-primary focus:shadow"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-[300] focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:text-primary focus:shadow"
       >
         Skip to content
       </a>
-      <aside className="hidden sm:block fixed left-0 top-0 h-screen z-[100] bg-surface p-4 sm:w-[200px] md:w-[260px] border-r border-gray4">
+      <aside className="hidden sm:block fixed start-0 top-0 h-screen z-[100] bg-surface p-4 sm:w-[200px] md:w-[260px] border-e border-gray4">
         <SideNav homeRoute={homeRoute} items={items} />
       </aside>
       {menuOpen && (
@@ -49,7 +49,7 @@ const AreaLayout = () => {
           onClose={() => setMenuOpen(false)}
         />
       )}
-      <div className="sm:ml-[200px] md:ml-[260px]">
+      <div className="sm:ms-[200px] md:ms-[260px]">
         <TopBar
           user={user}
           role={role}
