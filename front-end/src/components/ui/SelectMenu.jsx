@@ -8,7 +8,7 @@ import SearchInput from "./SearchInput";
 const triggerStyles = {
   // a segment of a filter bar
   filter:
-    "h-[35px] w-[160px] px-4 py-1 border-l border-line font-medium flex items-center justify-between",
+    "h-[35px] w-[160px] px-4 py-1 border-s border-line font-medium flex items-center justify-between",
   // a form field in a modal
   field:
     "w-full px-4 py-2 border border-primary rounded-md bg-subtle text-darkGray flex items-center justify-between",
@@ -154,7 +154,7 @@ const SelectMenu = ({
         <span className="truncate">
           {summary ?? label}
           {multiple && count > 0 && (
-            <span className="ml-2 rounded-full bg-blueState text-white text-xs px-2 py-[1px]">
+            <span className="ms-2 rounded-full bg-blueState text-white text-xs px-2 py-[1px]">
               {count}
             </span>
           )}
@@ -166,7 +166,7 @@ const SelectMenu = ({
         )}
       </button>
       {open && (
-        <div className="absolute min-w-full w-max max-w-[320px] bg-surface rounded-lg z-[150] top-[115%] left-0 shadow-[0_0_10px_rgba(0,0,0,0.2)]">
+        <div className="absolute min-w-full w-max max-w-[320px] bg-surface rounded-lg z-[150] top-[115%] start-0 shadow-[0_0_10px_rgba(0,0,0,0.2)]">
           {searchPlaceholder && (
             // ArrowDown in the search box goes to the first option
             <div

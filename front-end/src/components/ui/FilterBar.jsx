@@ -12,7 +12,7 @@ const FilterBar = ({ children, onReset, search }) => (
       {children}
       <button
         type="button"
-        className="text-[#B34168] bg-surface font-medium flex items-center gap-2 px-4 h-[35px] border-l border-line rounded-r-lg"
+        className="text-[#B34168] bg-surface font-medium flex items-center gap-2 px-4 h-[35px] border-s border-line rounded-e-lg"
         onClick={onReset}
       >
         <RxReset aria-hidden="true" />

@@ -8,7 +8,7 @@ const RowActions = ({ name, onEdit, onDelete }) => (
         type="button"
         onClick={onEdit}
         aria-label={`Edit ${name}`}
-        className="w-[34px] h-full flex items-center justify-center rounded-l-lg hover:bg-gray5"
+        className="w-[34px] h-full flex items-center justify-center rounded-s-lg hover:bg-gray5"
       >
         <img src={images.editIcon} className="w-[16px] aspect-square" alt="" />
       </button>
@@ -20,7 +20,7 @@ const RowActions = ({ name, onEdit, onDelete }) => (
         onClick={onDelete}
         aria-label={`Delete ${name}`}
         className={`w-[34px] h-full flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-950/40 ${
-          onEdit ? "rounded-r-lg" : "rounded-lg"
+          onEdit ? "rounded-e-lg" : "rounded-lg"
         }`}
       >
         <img src={images.deleteIcon} className="w-[16px] aspect-square" alt="" />
