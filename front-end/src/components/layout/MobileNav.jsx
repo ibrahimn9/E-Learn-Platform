@@ -32,7 +32,7 @@ const MobileNav = ({ id, onClose, ...navProps }) => {
           type="button"
           onClick={onClose}
           aria-label="Close the menu"
-          className="absolute right-3 top-3 p-1 text-2xl text-darkGray2 rounded hover:text-link focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
+          className="absolute end-3 top-3 p-1 text-2xl text-darkGray2 rounded hover:text-link focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
         >
           <IoClose aria-hidden="true" />
         </button>
