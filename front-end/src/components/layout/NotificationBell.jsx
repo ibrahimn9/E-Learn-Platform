@@ -67,7 +67,7 @@ const NotificationBell = ({ user, role }) => {
         {unread > 0 && (
           <span
             aria-hidden="true"
-            className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[11px] leading-[18px] font-semibold text-center"
+            className="absolute top-0.5 end-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[11px] leading-[18px] font-semibold text-center"
           >
             {badgeText(unread)}
           </span>
@@ -79,7 +79,7 @@ const NotificationBell = ({ user, role }) => {
           id={panelId}
           role="region"
           aria-label="Notifications"
-          className="absolute right-0 mt-2 w-[min(22rem,calc(100vw-1rem))] rounded-md shadow-lg bg-surface ring-1 ring-black ring-opacity-5 z-20"
+          className="absolute end-0 mt-2 w-[min(22rem,calc(100vw-1rem))] rounded-md shadow-lg bg-surface ring-1 ring-black ring-opacity-5 z-20"
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray5">
             <p className="font-semibold text-primary">Notifications</p>

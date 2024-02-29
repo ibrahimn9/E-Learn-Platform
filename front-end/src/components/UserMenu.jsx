@@ -35,14 +35,14 @@ const UserMenu = ({ user, role, children }) => {
         aria-expanded={isOpen}
       >
         <Avatar user={user} />
-        <div className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 text-left">
+        <div className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 text-start">
           <p className="font-semibold">{name}</p>
           <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{role}</p>
         </div>
       </button>
       {isOpen && (
         <div
-          className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-surface ring-1 ring-black ring-opacity-5 z-20"
+          className="origin-top-right rtl:origin-top-left absolute end-0 mt-2 w-48 rounded-md shadow-lg bg-surface ring-1 ring-black ring-opacity-5 z-20"
           role="menu"
           aria-orientation="vertical"
           aria-labelledby="user-menu"

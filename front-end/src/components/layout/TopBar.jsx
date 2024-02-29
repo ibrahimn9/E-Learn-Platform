@@ -51,7 +51,7 @@ const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
               type="button"
               role="menuitem"
               onClick={() => logOut()}
-              className="w-full text-left px-4 py-2 text-sm text-red-700 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="w-full text-start px-4 py-2 text-sm text-red-700 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-800"
             >
               Log out
             </button>
