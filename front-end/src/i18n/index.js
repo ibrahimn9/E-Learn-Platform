@@ -10,6 +10,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import fr from "./fr.json";
+import ar from "./ar.json";
 
 export const LANGUAGE_KEY = "elearn-language";
 
@@ -17,13 +18,14 @@ export const LANGUAGE_KEY = "elearn-language";
 export const LANGUAGES = [
   { code: "en", label: "English", dir: "ltr" },
   { code: "fr", label: "Français", dir: "ltr" },
+  { code: "ar", label: "العربية", dir: "rtl" },
 ];
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: { en: { translation: {} }, fr: { translation: fr } },
+    resources: { en: { translation: {} }, fr: { translation: fr }, ar: { translation: ar } },
     supportedLngs: LANGUAGES.map((language) => language.code),
     fallbackLng: "en",
     // "fr-FR" and "fr-CA" read the French catalogue

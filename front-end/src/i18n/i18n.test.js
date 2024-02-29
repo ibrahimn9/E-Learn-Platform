@@ -23,3 +23,13 @@ describe("French", () => {
     await i18n.changeLanguage("en");
   });
 });
+
+describe("Arabic", () => {
+  it("is written right to left", async () => {
+    await i18n.changeLanguage("ar");
+    expect(i18n.t("Log out")).toBe("تسجيل الخروج");
+    expect(document.documentElement.dir).toBe("rtl");
+    await i18n.changeLanguage("en");
+    expect(document.documentElement.dir).toBe("ltr");
+  });
+});
