@@ -45,7 +45,7 @@ const SignInForm = ({ signIn, onForgotPassword }) => {
       <button
         type="button"
         onClick={onForgotPassword}
-        className="text-primary font-semibold text-sm ml-1 hover:underline"
+        className="text-primary font-semibold text-sm ms-1 hover:underline"
       >
         Forgot password?
       </button>

@@ -19,7 +19,7 @@ const FileField = forwardRef(function FileField({ label, hint, error, ...props }
         type="file"
         className={`${inputClass} ${
           error ? "border-red-500 dark:border-red-400" : ""
-        } file:mr-4 file:rounded file:border-0 file:bg-blueState file:px-3 file:py-1 file:text-white`}
+        } file:me-4 file:rounded file:border-0 file:bg-blueState file:px-3 file:py-1 file:text-white`}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
         {...props}
