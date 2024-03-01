@@ -66,10 +66,10 @@ const DocumentDetails = ({ chapters = [] }) => {
   );
 
   return (
-    <div className="bg-surface p-6 pr-12 mt-4 rounded-md min-h-[500px]">
+    <div className="bg-surface p-6 pe-12 mt-4 rounded-md min-h-[500px]">
       {total > 0 && (
         <ProgressBar
-          className="ml-3 mb-4 max-w-md"
+          className="ms-3 mb-4 max-w-md"
           label={`${done} of ${total} documents finished`}
           percent={(done / total) * 100}
         />
@@ -77,13 +77,13 @@ const DocumentDetails = ({ chapters = [] }) => {
       {error && (
         <p
           role="alert"
-          className="ml-3 mb-4 px-4 py-2 rounded-md bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-200"
+          className="ms-3 mb-4 px-4 py-2 rounded-md bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-200"
         >
           {error}
         </p>
       )}
       {chapters.map((chapter) => (
-        <div key={chapter.id} className="mt-2 ml-3">
+        <div key={chapter.id} className="mt-2 ms-3">
           <button
             type="button"
             onClick={() => toggleChapter(chapter.id)}
@@ -94,7 +94,7 @@ const DocumentDetails = ({ chapters = [] }) => {
             <span className="text-2xl font-medium">{chapter.title}</span>
           </button>
           {openChapters[chapter.id] && !chapter.documents?.length && (
-            <p className="mt-4 ml-6 text-gray">No document in this chapter yet.</p>
+            <p className="mt-4 ms-6 text-gray">No document in this chapter yet.</p>
           )}
           {openChapters[chapter.id] &&
             chapter.documents?.map((doc) => {
@@ -102,7 +102,7 @@ const DocumentDetails = ({ chapters = [] }) => {
               return (
                 <div
                   key={doc.id}
-                  className="mt-4 ml-2 sm:ml-6 border border-gray4 rounded-md flex flex-wrap gap-3 px-4 sm:px-8 py-4 justify-between items-center"
+                  className="mt-4 ms-2 sm:ms-6 border border-gray4 rounded-md flex flex-wrap gap-3 px-4 sm:px-8 py-4 justify-between items-center"
                 >
                   <a
                     href={fileUrl(doc.file)}

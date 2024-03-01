@@ -28,13 +28,13 @@ const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
                 const open = isOpen(chapter.id);
                 const listId = `outline-chapter-${chapter.id}`;
                 return (
-                  <li key={chapter.id} className="mt-2 ml-3">
+                  <li key={chapter.id} className="mt-2 ms-3">
                     <button
                       type="button"
                       onClick={() => toggle(chapter.id)}
                       aria-expanded={open}
                       aria-controls={listId}
-                      className="flex items-center gap-2 text-primary text-left rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
+                      className="flex items-center gap-2 text-primary text-start rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
                     >
                       {open ? (
                         <FaChevronDown aria-hidden="true" />
@@ -44,7 +44,7 @@ const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
                       {chapter.title}
                     </button>
                     {open && (
-                      <ul id={listId} className="mt-1 ml-6 space-y-1">
+                      <ul id={listId} className="mt-1 ms-6 space-y-1">
                         {chapter.documents.map((doc) => (
                           <li key={doc.id} className="flex items-center gap-2">
                             {done.has(doc.id) ? (

@@ -117,7 +117,7 @@ const MoocDetail = ({ moocs = [] }) => {
                   type="button"
                   key={mooc.id}
                   onClick={() => selectVideo(mooc.id)}
-                  className="border border-gray rounded-md h-[150px] min-w-[200px] w-[200px] overflow-hidden text-left"
+                  className="border border-gray rounded-md h-[150px] min-w-[200px] w-[200px] overflow-hidden text-start"
                 >
                   <div className="relative flex justify-center items-center bg-gray4 h-[70%]">
                     {thumb ? (
@@ -125,11 +125,11 @@ const MoocDetail = ({ moocs = [] }) => {
                     ) : (
                       <img src={images.playBtn} alt="" />
                     )}
-                    <span className="absolute right-1 bottom-1">
+                    <span className="absolute end-1 bottom-1">
                       <MoocStatus mooc={mooc} />
                     </span>
                     {saved?.completed && (
-                      <span className="absolute left-1 top-1 inline-flex items-center gap-1 rounded bg-surface/90 px-1.5 py-0.5 text-xs font-medium text-green-700 dark:text-green-300">
+                      <span className="absolute start-1 top-1 inline-flex items-center gap-1 rounded bg-surface/90 px-1.5 py-0.5 text-xs font-medium text-green-700 dark:text-green-300">
                         <FaCheckCircle aria-hidden="true" /> Watched
                       </span>
                     )}

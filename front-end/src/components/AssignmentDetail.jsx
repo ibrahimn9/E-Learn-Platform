@@ -26,7 +26,7 @@ const AssignmentDetail = ({ assignments = [] }) => {
 
   return (
     <div className="mt-12 w-full">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ms-2">
         {assignments.map((assignment) => {
           const submitted = submissions.find((item) => item.assignmentId === assignment.id);
           return (
@@ -56,7 +56,7 @@ const AssignmentDetail = ({ assignments = [] }) => {
                   )}
                 </p>
                 {submitted?.feedback && (
-                  <blockquote className="mt-2 border-l-4 border-blueState bg-gray5 px-3 py-2 text-primary whitespace-pre-line">
+                  <blockquote className="mt-2 border-s-4 border-blueState bg-gray5 px-3 py-2 text-primary whitespace-pre-line">
                     <span className="block text-xs font-medium text-gray">
                       Feedback from your teacher
                     </span>
