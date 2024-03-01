@@ -39,7 +39,7 @@ const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
                       {open ? (
                         <FaChevronDown aria-hidden="true" />
                       ) : (
-                        <FaChevronRight aria-hidden="true" />
+                        <FaChevronRight className="rtl:-scale-x-100" aria-hidden="true" />
                       )}
                       {chapter.title}
                     </button>

@@ -10,7 +10,7 @@ const ChapterCard = ({ chapter, canEdit, onAddDocument, onDeleteDocument, onDele
     <ul className="mb-6 mt-4 ms-2 min-h-[120px] space-y-1">
       {chapter.documents.map((doc) => (
         <li key={doc.id} className="flex items-center gap-2 text-primary">
-          <FaChevronRight aria-hidden="true" className="shrink-0" />
+          <FaChevronRight aria-hidden="true" className="rtl:-scale-x-100 shrink-0" />
           <a
             href={fileUrl(doc.file)}
             target="_blank"

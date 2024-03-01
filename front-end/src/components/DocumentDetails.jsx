@@ -90,7 +90,11 @@ const DocumentDetails = ({ chapters = [] }) => {
             aria-expanded={!!openChapters[chapter.id]}
             className="flex items-center gap-2 text-primary"
           >
-            {openChapters[chapter.id] ? <FaChevronDown /> : <FaChevronRight />}
+            {openChapters[chapter.id] ? (
+              <FaChevronDown />
+            ) : (
+              <FaChevronRight className="rtl:-scale-x-100" />
+            )}
             <span className="text-2xl font-medium">{chapter.title}</span>
           </button>
           {openChapters[chapter.id] && !chapter.documents?.length && (

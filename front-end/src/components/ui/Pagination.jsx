@@ -17,7 +17,7 @@ const Pagination = ({ page, pageCount, onPageChange }) => {
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
       >
-        <FaChevronLeft aria-hidden="true" />
+        <FaChevronLeft className="rtl:-scale-x-100" aria-hidden="true" />
         Previous
       </button>
       <span className="text-gray text-sm" aria-live="polite">
@@ -30,7 +30,7 @@ const Pagination = ({ page, pageCount, onPageChange }) => {
         disabled={page >= pageCount}
       >
         Next
-        <FaChevronRight aria-hidden="true" />
+        <FaChevronRight className="rtl:-scale-x-100" aria-hidden="true" />
       </button>
     </nav>
   );

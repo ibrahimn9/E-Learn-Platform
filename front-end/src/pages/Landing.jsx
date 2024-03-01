@@ -193,7 +193,7 @@ const Landing = () => {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link to="/auth" className={signInClass}>
                 Sign in to E-Learn
-                <FaArrowRight aria-hidden="true" />
+                <FaArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
               </Link>
               <a
                 href="#how-it-works"

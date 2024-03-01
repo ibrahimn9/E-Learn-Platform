@@ -17,7 +17,7 @@ const BackToSignIn = ({ onClick }) => (
     onClick={onClick}
     className="flex items-center gap-2 text-darkGray2 font-medium mt-8 hover:underline"
   >
-    <FaArrowLeft aria-hidden="true" /> Back to sign in
+    <FaArrowLeft className="rtl:-scale-x-100" aria-hidden="true" /> Back to sign in
   </button>
 );
 
