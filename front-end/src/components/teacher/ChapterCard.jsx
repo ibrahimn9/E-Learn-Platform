@@ -7,7 +7,7 @@ import Button from "../ui/Button";
 const ChapterCard = ({ chapter, canEdit, onAddDocument, onDeleteDocument, onDeleteChapter }) => (
   <article className="py-4 px-6 sm:px-4 md:px-8 bg-surface rounded-md flex flex-col">
     <h2 className="font-medium">{chapter.title}</h2>
-    <ul className="mb-6 mt-4 ml-2 min-h-[120px] space-y-1">
+    <ul className="mb-6 mt-4 ms-2 min-h-[120px] space-y-1">
       {chapter.documents.map((doc) => (
         <li key={doc.id} className="flex items-center gap-2 text-primary">
           <FaChevronRight aria-hidden="true" className="shrink-0" />
@@ -24,7 +24,7 @@ const ChapterCard = ({ chapter, canEdit, onAddDocument, onDeleteDocument, onDele
               type="button"
               onClick={() => onDeleteDocument(doc)}
               aria-label={`Delete document ${doc.title}`}
-              className="ml-auto text-lg text-gray hover:text-red-700 dark:hover:text-red-300"
+              className="ms-auto text-lg text-gray hover:text-red-700 dark:hover:text-red-300"
             >
               <MdDelete aria-hidden="true" />
             </button>

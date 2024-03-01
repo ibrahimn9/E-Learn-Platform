@@ -24,7 +24,7 @@ const MoocCard = ({ mooc, canDelete, onDelete }) => {
             className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] pointer-events-none"
           />
         )}
-        <div className="absolute right-2 bottom-2">
+        <div className="absolute end-2 bottom-2">
           <MoocStatus mooc={mooc} />
         </div>
       </div>

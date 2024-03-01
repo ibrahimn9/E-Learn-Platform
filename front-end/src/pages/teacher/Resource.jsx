@@ -48,7 +48,7 @@ const Resource = () => {
               return (
                 <section key={module.id} className="mt-6 mb-[100px]">
                   <h1 className="text-2xl font-bold text-primary mb-4">{module.name}</h1>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ms-2">
                     {module.resources.map((resource) => (
                       <ResourceCard
                         key={resource.id}

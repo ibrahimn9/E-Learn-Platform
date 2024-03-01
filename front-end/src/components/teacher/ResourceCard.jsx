@@ -8,13 +8,13 @@ const ResourceCard = ({ resource, canDelete, onDelete }) => {
   return (
     <article className="relative flex flex-col rounded-md shadow-md overflow-hidden min-h-[200px]">
       <span
-        className="absolute right-3 top-3 flex justify-center items-center w-10 h-10 rounded-full bg-navy text-white text-xl"
+        className="absolute end-3 top-3 flex justify-center items-center w-10 h-10 rounded-full bg-navy text-white text-xl"
         title={label}
       >
         <Icon aria-hidden="true" />
         <span className="sr-only">{label}</span>
       </span>
-      <div className="bg-blueState p-4 pr-16 flex-1">
+      <div className="bg-blueState p-4 pe-16 flex-1">
         <a
           href={safeHref(resource.link)}
           target="_blank"
