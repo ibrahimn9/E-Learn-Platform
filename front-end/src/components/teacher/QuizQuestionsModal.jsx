@@ -100,7 +100,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-darkGray font-medium">
                     {index + 1}. {question.questionText}
-                    <span className="ml-2 text-sm font-normal text-gray">
+                    <span className="ms-2 text-sm font-normal text-gray">
                       ({questionTypeLabel(question.type)}, {question.note}{" "}
                       {Number(question.note) === 1 ? "point" : "points"})
                     </span>

@@ -39,7 +39,7 @@ export const QuizReview = ({ review }) => (
           <div className="flex items-start justify-between gap-4">
             <h3 className="text-darkGray font-medium">
               {index + 1}. {question.questionText}
-              <span className="ml-2 text-sm font-normal text-gray">
+              <span className="ms-2 text-sm font-normal text-gray">
                 ({questionTypeLabel(question.type)})
               </span>
             </h3>

@@ -164,8 +164,8 @@ const QuizDetail = ({ quiz = [] }) => {
 
   return (
     <div className="mt-12 w-full">
-      {!quiz.length && <p className="ml-2 text-gray">No quiz in this module yet.</p>}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ml-2">
+      {!quiz.length && <p className="ms-2 text-gray">No quiz in this module yet.</p>}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ms-2">
         {quiz.map((item) => {
           const done = resultOf(item.id);
           return (
@@ -240,7 +240,7 @@ const QuizDetail = ({ quiz = [] }) => {
 
       {activeQuiz && (
         <div
-          className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-[#00194F80] z-[100]"
+          className="fixed top-0 start-0 w-full h-full flex items-center justify-center bg-[#00194F80] z-[100]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="quiz-title"
@@ -250,7 +250,7 @@ const QuizDetail = ({ quiz = [] }) => {
               type="button"
               onClick={closeQuiz}
               disabled={submitting}
-              className="absolute top-4 right-4 text-2xl text-gray hover:text-darkGray"
+              className="absolute top-4 end-4 text-2xl text-gray hover:text-darkGray"
               aria-label="Close the quiz (the timer keeps running)"
               title="Close (the timer keeps running)"
             >
