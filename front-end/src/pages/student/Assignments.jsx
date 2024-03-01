@@ -36,7 +36,7 @@ const Assignments = () => {
         >
           {(items) => (
             <div className="bg-surface rounded-md shadow-sm overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-start text-sm">
                 <thead className="text-gray border-b border-gray4">
                   <tr>
                     <th className="p-3">Assignment</th>

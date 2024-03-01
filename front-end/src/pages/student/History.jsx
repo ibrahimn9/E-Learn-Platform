@@ -73,7 +73,7 @@ const Entry = ({ item, studentId }) => {
           </Link>
         </p>
         {item.feedback && (
-          <p className="mt-2 whitespace-pre-line border-l-4 border-blueState bg-gray5 px-3 py-2 text-primary">
+          <p className="mt-2 whitespace-pre-line border-s-4 border-blueState bg-gray5 px-3 py-2 text-primary">
             {item.feedback}
           </p>
         )}
