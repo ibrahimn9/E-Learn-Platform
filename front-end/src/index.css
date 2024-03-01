@@ -82,7 +82,8 @@ tr {
   position: absolute;
   width: 5px;
   height: 100%;
-  left: 0;
+  /* the reading side: right in Arabic */
+  inset-inline-start: 0;
   top: 0;
   background-color: rgb(var(--color-primary));
 }
