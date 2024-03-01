@@ -46,7 +46,7 @@ const GradebookTable = ({ moduleId }) => {
           <caption className="sr-only">Gradebook of {book?.module.name ?? "the module"}</caption>
           <thead className="border-b border-gray4 text-gray">
             <tr>
-              <th scope="col" className="sticky left-0 bg-surface px-3 py-2 text-left">
+              <th scope="col" className="sticky start-0 bg-surface px-3 py-2 text-start">
                 Student
               </th>
               <th scope="col" className={cell}>
@@ -74,7 +74,7 @@ const GradebookTable = ({ moduleId }) => {
               <tr key={student.id} className="border-b border-gray4 last:border-0">
                 <th
                   scope="row"
-                  className="sticky left-0 bg-surface px-3 py-2 text-left font-normal"
+                  className="sticky start-0 bg-surface px-3 py-2 text-start font-normal"
                 >
                   <span className="block font-medium text-primary">{student.fullName}</span>
                   <span className="block text-xs text-gray">{student.email}</span>
