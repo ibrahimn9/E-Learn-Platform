@@ -46,7 +46,8 @@
 body {
   background-color: rgb(var(--color-page));
   color: rgb(var(--color-text));
-  font-family: "Barlow", sans-serif;
+  /* Arabic letters fall back to Tajawal, loaded only where they appear */
+  font-family: "Barlow", "Tajawal", sans-serif;
   font-style: normal;
   padding: 0;
   margin: 0;
