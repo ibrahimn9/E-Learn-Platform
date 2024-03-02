@@ -42,5 +42,7 @@
   "This content could not be loaded.": "تعذّر تحميل هذا المحتوى.",
   "Try again": "إعادة المحاولة",
   "Edit {{name}}": "تعديل {{name}}",
-  "Delete {{name}}": "حذف {{name}}"
+  "Delete {{name}}": "حذف {{name}}",
+  "Cancel": "إلغاء",
+  "Delete": "حذف"
 }

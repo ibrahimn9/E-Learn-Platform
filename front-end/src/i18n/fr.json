@@ -42,5 +42,7 @@
   "This content could not be loaded.": "Ce contenu n'a pas pu être chargé.",
   "Try again": "Réessayer",
   "Edit {{name}}": "Modifier {{name}}",
-  "Delete {{name}}": "Supprimer {{name}}"
+  "Delete {{name}}": "Supprimer {{name}}",
+  "Cancel": "Annuler",
+  "Delete": "Supprimer"
 }

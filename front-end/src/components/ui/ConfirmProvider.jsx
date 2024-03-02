@@ -1,10 +1,15 @@
 import { useCallback, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ConfirmContext } from "../../context/confirmContext";
 import Modal from "./Modal";
 import Button from "./Button";
 
-/** Hosts the confirmation dialog used through `useConfirm()`. */
+/**
+ * Hosts the confirmation dialog used through `useConfirm()`. The button
+ * label is translated here; the title and message come translated.
+ */
 const ConfirmProvider = ({ children }) => {
+  const { t } = useTranslation();
   const [request, setRequest] = useState(null);
   const resolveRef = useRef(null);
 
@@ -34,10 +39,10 @@ const ConfirmProvider = ({ children }) => {
           footer={
             <>
               <Button variant="ghost" onClick={() => answer(false)}>
-                Cancel
+                {t("Cancel")}
               </Button>
               <Button variant={request.danger ? "danger" : "primary"} onClick={() => answer(true)}>
-                {request.confirmLabel}
+                {t(request.confirmLabel)}
               </Button>
             </>
           }
