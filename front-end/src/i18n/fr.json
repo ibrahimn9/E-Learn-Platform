@@ -32,5 +32,9 @@
   "Dark theme": "Thème sombre",
   "Menu": "Menu",
   "Close the menu": "Fermer le menu",
-  "Skip to content": "Aller au contenu"
+  "Skip to content": "Aller au contenu",
+  "Pagination": "Pagination",
+  "Previous": "Précédent",
+  "Next": "Suivant",
+  "Page {{page}} of {{pageCount}}": "Page {{page}} sur {{pageCount}}"
 }

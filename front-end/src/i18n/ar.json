@@ -32,5 +32,9 @@
   "Dark theme": "المظهر الداكن",
   "Menu": "القائمة",
   "Close the menu": "إغلاق القائمة",
-  "Skip to content": "الانتقال إلى المحتوى"
+  "Skip to content": "الانتقال إلى المحتوى",
+  "Pagination": "التنقل بين الصفحات",
+  "Previous": "السابق",
+  "Next": "التالي",
+  "Page {{page}} of {{pageCount}}": "الصفحة {{page}} من {{pageCount}}"
 }
