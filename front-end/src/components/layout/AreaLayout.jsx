@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { navigationOf } from "./navigation";
 import SideNav from "./SideNav";
@@ -12,6 +13,7 @@ import TopBar from "./TopBar";
  * behind the menu button below), the top bar, and the page in <main>.
  */
 const AreaLayout = () => {
+  const { t } = useTranslation();
   const { user, role } = useCurrentUser();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -36,7 +38,7 @@ const AreaLayout = () => {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-[300] focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:text-primary focus:shadow"
       >
-        Skip to content
+        {t("Skip to content")}
       </a>
       <aside className="hidden sm:block fixed start-0 top-0 h-screen z-[100] bg-surface p-4 sm:w-[200px] md:w-[260px] border-e border-gray4">
         <SideNav homeRoute={homeRoute} items={items} />
