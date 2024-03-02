@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { errorMessage } from "../../utils/apiError";
 import { SkeletonCards, SkeletonRows } from "./Skeleton";
 
@@ -11,23 +12,26 @@ export const EmptyState = ({ title, hint, children }) => (
 );
 
 /** The request failed: the server's message and a retry button. */
-export const ErrorState = ({ error, onRetry, fallback = "This content could not be loaded." }) => (
-  <div
-    role="alert"
-    className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 rounded-md p-6 mt-6 text-center"
-  >
-    <p>{errorMessage(error, fallback)}</p>
-    {onRetry && (
-      <button
-        type="button"
-        onClick={onRetry}
-        className="mt-4 py-2 px-5 rounded-md bg-surface border border-red-300 dark:border-red-800 font-medium hover:bg-red-100 dark:hover:bg-red-900/40"
-      >
-        Try again
-      </button>
-    )}
-  </div>
-);
+export const ErrorState = ({ error, onRetry, fallback = "This content could not be loaded." }) => {
+  const { t } = useTranslation();
+  return (
+    <div
+      role="alert"
+      className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 rounded-md p-6 mt-6 text-center"
+    >
+      <p>{errorMessage(error, t(fallback))}</p>
+      {onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-4 py-2 px-5 rounded-md bg-surface border border-red-300 dark:border-red-800 font-medium hover:bg-red-100 dark:hover:bg-red-900/40"
+        >
+          {t("Try again")}
+        </button>
+      )}
+    </div>
+  );
+};
 
 /**
  * Renders the states of a TanStack query: a skeleton while it loads, the

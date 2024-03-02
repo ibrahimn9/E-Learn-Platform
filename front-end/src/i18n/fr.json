@@ -38,5 +38,7 @@
   "Next": "Suivant",
   "Page {{page}} of {{pageCount}}": "Page {{page}} sur {{pageCount}}",
   "Filters": "Filtres",
-  "Reset filters": "Réinitialiser"
+  "Reset filters": "Réinitialiser",
+  "This content could not be loaded.": "Ce contenu n'a pas pu être chargé.",
+  "Try again": "Réessayer"
 }

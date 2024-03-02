@@ -38,5 +38,7 @@
   "Next": "التالي",
   "Page {{page}} of {{pageCount}}": "الصفحة {{page}} من {{pageCount}}",
   "Filters": "عوامل التصفية",
-  "Reset filters": "إعادة التعيين"
+  "Reset filters": "إعادة التعيين",
+  "This content could not be loaded.": "تعذّر تحميل هذا المحتوى.",
+  "Try again": "إعادة المحاولة"
 }
