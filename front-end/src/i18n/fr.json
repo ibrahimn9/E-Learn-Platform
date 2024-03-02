@@ -17,5 +17,9 @@
   "Assignments": "Devoirs",
   "History": "Historique",
   "Log out": "Se déconnecter",
-  "Language": "Langue"
+  "Language": "Langue",
+  "User menu": "Menu du compte",
+  "admin": "administrateur",
+  "teacher": "enseignant",
+  "student": "étudiant"
 }

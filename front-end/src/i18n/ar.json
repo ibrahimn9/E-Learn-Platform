@@ -17,5 +17,9 @@
   "Assignments": "الواجبات",
   "History": "السجل",
   "Log out": "تسجيل الخروج",
-  "Language": "اللغة"
+  "Language": "اللغة",
+  "User menu": "قائمة الحساب",
+  "admin": "مسؤول",
+  "teacher": "أستاذ",
+  "student": "طالب"
 }

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { displayName } from "../utils/user";
 import Avatar from "./ui/Avatar";
 
 /** Avatar with the user's name and role, opening a small dropdown. */
 const UserMenu = ({ user, role, children }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef(null);
   const name = displayName(user);
@@ -30,14 +32,14 @@ const UserMenu = ({ user, role, children }) => {
         onClick={() => setIsOpen((open) => !open)}
         className="flex items-center text-sm rounded-full focus:outline-none focus:shadow-outline"
         id="user-menu"
-        aria-label="User menu"
+        aria-label={t("User menu")}
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
         <Avatar user={user} />
         <div className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 text-start">
           <p className="font-semibold">{name}</p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{role}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{t(role)}</p>
         </div>
       </button>
       {isOpen && (
@@ -49,7 +51,7 @@ const UserMenu = ({ user, role, children }) => {
         >
           <div className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">
             <p className="font-semibold">{name}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{role}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{t(role)}</p>
           </div>
           {children}
         </div>
