@@ -36,5 +36,7 @@
   "Pagination": "التنقل بين الصفحات",
   "Previous": "السابق",
   "Next": "التالي",
-  "Page {{page}} of {{pageCount}}": "الصفحة {{page}} من {{pageCount}}"
+  "Page {{page}} of {{pageCount}}": "الصفحة {{page}} من {{pageCount}}",
+  "Filters": "عوامل التصفية",
+  "Reset filters": "إعادة التعيين"
 }

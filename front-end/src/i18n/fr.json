@@ -36,5 +36,7 @@
   "Pagination": "Pagination",
   "Previous": "Précédent",
   "Next": "Suivant",
-  "Page {{page}} of {{pageCount}}": "Page {{page}} sur {{pageCount}}"
+  "Page {{page}} of {{pageCount}}": "Page {{page}} sur {{pageCount}}",
+  "Filters": "Filtres",
+  "Reset filters": "Réinitialiser"
 }
