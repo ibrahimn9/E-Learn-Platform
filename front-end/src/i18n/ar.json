@@ -25,5 +25,9 @@
   "Open the menu": "فتح القائمة",
   "Welcome back, {{name}}": "مرحبًا بعودتك، {{name}}",
   "My profile": "ملفي الشخصي",
-  "Search": "بحث"
+  "Search": "بحث",
+  "Switch to the light theme": "التبديل إلى المظهر الفاتح",
+  "Switch to the dark theme": "التبديل إلى المظهر الداكن",
+  "Light theme": "المظهر الفاتح",
+  "Dark theme": "المظهر الداكن"
 }

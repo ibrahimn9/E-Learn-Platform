@@ -25,5 +25,9 @@
   "Open the menu": "Ouvrir le menu",
   "Welcome back, {{name}}": "Bon retour, {{name}}",
   "My profile": "Mon profil",
-  "Search": "Rechercher"
+  "Search": "Rechercher",
+  "Switch to the light theme": "Passer au thème clair",
+  "Switch to the dark theme": "Passer au thème sombre",
+  "Light theme": "Thème clair",
+  "Dark theme": "Thème sombre"
 }
