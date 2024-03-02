@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { HiMenuAlt2 } from "react-icons/hi";
+import { useTranslation } from "react-i18next";
 import UserMenu from "../UserMenu";
 import NotificationBell from "./NotificationBell";
 import TopSearch from "./TopSearch";
@@ -15,6 +16,7 @@ import { displayName } from "../../utils/user";
  * user menu.
  */
 const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
+  const { t } = useTranslation();
   const logOut = useLogout();
   return (
     <header className="sticky top-0 z-10 bg-surface border-b border-gray4">
@@ -23,7 +25,7 @@ const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
           <button
             type="button"
             onClick={onOpenMenu}
-            aria-label="Open the menu"
+            aria-label={t("Open the menu")}
             aria-expanded={menuOpen}
             aria-controls={menuId}
             className="sm:hidden p-2 text-2xl text-primary rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
@@ -31,7 +33,7 @@ const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
             <HiMenuAlt2 aria-hidden="true" />
           </button>
           <p className="hidden sm:block text-gray font-medium text-sm truncate">
-            Welcome back, {displayName(user)}
+            {t("Welcome back, {{name}}", { name: displayName(user) })}
           </p>
         </div>
         <div className="flex items-center gap-1 sm:gap-3">
@@ -45,7 +47,7 @@ const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
               role="menuitem"
               className="block px-4 py-2 text-sm text-primary hover:bg-gray-100 dark:hover:bg-gray-800"
             >
-              My profile
+              {t("My profile")}
             </Link>
             <button
               type="button"
@@ -53,7 +55,7 @@ const TopBar = ({ user, role, menuId, menuOpen, onOpenMenu }) => {
               onClick={() => logOut()}
               className="w-full text-start px-4 py-2 text-sm text-red-700 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-800"
             >
-              Log out
+              {t("Log out")}
             </button>
           </UserMenu>
         </div>

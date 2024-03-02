@@ -21,5 +21,8 @@
   "User menu": "قائمة الحساب",
   "admin": "مسؤول",
   "teacher": "أستاذ",
-  "student": "طالب"
+  "student": "طالب",
+  "Open the menu": "فتح القائمة",
+  "Welcome back, {{name}}": "مرحبًا بعودتك، {{name}}",
+  "My profile": "ملفي الشخصي"
 }

@@ -21,5 +21,8 @@
   "User menu": "Menu du compte",
   "admin": "administrateur",
   "teacher": "enseignant",
-  "student": "étudiant"
+  "student": "étudiant",
+  "Open the menu": "Ouvrir le menu",
+  "Welcome back, {{name}}": "Bon retour, {{name}}",
+  "My profile": "Mon profil"
 }
