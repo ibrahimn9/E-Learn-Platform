@@ -40,5 +40,7 @@
   "Filters": "Filtres",
   "Reset filters": "Réinitialiser",
   "This content could not be loaded.": "Ce contenu n'a pas pu être chargé.",
-  "Try again": "Réessayer"
+  "Try again": "Réessayer",
+  "Edit {{name}}": "Modifier {{name}}",
+  "Delete {{name}}": "Supprimer {{name}}"
 }

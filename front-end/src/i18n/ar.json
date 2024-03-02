@@ -40,5 +40,7 @@
   "Filters": "عوامل التصفية",
   "Reset filters": "إعادة التعيين",
   "This content could not be loaded.": "تعذّر تحميل هذا المحتوى.",
-  "Try again": "إعادة المحاولة"
+  "Try again": "إعادة المحاولة",
+  "Edit {{name}}": "تعديل {{name}}",
+  "Delete {{name}}": "حذف {{name}}"
 }
