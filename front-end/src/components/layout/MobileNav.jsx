@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { IoClose } from "react-icons/io5";
+import { useTranslation } from "react-i18next";
 import useDialog from "../../hooks/useDialog";
 import SideNav from "./SideNav";
 
@@ -9,6 +10,7 @@ import SideNav from "./SideNav";
  * Escape or a click beside it closes it); following a link closes it too.
  */
 const MobileNav = ({ id, onClose, ...navProps }) => {
+  const { t } = useTranslation();
   const panelRef = useRef(null);
   useDialog(panelRef, onClose);
 
@@ -24,14 +26,14 @@ const MobileNav = ({ id, onClose, ...navProps }) => {
         id={id}
         role="dialog"
         aria-modal="true"
-        aria-label="Menu"
+        aria-label={t("Menu")}
         tabIndex={-1}
         className="relative h-full w-[80%] max-w-[300px] bg-surface p-4 pt-6 shadow-xl outline-none"
       >
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close the menu"
+          aria-label={t("Close the menu")}
           className="absolute end-3 top-3 p-1 text-2xl text-darkGray2 rounded hover:text-link focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState"
         >
           <IoClose aria-hidden="true" />
