@@ -1,4 +1,6 @@
 import { forwardRef, useId } from "react";
+import { useTranslation } from "react-i18next";
+import { translateMessage } from "../../i18n/messages";
 
 export const inputClass =
   "w-full px-4 py-2 border border-primary rounded-md bg-subtle placeholder:text-gray focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500";
@@ -14,6 +16,7 @@ const TextField = forwardRef(function TextField(
   { label, error, hint, multiline = false, select = false, className = "", children, ...props },
   ref
 ) {
+  const { t } = useTranslation();
   const id = useId();
   const Tag = tags[select ? "select" : multiline ? "multiline" : "input"];
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
@@ -39,7 +42,7 @@ const TextField = forwardRef(function TextField(
       )}
       {error && (
         <p id={`${id}-error`} className="mt-1 text-sm text-red-700 dark:text-red-300">
-          {error}
+          {translateMessage(t, error)}
         </p>
       )}
     </div>
