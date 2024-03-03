@@ -1,5 +1,7 @@
 import { useId } from "react";
 import { Controller } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { translateMessage } from "../../i18n/messages";
 import SelectMenu from "./SelectMenu";
 
 /**
@@ -13,6 +15,7 @@ import SelectMenu from "./SelectMenu";
  * @param {string} props.placeholder  the menu's text while nothing is picked
  */
 const SelectField = ({ control, name, label, placeholder, className = "", ...menuProps }) => {
+  const { t } = useTranslation();
   const id = useId();
   return (
     <Controller
@@ -36,7 +39,7 @@ const SelectField = ({ control, name, label, placeholder, className = "", ...men
           />
           {fieldState.error && (
             <p id={`${id}-error`} className="mt-1 text-sm text-red-700 dark:text-red-300">
-              {fieldState.error.message}
+              {translateMessage(t, fieldState.error.message)}
             </p>
           )}
         </div>
