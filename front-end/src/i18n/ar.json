@@ -44,5 +44,18 @@
   "Edit {{name}}": "تعديل {{name}}",
   "Delete {{name}}": "حذف {{name}}",
   "Cancel": "إلغاء",
-  "Delete": "حذف"
+  "Delete": "حذف",
+  "{{label}} is required": "{{label}} مطلوب",
+  "{{label}} must be at most {{max}} characters": "يجب ألا يتجاوز {{label}} {{max}} حرفًا",
+  "{{label}} must be at most {{max}} MB": "يجب ألا يتجاوز حجم {{label}} {{max}} ميغابايت",
+  "{{label}} must be at most {{max}}": "يجب ألا يتجاوز {{label}} {{max}}",
+  "{{label}} must be a number": "يجب أن يكون {{label}} رقمًا",
+  "{{label}} must be a whole number": "يجب أن يكون {{label}} عددًا صحيحًا",
+  "{{label}} must be between {{min}} and {{max}}": "يجب أن يكون {{label}} بين {{min}} و{{max}}",
+  "{{label}} must be above {{min}}": "يجب أن يكون {{label}} أكبر من {{min}}",
+  "{{label}} must be {{min}} or more": "يجب أن يكون {{label}} {{min}} على الأقل",
+  "{{label}} has at most two decimals": "يجب ألا يحتوي {{label}} على أكثر من رقمين عشريين",
+  "{{label}} must be a valid date": "يجب أن يكون {{label}} تاريخًا صحيحًا",
+  "{{label}} must be in the future": "يجب أن يكون {{label}} في المستقبل",
+  "{{label}}: this type of file is not accepted": "{{label}}: هذا النوع من الملفات غير مقبول"
 }

@@ -44,5 +44,18 @@
   "Edit {{name}}": "Modifier {{name}}",
   "Delete {{name}}": "Supprimer {{name}}",
   "Cancel": "Annuler",
-  "Delete": "Supprimer"
+  "Delete": "Supprimer",
+  "{{label}} is required": "{{label}} est obligatoire",
+  "{{label}} must be at most {{max}} characters": "{{label}} ne doit pas dépasser {{max}} caractères",
+  "{{label}} must be at most {{max}} MB": "{{label}} ne doit pas dépasser {{max}} Mo",
+  "{{label}} must be at most {{max}}": "{{label}} doit être au plus {{max}}",
+  "{{label}} must be a number": "{{label}} doit être un nombre",
+  "{{label}} must be a whole number": "{{label}} doit être un nombre entier",
+  "{{label}} must be between {{min}} and {{max}}": "{{label}} doit être entre {{min}} et {{max}}",
+  "{{label}} must be above {{min}}": "{{label}} doit être supérieur à {{min}}",
+  "{{label}} must be {{min}} or more": "{{label}} doit être au moins {{min}}",
+  "{{label}} has at most two decimals": "{{label}} a au plus deux décimales",
+  "{{label}} must be a valid date": "{{label}} doit être une date valide",
+  "{{label}} must be in the future": "{{label}} doit être dans le futur",
+  "{{label}}: this type of file is not accepted": "{{label}} : ce type de fichier n'est pas accepté"
 }
