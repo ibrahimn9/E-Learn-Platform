@@ -1,4 +1,6 @@
 import { forwardRef, useId } from "react";
+import { useTranslation } from "react-i18next";
+import { translateMessage } from "../../i18n/messages";
 import { inputClass } from "./TextField";
 
 /**
@@ -6,6 +8,7 @@ import { inputClass } from "./TextField";
  * field (`{...register("file")}`): the form value is the input's FileList.
  */
 const FileField = forwardRef(function FileField({ label, hint, error, ...props }, ref) {
+  const { t } = useTranslation();
   const id = useId();
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
   return (
@@ -31,7 +34,7 @@ const FileField = forwardRef(function FileField({ label, hint, error, ...props }
       )}
       {error && (
         <p id={`${id}-error`} className="mt-1 text-sm text-red-700 dark:text-red-300">
-          {error}
+          {translateMessage(t, error)}
         </p>
       )}
     </div>
