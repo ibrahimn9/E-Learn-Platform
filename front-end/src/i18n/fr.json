@@ -57,5 +57,15 @@
   "{{label}} has at most two decimals": "{{label}} a au plus deux décimales",
   "{{label}} must be a valid date": "{{label}} doit être une date valide",
   "{{label}} must be in the future": "{{label}} doit être dans le futur",
-  "{{label}}: this type of file is not accepted": "{{label}} : ce type de fichier n'est pas accepté"
+  "{{label}}: this type of file is not accepted": "{{label}} : ce type de fichier n'est pas accepté",
+  "Email is required": "L'adresse e-mail est obligatoire",
+  "Email is too long": "L'adresse e-mail est trop longue",
+  "Invalid email format": "Adresse e-mail invalide",
+  "Password is required": "Le mot de passe est obligatoire",
+  "Invalid email or password": "E-mail ou mot de passe incorrect",
+  "Password must be at least 10 characters long": "Le mot de passe doit contenir au moins 10 caractères",
+  "Password must contain at least one letter and one digit": "Le mot de passe doit contenir au moins une lettre et un chiffre",
+  "The passwords do not match": "Les mots de passe ne correspondent pas",
+  "The current password is required": "Le mot de passe actuel est obligatoire",
+  "The link must start with http:// or https://": "Le lien doit commencer par http:// ou https://"
 }

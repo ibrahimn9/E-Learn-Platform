@@ -57,5 +57,15 @@
   "{{label}} has at most two decimals": "يجب ألا يحتوي {{label}} على أكثر من رقمين عشريين",
   "{{label}} must be a valid date": "يجب أن يكون {{label}} تاريخًا صحيحًا",
   "{{label}} must be in the future": "يجب أن يكون {{label}} في المستقبل",
-  "{{label}}: this type of file is not accepted": "{{label}}: هذا النوع من الملفات غير مقبول"
+  "{{label}}: this type of file is not accepted": "{{label}}: هذا النوع من الملفات غير مقبول",
+  "Email is required": "البريد الإلكتروني مطلوب",
+  "Email is too long": "البريد الإلكتروني طويل جدًا",
+  "Invalid email format": "صيغة البريد الإلكتروني غير صحيحة",
+  "Password is required": "كلمة المرور مطلوبة",
+  "Invalid email or password": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+  "Password must be at least 10 characters long": "يجب أن تتكون كلمة المرور من 10 أحرف على الأقل",
+  "Password must contain at least one letter and one digit": "يجب أن تحتوي كلمة المرور على حرف ورقم على الأقل",
+  "The passwords do not match": "كلمتا المرور غير متطابقتين",
+  "The current password is required": "كلمة المرور الحالية مطلوبة",
+  "The link must start with http:// or https://": "يجب أن يبدأ الرابط بـ http:// أو https://"
 }
