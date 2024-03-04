@@ -67,5 +67,10 @@
   "Password must contain at least one letter and one digit": "يجب أن تحتوي كلمة المرور على حرف ورقم على الأقل",
   "The passwords do not match": "كلمتا المرور غير متطابقتين",
   "The current password is required": "كلمة المرور الحالية مطلوبة",
-  "The link must start with http:// or https://": "يجب أن يبدأ الرابط بـ http:// أو https://"
+  "The link must start with http:// or https://": "يجب أن يبدأ الرابط بـ http:// أو https://",
+  "School email": "البريد الإلكتروني المدرسي",
+  "Password": "كلمة المرور",
+  "Forgot password?": "نسيت كلمة المرور؟",
+  "Signing in...": "جارٍ تسجيل الدخول...",
+  "Sign in": "تسجيل الدخول"
 }

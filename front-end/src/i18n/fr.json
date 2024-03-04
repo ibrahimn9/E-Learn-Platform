@@ -67,5 +67,10 @@
   "Password must contain at least one letter and one digit": "Le mot de passe doit contenir au moins une lettre et un chiffre",
   "The passwords do not match": "Les mots de passe ne correspondent pas",
   "The current password is required": "Le mot de passe actuel est obligatoire",
-  "The link must start with http:// or https://": "Le lien doit commencer par http:// ou https://"
+  "The link must start with http:// or https://": "Le lien doit commencer par http:// ou https://",
+  "School email": "E-mail de l'école",
+  "Password": "Mot de passe",
+  "Forgot password?": "Mot de passe oublié ?",
+  "Signing in...": "Connexion...",
+  "Sign in": "Se connecter"
 }

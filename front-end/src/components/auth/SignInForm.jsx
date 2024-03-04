@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import useZodForm from "../../hooks/useZodForm";
 import { signInSchema } from "../../forms/schemas";
 import { showServerErrors } from "../../forms/serverErrors";
@@ -9,6 +10,7 @@ import TextField from "../ui/TextField";
  * rejection is shown on the form.
  */
 const SignInForm = ({ signIn, onForgotPassword }) => {
+  const { t } = useTranslation();
   const form = useZodForm(signInSchema, { defaultValues: { email: "", password: "" } });
   const {
     register,
@@ -28,7 +30,7 @@ const SignInForm = ({ signIn, onForgotPassword }) => {
     <form onSubmit={submit} noValidate className="mt-10 w-[80%]">
       <Alert>{errors.root?.server?.message}</Alert>
       <TextField
-        label="School email"
+        label={t("School email")}
         type="email"
         autoComplete="username"
         placeholder="you@esi-sba.dz"
@@ -36,7 +38,7 @@ const SignInForm = ({ signIn, onForgotPassword }) => {
         {...register("email")}
       />
       <TextField
-        label="Password"
+        label={t("Password")}
         type="password"
         autoComplete="current-password"
         error={errors.password?.message}
@@ -47,14 +49,14 @@ const SignInForm = ({ signIn, onForgotPassword }) => {
         onClick={onForgotPassword}
         className="text-primary font-semibold text-sm ms-1 hover:underline"
       >
-        Forgot password?
+        {t("Forgot password?")}
       </button>
       <button
         type="submit"
         disabled={isSubmitting}
         className="py-3 w-full rounded-md bg-blueState text-white font-semibold mt-6 hover:opacity-[0.8] transition-[0.3s] disabled:opacity-50"
       >
-        {isSubmitting ? "Signing in..." : "Sign in"}
+        {isSubmitting ? t("Signing in...") : t("Sign in")}
       </button>
     </form>
   );
