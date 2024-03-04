@@ -81,5 +81,9 @@
   "a verification link": "un lien de vérification",
   "a password reset link": "un lien de réinitialisation du mot de passe",
   "Didn't receive the email?": "Vous n'avez pas reçu l'e-mail ?",
-  "Click to resend": "Cliquez pour le renvoyer"
+  "Click to resend": "Cliquez pour le renvoyer",
+  "Back to sign in": "Retour à la connexion",
+  "The email was sent again": "L'e-mail a été renvoyé",
+  "The email could not be sent, please retry.": "L'e-mail n'a pas pu être envoyé, veuillez réessayer.",
+  "No worries! Enter your email address and we'll send you a link to reset it.": "Pas de souci ! Saisissez votre adresse e-mail et nous vous enverrons un lien pour le réinitialiser."
 }

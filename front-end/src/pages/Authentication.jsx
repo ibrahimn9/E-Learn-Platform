@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { FaArrowLeft } from "react-icons/fa6";
 import images from "../constants/images";
 import auth from "../services/auth";
@@ -11,21 +12,25 @@ import CheckEmail from "../components/auth/CheckEmail";
 import SignInForm from "../components/auth/SignInForm";
 import ForgotPasswordForm from "../components/auth/ForgotPasswordForm";
 
-const BackToSignIn = ({ onClick }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="flex items-center gap-2 text-darkGray2 font-medium mt-8 hover:underline"
-  >
-    <FaArrowLeft className="rtl:-scale-x-100" aria-hidden="true" /> Back to sign in
-  </button>
-);
+const BackToSignIn = ({ onClick }) => {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex items-center gap-2 text-darkGray2 font-medium mt-8 hover:underline"
+    >
+      <FaArrowLeft className="rtl:-scale-x-100" aria-hidden="true" /> {t("Back to sign in")}
+    </button>
+  );
+};
 
 /**
  * Sign in, and the screens around it: "verify your email" for an account
  * that is not confirmed yet, "forgot password" and its "check your email".
  */
 const Authentication = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const { setUserData } = useStateContext();
@@ -60,9 +65,9 @@ const Authentication = () => {
     try {
       if (screen === "verifyEmail") await auth.resendEmail({ email });
       else await auth.forgetPassword({ email });
-      notifySuccess("The email was sent again");
+      notifySuccess(t("The email was sent again"));
     } catch (error) {
-      notifyError(error, "The email could not be sent, please retry.");
+      notifyError(error, t("The email could not be sent, please retry."));
     } finally {
       setResending(false);
     }
@@ -80,15 +85,15 @@ const Authentication = () => {
             width="120"
             className="dark:brightness-0 dark:invert"
           />
-          <h1 className="sr-only">Sign in</h1>
+          <h1 className="sr-only">{t("Sign in")}</h1>
           <SignInForm signIn={signIn} onForgotPassword={() => setScreen("forgotPassword")} />
         </>
       )}
       {screen === "forgotPassword" && (
         <>
-          <h1 className="text-[36px] font-semibold text-center">Forgot password?</h1>
+          <h1 className="text-[36px] font-semibold text-center">{t("Forgot password?")}</h1>
           <p className="text-darkGray2 mt-1 text-center">
-            No worries! Enter your email address and we&apos;ll send you a link to reset it.
+            {t("No worries! Enter your email address and we'll send you a link to reset it.")}
           </p>
           <ForgotPasswordForm requestReset={requestReset} />
           <BackToSignIn onClick={toSignIn} />

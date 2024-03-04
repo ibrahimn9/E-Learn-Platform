@@ -81,5 +81,9 @@
   "a verification link": "رابط التحقق",
   "a password reset link": "رابط إعادة تعيين كلمة المرور",
   "Didn't receive the email?": "لم يصلك البريد؟",
-  "Click to resend": "انقر لإعادة الإرسال"
+  "Click to resend": "انقر لإعادة الإرسال",
+  "Back to sign in": "العودة إلى تسجيل الدخول",
+  "The email was sent again": "تمت إعادة إرسال البريد",
+  "The email could not be sent, please retry.": "تعذّر إرسال البريد، يرجى المحاولة مجددًا.",
+  "No worries! Enter your email address and we'll send you a link to reset it.": "لا تقلق! أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيينها."
 }
