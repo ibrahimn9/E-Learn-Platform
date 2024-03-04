@@ -85,5 +85,12 @@
   "Back to sign in": "العودة إلى تسجيل الدخول",
   "The email was sent again": "تمت إعادة إرسال البريد",
   "The email could not be sent, please retry.": "تعذّر إرسال البريد، يرجى المحاولة مجددًا.",
-  "No worries! Enter your email address and we'll send you a link to reset it.": "لا تقلق! أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيينها."
+  "No worries! Enter your email address and we'll send you a link to reset it.": "لا تقلق! أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيينها.",
+  "Reset password": "إعادة تعيين كلمة المرور",
+  "Your password was changed.": "تم تغيير كلمة المرور.",
+  "This link is incomplete, request a new one.": "هذا الرابط غير مكتمل، اطلب رابطًا جديدًا.",
+  "New password": "كلمة المرور الجديدة",
+  "At least {{count}} characters, with a letter and a digit.": "{{count}} أحرف على الأقل، منها حرف ورقم.",
+  "Confirm the password": "تأكيد كلمة المرور",
+  "Saving...": "جارٍ الحفظ..."
 }
