@@ -6,7 +6,10 @@
  * translated too.
  */
 
-/** [pattern, template, names of the captured values]; the first capture is the label. */
+/**
+ * [pattern, template, names of the captured values]; the first capture is the label.
+ * @type {[RegExp, string, string[]][]}
+ */
 const TEMPLATES = [
   [/^(.+) is required$/, "{{label}} is required", ["label"]],
   [
