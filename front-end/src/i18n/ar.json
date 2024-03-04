@@ -92,5 +92,8 @@
   "New password": "كلمة المرور الجديدة",
   "At least {{count}} characters, with a letter and a digit.": "{{count}} أحرف على الأقل، منها حرف ورقم.",
   "Confirm the password": "تأكيد كلمة المرور",
-  "Saving...": "جارٍ الحفظ..."
+  "Saving...": "جارٍ الحفظ...",
+  "Verifying your email…": "جارٍ التحقق من بريدك الإلكتروني…",
+  "Verification failed": "فشل التحقق",
+  "This link is invalid or has expired.": "هذا الرابط غير صالح أو منتهي الصلاحية."
 }

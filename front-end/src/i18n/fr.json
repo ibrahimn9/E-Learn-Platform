@@ -92,5 +92,8 @@
   "New password": "Nouveau mot de passe",
   "At least {{count}} characters, with a letter and a digit.": "Au moins {{count}} caractères, dont une lettre et un chiffre.",
   "Confirm the password": "Confirmez le mot de passe",
-  "Saving...": "Enregistrement..."
+  "Saving...": "Enregistrement...",
+  "Verifying your email…": "Vérification de votre e-mail…",
+  "Verification failed": "La vérification a échoué",
+  "This link is invalid or has expired.": "Ce lien est invalide ou a expiré."
 }
