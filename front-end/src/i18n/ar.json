@@ -95,5 +95,7 @@
   "Saving...": "جارٍ الحفظ...",
   "Verifying your email…": "جارٍ التحقق من بريدك الإلكتروني…",
   "Verification failed": "فشل التحقق",
-  "This link is invalid or has expired.": "هذا الرابط غير صالح أو منتهي الصلاحية."
+  "This link is invalid or has expired.": "هذا الرابط غير صالح أو منتهي الصلاحية.",
+  "Something went wrong, please try again.": "حدث خطأ ما، يرجى المحاولة مجددًا.",
+  "The server cannot be reached, check your connection.": "تعذّر الوصول إلى الخادم، تحقق من اتصالك."
 }
