@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import useZodForm from "../../hooks/useZodForm";
 import { forgotPasswordSchema } from "../../forms/schemas";
 import { showServerErrors } from "../../forms/serverErrors";
@@ -6,6 +7,7 @@ import TextField from "../ui/TextField";
 
 /** Asks for the email that receives a password reset link. */
 const ForgotPasswordForm = ({ requestReset }) => {
+  const { t } = useTranslation();
   const form = useZodForm(forgotPasswordSchema, { defaultValues: { email: "" } });
   const {
     register,
@@ -25,7 +27,7 @@ const ForgotPasswordForm = ({ requestReset }) => {
     <form onSubmit={submit} noValidate className="mt-10 w-[80%]">
       <Alert>{errors.root?.server?.message}</Alert>
       <TextField
-        label="Email"
+        label={t("Email")}
         type="email"
         autoComplete="email"
         placeholder="you@esi-sba.dz"
@@ -37,7 +39,7 @@ const ForgotPasswordForm = ({ requestReset }) => {
         disabled={isSubmitting}
         className="py-3 w-full rounded-md bg-blueState text-white font-semibold mt-2 hover:opacity-[0.8] transition-[0.3s] disabled:opacity-50"
       >
-        {isSubmitting ? "Sending..." : "Send the reset link"}
+        {isSubmitting ? t("Sending...") : t("Send the reset link")}
       </button>
     </form>
   );
