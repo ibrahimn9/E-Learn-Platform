@@ -75,5 +75,11 @@
   "Sign in": "Se connecter",
   "Email": "E-mail",
   "Sending...": "Envoi...",
-  "Send the reset link": "Envoyer le lien de réinitialisation"
+  "Send the reset link": "Envoyer le lien de réinitialisation",
+  "Check your email": "Consultez vos e-mails",
+  "We sent {{what}} to": "Nous avons envoyé {{what}} à",
+  "a verification link": "un lien de vérification",
+  "a password reset link": "un lien de réinitialisation du mot de passe",
+  "Didn't receive the email?": "Vous n'avez pas reçu l'e-mail ?",
+  "Click to resend": "Cliquez pour le renvoyer"
 }

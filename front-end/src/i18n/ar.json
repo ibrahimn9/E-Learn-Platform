@@ -75,5 +75,11 @@
   "Sign in": "تسجيل الدخول",
   "Email": "البريد الإلكتروني",
   "Sending...": "جارٍ الإرسال...",
-  "Send the reset link": "إرسال رابط إعادة التعيين"
+  "Send the reset link": "إرسال رابط إعادة التعيين",
+  "Check your email": "تحقق من بريدك الإلكتروني",
+  "We sent {{what}} to": "أرسلنا {{what}} إلى",
+  "a verification link": "رابط التحقق",
+  "a password reset link": "رابط إعادة تعيين كلمة المرور",
+  "Didn't receive the email?": "لم يصلك البريد؟",
+  "Click to resend": "انقر لإعادة الإرسال"
 }
