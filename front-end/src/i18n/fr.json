@@ -98,5 +98,19 @@
   "This link is invalid or has expired.": "Ce lien est invalide ou a expiré.",
   "Something went wrong, please try again.": "Une erreur s'est produite, veuillez réessayer.",
   "The server cannot be reached, check your connection.": "Le serveur est injoignable, vérifiez votre connexion.",
-  "Done": "C'est fait"
+  "Done": "C'est fait",
+  "A verification email was already sent, please check your inbox": "Un e-mail de vérification a déjà été envoyé, consultez votre boîte de réception",
+  "A verification email was sent, please check your inbox": "Un e-mail de vérification a été envoyé, consultez votre boîte de réception",
+  "Invalid or expired session, please log in again": "Session invalide ou expirée, veuillez vous reconnecter",
+  "Invalid or expired token": "Jeton invalide ou expiré",
+  "Logged out successfully": "Déconnexion réussie",
+  "Password changed, other sessions were signed out": "Mot de passe modifié, les autres sessions ont été fermées",
+  "Password updated successfully": "Mot de passe mis à jour",
+  "The email could not be sent, please try again later": "L'e-mail n'a pas pu être envoyé, veuillez réessayer plus tard",
+  "The user that belongs to this token no longer exists": "Le compte lié à ce jeton n'existe plus",
+  "This link is invalid or has expired": "Ce lien est invalide ou a expiré",
+  "Too many attempts, please try again later": "Trop de tentatives, veuillez réessayer plus tard",
+  "You are not logged in. Please log in to access this route": "Vous n'êtes pas connecté. Connectez-vous pour accéder à cette page",
+  "Your session has ended, please log in again": "Votre session est terminée, veuillez vous reconnecter",
+  "User not found": "Utilisateur introuvable"
 }

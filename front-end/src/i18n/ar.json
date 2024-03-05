@@ -98,5 +98,19 @@
   "This link is invalid or has expired.": "هذا الرابط غير صالح أو منتهي الصلاحية.",
   "Something went wrong, please try again.": "حدث خطأ ما، يرجى المحاولة مجددًا.",
   "The server cannot be reached, check your connection.": "تعذّر الوصول إلى الخادم، تحقق من اتصالك.",
-  "Done": "تم"
+  "Done": "تم",
+  "A verification email was already sent, please check your inbox": "سبق إرسال بريد التحقق، يرجى التحقق من صندوق الوارد",
+  "A verification email was sent, please check your inbox": "تم إرسال بريد التحقق، يرجى التحقق من صندوق الوارد",
+  "Invalid or expired session, please log in again": "الجلسة غير صالحة أو منتهية، يرجى تسجيل الدخول مجددًا",
+  "Invalid or expired token": "رمز غير صالح أو منتهي الصلاحية",
+  "Logged out successfully": "تم تسجيل الخروج بنجاح",
+  "Password changed, other sessions were signed out": "تم تغيير كلمة المرور وإنهاء الجلسات الأخرى",
+  "Password updated successfully": "تم تحديث كلمة المرور بنجاح",
+  "The email could not be sent, please try again later": "تعذّر إرسال البريد، يرجى المحاولة لاحقًا",
+  "The user that belongs to this token no longer exists": "الحساب المرتبط بهذا الرمز لم يعد موجودًا",
+  "This link is invalid or has expired": "هذا الرابط غير صالح أو منتهي الصلاحية",
+  "Too many attempts, please try again later": "محاولات كثيرة جدًا، يرجى المحاولة لاحقًا",
+  "You are not logged in. Please log in to access this route": "لم تسجل الدخول. يرجى تسجيل الدخول للوصول إلى هذه الصفحة",
+  "Your session has ended, please log in again": "انتهت جلستك، يرجى تسجيل الدخول مجددًا",
+  "User not found": "المستخدم غير موجود"
 }
