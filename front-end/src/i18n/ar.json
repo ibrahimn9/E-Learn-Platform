@@ -141,5 +141,22 @@
   "The file is not a valid CSV": "الملف ليس ملف CSV صالحًا",
   "Profile picture removed": "تمت إزالة صورة الملف الشخصي",
   "Profile picture updated": "تم تحديث صورة الملف الشخصي",
-  "Profile updated": "تم تحديث الملف الشخصي"
+  "Profile updated": "تم تحديث الملف الشخصي",
+  "A file is required": "الملف مطلوب",
+  "A video file is required": "ملف الفيديو مطلوب",
+  "Chapter created successfully": "تم إنشاء الفصل بنجاح",
+  "Document added successfully": "تمت إضافة المستند بنجاح",
+  "File not found": "الملف غير موجود",
+  "Module created successfully": "تم إنشاء المقياس بنجاح",
+  "Module not found": "المقياس غير موجود",
+  "Module updated successfully": "تم تحديث المقياس بنجاح",
+  "MOOC not found": "الدورة غير موجودة",
+  "No file provided": "لم يتم تقديم أي ملف",
+  "Resource added successfully": "تمت إضافة المورد بنجاح",
+  "Resource not found": "المورد غير موجود",
+  "Resource updated successfully": "تم تحديث المورد بنجاح",
+  "There is no module for this id": "لا يوجد مقياس بهذا المعرّف",
+  "This video is not ready yet": "هذا الفيديو غير جاهز بعد",
+  "Video updated successfully": "تم تحديث الفيديو بنجاح",
+  "Video uploaded, it will be available once processed": "تم رفع الفيديو، وسيتوفر بعد معالجته"
 }

@@ -141,5 +141,22 @@
   "The file is not a valid CSV": "Le fichier n'est pas un CSV valide",
   "Profile picture removed": "Photo de profil supprimée",
   "Profile picture updated": "Photo de profil mise à jour",
-  "Profile updated": "Profil mis à jour"
+  "Profile updated": "Profil mis à jour",
+  "A file is required": "Un fichier est obligatoire",
+  "A video file is required": "Un fichier vidéo est obligatoire",
+  "Chapter created successfully": "Chapitre créé",
+  "Document added successfully": "Document ajouté",
+  "File not found": "Fichier introuvable",
+  "Module created successfully": "Module créé",
+  "Module not found": "Module introuvable",
+  "Module updated successfully": "Module mis à jour",
+  "MOOC not found": "MOOC introuvable",
+  "No file provided": "Aucun fichier fourni",
+  "Resource added successfully": "Ressource ajoutée",
+  "Resource not found": "Ressource introuvable",
+  "Resource updated successfully": "Ressource mise à jour",
+  "There is no module for this id": "Aucun module ne correspond",
+  "This video is not ready yet": "Cette vidéo n'est pas encore prête",
+  "Video updated successfully": "Vidéo mise à jour",
+  "Video uploaded, it will be available once processed": "Vidéo envoyée, elle sera disponible une fois traitée"
 }
