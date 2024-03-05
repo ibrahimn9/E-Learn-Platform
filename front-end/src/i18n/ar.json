@@ -97,5 +97,6 @@
   "Verification failed": "فشل التحقق",
   "This link is invalid or has expired.": "هذا الرابط غير صالح أو منتهي الصلاحية.",
   "Something went wrong, please try again.": "حدث خطأ ما، يرجى المحاولة مجددًا.",
-  "The server cannot be reached, check your connection.": "تعذّر الوصول إلى الخادم، تحقق من اتصالك."
+  "The server cannot be reached, check your connection.": "تعذّر الوصول إلى الخادم، تحقق من اتصالك.",
+  "Done": "تم"
 }

@@ -97,5 +97,6 @@
   "Verification failed": "La vérification a échoué",
   "This link is invalid or has expired.": "Ce lien est invalide ou a expiré.",
   "Something went wrong, please try again.": "Une erreur s'est produite, veuillez réessayer.",
-  "The server cannot be reached, check your connection.": "Le serveur est injoignable, vérifiez votre connexion."
+  "The server cannot be reached, check your connection.": "Le serveur est injoignable, vérifiez votre connexion.",
+  "Done": "C'est fait"
 }
