@@ -112,5 +112,10 @@
   "Too many attempts, please try again later": "Trop de tentatives, veuillez réessayer plus tard",
   "You are not logged in. Please log in to access this route": "Vous n'êtes pas connecté. Connectez-vous pour accéder à cette page",
   "Your session has ended, please log in again": "Votre session est terminée, veuillez vous reconnecter",
-  "User not found": "Utilisateur introuvable"
+  "User not found": "Utilisateur introuvable",
+  "You are not allowed to access this route": "Vous n'avez pas accès à cette page",
+  "You can only access your own data": "Vous ne pouvez accéder qu'à vos propres données",
+  "You do not have access to this file": "Vous n'avez pas accès à ce fichier",
+  "You do not have access to this module": "Vous n'avez pas accès à ce module",
+  "This quiz is not assigned to you": "Ce quiz ne vous est pas attribué"
 }

@@ -112,5 +112,10 @@
   "Too many attempts, please try again later": "محاولات كثيرة جدًا، يرجى المحاولة لاحقًا",
   "You are not logged in. Please log in to access this route": "لم تسجل الدخول. يرجى تسجيل الدخول للوصول إلى هذه الصفحة",
   "Your session has ended, please log in again": "انتهت جلستك، يرجى تسجيل الدخول مجددًا",
-  "User not found": "المستخدم غير موجود"
+  "User not found": "المستخدم غير موجود",
+  "You are not allowed to access this route": "لا يُسمح لك بالوصول إلى هذه الصفحة",
+  "You can only access your own data": "لا يمكنك الوصول إلا إلى بياناتك",
+  "You do not have access to this file": "ليس لديك صلاحية الوصول إلى هذا الملف",
+  "You do not have access to this module": "ليس لديك صلاحية الوصول إلى هذا المقياس",
+  "This quiz is not assigned to you": "هذا الاختبار غير مخصص لك"
 }
