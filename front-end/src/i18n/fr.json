@@ -180,5 +180,11 @@
   "Your submission is already being saved": "Votre rendu est déjà en cours d'enregistrement",
   "Your submission was already evaluated and cannot be changed": "Votre rendu a déjà été noté et ne peut plus être modifié",
   "All notifications read": "Toutes les notifications sont lues",
-  "Notification read": "Notification lue"
+  "Notification read": "Notification lue",
+  "A referenced record does not exist": "Un élément référencé n'existe pas",
+  "Internal server error": "Erreur interne du serveur",
+  "Request body too large": "Le contenu envoyé est trop volumineux",
+  "The request breaks a data rule": "La demande enfreint une règle des données",
+  "This record already exists": "Cet élément existe déjà",
+  "This record is still referenced by other data": "Cet élément est encore utilisé ailleurs"
 }

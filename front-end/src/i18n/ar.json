@@ -180,5 +180,11 @@
   "Your submission is already being saved": "جارٍ حفظ تسليمك بالفعل",
   "Your submission was already evaluated and cannot be changed": "تم تقييم تسليمك ولا يمكن تغييره",
   "All notifications read": "تمت قراءة جميع الإشعارات",
-  "Notification read": "تمت قراءة الإشعار"
+  "Notification read": "تمت قراءة الإشعار",
+  "A referenced record does not exist": "عنصر مرتبط غير موجود",
+  "Internal server error": "خطأ داخلي في الخادم",
+  "Request body too large": "حجم البيانات المرسلة كبير جدًا",
+  "The request breaks a data rule": "الطلب يخالف قاعدة من قواعد البيانات",
+  "This record already exists": "هذا العنصر موجود بالفعل",
+  "This record is still referenced by other data": "هذا العنصر ما زال مستخدمًا في بيانات أخرى"
 }
