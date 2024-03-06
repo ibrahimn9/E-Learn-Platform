@@ -144,6 +144,7 @@ const NameForm = ({ user, onSaved }) => {
 };
 
 const PasswordForm = ({ onSaved }) => {
+  const { t } = useTranslation();
   const form = useZodForm(changePasswordSchema, {
     defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
   });
@@ -167,35 +168,35 @@ const PasswordForm = ({ onSaved }) => {
 
   return (
     <Section
-      title="Password"
-      description="Changing it signs you out everywhere else: other browsers and devices."
+      title={t("Password")}
+      description={t("Changing it signs you out everywhere else: other browsers and devices.")}
     >
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
         <TextField
-          label="Current password"
+          label={t("Current password")}
           type="password"
           autoComplete="current-password"
           error={errors.currentPassword?.message}
           {...register("currentPassword")}
         />
         <TextField
-          label="New password"
+          label={t("New password")}
           type="password"
           autoComplete="new-password"
-          hint="At least 10 characters, with a letter and a digit."
+          hint={t("At least {{count}} characters, with a letter and a digit.", { count: 10 })}
           error={errors.newPassword?.message}
           {...register("newPassword")}
         />
         <TextField
-          label="Confirm the new password"
+          label={t("Confirm the new password")}
           type="password"
           autoComplete="new-password"
           error={errors.confirmPassword?.message}
           {...register("confirmPassword")}
         />
         <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Changing..." : "Change password"}
+          {isSubmitting ? t("Changing...") : t("Change password")}
         </Button>
       </form>
     </Section>

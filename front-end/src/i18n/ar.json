@@ -202,5 +202,12 @@
   "Your email address, {{email}}, is changed by an administrator.": "يغيّر المسؤول بريدك الإلكتروني {{email}}.",
   "Full name": "الاسم الكامل",
   "Save": "حفظ",
-  "Your name could not be saved.": "تعذّر حفظ اسمك."
+  "Your name could not be saved.": "تعذّر حفظ اسمك.",
+  "Changing it signs you out everywhere else: other browsers and devices.": "تغييرها يسجّل خروجك من كل مكان آخر: المتصفحات والأجهزة الأخرى.",
+  "Current password": "كلمة المرور الحالية",
+  "Confirm the new password": "تأكيد كلمة المرور الجديدة",
+  "Changing...": "جارٍ التغيير...",
+  "Change password": "تغيير كلمة المرور",
+  "Password changed": "تم تغيير كلمة المرور",
+  "Your password could not be changed.": "تعذّر تغيير كلمة المرور."
 }
