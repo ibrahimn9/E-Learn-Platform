@@ -286,6 +286,7 @@ const AppearanceSettings = () => {
 
 /** Any role: their picture, name and password; students also their notification emails. */
 const Profile = () => {
+  const { t } = useTranslation();
   const { user, role } = useCurrentUser();
   const { setUserData } = useStateContext();
   // the API answers with the updated account: it becomes the session's
@@ -294,8 +295,8 @@ const Profile = () => {
   return (
     <div className="max-w-3xl space-y-6 py-6">
       <div>
-        <h1 className="text-2xl font-bold text-primary">My profile</h1>
-        <p className="text-gray capitalize">{role}</p>
+        <h1 className="text-2xl font-bold text-primary">{t("My profile")}</h1>
+        <p className="text-gray capitalize">{t(role)}</p>
       </div>
       <PictureForm user={user} onSaved={onSaved} />
       <NameForm user={user} onSaved={onSaved} />
