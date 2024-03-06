@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useStateContext } from "../context/StateContext";
 import useCurrentUser from "../hooks/useCurrentUser";
 import useZodForm from "../hooks/useZodForm";
@@ -31,6 +32,7 @@ const Section = ({ title, description, children }) => (
 
 /** The profile picture: upload a new one or go back to the initials. */
 const PictureForm = ({ user, onSaved }) => {
+  const { t } = useTranslation();
   const [removing, setRemoving] = useState(false);
   const form = useZodForm(avatarSchema, { defaultValues: { avatar: undefined } });
   const {
@@ -67,25 +69,28 @@ const PictureForm = ({ user, onSaved }) => {
   };
 
   return (
-    <Section title="Profile picture" description="Shown beside your name across the platform.">
+    <Section
+      title={t("Profile picture")}
+      description={t("Shown beside your name across the platform.")}
+    >
       <div className="flex flex-wrap items-start gap-6">
         <Avatar user={user} size="lg" />
         <form onSubmit={upload} noValidate className="min-w-[240px] flex-1">
           <Alert>{errors.root?.server?.message}</Alert>
           <FileField
-            label="New picture"
+            label={t("New picture")}
             accept={AVATAR_ACCEPT}
-            hint={`PNG, JPEG or WebP, up to ${AVATAR_MAX_MB} MB.`}
+            hint={t("PNG, JPEG or WebP, up to {{max}} MB.", { max: AVATAR_MAX_MB })}
             error={errors.avatar?.message}
             {...register("avatar")}
           />
           <div className="flex flex-wrap gap-3">
             <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Uploading..." : "Upload"}
+              {isSubmitting ? t("Uploading...") : t("Upload")}
             </Button>
             {user?.avatar && (
               <Button variant="ghost" onClick={remove} disabled={removing}>
-                {removing ? "Removing..." : "Use my initials"}
+                {removing ? t("Removing...") : t("Use my initials")}
               </Button>
             )}
           </div>

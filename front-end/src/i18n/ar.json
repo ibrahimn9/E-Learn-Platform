@@ -186,5 +186,16 @@
   "Request body too large": "حجم البيانات المرسلة كبير جدًا",
   "The request breaks a data rule": "الطلب يخالف قاعدة من قواعد البيانات",
   "This record already exists": "هذا العنصر موجود بالفعل",
-  "This record is still referenced by other data": "هذا العنصر ما زال مستخدمًا في بيانات أخرى"
+  "This record is still referenced by other data": "هذا العنصر ما زال مستخدمًا في بيانات أخرى",
+  "Profile picture": "صورة الملف الشخصي",
+  "Shown beside your name across the platform.": "تظهر بجانب اسمك في كامل المنصة.",
+  "New picture": "صورة جديدة",
+  "PNG, JPEG or WebP, up to {{max}} MB.": "PNG أو JPEG أو WebP، بحد أقصى {{max}} ميغابايت.",
+  "Uploading...": "جارٍ الرفع...",
+  "Upload": "رفع",
+  "Removing...": "جارٍ الإزالة...",
+  "Use my initials": "استخدام الأحرف الأولى من اسمي",
+  "Picture": "الصورة",
+  "The picture could not be saved.": "تعذّر حفظ الصورة.",
+  "The picture could not be removed.": "تعذّرت إزالة الصورة."
 }

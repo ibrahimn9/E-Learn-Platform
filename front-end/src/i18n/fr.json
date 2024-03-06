@@ -186,5 +186,16 @@
   "Request body too large": "Le contenu envoyé est trop volumineux",
   "The request breaks a data rule": "La demande enfreint une règle des données",
   "This record already exists": "Cet élément existe déjà",
-  "This record is still referenced by other data": "Cet élément est encore utilisé ailleurs"
+  "This record is still referenced by other data": "Cet élément est encore utilisé ailleurs",
+  "Profile picture": "Photo de profil",
+  "Shown beside your name across the platform.": "Affichée à côté de votre nom sur toute la plateforme.",
+  "New picture": "Nouvelle photo",
+  "PNG, JPEG or WebP, up to {{max}} MB.": "PNG, JPEG ou WebP, {{max}} Mo au plus.",
+  "Uploading...": "Envoi...",
+  "Upload": "Envoyer",
+  "Removing...": "Suppression...",
+  "Use my initials": "Utiliser mes initiales",
+  "Picture": "La photo",
+  "The picture could not be saved.": "La photo n'a pas pu être enregistrée.",
+  "The picture could not be removed.": "La photo n'a pas pu être supprimée."
 }
