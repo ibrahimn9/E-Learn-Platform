@@ -101,6 +101,7 @@ const PictureForm = ({ user, onSaved }) => {
 };
 
 const NameForm = ({ user, onSaved }) => {
+  const { t } = useTranslation();
   const form = useZodForm(profileSchema, { defaultValues: { fullName: user?.fullName ?? "" } });
   const {
     register,
@@ -121,19 +122,21 @@ const NameForm = ({ user, onSaved }) => {
 
   return (
     <Section
-      title="Name"
-      description={`Your email address, ${user?.email}, is changed by an administrator.`}
+      title={t("Name")}
+      description={t("Your email address, {{email}}, is changed by an administrator.", {
+        email: user?.email,
+      })}
     >
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
         <TextField
-          label="Full name"
+          label={t("Full name")}
           autoComplete="name"
           error={errors.fullName?.message}
           {...register("fullName")}
         />
         <Button type="submit" disabled={isSubmitting || !isDirty}>
-          {isSubmitting ? "Saving..." : "Save"}
+          {isSubmitting ? t("Saving...") : t("Save")}
         </Button>
       </form>
     </Section>

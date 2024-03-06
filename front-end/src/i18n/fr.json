@@ -197,5 +197,10 @@
   "Use my initials": "Utiliser mes initiales",
   "Picture": "La photo",
   "The picture could not be saved.": "La photo n'a pas pu être enregistrée.",
-  "The picture could not be removed.": "La photo n'a pas pu être supprimée."
+  "The picture could not be removed.": "La photo n'a pas pu être supprimée.",
+  "Name": "Nom",
+  "Your email address, {{email}}, is changed by an administrator.": "Votre adresse e-mail, {{email}}, est modifiée par un administrateur.",
+  "Full name": "Nom complet",
+  "Save": "Enregistrer",
+  "Your name could not be saved.": "Votre nom n'a pas pu être enregistré."
 }

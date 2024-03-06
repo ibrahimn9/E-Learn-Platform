@@ -197,5 +197,10 @@
   "Use my initials": "استخدام الأحرف الأولى من اسمي",
   "Picture": "الصورة",
   "The picture could not be saved.": "تعذّر حفظ الصورة.",
-  "The picture could not be removed.": "تعذّرت إزالة الصورة."
+  "The picture could not be removed.": "تعذّرت إزالة الصورة.",
+  "Name": "الاسم",
+  "Your email address, {{email}}, is changed by an administrator.": "يغيّر المسؤول بريدك الإلكتروني {{email}}.",
+  "Full name": "الاسم الكامل",
+  "Save": "حفظ",
+  "Your name could not be saved.": "تعذّر حفظ اسمك."
 }
