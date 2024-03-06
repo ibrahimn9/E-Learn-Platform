@@ -158,5 +158,18 @@
   "There is no module for this id": "Aucun module ne correspond",
   "This video is not ready yet": "Cette vidéo n'est pas encore prête",
   "Video updated successfully": "Vidéo mise à jour",
-  "Video uploaded, it will be available once processed": "Vidéo envoyée, elle sera disponible une fois traitée"
+  "Video uploaded, it will be available once processed": "Vidéo envoyée, elle sera disponible une fois traitée",
+  "Open the quiz before submitting it": "Ouvrez le quiz avant de le rendre",
+  "Question added successfully": "Question ajoutée",
+  "Questions added successfully": "Questions ajoutées",
+  "Question updated successfully": "Question mise à jour",
+  "Quiz created successfully": "Quiz créé",
+  "Quiz updated successfully": "Quiz mis à jour",
+  "The answers can be reviewed once the deadline has passed": "Les réponses pourront être consultées après la date limite",
+  "The deadline of this quiz has passed": "La date limite de ce quiz est passée",
+  "There is no quiz for this id": "Aucun quiz ne correspond",
+  "The review of this quiz is turned off": "La correction de ce quiz est désactivée",
+  "The time allowed for this quiz is over": "Le temps accordé pour ce quiz est écoulé",
+  "This quiz has no questions to answer": "Ce quiz n'a aucune question",
+  "This quiz is not open yet": "Ce quiz n'est pas encore ouvert"
 }

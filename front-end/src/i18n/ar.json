@@ -158,5 +158,18 @@
   "There is no module for this id": "لا يوجد مقياس بهذا المعرّف",
   "This video is not ready yet": "هذا الفيديو غير جاهز بعد",
   "Video updated successfully": "تم تحديث الفيديو بنجاح",
-  "Video uploaded, it will be available once processed": "تم رفع الفيديو، وسيتوفر بعد معالجته"
+  "Video uploaded, it will be available once processed": "تم رفع الفيديو، وسيتوفر بعد معالجته",
+  "Open the quiz before submitting it": "افتح الاختبار قبل تسليمه",
+  "Question added successfully": "تمت إضافة السؤال بنجاح",
+  "Questions added successfully": "تمت إضافة الأسئلة بنجاح",
+  "Question updated successfully": "تم تحديث السؤال بنجاح",
+  "Quiz created successfully": "تم إنشاء الاختبار بنجاح",
+  "Quiz updated successfully": "تم تحديث الاختبار بنجاح",
+  "The answers can be reviewed once the deadline has passed": "يمكن مراجعة الإجابات بعد انقضاء الموعد النهائي",
+  "The deadline of this quiz has passed": "انقضى الموعد النهائي لهذا الاختبار",
+  "There is no quiz for this id": "لا يوجد اختبار بهذا المعرّف",
+  "The review of this quiz is turned off": "مراجعة هذا الاختبار معطّلة",
+  "The time allowed for this quiz is over": "انتهى الوقت المخصص لهذا الاختبار",
+  "This quiz has no questions to answer": "لا يحتوي هذا الاختبار على أسئلة",
+  "This quiz is not open yet": "هذا الاختبار غير متاح بعد"
 }
