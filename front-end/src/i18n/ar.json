@@ -216,5 +216,12 @@
   "One email for each notification.": "بريد واحد لكل إشعار.",
   "Notification emails turned on": "تم تفعيل رسائل الإشعارات",
   "Notification emails turned off": "تم إيقاف رسائل الإشعارات",
-  "The setting could not be saved.": "تعذّر حفظ الإعداد."
+  "The setting could not be saved.": "تعذّر حفظ الإعداد.",
+  "Appearance": "المظهر",
+  "Saved in this browser.": "يُحفظ في هذا المتصفح.",
+  "Theme": "السمة",
+  "Same as the device": "مثل الجهاز",
+  "Light or dark, as the system is set": "فاتح أو داكن، حسب إعداد النظام",
+  "Light": "فاتح",
+  "Dark": "داكن"
 }

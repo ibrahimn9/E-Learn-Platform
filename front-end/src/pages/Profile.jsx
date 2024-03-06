@@ -255,11 +255,12 @@ const APPEARANCES = [
 
 /** Light, dark or the device's choice; kept in this browser. */
 const AppearanceSettings = () => {
+  const { t } = useTranslation();
   const { preference, setPreference } = useTheme();
   return (
-    <Section title="Appearance" description="Saved in this browser.">
+    <Section title={t("Appearance")} description={t("Saved in this browser.")}>
       <fieldset>
-        <legend className="sr-only">Theme</legend>
+        <legend className="sr-only">{t("Theme")}</legend>
         <div className="space-y-2">
           {APPEARANCES.map((option) => (
             <label key={option.value} className="flex items-start gap-3 text-primary">
@@ -272,8 +273,8 @@ const AppearanceSettings = () => {
                 className="mt-1 h-4 w-4 accent-blueState"
               />
               <span>
-                {option.label}
-                {option.hint && <span className="block text-sm text-gray">{option.hint}</span>}
+                {t(option.label)}
+                {option.hint && <span className="block text-sm text-gray">{t(option.hint)}</span>}
               </span>
             </label>
           ))}

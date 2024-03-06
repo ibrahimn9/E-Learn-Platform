@@ -216,5 +216,12 @@
   "One email for each notification.": "Un e-mail par notification.",
   "Notification emails turned on": "E-mails de notification activés",
   "Notification emails turned off": "E-mails de notification désactivés",
-  "The setting could not be saved.": "Le réglage n'a pas pu être enregistré."
+  "The setting could not be saved.": "Le réglage n'a pas pu être enregistré.",
+  "Appearance": "Apparence",
+  "Saved in this browser.": "Enregistré dans ce navigateur.",
+  "Theme": "Thème",
+  "Same as the device": "Comme l'appareil",
+  "Light or dark, as the system is set": "Clair ou sombre, selon le réglage du système",
+  "Light": "Clair",
+  "Dark": "Sombre"
 }
