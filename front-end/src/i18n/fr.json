@@ -171,5 +171,14 @@
   "The review of this quiz is turned off": "La correction de ce quiz est désactivée",
   "The time allowed for this quiz is over": "Le temps accordé pour ce quiz est écoulé",
   "This quiz has no questions to answer": "Ce quiz n'a aucune question",
-  "This quiz is not open yet": "Ce quiz n'est pas encore ouvert"
+  "This quiz is not open yet": "Ce quiz n'est pas encore ouvert",
+  "Assignment created successfully": "Devoir créé",
+  "Assignment updated successfully": "Devoir mis à jour",
+  "The deadline of this assignment has passed": "La date limite de ce devoir est passée",
+  "There is no assignment for this id": "Aucun devoir ne correspond",
+  "There is no submission for that": "Aucun rendu ne correspond",
+  "Your submission is already being saved": "Votre rendu est déjà en cours d'enregistrement",
+  "Your submission was already evaluated and cannot be changed": "Votre rendu a déjà été noté et ne peut plus être modifié",
+  "All notifications read": "Toutes les notifications sont lues",
+  "Notification read": "Notification lue"
 }

@@ -171,5 +171,14 @@
   "The review of this quiz is turned off": "مراجعة هذا الاختبار معطّلة",
   "The time allowed for this quiz is over": "انتهى الوقت المخصص لهذا الاختبار",
   "This quiz has no questions to answer": "لا يحتوي هذا الاختبار على أسئلة",
-  "This quiz is not open yet": "هذا الاختبار غير متاح بعد"
+  "This quiz is not open yet": "هذا الاختبار غير متاح بعد",
+  "Assignment created successfully": "تم إنشاء الواجب بنجاح",
+  "Assignment updated successfully": "تم تحديث الواجب بنجاح",
+  "The deadline of this assignment has passed": "انقضى الموعد النهائي لهذا الواجب",
+  "There is no assignment for this id": "لا يوجد واجب بهذا المعرّف",
+  "There is no submission for that": "لا يوجد تسليم مطابق",
+  "Your submission is already being saved": "جارٍ حفظ تسليمك بالفعل",
+  "Your submission was already evaluated and cannot be changed": "تم تقييم تسليمك ولا يمكن تغييره",
+  "All notifications read": "تمت قراءة جميع الإشعارات",
+  "Notification read": "تمت قراءة الإشعار"
 }
