@@ -205,6 +205,7 @@ const PasswordForm = ({ onSaved }) => {
 
 /** Whether notifications are also sent by email; saved as soon as it changes. */
 const EmailSettings = ({ user, onSaved }) => {
+  const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
   const enabled = Boolean(user?.emailNotifications ?? 1);
 
@@ -226,8 +227,8 @@ const EmailSettings = ({ user, onSaved }) => {
 
   return (
     <Section
-      title="Notifications"
-      description="New quizzes, assignments and grades always appear under the bell."
+      title={t("Notifications")}
+      description={t("New quizzes, assignments and grades always appear under the bell.")}
     >
       <label className="flex items-start gap-3 text-primary">
         <input
@@ -238,8 +239,8 @@ const EmailSettings = ({ user, onSaved }) => {
           className="mt-1 h-4 w-4 accent-blueState"
         />
         <span>
-          Also send them to {user?.email}
-          <span className="block text-sm text-gray">One email for each notification.</span>
+          {t("Also send them to {{email}}", { email: user?.email })}
+          <span className="block text-sm text-gray">{t("One email for each notification.")}</span>
         </span>
       </label>
     </Section>

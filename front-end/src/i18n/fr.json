@@ -209,5 +209,12 @@
   "Changing...": "Modification...",
   "Change password": "Changer le mot de passe",
   "Password changed": "Mot de passe modifié",
-  "Your password could not be changed.": "Votre mot de passe n'a pas pu être modifié."
+  "Your password could not be changed.": "Votre mot de passe n'a pas pu être modifié.",
+  "Notifications": "Notifications",
+  "New quizzes, assignments and grades always appear under the bell.": "Les nouveaux quiz, devoirs et notes apparaissent toujours sous la cloche.",
+  "Also send them to {{email}}": "Les envoyer aussi à {{email}}",
+  "One email for each notification.": "Un e-mail par notification.",
+  "Notification emails turned on": "E-mails de notification activés",
+  "Notification emails turned off": "E-mails de notification désactivés",
+  "The setting could not be saved.": "Le réglage n'a pas pu être enregistré."
 }

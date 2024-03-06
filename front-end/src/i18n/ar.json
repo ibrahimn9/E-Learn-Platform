@@ -209,5 +209,12 @@
   "Changing...": "جارٍ التغيير...",
   "Change password": "تغيير كلمة المرور",
   "Password changed": "تم تغيير كلمة المرور",
-  "Your password could not be changed.": "تعذّر تغيير كلمة المرور."
+  "Your password could not be changed.": "تعذّر تغيير كلمة المرور.",
+  "Notifications": "الإشعارات",
+  "New quizzes, assignments and grades always appear under the bell.": "تظهر الاختبارات والواجبات والعلامات الجديدة دائمًا تحت الجرس.",
+  "Also send them to {{email}}": "إرسالها أيضًا إلى {{email}}",
+  "One email for each notification.": "بريد واحد لكل إشعار.",
+  "Notification emails turned on": "تم تفعيل رسائل الإشعارات",
+  "Notification emails turned off": "تم إيقاف رسائل الإشعارات",
+  "The setting could not be saved.": "تعذّر حفظ الإعداد."
 }
