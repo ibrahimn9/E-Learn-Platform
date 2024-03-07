@@ -267,5 +267,18 @@
   "Your modules are waiting": "Vos modules vous attendent",
   "Students see the modules of their group; teachers see the modules they teach.": "Les étudiants voient les modules de leur groupe ; les enseignants, ceux qu'ils enseignent.",
   "Already invited?": "Déjà invité ?",
-  "or use “Forgot password” if the invitation has expired.": "ou utilisez « Mot de passe oublié » si l'invitation a expiré."
+  "or use “Forgot password” if the invitation has expired.": "ou utilisez « Mot de passe oublié » si l'invitation a expiré.",
+  "Databases": "Bases de données",
+  "{{percent}}% done": "{{percent}} % terminé",
+  "Normal forms": "Formes normales",
+  "Video · 18 min": "Vidéo · 18 min",
+  "Watched": "Vue",
+  "SQL joins": "Jointures SQL",
+  "Video · 24 min": "Vidéo · 24 min",
+  "12 min left": "Reste 12 min",
+  "Transactions": "Transactions",
+  "PDF · 14 pages": "PDF · 14 pages",
+  "New": "Nouveau",
+  "Quiz: normalisation": "Quiz : normalisation",
+  "closes Friday at 18:00": "ferme vendredi à 18 h"
 }

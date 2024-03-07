@@ -101,49 +101,55 @@ const signInClass =
   "inline-flex items-center gap-2 rounded-md bg-blueState px-5 py-2.5 font-semibold text-white hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState focus-visible:ring-offset-2";
 
 /** A glimpse of a student's module page, drawn in markup so it follows the theme. */
-const Preview = () => (
-  <div aria-hidden="true" className="relative mx-auto w-full max-w-md">
-    <div className="absolute -inset-4 rounded-3xl bg-blueState/10 rotate-2" />
-    <div className="relative rounded-2xl bg-surface shadow-xl border border-gray5 p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray">2CS · ISI · G1</p>
-          <p className="mt-1 text-xl font-bold text-primary">Databases</p>
+const Preview = () => {
+  const { t } = useTranslation();
+  return (
+    <div aria-hidden="true" className="relative mx-auto w-full max-w-md">
+      <div className="absolute -inset-4 rounded-3xl bg-blueState/10 rotate-2" />
+      <div className="relative rounded-2xl bg-surface shadow-xl border border-gray5 p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray">
+              2CS · ISI · G1
+            </p>
+            <p className="mt-1 text-xl font-bold text-primary">{t("Databases")}</p>
+          </div>
+          <span className="rounded-full bg-green-50 dark:bg-green-950/40 px-3 py-1 text-xs font-semibold text-green-700 dark:text-green-300">
+            {t("{{percent}}% done", { percent: 68 })}
+          </span>
         </div>
-        <span className="rounded-full bg-green-50 dark:bg-green-950/40 px-3 py-1 text-xs font-semibold text-green-700 dark:text-green-300">
-          68% done
-        </span>
-      </div>
-      <div className="mt-4 h-2 rounded-full bg-gray5">
-        <div className="h-2 w-[68%] rounded-full bg-blueState" />
-      </div>
-      <ul className="mt-6 space-y-3 text-sm">
-        {[
-          ["Normal forms", "Video · 18 min", "Watched"],
-          ["SQL joins", "Video · 24 min", "12 min left"],
-          ["Transactions", "PDF · 14 pages", "New"],
-        ].map(([title, detail, state]) => (
-          <li
-            key={title}
-            className="flex items-center justify-between rounded-lg border border-gray5 px-4 py-3"
-          >
-            <span>
-              <span className="block font-semibold text-darkGray">{title}</span>
-              <span className="block text-gray">{detail}</span>
-            </span>
-            <span className="text-xs font-medium text-link">{state}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 flex items-center gap-3 rounded-lg bg-secondary/20 px-4 py-3 text-sm">
-        <MdQuiz className="text-xl text-primary" />
-        <span className="text-darkGray">
-          <span className="font-semibold">Quiz: normalisation</span> closes Friday at 18:00
-        </span>
+        <div className="mt-4 h-2 rounded-full bg-gray5">
+          <div className="h-2 w-[68%] rounded-full bg-blueState" />
+        </div>
+        <ul className="mt-6 space-y-3 text-sm">
+          {[
+            ["Normal forms", "Video · 18 min", "Watched"],
+            ["SQL joins", "Video · 24 min", "12 min left"],
+            ["Transactions", "PDF · 14 pages", "New"],
+          ].map(([title, detail, state]) => (
+            <li
+              key={title}
+              className="flex items-center justify-between rounded-lg border border-gray5 px-4 py-3"
+            >
+              <span>
+                <span className="block font-semibold text-darkGray">{t(title)}</span>
+                <span className="block text-gray">{t(detail)}</span>
+              </span>
+              <span className="text-xs font-medium text-link">{t(state)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex items-center gap-3 rounded-lg bg-secondary/20 px-4 py-3 text-sm">
+          <MdQuiz className="text-xl text-primary" />
+          <span className="text-darkGray">
+            <span className="font-semibold">{t("Quiz: normalisation")}</span>{" "}
+            {t("closes Friday at 18:00")}
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 /**
  * The public home page: what E-Learn does for each role and how accounts
@@ -288,7 +294,7 @@ const Landing = () => {
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-10 text-sm text-gray">
         <span>© {new Date().getFullYear()} E-Learn</span>
         <Link to="/auth" className="font-medium hover:text-link">
-          Sign in
+          {t("Sign in")}
         </Link>
       </footer>
     </div>

@@ -267,5 +267,18 @@
   "Your modules are waiting": "مقاييسك بانتظارك",
   "Students see the modules of their group; teachers see the modules they teach.": "يرى الطلاب مقاييس فوجهم، ويرى الأساتذة المقاييس التي يدرّسونها.",
   "Already invited?": "تلقيت دعوة؟",
-  "or use “Forgot password” if the invitation has expired.": "أو استخدم «نسيت كلمة المرور» إذا انتهت صلاحية الدعوة."
+  "or use “Forgot password” if the invitation has expired.": "أو استخدم «نسيت كلمة المرور» إذا انتهت صلاحية الدعوة.",
+  "Databases": "قواعد البيانات",
+  "{{percent}}% done": "أُنجز {{percent}}%",
+  "Normal forms": "الأشكال الطبيعية",
+  "Video · 18 min": "فيديو · 18 دقيقة",
+  "Watched": "تمت المشاهدة",
+  "SQL joins": "الربط في SQL",
+  "Video · 24 min": "فيديو · 24 دقيقة",
+  "12 min left": "تبقّت 12 دقيقة",
+  "Transactions": "المعاملات",
+  "PDF · 14 pages": "PDF · 14 صفحة",
+  "New": "جديد",
+  "Quiz: normalisation": "اختبار: التطبيع",
+  "closes Friday at 18:00": "يُغلق يوم الجمعة على الساعة 18:00"
 }
