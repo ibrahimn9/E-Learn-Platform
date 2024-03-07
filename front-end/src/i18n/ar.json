@@ -231,5 +231,19 @@
   "Courses, quizzes and homework, all in one place.": "الدروس والاختبارات والواجبات في مكان واحد.",
   "Teachers publish their chapters, videos and quizzes once. Students follow every module of their group, hand in their work and get their marks. Administrators run the classes and accounts.": "ينشر الأساتذة فصولهم وفيديوهاتهم واختباراتهم مرة واحدة. يتابع الطلاب كل مقاييس فوجهم ويسلّمون أعمالهم ويحصلون على علاماتهم. ويدير المسؤولون الأقسام والحسابات.",
   "Sign in to E-Learn": "تسجيل الدخول إلى E-Learn",
-  "No account yet?": "ليس لديك حساب بعد؟"
+  "No account yet?": "ليس لديك حساب بعد؟",
+  "One platform, three points of view": "منصة واحدة وثلاث زوايا",
+  "Administrators": "المسؤولون",
+  "Every module of their group, chapter by chapter": "كل مقاييس فوجهم، فصلًا بفصل",
+  "Videos that resume where they stopped": "فيديوهات تُستأنف من حيث توقفوا",
+  "Quizzes and homework with their deadlines": "الاختبارات والواجبات ومواعيدها النهائية",
+  "Their marks and the teacher's feedback": "علاماتهم وملاحظات الأستاذ",
+  "Chapters, documents, videos and resources": "الفصول والمستندات والفيديوهات والموارد",
+  "Quizzes with four kinds of question and a question bank": "اختبارات بأربعة أنواع من الأسئلة وبنك للأسئلة",
+  "Homework graded with written feedback": "واجبات تُقيَّم مع ملاحظات مكتوبة",
+  "A gradebook per module, downloadable as CSV": "سجل علامات لكل مقياس قابل للتنزيل بصيغة CSV",
+  "Accounts added one by one or imported from CSV": "حسابات تُضاف واحدًا واحدًا أو تُستورد من ملف CSV",
+  "Classes, groups and the teachers of each module": "الأقسام والأفواج وأساتذة كل مقياس",
+  "Figures on accounts, content and weekly activity": "أرقام عن الحسابات والمحتوى والنشاط الأسبوعي",
+  "An activity log of every change": "سجل نشاط لكل تعديل"
 }

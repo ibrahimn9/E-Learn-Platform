@@ -211,20 +211,20 @@ const Landing = () => {
         <section aria-labelledby="roles-heading" className="bg-surface py-20">
           <div className="mx-auto max-w-6xl px-6">
             <h2 id="roles-heading" className="text-3xl font-bold text-primary">
-              One platform, three points of view
+              {t("One platform, three points of view")}
             </h2>
             <ul className="mt-10 grid gap-6 md:grid-cols-3">
               {ROLES.map(({ Icon, title, points }) => (
                 <li key={title} className="rounded-xl border border-gray5 p-6">
                   <Icon aria-hidden="true" className="text-3xl text-link" />
-                  <h3 className="mt-4 text-xl font-bold text-primary">{title}</h3>
+                  <h3 className="mt-4 text-xl font-bold text-primary">{t(title)}</h3>
                   <ul className="mt-4 space-y-2 text-darkGray2">
                     {points.map((point) => (
                       <li key={point} className="flex gap-2">
                         <span aria-hidden="true" className="text-link">
                           •
                         </span>
-                        {point}
+                        {t(point)}
                       </li>
                     ))}
                   </ul>
