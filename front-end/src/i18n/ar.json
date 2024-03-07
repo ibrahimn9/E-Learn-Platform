@@ -245,5 +245,18 @@
   "Accounts added one by one or imported from CSV": "حسابات تُضاف واحدًا واحدًا أو تُستورد من ملف CSV",
   "Classes, groups and the teachers of each module": "الأقسام والأفواج وأساتذة كل مقياس",
   "Figures on accounts, content and weekly activity": "أرقام عن الحسابات والمحتوى والنشاط الأسبوعي",
-  "An activity log of every change": "سجل نشاط لكل تعديل"
+  "An activity log of every change": "سجل نشاط لكل تعديل",
+  "Built for a semester of real work": "مصمَّم لفصل دراسي حقيقي",
+  "Video lessons": "دروس بالفيديو",
+  "Uploads are converted for every browser; each student's progress is kept, and a video counts as watched at 90%.": "تُحوَّل الفيديوهات لتعمل على كل المتصفحات، ويُحفظ تقدّم كل طالب، ويُعدّ الفيديو مشاهَدًا عند 90%.",
+  "Fair quizzes": "اختبارات منصفة",
+  "Time windows, one attempt, questions and options shuffled for each student, answers reviewed after the deadline.": "فترات زمنية ومحاولة واحدة وأسئلة وخيارات مرتبة عشوائيًا لكل طالب، ومراجعة الإجابات بعد الموعد النهائي.",
+  "Grades in one place": "العلامات في مكان واحد",
+  "Quiz scores and homework grades add up to an average out of 20 for each student of the module.": "تُجمع نتائج الاختبارات وعلامات الواجبات في معدل من 20 لكل طالب في المقياس.",
+  "Nothing missed": "لا شيء يفوتك",
+  "Students hear about a new quiz, new homework or a grade in the app and by email.": "يُبلَّغ الطلاب باختبار أو واجب جديد أو بعلامة داخل التطبيق وعبر البريد.",
+  "Find anything": "اعثر على أي شيء",
+  "One search box across the modules, documents and videos each user can open.": "مربع بحث واحد في المقاييس والمستندات والفيديوهات التي يمكن لكل مستخدم فتحها.",
+  "Accountable": "قابل للمساءلة",
+  "Who added, changed or deleted an account, a group or a module, and when.": "من أضاف حسابًا أو فوجًا أو مقياسًا أو عدّله أو حذفه، ومتى."
 }

@@ -237,7 +237,7 @@ const Landing = () => {
         <section id="features" aria-labelledby="features-heading" className="py-20">
           <div className="mx-auto max-w-6xl px-6">
             <h2 id="features-heading" className="text-3xl font-bold text-primary">
-              Built for a semester of real work
+              {t("Built for a semester of real work")}
             </h2>
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {FEATURES.map(({ Icon, title, text }) => (
@@ -245,8 +245,8 @@ const Landing = () => {
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-blueState/10">
                     <Icon aria-hidden="true" className="text-2xl text-link" />
                   </span>
-                  <h3 className="mt-4 text-lg font-bold text-primary">{title}</h3>
-                  <p className="mt-2 text-darkGray2">{text}</p>
+                  <h3 className="mt-4 text-lg font-bold text-primary">{t(title)}</h3>
+                  <p className="mt-2 text-darkGray2">{t(text)}</p>
                 </li>
               ))}
             </ul>

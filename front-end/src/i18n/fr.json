@@ -245,5 +245,18 @@
   "Accounts added one by one or imported from CSV": "Des comptes ajoutés un par un ou importés depuis un CSV",
   "Classes, groups and the teachers of each module": "Les classes, les groupes et les enseignants de chaque module",
   "Figures on accounts, content and weekly activity": "Des chiffres sur les comptes, le contenu et l'activité de la semaine",
-  "An activity log of every change": "Un journal d'activité de chaque modification"
+  "An activity log of every change": "Un journal d'activité de chaque modification",
+  "Built for a semester of real work": "Pensé pour un vrai semestre de travail",
+  "Video lessons": "Cours en vidéo",
+  "Uploads are converted for every browser; each student's progress is kept, and a video counts as watched at 90%.": "Les vidéos sont converties pour tous les navigateurs ; la progression de chaque étudiant est conservée, et une vidéo compte comme vue à 90 %.",
+  "Fair quizzes": "Des quiz équitables",
+  "Time windows, one attempt, questions and options shuffled for each student, answers reviewed after the deadline.": "Créneaux horaires, une seule tentative, questions et options mélangées pour chaque étudiant, correction après la date limite.",
+  "Grades in one place": "Les notes au même endroit",
+  "Quiz scores and homework grades add up to an average out of 20 for each student of the module.": "Les scores des quiz et les notes des devoirs donnent une moyenne sur 20 pour chaque étudiant du module.",
+  "Nothing missed": "Rien n'est manqué",
+  "Students hear about a new quiz, new homework or a grade in the app and by email.": "Les étudiants sont prévenus d'un nouveau quiz, d'un nouveau devoir ou d'une note dans l'application et par e-mail.",
+  "Find anything": "Tout retrouver",
+  "One search box across the modules, documents and videos each user can open.": "Une seule recherche dans les modules, documents et vidéos que chaque utilisateur peut ouvrir.",
+  "Accountable": "Traçable",
+  "Who added, changed or deleted an account, a group or a module, and when.": "Qui a ajouté, modifié ou supprimé un compte, un groupe ou un module, et quand."
 }
