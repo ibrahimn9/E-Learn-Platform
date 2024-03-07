@@ -258,5 +258,14 @@
   "Find anything": "اعثر على أي شيء",
   "One search box across the modules, documents and videos each user can open.": "مربع بحث واحد في المقاييس والمستندات والفيديوهات التي يمكن لكل مستخدم فتحها.",
   "Accountable": "قابل للمساءلة",
-  "Who added, changed or deleted an account, a group or a module, and when.": "من أضاف حسابًا أو فوجًا أو مقياسًا أو عدّله أو حذفه، ومتى."
+  "Who added, changed or deleted an account, a group or a module, and when.": "من أضاف حسابًا أو فوجًا أو مقياسًا أو عدّله أو حذفه، ومتى.",
+  "How you get an account": "كيف تحصل على حساب",
+  "The school adds you": "المؤسسة تضيفك",
+  "An administrator creates your account or imports your class: there is no sign-up form.": "ينشئ المسؤول حسابك أو يستورد قسمك: لا توجد استمارة تسجيل.",
+  "You choose a password": "تختار كلمة مرور",
+  "The invitation email links to a page where you set it and confirm your address.": "يقودك بريد الدعوة إلى صفحة تعيّنها فيها وتؤكد بريدك.",
+  "Your modules are waiting": "مقاييسك بانتظارك",
+  "Students see the modules of their group; teachers see the modules they teach.": "يرى الطلاب مقاييس فوجهم، ويرى الأساتذة المقاييس التي يدرّسونها.",
+  "Already invited?": "تلقيت دعوة؟",
+  "or use “Forgot password” if the invitation has expired.": "أو استخدم «نسيت كلمة المرور» إذا انتهت صلاحية الدعوة."
 }

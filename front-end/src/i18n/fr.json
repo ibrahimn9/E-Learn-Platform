@@ -258,5 +258,14 @@
   "Find anything": "Tout retrouver",
   "One search box across the modules, documents and videos each user can open.": "Une seule recherche dans les modules, documents et vidéos que chaque utilisateur peut ouvrir.",
   "Accountable": "Traçable",
-  "Who added, changed or deleted an account, a group or a module, and when.": "Qui a ajouté, modifié ou supprimé un compte, un groupe ou un module, et quand."
+  "Who added, changed or deleted an account, a group or a module, and when.": "Qui a ajouté, modifié ou supprimé un compte, un groupe ou un module, et quand.",
+  "How you get an account": "Comment obtenir un compte",
+  "The school adds you": "L'école vous ajoute",
+  "An administrator creates your account or imports your class: there is no sign-up form.": "Un administrateur crée votre compte ou importe votre classe : il n'y a pas de formulaire d'inscription.",
+  "You choose a password": "Vous choisissez un mot de passe",
+  "The invitation email links to a page where you set it and confirm your address.": "L'e-mail d'invitation mène à une page où vous le définissez et confirmez votre adresse.",
+  "Your modules are waiting": "Vos modules vous attendent",
+  "Students see the modules of their group; teachers see the modules they teach.": "Les étudiants voient les modules de leur groupe ; les enseignants, ceux qu'ils enseignent.",
+  "Already invited?": "Déjà invité ?",
+  "or use “Forgot password” if the invitation has expired.": "ou utilisez « Mot de passe oublié » si l'invitation a expiré."
 }

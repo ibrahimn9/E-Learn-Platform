@@ -256,7 +256,7 @@ const Landing = () => {
         <section id="how-it-works" aria-labelledby="how-heading" className="bg-surface py-20">
           <div className="mx-auto max-w-6xl px-6">
             <h2 id="how-heading" className="text-3xl font-bold text-primary">
-              How you get an account
+              {t("How you get an account")}
             </h2>
             <ol className="mt-10 grid gap-6 md:grid-cols-3">
               {STEPS.map(({ title, text }, index) => (
@@ -268,18 +268,18 @@ const Landing = () => {
                     {index + 1}
                   </span>
                   <span>
-                    <span className="block text-lg font-bold text-primary">{title}</span>
-                    <span className="mt-1 block text-darkGray2">{text}</span>
+                    <span className="block text-lg font-bold text-primary">{t(title)}</span>
+                    <span className="mt-1 block text-darkGray2">{t(text)}</span>
                   </span>
                 </li>
               ))}
             </ol>
             <p className="mt-10 text-darkGray2">
-              Already invited?{" "}
+              {t("Already invited?")}{" "}
               <Link to="/auth" className="font-semibold text-link hover:underline">
-                Sign in
+                {t("Sign in")}
               </Link>{" "}
-              or use &ldquo;Forgot password&rdquo; if the invitation has expired.
+              {t("or use “Forgot password” if the invitation has expired.")}
             </p>
           </div>
         </section>
