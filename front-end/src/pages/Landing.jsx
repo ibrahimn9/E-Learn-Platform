@@ -1,4 +1,5 @@
 import { Link, Navigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { FaArrowRight, FaChalkboardTeacher } from "react-icons/fa";
 import {
   MdGrading,
@@ -149,6 +150,7 @@ const Preview = () => (
  * come about. Signed-in users go straight to their own home page.
  */
 const Landing = () => {
+  const { t } = useTranslation();
   const { authStatus, userData } = useStateContext();
 
   if (authStatus === "authenticated") {
@@ -163,17 +165,17 @@ const Landing = () => {
           alt="E-Learn"
           className="h-[44px] w-auto dark:brightness-0 dark:invert"
         />
-        <nav aria-label="Site" className="flex items-center gap-6">
+        <nav aria-label={t("Site")} className="flex items-center gap-6">
           <a href="#features" className="hidden sm:inline font-medium hover:text-link">
-            Features
+            {t("Features")}
           </a>
           <a href="#how-it-works" className="hidden sm:inline font-medium hover:text-link">
-            How it works
+            {t("How it works")}
           </a>
           <LanguageSelect />
           <ThemeToggle />
           <Link to="/auth" className={signInClass}>
-            Sign in
+            {t("Sign in")}
           </Link>
         </nav>
       </header>
@@ -181,25 +183,25 @@ const Landing = () => {
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-16 px-6 pb-20 pt-10 lg:grid-cols-2 lg:pt-16">
           <div>
-            <p className="font-semibold text-link">The learning platform of your school</p>
+            <p className="font-semibold text-link">{t("The learning platform of your school")}</p>
             <h1 className="mt-4 text-4xl font-bold leading-tight text-primary sm:text-5xl">
-              Courses, quizzes and homework, all in one place.
+              {t("Courses, quizzes and homework, all in one place.")}
             </h1>
             <p className="mt-6 max-w-xl text-lg text-darkGray2">
-              Teachers publish their chapters, videos and quizzes once. Students follow every module
-              of their group, hand in their work and get their marks. Administrators run the classes
-              and accounts.
+              {t(
+                "Teachers publish their chapters, videos and quizzes once. Students follow every module of their group, hand in their work and get their marks. Administrators run the classes and accounts."
+              )}
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link to="/auth" className={signInClass}>
-                Sign in to E-Learn
+                {t("Sign in to E-Learn")}
                 <FaArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
               </Link>
               <a
                 href="#how-it-works"
                 className="rounded-md px-5 py-2.5 font-semibold text-primary hover:bg-surface/60"
               >
-                No account yet?
+                {t("No account yet?")}
               </a>
             </div>
           </div>
