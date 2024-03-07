@@ -283,5 +283,7 @@
   "closes Friday at 18:00": "ferme vendredi à 18 h",
   "This page does not exist": "Cette page n'existe pas",
   "The link may be broken, or the page may have been removed.": "Le lien est peut-être cassé, ou la page a été supprimée.",
-  "Back to my home page": "Retour à mon accueil"
+  "Back to my home page": "Retour à mon accueil",
+  "You do not have access to this page": "Vous n'avez pas accès à cette page",
+  "This area is reserved for another role.": "Cet espace est réservé à un autre rôle."
 }

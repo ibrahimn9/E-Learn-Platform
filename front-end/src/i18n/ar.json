@@ -283,5 +283,7 @@
   "closes Friday at 18:00": "يُغلق يوم الجمعة على الساعة 18:00",
   "This page does not exist": "هذه الصفحة غير موجودة",
   "The link may be broken, or the page may have been removed.": "قد يكون الرابط معطّلًا أو أن الصفحة حُذفت.",
-  "Back to my home page": "العودة إلى صفحتي الرئيسية"
+  "Back to my home page": "العودة إلى صفحتي الرئيسية",
+  "You do not have access to this page": "ليس لديك صلاحية الوصول إلى هذه الصفحة",
+  "This area is reserved for another role.": "هذا القسم مخصص لدور آخر."
 }
