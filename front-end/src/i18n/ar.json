@@ -297,5 +297,17 @@
   "The notifications could not be loaded.": "تعذّر تحميل الإشعارات.",
   "Nothing yet. New quizzes, assignments and grades will show up here.": "لا شيء بعد. ستظهر هنا الاختبارات والواجبات والعلامات الجديدة.",
   "Unread:": "غير مقروء:",
-  "just now": "الآن"
+  "just now": "الآن",
+  "{{count}} classes_zero": "لا أقسام",
+  "{{count}} classes_one": "قسم واحد",
+  "{{count}} classes_two": "قسمان",
+  "{{count}} classes_few": "{{count}} أقسام",
+  "{{count}} classes_many": "{{count}} قسمًا",
+  "{{count}} classes_other": "{{count}} قسم",
+  "{{count}} cohorts_zero": "لا أفواج",
+  "{{count}} cohorts_one": "فوج واحد",
+  "{{count}} cohorts_two": "فوجان",
+  "{{count}} cohorts_few": "{{count}} أفواج",
+  "{{count}} cohorts_many": "{{count}} فوجًا",
+  "{{count}} cohorts_other": "{{count}} فوج"
 }

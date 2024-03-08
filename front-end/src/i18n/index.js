@@ -1,7 +1,9 @@
 /*
  * Translations. The English text is the key: `t("Sign in")` shows
  * "Sign in" until a catalogue has a translation, so a missing one never
- * shows a raw key. Plurals use the `_one` / `_other` suffixes of i18next.
+ * shows a raw key. Plurals use the suffixes of i18next (`_one`, `_other`,
+ * and for Arabic `_zero`, `_two`, `_few`, `_many`): the English catalogue
+ * holds only those.
  *
  * The language is the one picked last (localStorage), else the browser's,
  * else English.
@@ -9,6 +11,7 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
+import en from "./en.json";
 import fr from "./fr.json";
 import ar from "./ar.json";
 
@@ -25,7 +28,7 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: { en: { translation: {} }, fr: { translation: fr }, ar: { translation: ar } },
+    resources: { en: { translation: en }, fr: { translation: fr }, ar: { translation: ar } },
     supportedLngs: LANGUAGES.map((language) => language.code),
     fallbackLng: "en",
     // "fr-FR" and "fr-CA" read the French catalogue

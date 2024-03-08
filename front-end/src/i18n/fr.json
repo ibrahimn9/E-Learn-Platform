@@ -297,5 +297,9 @@
   "The notifications could not be loaded.": "Les notifications n'ont pas pu être chargées.",
   "Nothing yet. New quizzes, assignments and grades will show up here.": "Rien pour l'instant. Les nouveaux quiz, devoirs et notes apparaîtront ici.",
   "Unread:": "Non lue :",
-  "just now": "à l'instant"
+  "just now": "à l'instant",
+  "{{count}} classes_one": "{{count}} classe",
+  "{{count}} classes_other": "{{count}} classes",
+  "{{count}} cohorts_one": "{{count}} groupe",
+  "{{count}} cohorts_other": "{{count}} groupes"
 }

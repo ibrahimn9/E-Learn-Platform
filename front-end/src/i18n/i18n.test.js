@@ -33,3 +33,14 @@ describe("Arabic", () => {
     expect(document.documentElement.dir).toBe("ltr");
   });
 });
+
+describe("plurals", () => {
+  it("follow the rules of each language", async () => {
+    expect(i18n.t("{{count}} classes", { count: 1 })).toBe("1 class");
+    expect(i18n.t("{{count}} classes", { count: 3 })).toBe("3 classes");
+    await i18n.changeLanguage("ar");
+    expect(i18n.t("{{count}} classes", { count: 2 })).toBe("قسمان");
+    expect(i18n.t("{{count}} classes", { count: 5 })).toBe("5 أقسام");
+    await i18n.changeLanguage("en");
+  });
+});

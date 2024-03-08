@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import images from "../../constants/images";
 import PercentageCircle from "../../components/PercentageCircle";
 import BarChart from "../../components/BarChart";
@@ -5,8 +6,6 @@ import ActivityChart from "../../components/dashboard/ActivityChart";
 import StatCard from "../../components/dashboard/StatCard";
 import QueryState from "../../components/ui/QueryState";
 import { useStats } from "../../queries";
-
-const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 
 /** Videos still being converted or that failed, next to the ready ones. */
 const videoHint = ({ processing, failed }) =>
@@ -16,6 +15,7 @@ const videoHint = ({ processing, failed }) =>
 
 /** Platform figures, all counted by the server (GET /stats). */
 const Dashboard = () => {
+  const { t } = useTranslation();
   const stats = useStats();
 
   return (
@@ -47,8 +47,8 @@ const Dashboard = () => {
                       label="Modules"
                       value={content.modules}
                       hint={[
-                        plural(content.classes, "class", "classes"),
-                        plural(content.cohorts, "cohort", "cohorts"),
+                        t("{{count}} classes", { count: content.classes }),
+                        t("{{count}} cohorts", { count: content.cohorts }),
                       ].join(", ")}
                       icon={images.courseIcon}
                     />
