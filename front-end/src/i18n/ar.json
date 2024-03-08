@@ -286,5 +286,9 @@
   "Back to my home page": "العودة إلى صفحتي الرئيسية",
   "You do not have access to this page": "ليس لديك صلاحية الوصول إلى هذه الصفحة",
   "This area is reserved for another role.": "هذا القسم مخصص لدور آخر.",
-  "Loading...": "جارٍ التحميل..."
+  "Loading...": "جارٍ التحميل...",
+  "Something went wrong": "حدث خطأ ما",
+  "This page hit an unexpected error. Reloading usually fixes it; if it keeps happening, please tell your administrator what you were doing.": "واجهت هذه الصفحة خطأً غير متوقع. عادةً ما تحل إعادة التحميل المشكلة؛ وإن تكرر الأمر فأخبر المسؤول بما كنت تفعله.",
+  "Reload the page": "إعادة تحميل الصفحة",
+  "Go to the start page": "الذهاب إلى صفحة البداية"
 }

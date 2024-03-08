@@ -286,5 +286,9 @@
   "Back to my home page": "Retour à mon accueil",
   "You do not have access to this page": "Vous n'avez pas accès à cette page",
   "This area is reserved for another role.": "Cet espace est réservé à un autre rôle.",
-  "Loading...": "Chargement..."
+  "Loading...": "Chargement...",
+  "Something went wrong": "Une erreur s'est produite",
+  "This page hit an unexpected error. Reloading usually fixes it; if it keeps happening, please tell your administrator what you were doing.": "Cette page a rencontré une erreur inattendue. Recharger la page suffit en général ; si cela se reproduit, dites à votre administrateur ce que vous faisiez.",
+  "Reload the page": "Recharger la page",
+  "Go to the start page": "Aller à l'accueil"
 }
