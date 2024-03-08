@@ -30,9 +30,9 @@ export const nowLocalInput = () => {
 /** A `datetime-local` value (no time zone) as the absolute instant the API expects. */
 export const localInputToIso = (value) => new Date(value).toISOString();
 
-/** A week named by its Monday: "2024-02-19" → "19 Feb". */
+/** A week named by its Monday: "2024-02-19" → "19 Feb", in the interface's language. */
 export const weekLabel = (week) =>
-  new Date(`${week}T00:00:00Z`).toLocaleDateString("en-GB", {
+  new Date(`${week}T00:00:00Z`).toLocaleDateString(uiLocale(), {
     day: "numeric",
     month: "short",
     timeZone: "UTC",
