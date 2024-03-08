@@ -48,12 +48,12 @@ const UNITS = [
   ["minute", 60],
 ];
 
-/** "just now", "5 minutes ago", "yesterday", "3 weeks ago". */
+/** "just now", "5 minutes ago", "yesterday", "3 weeks ago", in the interface's language. */
 export const timeAgo = (date, now = new Date()) => {
   const seconds = Math.round((new Date(date).getTime() - now.getTime()) / 1000);
-  const format = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  const format = new Intl.RelativeTimeFormat(uiLocale(), { numeric: "auto" });
   for (const [unit, size] of UNITS) {
     if (Math.abs(seconds) >= size) return format.format(Math.trunc(seconds / size), unit);
   }
-  return "just now";
+  return i18n.t("just now");
 };
