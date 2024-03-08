@@ -8,6 +8,7 @@ import AddQuizModal from "../../components/teacher/AddQuizModal";
 import QuizQuestionsModal from "../../components/teacher/QuizQuestionsModal";
 import { keys, useTeacherModules } from "../../queries";
 import useCurrentUser from "../../hooks/useCurrentUser";
+import { formatDate } from "../../utils/datetime";
 
 /** Teacher: the quizzes of each module; the editor creates quizzes and questions. */
 const CreateQuiz = () => {
@@ -44,7 +45,7 @@ const CreateQuiz = () => {
                       >
                         <h2 className="pt-2 font-medium text-xl">{quiz.quizName}</h2>
                         <div className="py-2 flex w-full items-center justify-between text-gray text-sm">
-                          <p>Deadline: {new Date(quiz.timeEnd).toLocaleDateString()}</p>
+                          <p>Deadline: {formatDate(quiz.timeEnd)}</p>
                           <p>Duration: {Math.floor(quiz.duration)} min</p>
                         </div>
                         <div className="flex justify-between items-center gap-3">

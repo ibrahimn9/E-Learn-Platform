@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { MdDeleteOutline } from "react-icons/md";
 import { fileUrl } from "../../services/http";
+import { formatDateTime } from "../../utils/datetime";
 
 const actionClass =
   "flex-1 flex justify-center items-center text-sm py-2 bg-blueState text-white rounded-md font-medium hover:opacity-90";
@@ -26,9 +27,7 @@ const AssignmentCard = ({ assignment, canDelete, onDelete }) => {
       </div>
       <p className="text-gray text-sm">
         {closed ? "Closed on " : "Due "}
-        <time dateTime={deadline.toISOString()}>
-          {deadline.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}
-        </time>
+        <time dateTime={deadline.toISOString()}>{formatDateTime(deadline)}</time>
       </p>
       <div className="flex justify-between items-center gap-3">
         <a

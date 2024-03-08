@@ -4,11 +4,12 @@ import ProgressBar from "../ui/ProgressBar";
 import QueryState from "../ui/QueryState";
 import { SkeletonCards } from "../ui/Skeleton";
 import { useTeacherDashboard } from "../../queries";
+import { formatDateTime } from "../../utils/datetime";
 
 const percentText = (value) => (value === null ? "No data yet" : `${value}%`);
 
 const deadline = (value) =>
-  new Date(value).toLocaleString(undefined, {
+  formatDateTime(value, {
     weekday: "short",
     day: "numeric",
     month: "short",
