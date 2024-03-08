@@ -1,3 +1,25 @@
+import i18n from "../i18n";
+
+/** The locale of the interface, for dates and numbers: "en-GB", "fr-FR" or "ar-DZ" (Latin digits). */
+export const uiLocale = () =>
+  ({ en: "en-GB", fr: "fr-FR", ar: "ar-DZ" })[i18n.resolvedLanguage] ?? "en-GB";
+
+/**
+ * "20 Feb 2024, 09:30" in the interface's language.
+ * @param {string | number | Date} value
+ * @param {Intl.DateTimeFormatOptions} [options]
+ */
+export const formatDateTime = (value, options = { dateStyle: "medium", timeStyle: "short" }) =>
+  new Date(value).toLocaleString(uiLocale(), options);
+
+/**
+ * "20 Feb 2024" in the interface's language.
+ * @param {string | number | Date} value
+ * @param {Intl.DateTimeFormatOptions} [options]
+ */
+export const formatDate = (value, options = { dateStyle: "medium" }) =>
+  new Date(value).toLocaleDateString(uiLocale(), options);
+
 /** Now as a `datetime-local` value (local time, to the minute), e.g. for a `min`. */
 export const nowLocalInput = () => {
   const now = new Date();

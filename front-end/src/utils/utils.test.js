@@ -1,7 +1,16 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { toast } from "sonner";
 import { errorMessage, fieldErrors } from "./apiError";
-import { localInputToIso, nowLocalInput, timeAgo, weekLabel } from "./datetime";
+import i18n from "../i18n";
+import {
+  formatDate,
+  formatDateTime,
+  localInputToIso,
+  nowLocalInput,
+  timeAgo,
+  uiLocale,
+  weekLabel,
+} from "./datetime";
 import { formatDuration, formatTime } from "./format";
 import { homePath } from "./home";
 import { notifyError, notifySuccess } from "./notify";
@@ -142,5 +151,25 @@ describe("notifications", () => {
   it("shows the server's error message", () => {
     notifyError(rejected(403, { message: "Not your module" }), "Could not delete");
     expect(toast.error).toHaveBeenLastCalledWith("Not your module");
+  });
+});
+
+describe("dates in the interface's language", () => {
+  const date = new Date(2024, 1, 20, 9, 30);
+
+  it("uses British English by default", () => {
+    expect(uiLocale()).toBe("en-GB");
+    expect(formatDate(date)).toBe("20 Feb 2024");
+    expect(formatDateTime(date)).toBe("20 Feb 2024, 09:30");
+  });
+
+  it("follows the chosen language", async () => {
+    await i18n.changeLanguage("fr");
+    expect(uiLocale()).toBe("fr-FR");
+    expect(formatDate(date)).toBe("20 févr. 2024");
+    await i18n.changeLanguage("ar");
+    // Algerian Arabic keeps Latin digits
+    expect(formatDate(date)).toMatch(/20/);
+    await i18n.changeLanguage("en");
   });
 });
