@@ -7,15 +7,12 @@ import { TableStatus } from "../../components/ui/QueryState";
 import useDebounced from "../../hooks/useDebounced";
 import { useAuditLog } from "../../queries";
 import { ENTITY_TYPES, actionLabel, actionsOf, auditLogParams } from "../../utils/auditLog";
-import { timeAgo } from "../../utils/datetime";
+import { formatDateTime, timeAgo } from "../../utils/datetime";
 
 const NO_FILTERS = { entityType: null, action: null, from: "", to: "" };
 
 const dateInputClass =
   "h-[35px] px-3 border-s border-line bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-blueState";
-
-const formatWhen = (date) =>
-  new Date(date).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
 
 /** Admin: who added, changed or deleted which account, cohort, class or module, and when. */
 const ActivityLog = () => {
@@ -126,7 +123,7 @@ const ActivityLog = () => {
               <tr key={entry.id} className="border-t border-gray5 align-top text-start">
                 <td className="p-3">
                   <time dateTime={entry.createdAt} title={timeAgo(entry.createdAt)}>
-                    {formatWhen(entry.createdAt)}
+                    {formatDateTime(entry.createdAt)}
                   </time>
                 </td>
                 <td className="p-3">{entry.actorName}</td>
