@@ -290,5 +290,11 @@
   "Something went wrong": "Une erreur s'est produite",
   "This page hit an unexpected error. Reloading usually fixes it; if it keeps happening, please tell your administrator what you were doing.": "Cette page a rencontré une erreur inattendue. Recharger la page suffit en général ; si cela se reproduit, dites à votre administrateur ce que vous faisiez.",
   "Reload the page": "Recharger la page",
-  "Go to the start page": "Aller à l'accueil"
+  "Go to the start page": "Aller à l'accueil",
+  "The notifications could not be marked as read.": "Les notifications n'ont pas pu être marquées comme lues.",
+  "Notifications, {{count}} unread": "Notifications, {{count}} non lues",
+  "Mark all as read": "Tout marquer comme lu",
+  "The notifications could not be loaded.": "Les notifications n'ont pas pu être chargées.",
+  "Nothing yet. New quizzes, assignments and grades will show up here.": "Rien pour l'instant. Les nouveaux quiz, devoirs et notes apparaîtront ici.",
+  "Unread:": "Non lue :"
 }
