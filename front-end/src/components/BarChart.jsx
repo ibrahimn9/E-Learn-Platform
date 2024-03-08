@@ -1,8 +1,7 @@
 import "chart.js/auto"; // registers every chart type and scale
 import { Bar } from "react-chartjs-2";
+import { useTranslation } from "react-i18next";
 import ChartFigure from "./dashboard/ChartFigure";
-
-const TITLE = "Student accounts by class";
 
 const options = {
   maintainAspectRatio: false,
@@ -18,15 +17,16 @@ const options = {
  * server's `classes` figures ({ name, specialty, students, verified }).
  */
 const BarChart = ({ classes = [], className = "" }) => {
+  const { t } = useTranslation();
   const labels = classes.map((cls) => `${cls.name} ${cls.specialty}`);
   const active = classes.map((cls) => cls.verified);
   const inactive = classes.map((cls) => cls.students - cls.verified);
   const data = {
     labels,
     datasets: [
-      { label: "Activated", data: active, backgroundColor: "#2E86FB", maxBarThickness: 48 },
+      { label: t("Activated"), data: active, backgroundColor: "#2E86FB", maxBarThickness: 48 },
       {
-        label: "Not activated yet",
+        label: t("Not activated yet"),
         data: inactive,
         backgroundColor: "#FFD700",
         maxBarThickness: 48,
@@ -36,9 +36,9 @@ const BarChart = ({ classes = [], className = "" }) => {
 
   return (
     <ChartFigure
-      title={TITLE}
+      title={t("Student accounts by class")}
       className={className}
-      columns={["Class", "Activated", "Not activated yet"]}
+      columns={[t("Class"), t("Activated"), t("Not activated yet")]}
       rows={labels.map((label, i) => [label, active[i], inactive[i]])}
     >
       {(a11y) => <Bar data={data} options={options} {...a11y} />}

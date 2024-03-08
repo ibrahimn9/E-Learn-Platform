@@ -314,5 +314,9 @@
   "Chapters": "Chapitres",
   "Documents": "Documents",
   "Videos": "Vidéos",
-  "Quizzes": "Quiz"
+  "Quizzes": "Quiz",
+  "Activated": "Activés",
+  "Not activated yet": "Pas encore activés",
+  "Student accounts by class": "Comptes étudiants par classe",
+  "Class": "Classe"
 }

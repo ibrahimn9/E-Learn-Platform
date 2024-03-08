@@ -322,5 +322,9 @@
   "Chapters": "الفصول",
   "Documents": "المستندات",
   "Videos": "الفيديوهات",
-  "Quizzes": "الاختبارات"
+  "Quizzes": "الاختبارات",
+  "Activated": "مفعّلة",
+  "Not activated yet": "غير مفعّلة بعد",
+  "Student accounts by class": "حسابات الطلاب حسب القسم",
+  "Class": "القسم"
 }
