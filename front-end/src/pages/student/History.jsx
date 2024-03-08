@@ -4,9 +4,9 @@ import { useStudentHistory } from "../../queries";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { gradeLabel } from "../../forms/schemas";
+import { formatDate, formatDateTime } from "../../utils/datetime";
 
-const monthOf = (date) =>
-  new Date(date).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+const monthOf = (date) => formatDate(date, { month: "long", year: "numeric" });
 
 /** The items grouped by month, in the order they come (newest first). */
 const byMonth = (items) => {
@@ -64,7 +64,7 @@ const Entry = ({ item, studentId }) => {
         </div>
         <p className="text-sm text-gray">
           {isQuiz ? "Quiz taken" : "Handed in"} on{" "}
-          <time dateTime={item.date}>{new Date(item.date).toLocaleString()}</time> ·{" "}
+          <time dateTime={item.date}>{formatDateTime(item.date)}</time> ·{" "}
           <Link
             to={`/student/${studentId}/modules/${item.moduleId}/${tab}`}
             className="text-link hover:underline"

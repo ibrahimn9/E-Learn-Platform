@@ -5,6 +5,7 @@ import { EmptyState } from "./ui/QueryState";
 import { fileUrl } from "../services/http";
 import { gradeLabel } from "../forms/schemas";
 import SubmitWorkModal from "./student/SubmitWorkModal";
+import { formatDate } from "../utils/datetime";
 
 const actionClass =
   "w-full flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium hover:opacity-[0.8]";
@@ -37,7 +38,7 @@ const AssignmentDetail = ({ assignments = [] }) => {
               <h2 className="pt-2 font-medium text-xl">{assignment.name}</h2>
               <div className="py-2 text-gray text-sm">
                 <div className="flex justify-between items-center gap-2">
-                  <p>Deadline: {new Date(assignment.timeEnd).toLocaleDateString()}</p>
+                  <p>Deadline: {formatDate(assignment.timeEnd)}</p>
                   <p>
                     Status:{" "}
                     {submitted ? (

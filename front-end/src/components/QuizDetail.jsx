@@ -9,6 +9,7 @@ import { errorMessage } from "../utils/apiError";
 import { formatTime } from "../utils/format";
 import { notifyError, notifySuccess } from "../utils/notify";
 import QuizReviewModal from "./quiz/QuizReviewModal";
+import { formatDateTime } from "../utils/datetime";
 
 /** One question, answered the way its type asks: ticks, one choice, or a typed answer. */
 const AnswerField = ({ question, chosen = [], text = "", onToggle, onPick, onType }) => {
@@ -185,7 +186,7 @@ const QuizDetail = ({ quiz = [] }) => {
                 </p>
                 <div className="flex w-full items-center justify-between">
                   <p className="text-red-700 dark:text-red-300 text-sm">
-                    Deadline: {item.timeEnd ? new Date(item.timeEnd).toLocaleString() : "none"}
+                    Deadline: {item.timeEnd ? formatDateTime(item.timeEnd) : "none"}
                   </p>
                   <p className="text-gray text-sm">
                     Duration: {item.duration ? `${Math.floor(item.duration)} min` : "unlimited"}

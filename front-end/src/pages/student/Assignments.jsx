@@ -3,8 +3,9 @@ import { useMyAssignments } from "../../queries";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { gradeLabel } from "../../forms/schemas";
+import { formatDateTime } from "../../utils/datetime";
 
-const formatDate = (value) => (value ? new Date(value).toLocaleString() : "No deadline");
+const formatDate = (value) => (value ? formatDateTime(value) : "No deadline");
 
 /** Status label of one assignment for the student. */
 const statusOf = (item) => {

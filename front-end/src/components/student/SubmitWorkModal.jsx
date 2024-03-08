@@ -9,9 +9,9 @@ import Modal from "../ui/Modal";
 import Alert from "../ui/Alert";
 import Button from "../ui/Button";
 import FileField from "../ui/FileField";
+import { formatDateTime } from "../../utils/datetime";
 
-const formatDeadline = (date) =>
-  date.toLocaleString(undefined, { dateStyle: "full", timeStyle: "short" });
+const formatDeadline = (date) => formatDateTime(date, { dateStyle: "full", timeStyle: "short" });
 
 /** An assignment's instructions and statement, and the form to hand in one's work. */
 const SubmitWorkModal = ({ assignment, onClose, onSubmitted }) => {
