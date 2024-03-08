@@ -309,5 +309,18 @@
   "{{count}} cohorts_two": "فوجان",
   "{{count}} cohorts_few": "{{count}} أفواج",
   "{{count}} cohorts_many": "{{count}} فوجًا",
-  "{{count}} cohorts_other": "{{count}} فوج"
+  "{{count}} cohorts_other": "{{count}} فوج",
+  "{{number}} processing": "{{number}} قيد المعالجة",
+  "{{number}} failed": "{{number}} فشلت",
+  "The figures could not be loaded.": "تعذّر تحميل الأرقام.",
+  "Accounts": "الحسابات",
+  "Accounts not activated": "حسابات غير مفعّلة",
+  "Waiting for the first sign-in": "بانتظار أول تسجيل دخول",
+  "Activated accounts": "الحسابات المفعّلة",
+  "{{active}} of {{total}} accounts": "{{active}} من أصل {{total}} حساب",
+  "Course content": "محتوى الدروس",
+  "Chapters": "الفصول",
+  "Documents": "المستندات",
+  "Videos": "الفيديوهات",
+  "Quizzes": "الاختبارات"
 }

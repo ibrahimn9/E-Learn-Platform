@@ -8,8 +8,11 @@ import QueryState from "../../components/ui/QueryState";
 import { useStats } from "../../queries";
 
 /** Videos still being converted or that failed, next to the ready ones. */
-const videoHint = ({ processing, failed }) =>
-  [processing && `${processing} processing`, failed && `${failed} failed`]
+const videoHint = (t, { processing, failed }) =>
+  [
+    processing && t("{{number}} processing", { number: processing }),
+    failed && t("{{number}} failed", { number: failed }),
+  ]
     .filter(Boolean)
     .join(", ") || undefined;
 
@@ -21,8 +24,8 @@ const Dashboard = () => {
   return (
     <div className="bg-page">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold text-primary mb-8">Dashboard</h1>
-        <QueryState query={stats} errorText="The figures could not be loaded.">
+        <h1 className="text-3xl font-bold text-primary mb-8">{t("Dashboard")}</h1>
+        <QueryState query={stats} errorText={t("The figures could not be loaded.")}>
           {({ accounts, content, classes, activity }) => {
             const total = accounts.students + accounts.teachers + accounts.admins;
             const activated = total > 0 ? ((total - accounts.pending) * 100) / total : 0;
@@ -30,21 +33,21 @@ const Dashboard = () => {
               <>
                 <section aria-labelledby="accounts-heading">
                   <h2 id="accounts-heading" className="sr-only">
-                    Accounts
+                    {t("Accounts")}
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <StatCard
-                      label="Students"
+                      label={t("Students")}
                       value={accounts.students}
                       icon={images.studentIcon}
                     />
                     <StatCard
-                      label="Teachers"
+                      label={t("Teachers")}
                       value={accounts.teachers}
                       icon={images.teacherIcon}
                     />
                     <StatCard
-                      label="Modules"
+                      label={t("Modules")}
                       value={content.modules}
                       hint={[
                         t("{{count}} classes", { count: content.classes }),
@@ -53,9 +56,9 @@ const Dashboard = () => {
                       icon={images.courseIcon}
                     />
                     <StatCard
-                      label="Accounts not activated"
+                      label={t("Accounts not activated")}
                       value={accounts.pending}
-                      hint="Waiting for the first sign-in"
+                      hint={t("Waiting for the first sign-in")}
                     />
                   </div>
                 </section>
@@ -63,7 +66,9 @@ const Dashboard = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-8">
                   <BarChart classes={classes} className="lg:col-span-3" />
                   <div className="bg-surface p-4 rounded-lg shadow-md flex flex-col items-center">
-                    <p className="self-start text-primary font-semibold">Activated accounts</p>
+                    <p className="self-start text-primary font-semibold">
+                      {t("Activated accounts")}
+                    </p>
                     <div className="my-auto py-6">
                       <PercentageCircle
                         circleSize={120}
@@ -77,26 +82,29 @@ const Dashboard = () => {
                       />
                     </div>
                     <p className="text-gray text-sm">
-                      {total - accounts.pending} of {total} accounts
+                      {t("{{active}} of {{total}} accounts", {
+                        active: total - accounts.pending,
+                        total,
+                      })}
                     </p>
                   </div>
                 </div>
 
                 <section className="mt-8" aria-labelledby="content-heading">
                   <h2 id="content-heading" className="text-xl font-semibold text-primary mb-4">
-                    Course content
+                    {t("Course content")}
                   </h2>
                   <div className="grid grid-cols-2 lg:grid-cols-6 gap-6">
-                    <StatCard label="Chapters" value={content.chapters} />
-                    <StatCard label="Documents" value={content.documents} />
+                    <StatCard label={t("Chapters")} value={content.chapters} />
+                    <StatCard label={t("Documents")} value={content.documents} />
                     <StatCard
-                      label="Videos"
+                      label={t("Videos")}
                       value={content.videos.ready}
-                      hint={videoHint(content.videos)}
+                      hint={videoHint(t, content.videos)}
                     />
-                    <StatCard label="Resources" value={content.resources} />
-                    <StatCard label="Quizzes" value={content.quizzes} />
-                    <StatCard label="Assignments" value={content.assignments} />
+                    <StatCard label={t("Resources")} value={content.resources} />
+                    <StatCard label={t("Quizzes")} value={content.quizzes} />
+                    <StatCard label={t("Assignments")} value={content.assignments} />
                   </div>
                 </section>
 

@@ -301,5 +301,18 @@
   "{{count}} classes_one": "{{count}} classe",
   "{{count}} classes_other": "{{count}} classes",
   "{{count}} cohorts_one": "{{count}} groupe",
-  "{{count}} cohorts_other": "{{count}} groupes"
+  "{{count}} cohorts_other": "{{count}} groupes",
+  "{{number}} processing": "{{number}} en cours de traitement",
+  "{{number}} failed": "{{number}} en échec",
+  "The figures could not be loaded.": "Les chiffres n'ont pas pu être chargés.",
+  "Accounts": "Comptes",
+  "Accounts not activated": "Comptes non activés",
+  "Waiting for the first sign-in": "En attente de la première connexion",
+  "Activated accounts": "Comptes activés",
+  "{{active}} of {{total}} accounts": "{{active}} comptes sur {{total}}",
+  "Course content": "Contenu des cours",
+  "Chapters": "Chapitres",
+  "Documents": "Documents",
+  "Videos": "Vidéos",
+  "Quizzes": "Quiz"
 }
