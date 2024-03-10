@@ -353,5 +353,7 @@
   "No student yet: add one or import a CSV file.": "لا يوجد طلاب بعد: أضف طالبًا أو استورد ملف CSV.",
   "Student": "الطالب",
   "Year": "السنة",
-  "Actions": "الإجراءات"
+  "Actions": "الإجراءات",
+  "Students Management": "إدارة الطلاب",
+  "Add student": "إضافة طالب"
 }

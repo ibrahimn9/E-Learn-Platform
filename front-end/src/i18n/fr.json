@@ -345,5 +345,7 @@
   "No student yet: add one or import a CSV file.": "Aucun étudiant pour l'instant : ajoutez-en un ou importez un fichier CSV.",
   "Student": "Étudiant",
   "Year": "Année",
-  "Actions": "Actions"
+  "Actions": "Actions",
+  "Students Management": "Gestion des étudiants",
+  "Add student": "Ajouter un étudiant"
 }
