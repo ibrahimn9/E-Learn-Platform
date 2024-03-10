@@ -339,5 +339,19 @@
   "Manage cohorts": "إدارة الأفواج",
   "Create groups and assign teachers": "أنشئ أفواجًا وعيّن الأساتذة",
   "Manage modules": "إدارة المقاييس",
-  "Create modules, pick editors and teachers": "أنشئ مقاييس واختر المحررين والأساتذة"
+  "Create modules, pick editors and teachers": "أنشئ مقاييس واختر المحررين والأساتذة",
+  "Delete {{name}}?": "حذف {{name}}؟",
+  "Their account, quiz results and submissions are deleted.": "سيُحذف حسابه ونتائج اختباراته وتسليماته.",
+  "Student deleted": "تم حذف الطالب",
+  "The student could not be deleted.": "تعذّر حذف الطالب.",
+  "Search student name": "البحث عن طالب",
+  "Status": "الحالة",
+  "Group": "الفوج",
+  "Active": "مفعّل",
+  "Inactive": "غير مفعّل",
+  "No student matches the current filters.": "لا يوجد طالب يطابق عوامل التصفية.",
+  "No student yet: add one or import a CSV file.": "لا يوجد طلاب بعد: أضف طالبًا أو استورد ملف CSV.",
+  "Student": "الطالب",
+  "Year": "السنة",
+  "Actions": "الإجراءات"
 }

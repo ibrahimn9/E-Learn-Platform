@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { keys, useClasses, useCohorts, useUsers } from "../queries";
 import admin from "../services/admin";
 import { notifyError, notifySuccess } from "../utils/notify";
@@ -27,6 +28,7 @@ const inClass = (cohort, cls) =>
 
 /** The admin's list of students, with filters, search, pagination, edit and delete. */
 const StudentTable = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const confirm = useConfirm();
   const studentsQuery = useUsers("student");
@@ -61,16 +63,16 @@ const StudentTable = () => {
 
   const remove = async (student) => {
     const confirmed = await confirm({
-      title: `Delete ${student.fullName}?`,
-      message: "Their account, quiz results and submissions are deleted.",
+      title: t("Delete {{name}}?", { name: student.fullName }),
+      message: t("Their account, quiz results and submissions are deleted."),
     });
     if (!confirmed) return;
     try {
       const response = await admin.deleteStudentById(student.id);
-      notifySuccess(response.data?.message, "Student deleted");
+      notifySuccess(response.data?.message, t("Student deleted"));
       refreshStudents();
     } catch (error) {
-      notifyError(error, "The student could not be deleted.");
+      notifyError(error, t("The student could not be deleted."));
     }
   };
 
@@ -80,7 +82,7 @@ const StudentTable = () => {
         onReset={() => setFilters(NO_FILTERS)}
         search={
           <SearchInput
-            label="Search student name"
+            label={t("Search student name")}
             value={search}
             onChange={(value) => {
               setSearch(value);
@@ -90,20 +92,20 @@ const StudentTable = () => {
         }
       >
         <SelectMenu
-          label="Status"
-          options={STATUS_OPTIONS}
+          label={t("Status")}
+          options={STATUS_OPTIONS.map((option) => ({ ...option, label: t(option.label) }))}
           value={filters.status}
           onChange={setFilter("status")}
         />
         <SelectMenu
-          label="Class"
+          label={t("Class")}
           multiple
           options={classes.map((cls) => ({ value: cls.id, label: classLabel(cls) }))}
           value={filters.classes}
           onChange={setFilter("classes")}
         />
         <SelectMenu
-          label="Group"
+          label={t("Group")}
           multiple
           options={cohortOptions.map((cohort) => ({
             value: cohort.id,
@@ -121,22 +123,22 @@ const StudentTable = () => {
           <thead>
             <tr>
               <th scope="col" className="p-2">
-                Student
+                {t("Student")}
               </th>
               <th scope="col" className="p-2">
-                Email
+                {t("Email")}
               </th>
               <th scope="col" className="p-2">
-                Status
+                {t("Status")}
               </th>
               <th scope="col" className="p-2">
-                Year
+                {t("Year")}
               </th>
               <th scope="col" className="p-2">
-                Group
+                {t("Group")}
               </th>
               <th scope="col" className="p-2">
-                Actions
+                {t("Actions")}
               </th>
             </tr>
           </thead>
@@ -147,7 +149,7 @@ const StudentTable = () => {
                 <tr key={student.id} className="text-center">
                   <td className="p-4">{student.fullName}</td>
                   <td className="p-4 break-words">{student.email}</td>
-                  <td className="p-4">{student.isVerified === 1 ? "Active" : "Inactive"}</td>
+                  <td className="p-4">{student.isVerified === 1 ? t("Active") : t("Inactive")}</td>
                   <td className="p-4">{cohort?.name ?? "—"}</td>
                   <td className="p-4">{cohort?.groupNumber ?? "—"}</td>
                   <td className="p-4">
@@ -166,8 +168,8 @@ const StudentTable = () => {
               isEmpty={!pageItems.length}
               emptyText={
                 students.length
-                  ? "No student matches the current filters."
-                  : "No student yet: add one or import a CSV file."
+                  ? t("No student matches the current filters.")
+                  : t("No student yet: add one or import a CSV file.")
               }
             />
           </tbody>

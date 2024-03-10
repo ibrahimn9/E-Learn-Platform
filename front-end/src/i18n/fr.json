@@ -331,5 +331,19 @@
   "Manage cohorts": "Gérer les groupes",
   "Create groups and assign teachers": "Créez des groupes et attribuez des enseignants",
   "Manage modules": "Gérer les modules",
-  "Create modules, pick editors and teachers": "Créez des modules, choisissez éditeurs et enseignants"
+  "Create modules, pick editors and teachers": "Créez des modules, choisissez éditeurs et enseignants",
+  "Delete {{name}}?": "Supprimer {{name}} ?",
+  "Their account, quiz results and submissions are deleted.": "Son compte, ses résultats de quiz et ses rendus sont supprimés.",
+  "Student deleted": "Étudiant supprimé",
+  "The student could not be deleted.": "L'étudiant n'a pas pu être supprimé.",
+  "Search student name": "Rechercher un étudiant",
+  "Status": "Statut",
+  "Group": "Groupe",
+  "Active": "Actif",
+  "Inactive": "Inactif",
+  "No student matches the current filters.": "Aucun étudiant ne correspond aux filtres.",
+  "No student yet: add one or import a CSV file.": "Aucun étudiant pour l'instant : ajoutez-en un ou importez un fichier CSV.",
+  "Student": "Étudiant",
+  "Year": "Année",
+  "Actions": "Actions"
 }
