@@ -347,5 +347,8 @@
   "Year": "Année",
   "Actions": "Actions",
   "Students Management": "Gestion des étudiants",
-  "Add student": "Ajouter un étudiant"
+  "Add student": "Ajouter un étudiant",
+  "The file could not be imported.": "Le fichier n'a pas pu être importé.",
+  "Importing...": "Import...",
+  "Import CSV file": "Importer un fichier CSV"
 }

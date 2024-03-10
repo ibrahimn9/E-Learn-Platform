@@ -355,5 +355,8 @@
   "Year": "السنة",
   "Actions": "الإجراءات",
   "Students Management": "إدارة الطلاب",
-  "Add student": "إضافة طالب"
+  "Add student": "إضافة طالب",
+  "The file could not be imported.": "تعذّر استيراد الملف.",
+  "Importing...": "جارٍ الاستيراد...",
+  "Import CSV file": "استيراد ملف CSV"
 }

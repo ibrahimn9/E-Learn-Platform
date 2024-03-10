@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import images from "../constants/images";
 import { notifyError, notifySuccess } from "../utils/notify";
 
@@ -7,6 +8,7 @@ import { notifyError, notifySuccess } from "../utils/notify";
  * cleared afterwards, so the same file can be picked again once fixed.
  */
 const ImportCsvButton = ({ upload, onImported }) => {
+  const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
 
   const importFile = async (event) => {
@@ -21,7 +23,7 @@ const ImportCsvButton = ({ upload, onImported }) => {
       notifySuccess(response.data.message);
       onImported();
     } catch (error) {
-      notifyError(error, "The file could not be imported.");
+      notifyError(error, t("The file could not be imported."));
     } finally {
       setBusy(false);
     }
@@ -36,7 +38,7 @@ const ImportCsvButton = ({ upload, onImported }) => {
       }`}
     >
       <img src={images.uploadIcon} alt="" />
-      {busy ? "Importing..." : "Import CSV file"}
+      {busy ? t("Importing...") : t("Import CSV file")}
       <input
         type="file"
         accept=".csv,text/csv"
