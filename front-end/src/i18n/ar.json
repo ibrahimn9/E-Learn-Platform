@@ -326,5 +326,9 @@
   "Activated": "مفعّلة",
   "Not activated yet": "غير مفعّلة بعد",
   "Student accounts by class": "حسابات الطلاب حسب القسم",
-  "Class": "القسم"
+  "Class": "القسم",
+  "Quizzes taken": "اختبارات أُجريت",
+  "Work handed in": "أعمال سُلّمت",
+  "Activity of the last weeks": "نشاط الأسابيع الأخيرة",
+  "Week of": "أسبوع"
 }

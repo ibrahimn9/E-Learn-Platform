@@ -1,9 +1,8 @@
 import "chart.js/auto";
 import { Line } from "react-chartjs-2";
+import { useTranslation } from "react-i18next";
 import ChartFigure from "./ChartFigure";
 import { weekLabel } from "../../utils/datetime";
-
-const TITLE = "Activity of the last weeks";
 
 const options = {
   maintainAspectRatio: false,
@@ -16,19 +15,20 @@ const options = {
 
 /** Quizzes taken and work handed in, week by week ({ week, quizzes, submissions }). */
 const ActivityChart = ({ activity = [], className = "" }) => {
+  const { t } = useTranslation();
   const labels = activity.map((row) => weekLabel(row.week));
   const data = {
     labels,
     datasets: [
       {
-        label: "Quizzes taken",
+        label: t("Quizzes taken"),
         data: activity.map((row) => row.quizzes),
         borderColor: "#2E86FB",
         backgroundColor: "#2E86FB",
         tension: 0.3,
       },
       {
-        label: "Work handed in",
+        label: t("Work handed in"),
         data: activity.map((row) => row.submissions),
         borderColor: "#36B37E",
         backgroundColor: "#36B37E",
@@ -39,9 +39,9 @@ const ActivityChart = ({ activity = [], className = "" }) => {
 
   return (
     <ChartFigure
-      title={TITLE}
+      title={t("Activity of the last weeks")}
       className={className}
-      columns={["Week of", "Quizzes taken", "Work handed in"]}
+      columns={[t("Week of"), t("Quizzes taken"), t("Work handed in")]}
       rows={activity.map((row, i) => [labels[i], row.quizzes, row.submissions])}
     >
       {(a11y) => <Line data={data} options={options} {...a11y} />}
