@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Dashboard from "./Dashboard";
 import images from "../../constants/images";
 import useCurrentUser from "../../hooks/useCurrentUser";
@@ -24,6 +25,7 @@ const SECTIONS = [
 
 /** Admin dashboard: figures, then a link to each management page. */
 const Home = () => {
+  const { t } = useTranslation();
   const { user } = useCurrentUser();
 
   return (
@@ -32,7 +34,7 @@ const Home = () => {
         <Dashboard />
         <section className="max-w-7xl mx-auto mt-10 px-4 py-8" aria-labelledby="manage-heading">
           <h1 id="manage-heading" className="text-3xl font-bold text-primary mb-4">
-            Manage Users, Cohorts & Modules
+            {t("Manage Users, Cohorts & Modules")}
           </h1>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full pt-6 border-t-[2px] border-gray5">
             {SECTIONS.map((section) => (
@@ -43,8 +45,10 @@ const Home = () => {
                 >
                   <img src={images.addIcon} alt="" />
                   <span>
-                    <span className="block text-link font-semibold text-lg">{section.title}</span>
-                    <span className="block text-primary text-sm">{section.hint}</span>
+                    <span className="block text-link font-semibold text-lg">
+                      {t(section.title)}
+                    </span>
+                    <span className="block text-primary text-sm">{t(section.hint)}</span>
                   </span>
                 </Link>
               </li>

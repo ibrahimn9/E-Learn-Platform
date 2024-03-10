@@ -323,5 +323,13 @@
   "Work handed in": "Travaux rendus",
   "Activity of the last weeks": "Activité des dernières semaines",
   "Week of": "Semaine du",
-  "{{title}}. The figures follow in a table.": "{{title}}. Les chiffres suivent dans un tableau."
+  "{{title}}. The figures follow in a table.": "{{title}}. Les chiffres suivent dans un tableau.",
+  "Manage Users, Cohorts & Modules": "Gérer les comptes, groupes et modules",
+  "Manage teachers": "Gérer les enseignants",
+  "Manage students": "Gérer les étudiants",
+  "Add them one by one or import a CSV": "Ajoutez-les un par un ou importez un CSV",
+  "Manage cohorts": "Gérer les groupes",
+  "Create groups and assign teachers": "Créez des groupes et attribuez des enseignants",
+  "Manage modules": "Gérer les modules",
+  "Create modules, pick editors and teachers": "Créez des modules, choisissez éditeurs et enseignants"
 }

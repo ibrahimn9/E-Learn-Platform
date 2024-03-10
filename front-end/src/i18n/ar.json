@@ -331,5 +331,13 @@
   "Work handed in": "أعمال سُلّمت",
   "Activity of the last weeks": "نشاط الأسابيع الأخيرة",
   "Week of": "أسبوع",
-  "{{title}}. The figures follow in a table.": "{{title}}. الأرقام في الجدول التالي."
+  "{{title}}. The figures follow in a table.": "{{title}}. الأرقام في الجدول التالي.",
+  "Manage Users, Cohorts & Modules": "إدارة الحسابات والأفواج والمقاييس",
+  "Manage teachers": "إدارة الأساتذة",
+  "Manage students": "إدارة الطلاب",
+  "Add them one by one or import a CSV": "أضفهم واحدًا واحدًا أو استورد ملف CSV",
+  "Manage cohorts": "إدارة الأفواج",
+  "Create groups and assign teachers": "أنشئ أفواجًا وعيّن الأساتذة",
+  "Manage modules": "إدارة المقاييس",
+  "Create modules, pick editors and teachers": "أنشئ مقاييس واختر المحررين والأساتذة"
 }
