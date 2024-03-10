@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { Chart } from "chart.js";
+import { useTranslation } from "react-i18next";
 import useTheme from "../../hooks/useTheme";
 
 // a canvas does not read CSS: the labels and grid lines of each theme
@@ -13,6 +14,7 @@ const CHART_COLORS = {
  * is only a picture. `rows` are [label, ...values] in the order of `columns`.
  */
 const ChartFigure = ({ title, columns, rows, className = "", children }) => {
+  const { t } = useTranslation();
   const tableId = useId();
   const { theme } = useTheme();
   Chart.defaults.color = CHART_COLORS[theme].text;
@@ -24,7 +26,7 @@ const ChartFigure = ({ title, columns, rows, className = "", children }) => {
       <div key={theme} className="mt-2 h-[260px]">
         {children({
           role: "img",
-          "aria-label": `${title}. The figures follow in a table.`,
+          "aria-label": t("{{title}}. The figures follow in a table.", { title }),
           "aria-describedby": tableId,
         })}
       </div>
