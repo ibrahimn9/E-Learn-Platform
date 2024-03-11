@@ -384,5 +384,7 @@
   "Not an editor": "ليس محررًا",
   "No teacher matches the current filters.": "لا يوجد أستاذ يطابق عوامل التصفية.",
   "No teacher yet: add one or import a CSV file.": "لا يوجد أساتذة بعد: أضف أستاذًا أو استورد ملف CSV.",
-  "Teacher": "الأستاذ"
+  "Teacher": "الأستاذ",
+  "Teachers Management": "إدارة الأساتذة",
+  "Add teacher": "إضافة أستاذ"
 }

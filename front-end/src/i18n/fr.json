@@ -376,5 +376,7 @@
   "Not an editor": "Pas éditeur",
   "No teacher matches the current filters.": "Aucun enseignant ne correspond aux filtres.",
   "No teacher yet: add one or import a CSV file.": "Aucun enseignant pour l'instant : ajoutez-en un ou importez un fichier CSV.",
-  "Teacher": "Enseignant"
+  "Teacher": "Enseignant",
+  "Teachers Management": "Gestion des enseignants",
+  "Add teacher": "Ajouter un enseignant"
 }
