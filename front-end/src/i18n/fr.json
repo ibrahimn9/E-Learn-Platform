@@ -350,5 +350,14 @@
   "Add student": "Ajouter un étudiant",
   "The file could not be imported.": "Le fichier n'a pas pu être importé.",
   "Importing...": "Import...",
-  "Import CSV file": "Importer un fichier CSV"
+  "Import CSV file": "Importer un fichier CSV",
+  "Account created": "Compte créé",
+  "Add a student": "Ajouter un étudiant",
+  "Add a teacher": "Ajouter un enseignant",
+  "Password (optional)": "Mot de passe (facultatif)",
+  "Leave it empty to email an invitation, so the person chooses their own. Otherwise at least {{count}} characters, with a letter and a digit.": "Laissez vide pour envoyer une invitation par e-mail : la personne choisira le sien. Sinon, au moins {{count}} caractères, dont une lettre et un chiffre.",
+  "Choose the class": "Choisissez la classe",
+  "Group number": "Numéro de groupe",
+  "Adding...": "Ajout...",
+  "Add": "Ajouter"
 }

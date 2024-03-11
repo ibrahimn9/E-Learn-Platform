@@ -358,5 +358,14 @@
   "Add student": "إضافة طالب",
   "The file could not be imported.": "تعذّر استيراد الملف.",
   "Importing...": "جارٍ الاستيراد...",
-  "Import CSV file": "استيراد ملف CSV"
+  "Import CSV file": "استيراد ملف CSV",
+  "Account created": "تم إنشاء الحساب",
+  "Add a student": "إضافة طالب",
+  "Add a teacher": "إضافة أستاذ",
+  "Password (optional)": "كلمة المرور (اختيارية)",
+  "Leave it empty to email an invitation, so the person chooses their own. Otherwise at least {{count}} characters, with a letter and a digit.": "اتركها فارغة لإرسال دعوة بالبريد ليختار الشخص كلمة مروره. وإلا فـ{{count}} أحرف على الأقل، منها حرف ورقم.",
+  "Choose the class": "اختر القسم",
+  "Group number": "رقم الفوج",
+  "Adding...": "جارٍ الإضافة...",
+  "Add": "إضافة"
 }
