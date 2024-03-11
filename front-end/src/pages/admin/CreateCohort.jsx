@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { FaPlus } from "react-icons/fa6";
@@ -8,6 +9,7 @@ import { keys, useClasses, useUsers } from "../../queries";
 
 /** Admin: create, list, edit and delete cohorts. */
 const CreateCohort = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const teachers = useUsers("teacher").data ?? [];
   const classes = useClasses().data ?? [];
@@ -16,11 +18,11 @@ const CreateCohort = () => {
   return (
     <>
       <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
-        <h1 className="text-3xl font-bold text-primary mb-16">Cohort Management</h1>
+        <h1 className="text-3xl font-bold text-primary mb-16">{t("Cohort Management")}</h1>
         <div className="mx-auto max-w-xl flex items-center justify-center gap-6 mb-8">
           <Button onClick={() => setAdding(true)} className="flex items-center gap-2">
             <FaPlus aria-hidden="true" />
-            Add cohort
+            {t("Add cohort")}
           </Button>
         </div>
         <CohortTable allTeachers={teachers} />

@@ -395,5 +395,7 @@
   "Specialty": "التخصص",
   "{{name}} group {{number}}": "{{name}} الفوج {{number}}",
   "No cohort matches the current filters.": "لا يوجد فوج يطابق عوامل التصفية.",
-  "No cohort yet: create the first one with \"Add cohort\".": "لا توجد أفواج بعد: أنشئ أولها عبر «إضافة فوج»."
+  "No cohort yet: create the first one with \"Add cohort\".": "لا توجد أفواج بعد: أنشئ أولها عبر «إضافة فوج».",
+  "Cohort Management": "إدارة الأفواج",
+  "Add cohort": "إضافة فوج"
 }
