@@ -390,10 +390,10 @@
   "No cohort yet: create the first one with \"Add cohort\".": "Aucun groupe pour l'instant : créez le premier avec « Ajouter un groupe ».",
   "Cohort Management": "Gestion des groupes",
   "Add cohort": "Ajouter un groupe",
-  "Add a cohort": "Ajouter une cohorte",
+  "Add a cohort": "Ajouter un groupe",
   "Choose the teachers": "Choisissez les enseignants",
   "Search teacher": "Rechercher un enseignant",
-  "Cohort created": "Cohorte créée",
+  "Cohort created": "Groupe créé",
   "Edit {{name}} group {{group}}": "Modifier {{name}} groupe {{group}}",
-  "Cohort updated": "Cohorte mise à jour"
+  "Cohort updated": "Groupe mis à jour"
 }
