@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import admin from "../services/admin";
 import useZodForm from "../hooks/useZodForm";
 import { editStudentSchema } from "../forms/schemas";
@@ -10,6 +11,7 @@ import TextField from "./ui/TextField";
 
 /** Edits a student's name, email and group (cohort of the same class). */
 const EditStudentModal = ({ student, groupNumber, onClose, onSaved }) => {
+  const { t } = useTranslation();
   const form = useZodForm(editStudentSchema, {
     defaultValues: {
       fullName: student.fullName,
@@ -26,7 +28,7 @@ const EditStudentModal = ({ student, groupNumber, onClose, onSaved }) => {
   const save = handleSubmit(async (values) => {
     try {
       const response = await admin.editStudent(student.id, values);
-      notifySuccess(response.data.message, "Student updated");
+      notifySuccess(response.data.message, t("Student updated"));
       onSaved();
       onClose();
     } catch (error) {
@@ -35,18 +37,22 @@ const EditStudentModal = ({ student, groupNumber, onClose, onSaved }) => {
   });
 
   return (
-    <Modal title="Edit student" onClose={onClose}>
+    <Modal title={t("Edit student")} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
-        <TextField label="Full name" error={errors.fullName?.message} {...register("fullName")} />
         <TextField
-          label="Email"
+          label={t("Full name")}
+          error={errors.fullName?.message}
+          {...register("fullName")}
+        />
+        <TextField
+          label={t("Email")}
           type="email"
           error={errors.email?.message}
           {...register("email")}
         />
         <TextField
-          label="Group number"
+          label={t("Group number")}
           type="number"
           min={1}
           max={99}
@@ -55,10 +61,10 @@ const EditStudentModal = ({ student, groupNumber, onClose, onSaved }) => {
         />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Saving..." : "Save changes"}
+            {isSubmitting ? t("Saving...") : t("Save changes")}
           </Button>
         </div>
       </form>
