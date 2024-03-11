@@ -378,5 +378,14 @@
   "No teacher yet: add one or import a CSV file.": "Aucun enseignant pour l'instant : ajoutez-en un ou importez un fichier CSV.",
   "Teacher": "Enseignant",
   "Teachers Management": "Gestion des enseignants",
-  "Add teacher": "Ajouter un enseignant"
+  "Add teacher": "Ajouter un enseignant",
+  "Delete {{name}} group {{number}}?": "Supprimer le groupe {{number}} de {{name}} ?",
+  "Its students stay, without a group, until they are moved to another one.": "Ses étudiants restent, sans groupe, jusqu'à leur transfert dans un autre.",
+  "Cohort deleted": "Groupe supprimé",
+  "The cohort could not be deleted.": "Le groupe n'a pas pu être supprimé.",
+  "Search group number": "Rechercher un numéro de groupe",
+  "Specialty": "Spécialité",
+  "{{name}} group {{number}}": "{{name}} groupe {{number}}",
+  "No cohort matches the current filters.": "Aucun groupe ne correspond aux filtres.",
+  "No cohort yet: create the first one with \"Add cohort\".": "Aucun groupe pour l'instant : créez le premier avec « Ajouter un groupe »."
 }

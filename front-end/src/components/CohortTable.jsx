@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useClasses, useCohorts } from "../queries";
@@ -20,6 +21,7 @@ const unique = (values) => [...new Set(values.filter(Boolean))];
 
 /** The admin's list of cohorts, with filters, group search, pagination, edit and delete. */
 const CohortTable = ({ allTeachers }) => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const confirm = useConfirm();
   const cohortsQuery = useCohorts();
@@ -50,16 +52,19 @@ const CohortTable = ({ allTeachers }) => {
 
   const remove = async (cohort) => {
     const confirmed = await confirm({
-      title: `Delete ${cohort.name} group ${cohort.groupNumber}?`,
-      message: "Its students stay, without a group, until they are moved to another one.",
+      title: t("Delete {{name}} group {{number}}?", {
+        name: cohort.name,
+        number: cohort.groupNumber,
+      }),
+      message: t("Its students stay, without a group, until they are moved to another one."),
     });
     if (!confirmed) return;
     try {
       const response = await cohortService.deleteCohort(cohort.id);
-      notifySuccess(response.data?.message, "Cohort deleted");
+      notifySuccess(response.data?.message, t("Cohort deleted"));
       refreshCohorts();
     } catch (error) {
-      notifyError(error, "The cohort could not be deleted.");
+      notifyError(error, t("The cohort could not be deleted."));
     }
   };
 
@@ -69,7 +74,7 @@ const CohortTable = ({ allTeachers }) => {
         onReset={() => setFilters(NO_FILTERS)}
         search={
           <SearchInput
-            label="Search group number"
+            label={t("Search group number")}
             inputMode="numeric"
             value={search}
             onChange={(value) => {
@@ -80,13 +85,13 @@ const CohortTable = ({ allTeachers }) => {
         }
       >
         <SelectMenu
-          label="Class"
+          label={t("Class")}
           options={classNames.map((name) => ({ value: name, label: name }))}
           value={filters.className}
           onChange={(className) => setFilters({ className, specialty: null })}
         />
         <SelectMenu
-          label="Specialty"
+          label={t("Specialty")}
           options={specialties.map((name) => ({ value: name, label: name }))}
           value={filters.specialty}
           onChange={(specialty) => setFilters((current) => ({ ...current, specialty }))}
@@ -98,19 +103,19 @@ const CohortTable = ({ allTeachers }) => {
           <thead>
             <tr>
               <th scope="col" className="p-2">
-                Class
+                {t("Class")}
               </th>
               <th scope="col" className="p-2">
-                Specialty
+                {t("Specialty")}
               </th>
               <th scope="col" className="p-2">
-                Group
+                {t("Group")}
               </th>
               <th scope="col" className="p-2">
-                Teachers
+                {t("Teachers")}
               </th>
               <th scope="col" className="p-2">
-                Actions
+                {t("Actions")}
               </th>
             </tr>
           </thead>
@@ -125,7 +130,10 @@ const CohortTable = ({ allTeachers }) => {
                 </td>
                 <td className="p-4">
                   <RowActions
-                    name={`${cohort.name} group ${cohort.groupNumber}`}
+                    name={t("{{name}} group {{number}}", {
+                      name: cohort.name,
+                      number: cohort.groupNumber,
+                    })}
                     onEdit={() => setEditing(cohort)}
                     onDelete={() => remove(cohort)}
                   />
@@ -138,8 +146,8 @@ const CohortTable = ({ allTeachers }) => {
               isEmpty={!pageItems.length}
               emptyText={
                 cohorts.length
-                  ? "No cohort matches the current filters."
-                  : 'No cohort yet: create the first one with "Add cohort".'
+                  ? t("No cohort matches the current filters.")
+                  : t('No cohort yet: create the first one with "Add cohort".')
               }
             />
           </tbody>

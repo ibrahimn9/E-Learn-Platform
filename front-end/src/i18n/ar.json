@@ -386,5 +386,14 @@
   "No teacher yet: add one or import a CSV file.": "لا يوجد أساتذة بعد: أضف أستاذًا أو استورد ملف CSV.",
   "Teacher": "الأستاذ",
   "Teachers Management": "إدارة الأساتذة",
-  "Add teacher": "إضافة أستاذ"
+  "Add teacher": "إضافة أستاذ",
+  "Delete {{name}} group {{number}}?": "حذف الفوج {{number}} من {{name}}؟",
+  "Its students stay, without a group, until they are moved to another one.": "يبقى طلابه دون فوج إلى أن يُنقلوا إلى فوج آخر.",
+  "Cohort deleted": "تم حذف الفوج",
+  "The cohort could not be deleted.": "تعذّر حذف الفوج.",
+  "Search group number": "البحث عن رقم فوج",
+  "Specialty": "التخصص",
+  "{{name}} group {{number}}": "{{name}} الفوج {{number}}",
+  "No cohort matches the current filters.": "لا يوجد فوج يطابق عوامل التصفية.",
+  "No cohort yet: create the first one with \"Add cohort\".": "لا توجد أفواج بعد: أنشئ أولها عبر «إضافة فوج»."
 }
