@@ -401,5 +401,7 @@
   "Add a cohort": "إضافة فوج",
   "Choose the teachers": "اختر الأساتذة",
   "Search teacher": "البحث عن أستاذ",
-  "Cohort created": "تم إنشاء الفوج"
+  "Cohort created": "تم إنشاء الفوج",
+  "Edit {{name}} group {{group}}": "تعديل {{name}} الفوج {{group}}",
+  "Cohort updated": "تم تحديث الفوج"
 }

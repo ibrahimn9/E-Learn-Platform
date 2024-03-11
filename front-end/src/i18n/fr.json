@@ -393,5 +393,7 @@
   "Add a cohort": "Ajouter une cohorte",
   "Choose the teachers": "Choisissez les enseignants",
   "Search teacher": "Rechercher un enseignant",
-  "Cohort created": "Cohorte créée"
+  "Cohort created": "Cohorte créée",
+  "Edit {{name}} group {{group}}": "Modifier {{name}} groupe {{group}}",
+  "Cohort updated": "Cohorte mise à jour"
 }

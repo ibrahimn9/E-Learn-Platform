@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import cohortService from "../services/cohort";
 import useZodForm from "../hooks/useZodForm";
 import { editCohortSchema } from "../forms/schemas";
@@ -11,6 +12,7 @@ import SelectField from "./ui/SelectField";
 
 /** Edits a cohort's group number and its teachers. */
 const EditCohortModal = ({ cohort, teachers, onClose, onSaved }) => {
+  const { t } = useTranslation();
   const form = useZodForm(editCohortSchema, {
     defaultValues: { groupNumber: cohort.groupNumber, teachers: cohort.teachers ?? [] },
   });
@@ -33,11 +35,14 @@ const EditCohortModal = ({ cohort, teachers, onClose, onSaved }) => {
   });
 
   return (
-    <Modal title={`Edit ${cohort.name} group ${cohort.groupNumber}`} onClose={onClose}>
+    <Modal
+      title={t("Edit {{name}} group {{group}}", { name: cohort.name, group: cohort.groupNumber })}
+      onClose={onClose}
+    >
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
         <TextField
-          label="Group number"
+          label={t("Group number")}
           type="number"
           min={1}
           max={99}
@@ -47,18 +52,18 @@ const EditCohortModal = ({ cohort, teachers, onClose, onSaved }) => {
         <SelectField
           control={control}
           name="teachers"
-          label="Teachers"
-          placeholder="Choose the teachers"
+          label={t("Teachers")}
+          placeholder={t("Choose the teachers")}
           multiple
           options={teachers.map((teacher) => ({ value: teacher.id, label: teacher.fullName }))}
-          searchPlaceholder="Search teacher"
+          searchPlaceholder={t("Search teacher")}
         />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Saving..." : "Save changes"}
+            {isSubmitting ? t("Saving...") : t("Save changes")}
           </Button>
         </div>
       </form>
