@@ -370,5 +370,19 @@
   "Add": "إضافة",
   "Student updated": "تم تحديث الطالب",
   "Edit student": "تعديل الطالب",
-  "Save changes": "حفظ التغييرات"
+  "Save changes": "حفظ التغييرات",
+  "They edit at least one module: choose another editor for it first.": "يحرّر مقياسًا واحدًا على الأقل: اختر محررًا آخر له أولًا.",
+  "Their account is deleted and they are removed from their modules and cohorts.": "سيُحذف حسابه ويُزال من مقاييسه وأفواجه.",
+  "Teacher deleted": "تم حذف الأستاذ",
+  "The teacher could not be deleted.": "تعذّر حذف الأستاذ.",
+  "Search teacher name": "البحث عن أستاذ",
+  "Module": "المقياس",
+  "Search module": "البحث عن مقياس",
+  "Type": "النوع",
+  "Editor of this module": "محرر هذا المقياس",
+  "Editor": "محرر",
+  "Not an editor": "ليس محررًا",
+  "No teacher matches the current filters.": "لا يوجد أستاذ يطابق عوامل التصفية.",
+  "No teacher yet: add one or import a CSV file.": "لا يوجد أساتذة بعد: أضف أستاذًا أو استورد ملف CSV.",
+  "Teacher": "الأستاذ"
 }

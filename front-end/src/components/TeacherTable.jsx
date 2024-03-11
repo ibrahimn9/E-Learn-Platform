@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useModules, useUsers } from "../queries";
@@ -27,6 +28,7 @@ const isEditor = (teacher) => (teacher.modules ?? []).some((module) => module.is
 
 /** The admin's list of teachers, with filters, search, pagination and delete. */
 const TeacherTable = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const confirm = useConfirm();
   const teachersQuery = useUsers("teacher");
@@ -49,19 +51,19 @@ const TeacherTable = () => {
 
   const remove = async (teacher) => {
     const confirmed = await confirm({
-      title: `Delete ${teacher.fullName}?`,
+      title: t("Delete {{name}}?", { name: teacher.fullName }),
       message: isEditor(teacher)
-        ? "They edit at least one module: choose another editor for it first."
-        : "Their account is deleted and they are removed from their modules and cohorts.",
+        ? t("They edit at least one module: choose another editor for it first.")
+        : t("Their account is deleted and they are removed from their modules and cohorts."),
     });
     if (!confirmed) return;
     try {
       const response = await admin.deleteTeacherById(teacher.id);
-      notifySuccess(response.data?.message, "Teacher deleted");
+      notifySuccess(response.data?.message, t("Teacher deleted"));
       queryClient.invalidateQueries({ queryKey: keys.users.all });
       queryClient.invalidateQueries({ queryKey: keys.modules });
     } catch (error) {
-      notifyError(error, "The teacher could not be deleted.");
+      notifyError(error, t("The teacher could not be deleted."));
     }
   };
 
@@ -71,7 +73,7 @@ const TeacherTable = () => {
         onReset={() => setFilters(NO_FILTERS)}
         search={
           <SearchInput
-            label="Search teacher name"
+            label={t("Search teacher name")}
             value={search}
             onChange={(value) => {
               setSearch(value);
@@ -81,22 +83,22 @@ const TeacherTable = () => {
         }
       >
         <SelectMenu
-          label="Status"
-          options={STATUS_OPTIONS}
+          label={t("Status")}
+          options={STATUS_OPTIONS.map((option) => ({ ...option, label: t(option.label) }))}
           value={filters.status}
           onChange={setFilter("status")}
         />
         <SelectMenu
-          label="Module"
+          label={t("Module")}
           multiple
           options={modules.map((module) => ({ value: module.id, label: module.name }))}
           value={filters.modules}
           onChange={setFilter("modules")}
-          searchPlaceholder="Search module"
+          searchPlaceholder={t("Search module")}
         />
         <SelectMenu
-          label="Type"
-          options={ROLE_OPTIONS}
+          label={t("Type")}
+          options={ROLE_OPTIONS.map((option) => ({ ...option, label: t(option.label) }))}
           value={filters.role}
           onChange={setFilter("role")}
         />
@@ -107,22 +109,22 @@ const TeacherTable = () => {
           <thead>
             <tr>
               <th scope="col" className="p-2">
-                Teacher
+                {t("Teacher")}
               </th>
               <th scope="col" className="p-2">
-                Email
+                {t("Email")}
               </th>
               <th scope="col" className="p-2">
-                Status
+                {t("Status")}
               </th>
               <th scope="col" className="p-2">
-                Modules
+                {t("Modules")}
               </th>
               <th scope="col" className="p-2">
-                Type
+                {t("Type")}
               </th>
               <th scope="col" className="p-2">
-                Actions
+                {t("Actions")}
               </th>
             </tr>
           </thead>
@@ -131,14 +133,14 @@ const TeacherTable = () => {
               <tr key={teacher.id} className="text-center">
                 <td className="p-4">{teacher.fullName}</td>
                 <td className="p-4 break-words">{teacher.email}</td>
-                <td className="p-4">{teacher.isVerified === 1 ? "Active" : "Inactive"}</td>
+                <td className="p-4">{teacher.isVerified === 1 ? t("Active") : t("Inactive")}</td>
                 <td className="p-4">
                   {teacher.modules.length
                     ? teacher.modules.map((module, index) => (
                         <span
                           key={module.moduleId}
                           className={module.isEditor ? "font-semibold" : undefined}
-                          title={module.isEditor ? "Editor of this module" : undefined}
+                          title={module.isEditor ? t("Editor of this module") : undefined}
                         >
                           {index ? ", " : ""}
                           {module.moduleName}
@@ -146,7 +148,7 @@ const TeacherTable = () => {
                       ))
                     : "—"}
                 </td>
-                <td className="p-4">{isEditor(teacher) ? "Editor" : "Not an editor"}</td>
+                <td className="p-4">{isEditor(teacher) ? t("Editor") : t("Not an editor")}</td>
                 <td className="p-4">
                   <RowActions name={teacher.fullName} onDelete={() => remove(teacher)} />
                 </td>
@@ -158,8 +160,8 @@ const TeacherTable = () => {
               isEmpty={!pageItems.length}
               emptyText={
                 teachers.length
-                  ? "No teacher matches the current filters."
-                  : "No teacher yet: add one or import a CSV file."
+                  ? t("No teacher matches the current filters.")
+                  : t("No teacher yet: add one or import a CSV file.")
               }
             />
           </tbody>

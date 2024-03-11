@@ -362,5 +362,19 @@
   "Add": "Ajouter",
   "Student updated": "Étudiant mis à jour",
   "Edit student": "Modifier l'étudiant",
-  "Save changes": "Enregistrer les modifications"
+  "Save changes": "Enregistrer les modifications",
+  "They edit at least one module: choose another editor for it first.": "Il édite au moins un module : choisissez d'abord un autre éditeur.",
+  "Their account is deleted and they are removed from their modules and cohorts.": "Son compte est supprimé et il est retiré de ses modules et groupes.",
+  "Teacher deleted": "Enseignant supprimé",
+  "The teacher could not be deleted.": "L'enseignant n'a pas pu être supprimé.",
+  "Search teacher name": "Rechercher un enseignant",
+  "Module": "Module",
+  "Search module": "Rechercher un module",
+  "Type": "Type",
+  "Editor of this module": "Éditeur de ce module",
+  "Editor": "Éditeur",
+  "Not an editor": "Pas éditeur",
+  "No teacher matches the current filters.": "Aucun enseignant ne correspond aux filtres.",
+  "No teacher yet: add one or import a CSV file.": "Aucun enseignant pour l'instant : ajoutez-en un ou importez un fichier CSV.",
+  "Teacher": "Enseignant"
 }
