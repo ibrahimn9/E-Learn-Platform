@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import cohortService from "../services/cohort";
 import useZodForm from "../hooks/useZodForm";
 import { addCohortSchema } from "../forms/schemas";
@@ -13,6 +14,7 @@ const classLabel = (cls) => (cls.specialty ? `${cls.name}/${cls.specialty}` : cl
 
 /** Creates a group of a class (and specialty), with its teachers. */
 const AddCohortModal = ({ teachers, classes, onClose, onCreated }) => {
+  const { t } = useTranslation();
   const form = useZodForm(addCohortSchema, {
     defaultValues: { classId: null, groupNumber: "", teachers: [] },
   });
@@ -41,18 +43,18 @@ const AddCohortModal = ({ teachers, classes, onClose, onCreated }) => {
   });
 
   return (
-    <Modal title="Add a cohort" onClose={onClose}>
+    <Modal title={t("Add a cohort")} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
         <SelectField
           control={control}
           name="classId"
-          label="Class"
-          placeholder="Choose the class"
+          label={t("Class")}
+          placeholder={t("Choose the class")}
           options={classes.map((cls) => ({ value: cls.id, label: classLabel(cls) }))}
         />
         <TextField
-          label="Group number"
+          label={t("Group number")}
           type="number"
           min={1}
           max={99}
@@ -62,18 +64,18 @@ const AddCohortModal = ({ teachers, classes, onClose, onCreated }) => {
         <SelectField
           control={control}
           name="teachers"
-          label="Teachers"
-          placeholder="Choose the teachers"
+          label={t("Teachers")}
+          placeholder={t("Choose the teachers")}
           multiple
           options={teachers.map((teacher) => ({ value: teacher.id, label: teacher.fullName }))}
-          searchPlaceholder="Search teacher"
+          searchPlaceholder={t("Search teacher")}
         />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Adding..." : "Add cohort"}
+            {isSubmitting ? t("Adding...") : t("Add cohort")}
           </Button>
         </div>
       </form>

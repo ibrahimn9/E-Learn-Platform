@@ -389,5 +389,9 @@
   "No cohort matches the current filters.": "Aucun groupe ne correspond aux filtres.",
   "No cohort yet: create the first one with \"Add cohort\".": "Aucun groupe pour l'instant : créez le premier avec « Ajouter un groupe ».",
   "Cohort Management": "Gestion des groupes",
-  "Add cohort": "Ajouter un groupe"
+  "Add cohort": "Ajouter un groupe",
+  "Add a cohort": "Ajouter une cohorte",
+  "Choose the teachers": "Choisissez les enseignants",
+  "Search teacher": "Rechercher un enseignant",
+  "Cohort created": "Cohorte créée"
 }

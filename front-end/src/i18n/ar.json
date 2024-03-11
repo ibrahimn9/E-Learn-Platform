@@ -397,5 +397,9 @@
   "No cohort matches the current filters.": "لا يوجد فوج يطابق عوامل التصفية.",
   "No cohort yet: create the first one with \"Add cohort\".": "لا توجد أفواج بعد: أنشئ أولها عبر «إضافة فوج».",
   "Cohort Management": "إدارة الأفواج",
-  "Add cohort": "إضافة فوج"
+  "Add cohort": "إضافة فوج",
+  "Add a cohort": "إضافة فوج",
+  "Choose the teachers": "اختر الأساتذة",
+  "Search teacher": "البحث عن أستاذ",
+  "Cohort created": "تم إنشاء الفوج"
 }
