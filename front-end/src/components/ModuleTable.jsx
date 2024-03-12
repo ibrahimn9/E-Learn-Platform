@@ -125,19 +125,19 @@ const ModuleTable = ({ allTeachers, classes }) => {
           <thead>
             <tr>
               <th scope="col" className="p-2">
-                Module
+                {t("Module")}
               </th>
               <th scope="col" className="p-2">
-                Class
+                {t("Class")}
               </th>
               <th scope="col" className="p-2">
-                Editor
+                {t("Editor")}
               </th>
               <th scope="col" className="p-2">
-                Teachers
+                {t("Teachers")}
               </th>
               <th scope="col" className="p-2">
-                Actions
+                {t("Actions")}
               </th>
             </tr>
           </thead>
