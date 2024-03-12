@@ -395,5 +395,7 @@
   "Search teacher": "Rechercher un enseignant",
   "Cohort created": "Groupe créé",
   "Edit {{name}} group {{group}}": "Modifier {{name}} groupe {{group}}",
-  "Cohort updated": "Groupe mis à jour"
+  "Cohort updated": "Groupe mis à jour",
+  "Module Management": "Gestion des modules",
+  "Add module": "Ajouter un module"
 }
