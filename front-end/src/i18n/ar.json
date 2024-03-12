@@ -419,5 +419,8 @@
   "Choose the editor": "اختر المحرر",
   "Add a module": "إضافة مقياس",
   "Choose the semester": "اختر السداسي",
-  "Module created": "تم إنشاء المقياس"
+  "Module created": "تم إنشاء المقياس",
+  "Edit module": "تعديل المقياس",
+  "Not set": "غير محدد",
+  "Module updated": "تم تحديث المقياس"
 }

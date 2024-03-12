@@ -411,5 +411,8 @@
   "Choose the editor": "Choisissez l'éditeur",
   "Add a module": "Ajouter un module",
   "Choose the semester": "Choisissez le semestre",
-  "Module created": "Module créé"
+  "Module created": "Module créé",
+  "Edit module": "Modifier le module",
+  "Not set": "Non défini",
+  "Module updated": "Module mis à jour"
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import moduleService from "../services/module";
 import useZodForm from "../hooks/useZodForm";
 import { editModuleSchema } from "../forms/schemas";
@@ -10,6 +11,7 @@ import ModuleFormFields from "./ModuleFormFields";
 
 /** Edits a module's name, description, semester, editor and teachers. */
 const EditModuleModal = ({ module, teachers, onClose, onSaved }) => {
+  const { t } = useTranslation();
   const form = useZodForm(editModuleSchema, {
     defaultValues: {
       name: module.name,
@@ -38,16 +40,16 @@ const EditModuleModal = ({ module, teachers, onClose, onSaved }) => {
   });
 
   return (
-    <Modal title="Edit module" onClose={onClose}>
+    <Modal title={t("Edit module")} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
-        <ModuleFormFields form={form} teachers={teachers} semesterPlaceholder="Not set" />
+        <ModuleFormFields form={form} teachers={teachers} semesterPlaceholder={t("Not set")} />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Saving..." : "Save changes"}
+            {isSubmitting ? t("Saving...") : t("Save changes")}
           </Button>
         </div>
       </form>
