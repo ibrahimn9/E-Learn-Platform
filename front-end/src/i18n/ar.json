@@ -411,5 +411,10 @@
   "No module yet: create the first one with \"Add module\".": "لا توجد مقاييس بعد: أنشئ أولها عبر «إضافة مقياس».",
   "Its chapters, documents, videos, quizzes and assignments are deleted with it.": "تُحذف معه فصوله ووثائقه وفيديوهاته واختباراته وواجباته.",
   "Module deleted": "تم حذف المقياس",
-  "The module could not be deleted.": "تعذر حذف المقياس."
+  "The module could not be deleted.": "تعذر حذف المقياس.",
+  "Description": "الوصف",
+  "Semester": "السداسي",
+  "Classes": "الأقسام",
+  "Choose the classes": "اختر الأقسام",
+  "Choose the editor": "اختر المحرر"
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import TextField from "./ui/TextField";
 import SelectField from "./ui/SelectField";
 
@@ -8,6 +9,7 @@ const classLabel = (cls) => (cls.specialty ? `${cls.name}/${cls.specialty}` : cl
  * only chosen when it is created (`classes` is left out when editing).
  */
 const ModuleFormFields = ({ form, teachers, classes, semesterPlaceholder }) => {
+  const { t } = useTranslation();
   const {
     register,
     control,
@@ -19,15 +21,20 @@ const ModuleFormFields = ({ form, teachers, classes, semesterPlaceholder }) => {
   }));
   return (
     <>
-      <TextField label="Name" error={errors.name?.message} {...register("name")} />
+      <TextField label={t("Name")} error={errors.name?.message} {...register("name")} />
       <TextField
-        label="Description"
+        label={t("Description")}
         multiline
         rows={3}
         error={errors.description?.message}
         {...register("description")}
       />
-      <TextField label="Semester" select error={errors.semester?.message} {...register("semester")}>
+      <TextField
+        label={t("Semester")}
+        select
+        error={errors.semester?.message}
+        {...register("semester")}
+      >
         <option value="">{semesterPlaceholder}</option>
         <option value="S1">S1</option>
         <option value="S2">S2</option>
@@ -36,8 +43,8 @@ const ModuleFormFields = ({ form, teachers, classes, semesterPlaceholder }) => {
         <SelectField
           control={control}
           name="classes"
-          label="Classes"
-          placeholder="Choose the classes"
+          label={t("Classes")}
+          placeholder={t("Choose the classes")}
           multiple
           options={classes.map((cls) => ({ value: cls.id, label: classLabel(cls) }))}
         />
@@ -45,19 +52,19 @@ const ModuleFormFields = ({ form, teachers, classes, semesterPlaceholder }) => {
       <SelectField
         control={control}
         name="editor"
-        label="Editor"
-        placeholder="Choose the editor"
+        label={t("Editor")}
+        placeholder={t("Choose the editor")}
         options={teacherOptions}
-        searchPlaceholder="Search teacher"
+        searchPlaceholder={t("Search teacher")}
       />
       <SelectField
         control={control}
         name="teachers"
-        label="Teachers"
-        placeholder="Choose the teachers"
+        label={t("Teachers")}
+        placeholder={t("Choose the teachers")}
         multiple
         options={teacherOptions}
-        searchPlaceholder="Search teacher"
+        searchPlaceholder={t("Search teacher")}
       />
     </>
   );

@@ -403,5 +403,10 @@
   "No module yet: create the first one with \"Add module\".": "Aucun module pour l'instant : créez le premier avec « Ajouter un module ».",
   "Its chapters, documents, videos, quizzes and assignments are deleted with it.": "Ses chapitres, documents, vidéos, quiz et devoirs sont supprimés avec lui.",
   "Module deleted": "Module supprimé",
-  "The module could not be deleted.": "Le module n'a pas pu être supprimé."
+  "The module could not be deleted.": "Le module n'a pas pu être supprimé.",
+  "Description": "Description",
+  "Semester": "Semestre",
+  "Classes": "Classes",
+  "Choose the classes": "Choisissez les classes",
+  "Choose the editor": "Choisissez l'éditeur"
 }
