@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useEditors, useModules } from "../queries";
@@ -21,6 +22,7 @@ const uniqueById = (items) => [...new Map(items.map((item) => [item.id, item])).
 
 /** The admin's list of modules, with filters, search, pagination, edit and delete. */
 const ModuleTable = ({ allTeachers, classes }) => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const confirm = useConfirm();
   const modulesQuery = useModules();
@@ -73,7 +75,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
         onReset={() => setFilters(NO_FILTERS)}
         search={
           <SearchInput
-            label="Search module"
+            label={t("Search module")}
             value={search}
             onChange={(value) => {
               setSearch(value);
@@ -83,7 +85,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
         }
       >
         <SelectMenu
-          label="Class"
+          label={t("Class")}
           multiple
           options={classes.map((cls) => ({
             value: cls.id,
@@ -93,28 +95,28 @@ const ModuleTable = ({ allTeachers, classes }) => {
           onChange={setFilter("classes")}
         />
         <SelectMenu
-          label="Module"
+          label={t("Module")}
           multiple
           options={modules.map((module) => ({ value: module.id, label: module.name }))}
           value={filters.modules}
           onChange={setFilter("modules")}
-          searchPlaceholder="Search module"
+          searchPlaceholder={t("Search module")}
         />
         <SelectMenu
-          label="Editor"
+          label={t("Editor")}
           multiple
           options={editors.map((editor) => ({ value: editor.id, label: editor.fullName }))}
           value={filters.editors}
           onChange={setFilter("editors")}
-          searchPlaceholder="Search editor"
+          searchPlaceholder={t("Search editor")}
         />
         <SelectMenu
-          label="Teacher"
+          label={t("Teacher")}
           multiple
           options={allTeachers.map((teacher) => ({ value: teacher.id, label: teacher.fullName }))}
           value={filters.teachers}
           onChange={setFilter("teachers")}
-          searchPlaceholder="Search teacher"
+          searchPlaceholder={t("Search teacher")}
         />
       </FilterBar>
 

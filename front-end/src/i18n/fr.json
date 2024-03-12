@@ -397,5 +397,6 @@
   "Edit {{name}} group {{group}}": "Modifier {{name}} groupe {{group}}",
   "Cohort updated": "Groupe mis à jour",
   "Module Management": "Gestion des modules",
-  "Add module": "Ajouter un module"
+  "Add module": "Ajouter un module",
+  "Search editor": "Rechercher un éditeur"
 }

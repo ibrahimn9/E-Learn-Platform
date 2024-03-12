@@ -405,5 +405,6 @@
   "Edit {{name}} group {{group}}": "تعديل {{name}} الفوج {{group}}",
   "Cohort updated": "تم تحديث الفوج",
   "Module Management": "إدارة المقاييس",
-  "Add module": "إضافة مقياس"
+  "Add module": "إضافة مقياس",
+  "Search editor": "البحث عن محرر"
 }
