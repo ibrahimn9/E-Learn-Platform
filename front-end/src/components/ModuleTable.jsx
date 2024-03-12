@@ -56,8 +56,8 @@ const ModuleTable = ({ allTeachers, classes }) => {
 
   const remove = async (module) => {
     const confirmed = await confirm({
-      title: `Delete ${module.name}?`,
-      message: "Its chapters, documents, videos, quizzes and assignments are deleted with it.",
+      title: t("Delete {{name}}?", { name: module.name }),
+      message: t("Its chapters, documents, videos, quizzes and assignments are deleted with it."),
     });
     if (!confirmed) return;
     try {

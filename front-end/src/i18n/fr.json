@@ -400,5 +400,8 @@
   "Add module": "Ajouter un module",
   "Search editor": "Rechercher un éditeur",
   "No module matches the current filters.": "Aucun module ne correspond aux filtres actuels.",
-  "No module yet: create the first one with \"Add module\".": "Aucun module pour l'instant : créez le premier avec « Ajouter un module »."
+  "No module yet: create the first one with \"Add module\".": "Aucun module pour l'instant : créez le premier avec « Ajouter un module ».",
+  "Its chapters, documents, videos, quizzes and assignments are deleted with it.": "Ses chapitres, documents, vidéos, quiz et devoirs sont supprimés avec lui.",
+  "Module deleted": "Module supprimé",
+  "The module could not be deleted.": "Le module n'a pas pu être supprimé."
 }

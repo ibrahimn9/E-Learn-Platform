@@ -408,5 +408,8 @@
   "Add module": "إضافة مقياس",
   "Search editor": "البحث عن محرر",
   "No module matches the current filters.": "لا يوجد مقياس يطابق عوامل التصفية الحالية.",
-  "No module yet: create the first one with \"Add module\".": "لا توجد مقاييس بعد: أنشئ أولها عبر «إضافة مقياس»."
+  "No module yet: create the first one with \"Add module\".": "لا توجد مقاييس بعد: أنشئ أولها عبر «إضافة مقياس».",
+  "Its chapters, documents, videos, quizzes and assignments are deleted with it.": "تُحذف معه فصوله ووثائقه وفيديوهاته واختباراته وواجباته.",
+  "Module deleted": "تم حذف المقياس",
+  "The module could not be deleted.": "تعذر حذف المقياس."
 }
