@@ -406,5 +406,7 @@
   "Cohort updated": "تم تحديث الفوج",
   "Module Management": "إدارة المقاييس",
   "Add module": "إضافة مقياس",
-  "Search editor": "البحث عن محرر"
+  "Search editor": "البحث عن محرر",
+  "No module matches the current filters.": "لا يوجد مقياس يطابق عوامل التصفية الحالية.",
+  "No module yet: create the first one with \"Add module\".": "لا توجد مقاييس بعد: أنشئ أولها عبر «إضافة مقياس»."
 }

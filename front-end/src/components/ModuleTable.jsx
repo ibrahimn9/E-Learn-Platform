@@ -170,8 +170,8 @@ const ModuleTable = ({ allTeachers, classes }) => {
               isEmpty={!pageItems.length}
               emptyText={
                 modules.length
-                  ? "No module matches the current filters."
-                  : 'No module yet: create the first one with "Add module".'
+                  ? t("No module matches the current filters.")
+                  : t('No module yet: create the first one with "Add module".')
               }
             />
           </tbody>

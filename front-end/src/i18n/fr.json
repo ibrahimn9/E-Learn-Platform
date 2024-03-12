@@ -398,5 +398,7 @@
   "Cohort updated": "Groupe mis à jour",
   "Module Management": "Gestion des modules",
   "Add module": "Ajouter un module",
-  "Search editor": "Rechercher un éditeur"
+  "Search editor": "Rechercher un éditeur",
+  "No module matches the current filters.": "Aucun module ne correspond aux filtres actuels.",
+  "No module yet: create the first one with \"Add module\".": "Aucun module pour l'instant : créez le premier avec « Ajouter un module »."
 }
