@@ -416,5 +416,8 @@
   "Semester": "السداسي",
   "Classes": "الأقسام",
   "Choose the classes": "اختر الأقسام",
-  "Choose the editor": "اختر المحرر"
+  "Choose the editor": "اختر المحرر",
+  "Add a module": "إضافة مقياس",
+  "Choose the semester": "اختر السداسي",
+  "Module created": "تم إنشاء المقياس"
 }

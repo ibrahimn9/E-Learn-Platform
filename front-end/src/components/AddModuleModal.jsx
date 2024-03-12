@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import moduleService from "../services/module";
 import useZodForm from "../hooks/useZodForm";
 import { addModuleSchema } from "../forms/schemas";
@@ -10,6 +11,7 @@ import ModuleFormFields from "./ModuleFormFields";
 
 /** Creates a module for some classes, with its editor and teachers. */
 const AddModuleModal = ({ teachers, classes, onClose, onCreated }) => {
+  const { t } = useTranslation();
   const form = useZodForm(addModuleSchema, {
     defaultValues: {
       name: "",
@@ -37,21 +39,21 @@ const AddModuleModal = ({ teachers, classes, onClose, onCreated }) => {
   });
 
   return (
-    <Modal title="Add a module" onClose={onClose}>
+    <Modal title={t("Add a module")} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
         <ModuleFormFields
           form={form}
           teachers={teachers}
           classes={classes}
-          semesterPlaceholder="Choose the semester"
+          semesterPlaceholder={t("Choose the semester")}
         />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Adding..." : "Add module"}
+            {isSubmitting ? t("Adding...") : t("Add module")}
           </Button>
         </div>
       </form>

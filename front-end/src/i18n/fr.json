@@ -408,5 +408,8 @@
   "Semester": "Semestre",
   "Classes": "Classes",
   "Choose the classes": "Choisissez les classes",
-  "Choose the editor": "Choisissez l'éditeur"
+  "Choose the editor": "Choisissez l'éditeur",
+  "Add a module": "Ajouter un module",
+  "Choose the semester": "Choisissez le semestre",
+  "Module created": "Module créé"
 }
