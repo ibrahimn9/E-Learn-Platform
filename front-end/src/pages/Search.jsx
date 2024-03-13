@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import useCurrentUser from "../hooks/useCurrentUser";
@@ -41,6 +42,7 @@ const SECTIONS = [
 
 /** Results of a search across the modules, documents and videos the user can open. */
 const Search = () => {
+  const { t } = useTranslation();
   const { user, role } = useCurrentUser();
   const [params, setParams] = useSearchParams();
   const q = params.get("q") ?? "";
@@ -56,10 +58,10 @@ const Search = () => {
 
   return (
     <div className="max-w-4xl py-6">
-      <h1 className="text-2xl font-bold text-primary mb-4">Search</h1>
+      <h1 className="text-2xl font-bold text-primary mb-4">{t("Search")}</h1>
       <form role="search" onSubmit={submit} className="flex gap-2">
         <SearchInput
-          label="Search modules, documents and videos"
+          label={t("Search modules, documents and videos")}
           value={text}
           onChange={setText}
           className="flex-1 h-[40px]"
@@ -68,7 +70,7 @@ const Search = () => {
           type="submit"
           className="px-4 rounded-md bg-blueState text-white font-medium hover:opacity-90"
         >
-          Search
+          {t("Search")}
         </button>
       </form>
 
