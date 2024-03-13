@@ -434,5 +434,8 @@
   "{{count}} entries_two": "إدخالان",
   "{{count}} entries_few": "{{count}} إدخالات",
   "{{count}} entries_many": "{{count}} إدخالًا",
-  "{{count}} entries_other": "{{count}} إدخال"
+  "{{count}} entries_other": "{{count}} إدخال",
+  "When": "التاريخ",
+  "Admin": "المسؤول",
+  "Details": "التفاصيل"
 }

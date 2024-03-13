@@ -422,5 +422,8 @@
   "From": "Du",
   "To": "Au",
   "{{count}} entries_one": "{{count}} entrée",
-  "{{count}} entries_other": "{{count}} entrées"
+  "{{count}} entries_other": "{{count}} entrées",
+  "When": "Date",
+  "Admin": "Administrateur",
+  "Details": "Détails"
 }

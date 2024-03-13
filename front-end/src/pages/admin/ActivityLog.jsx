@@ -107,16 +107,16 @@ const ActivityLog = () => {
           <thead>
             <tr className="text-start">
               <th scope="col" className="p-3 w-48">
-                When
+                {t("When")}
               </th>
               <th scope="col" className="p-3 w-48">
-                Admin
+                {t("Admin")}
               </th>
               <th scope="col" className="p-3 w-48">
-                Action
+                {t("Action")}
               </th>
               <th scope="col" className="p-3">
-                Details
+                {t("Details")}
               </th>
             </tr>
           </thead>
