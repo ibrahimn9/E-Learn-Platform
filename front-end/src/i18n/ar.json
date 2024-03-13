@@ -452,5 +452,6 @@
   "Class emptied": "تم إفراغ قسم",
   "Module edited": "تم تعديل مقياس",
   "No match": "لا توجد نتيجة",
-  "Search modules, documents and videos": "البحث في المقاييس والوثائق والفيديوهات"
+  "Search modules, documents and videos": "البحث في المقاييس والوثائق والفيديوهات",
+  "Type at least {{number}} characters.": "اكتب {{number}} أحرف على الأقل."
 }

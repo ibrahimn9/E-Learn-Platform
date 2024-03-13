@@ -440,5 +440,6 @@
   "Class emptied": "Classe vidée",
   "Module edited": "Module modifié",
   "No match": "Aucun résultat",
-  "Search modules, documents and videos": "Rechercher des modules, documents et vidéos"
+  "Search modules, documents and videos": "Rechercher des modules, documents et vidéos",
+  "Type at least {{number}} characters.": "Saisissez au moins {{number}} caractères."
 }

@@ -75,7 +75,9 @@ const Search = () => {
       </form>
 
       {tooShort ? (
-        <p className="mt-6 text-gray">Type at least {MIN_SEARCH_LENGTH} characters.</p>
+        <p className="mt-6 text-gray">
+          {t("Type at least {{number}} characters.", { number: MIN_SEARCH_LENGTH })}
+        </p>
       ) : (
         <QueryState
           query={results}
