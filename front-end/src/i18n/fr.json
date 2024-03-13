@@ -427,5 +427,16 @@
   "Admin": "Administrateur",
   "Details": "Détails",
   "No entry matches the current filters.": "Aucune entrée ne correspond aux filtres actuels.",
-  "Nothing has been changed yet.": "Rien n'a encore été modifié."
+  "Nothing has been changed yet.": "Rien n'a encore été modifié.",
+  "Student added": "Étudiant ajouté",
+  "Students imported": "Étudiants importés",
+  "Student edited": "Étudiant modifié",
+  "Teacher added": "Enseignant ajouté",
+  "Teachers imported": "Enseignants importés",
+  "Cohort edited": "Groupe modifié",
+  "Class added": "Classe ajoutée",
+  "Class edited": "Classe modifiée",
+  "Class deleted": "Classe supprimée",
+  "Class emptied": "Classe vidée",
+  "Module edited": "Module modifié"
 }

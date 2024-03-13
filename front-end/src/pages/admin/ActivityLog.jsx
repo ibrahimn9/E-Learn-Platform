@@ -69,7 +69,10 @@ const ActivityLog = () => {
         />
         <SelectMenu
           label={t("Action")}
-          options={actionsOf(filters.entityType)}
+          options={actionsOf(filters.entityType).map((action) => ({
+            ...action,
+            label: t(action.label),
+          }))}
           value={filters.action}
           onChange={setFilter("action")}
         />
@@ -129,7 +132,7 @@ const ActivityLog = () => {
                   </time>
                 </td>
                 <td className="p-3">{entry.actorName}</td>
-                <td className="p-3 font-medium text-darkGray">{actionLabel(entry.action)}</td>
+                <td className="p-3 font-medium text-darkGray">{t(actionLabel(entry.action))}</td>
                 <td className="p-3 break-words">{entry.summary}</td>
               </tr>
             ))}
