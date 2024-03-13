@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useId, useRef, useState } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { IoCheckbox } from "react-icons/io5";
@@ -47,6 +48,7 @@ const SelectMenu = ({
   fieldRef,
   onClose,
 }) => {
+  const { t } = useTranslation();
   const [open, setOpenState] = useState(false);
   const [search, setSearch] = useState("");
   const rootRef = useRef(null);
@@ -221,7 +223,7 @@ const SelectMenu = ({
               })}
             </ul>
           ) : (
-            <p className="px-4 py-2 text-sm text-gray">No match</p>
+            <p className="px-4 py-2 text-sm text-gray">{t("No match")}</p>
           )}
         </div>
       )}
