@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import FilterBar from "../../components/ui/FilterBar";
 import Pagination from "../../components/ui/Pagination";
@@ -16,6 +17,7 @@ const dateInputClass =
 
 /** Admin: who added, changed or deleted which account, cohort, class or module, and when. */
 const ActivityLog = () => {
+  const { t } = useTranslation();
   const [filters, setFilters] = useState(NO_FILTERS);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -37,9 +39,9 @@ const ActivityLog = () => {
 
   return (
     <div className="max-w-7xl mx-auto mt-10 px-4 py-8">
-      <h1 className="text-3xl font-bold text-primary">Activity log</h1>
+      <h1 className="text-3xl font-bold text-primary">{t("Activity log")}</h1>
       <p className="mt-2 mb-10 text-gray">
-        Every account, cohort, class and module an admin added, changed or deleted.
+        {t("Every account, cohort, class and module an admin added, changed or deleted.")}
       </p>
 
       <FilterBar
