@@ -437,5 +437,7 @@
   "{{count}} entries_other": "{{count}} إدخال",
   "When": "التاريخ",
   "Admin": "المسؤول",
-  "Details": "التفاصيل"
+  "Details": "التفاصيل",
+  "No entry matches the current filters.": "لا يوجد إدخال يطابق عوامل التصفية الحالية.",
+  "Nothing has been changed yet.": "لم يُغيَّر أي شيء بعد."
 }

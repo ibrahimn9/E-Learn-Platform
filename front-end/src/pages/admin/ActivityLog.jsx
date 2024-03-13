@@ -138,7 +138,9 @@ const ActivityLog = () => {
               columns={4}
               isEmpty={!entries.length}
               emptyText={
-                filtered ? "No entry matches the current filters." : "Nothing has been changed yet."
+                filtered
+                  ? t("No entry matches the current filters.")
+                  : t("Nothing has been changed yet.")
               }
             />
           </tbody>

@@ -425,5 +425,7 @@
   "{{count}} entries_other": "{{count}} entrées",
   "When": "Date",
   "Admin": "Administrateur",
-  "Details": "Détails"
+  "Details": "Détails",
+  "No entry matches the current filters.": "Aucune entrée ne correspond aux filtres actuels.",
+  "Nothing has been changed yet.": "Rien n'a encore été modifié."
 }
