@@ -423,5 +423,10 @@
   "Edit module": "تعديل المقياس",
   "Not set": "غير محدد",
   "Module updated": "تم تحديث المقياس",
-  "Every account, cohort, class and module an admin added, changed or deleted.": "كل حساب وفوج وقسم ومقياس أضافه مسؤول أو عدّله أو حذفه."
+  "Every account, cohort, class and module an admin added, changed or deleted.": "كل حساب وفوج وقسم ومقياس أضافه مسؤول أو عدّله أو حذفه.",
+  "Search the log": "البحث في السجل",
+  "Record": "العنصر",
+  "Action": "الإجراء",
+  "From": "من",
+  "To": "إلى"
 }

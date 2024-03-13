@@ -52,7 +52,7 @@ const ActivityLog = () => {
         }}
         search={
           <SearchInput
-            label="Search the log"
+            label={t("Search the log")}
             value={search}
             onChange={(value) => {
               setSearch(value);
@@ -62,37 +62,37 @@ const ActivityLog = () => {
         }
       >
         <SelectMenu
-          label="Record"
+          label={t("Record")}
           options={ENTITY_TYPES}
           value={filters.entityType}
           onChange={setFilter("entityType")}
         />
         <SelectMenu
-          label="Action"
+          label={t("Action")}
           options={actionsOf(filters.entityType)}
           value={filters.action}
           onChange={setFilter("action")}
         />
         <label className="flex items-center">
-          <span className="sr-only">From</span>
+          <span className="sr-only">{t("From")}</span>
           <input
             type="date"
             className={dateInputClass}
             value={filters.from}
             max={filters.to || undefined}
             onChange={(event) => setFilter("from")(event.target.value)}
-            aria-label="From"
+            aria-label={t("From")}
           />
         </label>
         <label className="flex items-center">
-          <span className="sr-only">To</span>
+          <span className="sr-only">{t("To")}</span>
           <input
             type="date"
             className={dateInputClass}
             value={filters.to}
             min={filters.from || undefined}
             onChange={(event) => setFilter("to")(event.target.value)}
-            aria-label="To"
+            aria-label={t("To")}
           />
         </label>
       </FilterBar>

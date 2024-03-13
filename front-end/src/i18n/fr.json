@@ -415,5 +415,10 @@
   "Edit module": "Modifier le module",
   "Not set": "Non défini",
   "Module updated": "Module mis à jour",
-  "Every account, cohort, class and module an admin added, changed or deleted.": "Chaque compte, groupe, classe et module qu'un administrateur a ajouté, modifié ou supprimé."
+  "Every account, cohort, class and module an admin added, changed or deleted.": "Chaque compte, groupe, classe et module qu'un administrateur a ajouté, modifié ou supprimé.",
+  "Search the log": "Rechercher dans le journal",
+  "Record": "Élément",
+  "Action": "Action",
+  "From": "Du",
+  "To": "Au"
 }
