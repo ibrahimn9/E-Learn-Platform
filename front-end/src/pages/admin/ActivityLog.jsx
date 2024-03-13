@@ -63,7 +63,7 @@ const ActivityLog = () => {
       >
         <SelectMenu
           label={t("Record")}
-          options={ENTITY_TYPES}
+          options={ENTITY_TYPES.map((type) => ({ ...type, label: t(type.label) }))}
           value={filters.entityType}
           onChange={setFilter("entityType")}
         />
