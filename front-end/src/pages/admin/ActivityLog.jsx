@@ -99,7 +99,7 @@ const ActivityLog = () => {
 
       {meta && (
         <p className="mb-2 text-sm text-gray" aria-live="polite">
-          {meta.total === 1 ? "1 entry" : `${meta.total} entries`}
+          {t("{{count}} entries", { count: meta.total })}
         </p>
       )}
       <div className="overflow-x-auto">

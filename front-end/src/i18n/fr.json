@@ -420,5 +420,7 @@
   "Record": "Élément",
   "Action": "Action",
   "From": "Du",
-  "To": "Au"
+  "To": "Au",
+  "{{count}} entries_one": "{{count}} entrée",
+  "{{count}} entries_other": "{{count}} entrées"
 }

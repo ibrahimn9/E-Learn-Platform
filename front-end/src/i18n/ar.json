@@ -428,5 +428,11 @@
   "Record": "العنصر",
   "Action": "الإجراء",
   "From": "من",
-  "To": "إلى"
+  "To": "إلى",
+  "{{count}} entries_zero": "لا إدخالات",
+  "{{count}} entries_one": "إدخال واحد",
+  "{{count}} entries_two": "إدخالان",
+  "{{count}} entries_few": "{{count}} إدخالات",
+  "{{count}} entries_many": "{{count}} إدخالًا",
+  "{{count}} entries_other": "{{count}} إدخال"
 }
