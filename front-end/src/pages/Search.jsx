@@ -103,7 +103,7 @@ const Search = () => {
                 return (
                   <section key={section.key} aria-labelledby={`search-${section.key}`}>
                     <h2 id={`search-${section.key}`} className="text-lg font-semibold text-primary">
-                      {section.title}{" "}
+                      {t(section.title)}{" "}
                       <span className="text-sm font-normal text-gray">
                         ({items.length}
                         {more ? "+" : ""})
