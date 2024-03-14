@@ -457,5 +457,6 @@
   "The search failed.": "فشل البحث.",
   "Nothing matches “{{query}}”.": "لا شيء يطابق «{{query}}».",
   "Only the first {{number}} are shown: add words to narrow the search.": "تُعرض أول {{number}} نتائج فقط: أضف كلمات لتضييق البحث.",
-  "Loading": "جارٍ التحميل"
+  "Loading": "جارٍ التحميل",
+  "Teacher Dashboard": "لوحة تحكم الأستاذ"
 }

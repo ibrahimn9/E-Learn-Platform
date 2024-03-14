@@ -445,5 +445,6 @@
   "The search failed.": "La recherche a échoué.",
   "Nothing matches “{{query}}”.": "Aucun résultat pour « {{query}} ».",
   "Only the first {{number}} are shown: add words to narrow the search.": "Seuls les {{number}} premiers sont affichés : ajoutez des mots pour affiner la recherche.",
-  "Loading": "Chargement"
+  "Loading": "Chargement",
+  "Teacher Dashboard": "Tableau de bord enseignant"
 }

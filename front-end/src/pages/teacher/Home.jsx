@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { CiSquarePlus } from "react-icons/ci";
 import images from "../../constants/images";
@@ -11,13 +12,14 @@ const fakeButton =
 
 /** Teacher dashboard: their figures, then shortcuts to each kind of content. */
 const Home = () => {
+  const { t } = useTranslation();
   const { user } = useCurrentUser();
   const base = `/teacher/${user?.id}`;
 
   return (
     <>
       <div className="mt-6 lg:max-w-[80%]">
-        <h1 className="text-3xl font-bold text-primary mb-6">Teacher Dashboard</h1>
+        <h1 className="text-3xl font-bold text-primary mb-6">{t("Teacher Dashboard")}</h1>
         <TeacherStats teacherId={user?.id} base={base} />
 
         <section className="mt-10" aria-labelledby="materials-heading">
