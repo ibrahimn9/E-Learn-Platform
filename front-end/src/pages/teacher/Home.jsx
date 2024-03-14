@@ -24,7 +24,7 @@ const Home = () => {
 
         <section className="mt-10" aria-labelledby="materials-heading">
           <h2 id="materials-heading" className="text-gray font-medium">
-            Upload Course Materials
+            {t("Upload Course Materials")}
           </h2>
           <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
@@ -38,9 +38,9 @@ const Home = () => {
               >
                 <img src={card.image} alt="" />
                 <span className="flex flex-col items-center gap-2">
-                  {card.label}
+                  {t(card.label)}
                   <span className={fakeButton} aria-hidden="true">
-                    Upload
+                    {t("Upload")}
                   </span>
                 </span>
               </Link>

@@ -458,5 +458,8 @@
   "Nothing matches “{{query}}”.": "لا شيء يطابق «{{query}}».",
   "Only the first {{number}} are shown: add words to narrow the search.": "تُعرض أول {{number}} نتائج فقط: أضف كلمات لتضييق البحث.",
   "Loading": "جارٍ التحميل",
-  "Teacher Dashboard": "لوحة تحكم الأستاذ"
+  "Teacher Dashboard": "لوحة تحكم الأستاذ",
+  "Upload Course Materials": "رفع مواد الدروس",
+  "Add a chapter": "إضافة فصل",
+  "Add a MOOC": "إضافة MOOC"
 }

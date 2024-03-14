@@ -192,7 +192,7 @@
   "New picture": "Nouvelle photo",
   "PNG, JPEG or WebP, up to {{max}} MB.": "PNG, JPEG ou WebP, {{max}} Mo au plus.",
   "Uploading...": "Envoi...",
-  "Upload": "Envoyer",
+  "Upload": "Déposer",
   "Removing...": "Suppression...",
   "Use my initials": "Utiliser mes initiales",
   "Picture": "La photo",
@@ -446,5 +446,8 @@
   "Nothing matches “{{query}}”.": "Aucun résultat pour « {{query}} ».",
   "Only the first {{number}} are shown: add words to narrow the search.": "Seuls les {{number}} premiers sont affichés : ajoutez des mots pour affiner la recherche.",
   "Loading": "Chargement",
-  "Teacher Dashboard": "Tableau de bord enseignant"
+  "Teacher Dashboard": "Tableau de bord enseignant",
+  "Upload Course Materials": "Déposer des supports de cours",
+  "Add a chapter": "Ajouter un chapitre",
+  "Add a MOOC": "Ajouter un MOOC"
 }
