@@ -443,5 +443,6 @@
   "Search modules, documents and videos": "Rechercher des modules, documents et vidéos",
   "Type at least {{number}} characters.": "Saisissez au moins {{number}} caractères.",
   "The search failed.": "La recherche a échoué.",
-  "Nothing matches “{{query}}”.": "Aucun résultat pour « {{query}} »."
+  "Nothing matches “{{query}}”.": "Aucun résultat pour « {{query}} ».",
+  "Only the first {{number}} are shown: add words to narrow the search.": "Seuls les {{number}} premiers sont affichés : ajoutez des mots pour affiner la recherche."
 }

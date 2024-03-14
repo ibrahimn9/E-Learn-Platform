@@ -455,5 +455,6 @@
   "Search modules, documents and videos": "البحث في المقاييس والوثائق والفيديوهات",
   "Type at least {{number}} characters.": "اكتب {{number}} أحرف على الأقل.",
   "The search failed.": "فشل البحث.",
-  "Nothing matches “{{query}}”.": "لا شيء يطابق «{{query}}»."
+  "Nothing matches “{{query}}”.": "لا شيء يطابق «{{query}}».",
+  "Only the first {{number}} are shown: add words to narrow the search.": "تُعرض أول {{number}} نتائج فقط: أضف كلمات لتضييق البحث."
 }

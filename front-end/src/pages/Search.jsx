@@ -128,7 +128,9 @@ const Search = () => {
                     </ul>
                     {more && (
                       <p className="mt-2 text-sm text-gray">
-                        Only the first {items.length} are shown: add words to narrow the search.
+                        {t("Only the first {{number}} are shown: add words to narrow the search.", {
+                          number: items.length,
+                        })}
                       </p>
                     )}
                   </section>
