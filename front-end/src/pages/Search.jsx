@@ -88,11 +88,11 @@ const Search = () => {
               </tbody>
             </table>
           }
-          errorText="The search failed."
+          errorText={t("The search failed.")}
           isEmpty={(data) => SECTIONS.every((section) => data[section.key].items.length === 0)}
           empty={
             <p className="mt-6 text-gray" role="status">
-              Nothing matches “{q}”.
+              {t("Nothing matches “{{query}}”.", { query: q })}
             </p>
           }
         >

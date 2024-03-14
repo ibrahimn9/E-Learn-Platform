@@ -453,5 +453,7 @@
   "Module edited": "تم تعديل مقياس",
   "No match": "لا توجد نتيجة",
   "Search modules, documents and videos": "البحث في المقاييس والوثائق والفيديوهات",
-  "Type at least {{number}} characters.": "اكتب {{number}} أحرف على الأقل."
+  "Type at least {{number}} characters.": "اكتب {{number}} أحرف على الأقل.",
+  "The search failed.": "فشل البحث.",
+  "Nothing matches “{{query}}”.": "لا شيء يطابق «{{query}}»."
 }
