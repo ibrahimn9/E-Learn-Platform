@@ -50,7 +50,7 @@ const Home = () => {
 
         <section className="mt-10" aria-labelledby="resources-heading">
           <h2 id="resources-heading" className="text-gray font-medium">
-            Insert Resources
+            {t("Insert Resources")}
           </h2>
           <Link
             to={`${base}/resource-management`}
@@ -58,10 +58,10 @@ const Home = () => {
           >
             <span className="flex items-center gap-4 text-primary text-lg">
               <CiSquarePlus className="text-[28px]" aria-hidden="true" />
-              Add a resource
+              {t("Add a resource")}
             </span>
             <span className={`${fakeButton} w-20`} aria-hidden="true">
-              Insert
+              {t("Insert")}
             </span>
           </Link>
         </section>
