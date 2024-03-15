@@ -458,5 +458,7 @@
   "Create a small quiz for your students to evaluate their understanding.": "Créez un court quiz pour évaluer la compréhension de vos étudiants.",
   "Add an assignment": "Ajouter un devoir",
   "Create an assignment for your students to complete remotely.": "Créez un devoir que vos étudiants réaliseront à distance.",
-  "Create": "Créer"
+  "Create": "Créer",
+  "Your figures could not be loaded.": "Vos statistiques n'ont pas pu être chargées.",
+  "Overview": "Vue d'ensemble"
 }

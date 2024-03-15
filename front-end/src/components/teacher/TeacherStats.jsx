@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import StatCard from "../dashboard/StatCard";
 import ProgressBar from "../ui/ProgressBar";
@@ -26,13 +27,14 @@ const rowLink =
  * of each module, the work waiting for a grade and the deadlines coming up.
  */
 const TeacherStats = ({ teacherId, base }) => {
+  const { t } = useTranslation();
   const dashboard = useTeacherDashboard(teacherId);
 
   return (
     <QueryState
       query={dashboard}
       skeleton={<SkeletonCards />}
-      errorText="Your figures could not be loaded."
+      errorText={t("Your figures could not be loaded.")}
     >
       {({ modules, toGrade, upcoming }) => {
         const waiting = toGrade.reduce((sum, item) => sum + item.waiting, 0);
@@ -40,7 +42,7 @@ const TeacherStats = ({ teacherId, base }) => {
           <>
             <section aria-labelledby="overview-heading">
               <h2 id="overview-heading" className="sr-only">
-                Overview
+                {t("Overview")}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <StatCard label="Modules you teach" value={modules.length} />

@@ -470,5 +470,7 @@
   "Create a small quiz for your students to evaluate their understanding.": "أنشئ اختبارًا قصيرًا لتقييم فهم طلابك.",
   "Add an assignment": "إضافة واجب",
   "Create an assignment for your students to complete remotely.": "أنشئ واجبًا ينجزه طلابك عن بُعد.",
-  "Create": "إنشاء"
+  "Create": "إنشاء",
+  "Your figures could not be loaded.": "تعذر تحميل إحصائياتك.",
+  "Overview": "نظرة عامة"
 }
