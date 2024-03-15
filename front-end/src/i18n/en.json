@@ -4,5 +4,7 @@
   "{{count}} cohorts_one": "{{count}} cohort",
   "{{count}} cohorts_other": "{{count}} cohorts",
   "{{count}} entries_one": "{{count}} entry",
-  "{{count}} entries_other": "{{count}} entries"
+  "{{count}} entries_other": "{{count}} entries",
+  "in {{count}} assignments_one": "in {{count}} assignment",
+  "in {{count}} assignments_other": "in {{count}} assignments"
 }

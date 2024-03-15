@@ -460,5 +460,11 @@
   "Create an assignment for your students to complete remotely.": "Créez un devoir que vos étudiants réaliseront à distance.",
   "Create": "Créer",
   "Your figures could not be loaded.": "Vos statistiques n'ont pas pu être chargées.",
-  "Overview": "Vue d'ensemble"
+  "Overview": "Vue d'ensemble",
+  "Modules you teach": "Modules enseignés",
+  "Work to grade": "Travaux à noter",
+  "All caught up": "Tout est à jour",
+  "Deadlines in the next 2 weeks": "Échéances des 2 prochaines semaines",
+  "in {{count}} assignments_one": "dans {{count}} devoir",
+  "in {{count}} assignments_other": "dans {{count}} devoirs"
 }

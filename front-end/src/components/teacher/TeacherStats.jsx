@@ -45,17 +45,17 @@ const TeacherStats = ({ teacherId, base }) => {
                 {t("Overview")}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <StatCard label="Modules you teach" value={modules.length} />
+                <StatCard label={t("Modules you teach")} value={modules.length} />
                 <StatCard
-                  label="Work to grade"
+                  label={t("Work to grade")}
                   value={waiting}
                   hint={
                     waiting
-                      ? `in ${toGrade.length} assignment${toGrade.length === 1 ? "" : "s"}`
-                      : "All caught up"
+                      ? t("in {{count}} assignments", { count: toGrade.length })
+                      : t("All caught up")
                   }
                 />
-                <StatCard label="Deadlines in the next 2 weeks" value={upcoming.length} />
+                <StatCard label={t("Deadlines in the next 2 weeks")} value={upcoming.length} />
               </div>
             </section>
 

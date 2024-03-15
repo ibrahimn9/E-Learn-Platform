@@ -472,5 +472,15 @@
   "Create an assignment for your students to complete remotely.": "أنشئ واجبًا ينجزه طلابك عن بُعد.",
   "Create": "إنشاء",
   "Your figures could not be loaded.": "تعذر تحميل إحصائياتك.",
-  "Overview": "نظرة عامة"
+  "Overview": "نظرة عامة",
+  "Modules you teach": "المقاييس التي تدرّسها",
+  "Work to grade": "أعمال للتنقيط",
+  "All caught up": "لا شيء متأخر",
+  "Deadlines in the next 2 weeks": "مواعيد نهائية خلال أسبوعين",
+  "in {{count}} assignments_zero": "في أي واجب",
+  "in {{count}} assignments_one": "في واجب واحد",
+  "in {{count}} assignments_two": "في واجبين",
+  "in {{count}} assignments_few": "في {{count}} واجبات",
+  "in {{count}} assignments_many": "في {{count}} واجبًا",
+  "in {{count}} assignments_other": "في {{count}} واجب"
 }
