@@ -466,5 +466,7 @@
   "All caught up": "Tout est à jour",
   "Deadlines in the next 2 weeks": "Échéances des 2 prochaines semaines",
   "in {{count}} assignments_one": "dans {{count}} devoir",
-  "in {{count}} assignments_other": "dans {{count}} devoirs"
+  "in {{count}} assignments_other": "dans {{count}} devoirs",
+  "Your modules": "Vos modules",
+  "of {{name}}": "de {{name}}"
 }

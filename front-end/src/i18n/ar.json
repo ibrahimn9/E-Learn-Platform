@@ -12,7 +12,7 @@
   "Resources": "الموارد",
   "Homework": "الواجبات",
   "Quiz": "الاختبارات",
-  "Gradebook": "سجل العلامات",
+  "Gradebook": "سجل النقاط",
   "My courses": "دروسي",
   "Assignments": "الواجبات",
   "History": "السجل",
@@ -482,5 +482,7 @@
   "in {{count}} assignments_two": "في واجبين",
   "in {{count}} assignments_few": "في {{count}} واجبات",
   "in {{count}} assignments_many": "في {{count}} واجبًا",
-  "in {{count}} assignments_other": "في {{count}} واجب"
+  "in {{count}} assignments_other": "في {{count}} واجب",
+  "Your modules": "مقاييسك",
+  "of {{name}}": "لـ {{name}}"
 }

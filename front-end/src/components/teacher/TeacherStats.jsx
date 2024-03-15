@@ -62,7 +62,7 @@ const TeacherStats = ({ teacherId, base }) => {
             {modules.length > 0 && (
               <section className="mt-10" aria-labelledby="modules-heading">
                 <h2 id="modules-heading" className="text-gray font-medium">
-                  Your modules
+                  {t("Your modules")}
                 </h2>
                 <ul className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-6">
                   {modules.map((module) => (
@@ -73,8 +73,11 @@ const TeacherStats = ({ teacherId, base }) => {
                           to={`${base}/gradebook/${module.id}`}
                           className="text-sm text-link hover:underline"
                         >
-                          Gradebook
-                          <span className="sr-only"> of {module.name}</span>
+                          {t("Gradebook")}
+                          <span className="sr-only">
+                            {" "}
+                            {t("of {{name}}", { name: module.name })}
+                          </span>
                         </Link>
                       </div>
                       <p className="text-sm text-gray">
