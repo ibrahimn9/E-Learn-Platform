@@ -452,5 +452,11 @@
   "Add a MOOC": "Ajouter un MOOC",
   "Insert Resources": "Insérer des ressources",
   "Add a resource": "Ajouter une ressource",
-  "Insert": "Insérer"
+  "Insert": "Insérer",
+  "Insert Learning Activities": "Insérer des activités d'apprentissage",
+  "Add a quiz": "Ajouter un quiz",
+  "Create a small quiz for your students to evaluate their understanding.": "Créez un court quiz pour évaluer la compréhension de vos étudiants.",
+  "Add an assignment": "Ajouter un devoir",
+  "Create an assignment for your students to complete remotely.": "Créez un devoir que vos étudiants réaliseront à distance.",
+  "Create": "Créer"
 }

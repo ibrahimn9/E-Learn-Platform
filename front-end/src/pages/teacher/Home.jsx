@@ -68,7 +68,7 @@ const Home = () => {
 
         <section className="mt-10" aria-labelledby="activities-heading">
           <h2 id="activities-heading" className="text-gray font-medium">
-            Insert Learning Activities
+            {t("Insert Learning Activities")}
           </h2>
           <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
@@ -88,10 +88,10 @@ const Home = () => {
                 to={card.to}
                 className={`group bg-surface text-primary rounded-[3px] overflow-hidden top-border flex flex-col items-start gap-4 p-4 ${focusRing}`}
               >
-                {card.label}
-                <span className="text-gray text-sm">{card.hint}</span>
+                {t(card.label)}
+                <span className="text-gray text-sm">{t(card.hint)}</span>
                 <span className={`${fakeButton} w-[120px] py-2`} aria-hidden="true">
-                  Create
+                  {t("Create")}
                 </span>
               </Link>
             ))}

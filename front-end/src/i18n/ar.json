@@ -464,5 +464,11 @@
   "Add a MOOC": "إضافة MOOC",
   "Insert Resources": "إدراج موارد",
   "Add a resource": "إضافة مورد",
-  "Insert": "إدراج"
+  "Insert": "إدراج",
+  "Insert Learning Activities": "إدراج أنشطة تعليمية",
+  "Add a quiz": "إضافة اختبار",
+  "Create a small quiz for your students to evaluate their understanding.": "أنشئ اختبارًا قصيرًا لتقييم فهم طلابك.",
+  "Add an assignment": "إضافة واجب",
+  "Create an assignment for your students to complete remotely.": "أنشئ واجبًا ينجزه طلابك عن بُعد.",
+  "Create": "إنشاء"
 }
