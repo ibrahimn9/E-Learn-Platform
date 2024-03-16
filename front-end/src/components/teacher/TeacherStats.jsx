@@ -137,11 +137,11 @@ const TeacherStats = ({ teacherId, base }) => {
 
               <section aria-labelledby="upcoming-heading">
                 <h2 id="upcoming-heading" className="text-gray font-medium">
-                  Coming up
+                  {t("Coming up")}
                 </h2>
                 {upcoming.length === 0 ? (
                   <p className="mt-3 bg-surface rounded-md px-4 py-3 text-gray">
-                    No deadline in the next two weeks.
+                    {t("No deadline in the next two weeks.")}
                   </p>
                 ) : (
                   <ul className={listClass}>
@@ -151,7 +151,8 @@ const TeacherStats = ({ teacherId, base }) => {
                           <span>
                             <span className="block text-primary">{item.name}</span>
                             <span className="block text-sm text-gray">
-                              {item.type === "quiz" ? "Quiz" : "Assignment"} · {item.moduleName}
+                              {item.type === "quiz" ? t("Quiz") : t("Assignment")} ·{" "}
+                              {item.moduleName}
                             </span>
                           </span>
                           <time dateTime={item.timeEnd} className="shrink-0 text-sm text-gray">

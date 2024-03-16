@@ -480,5 +480,8 @@
   "Quiz average": "Moyenne aux quiz",
   "Waiting for a grade": "En attente de note",
   "Nothing to grade.": "Rien à noter.",
-  "{{number}} to grade": "{{number}} à noter"
+  "{{number}} to grade": "{{number}} à noter",
+  "Coming up": "À venir",
+  "No deadline in the next two weeks.": "Aucune échéance dans les deux prochaines semaines.",
+  "Assignment": "Devoir"
 }
