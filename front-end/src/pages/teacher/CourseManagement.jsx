@@ -39,7 +39,8 @@ const CourseManagement = () => {
   };
 
   const deleteDocument = async (doc) => {
-    if (!(await confirm({ title: `Delete the document "${doc.title}"?` }))) return;
+    if (!(await confirm({ title: t('Delete the document "{{title}}"?', { title: doc.title }) })))
+      return;
     try {
       await teacher.deleteDocument(doc.id);
       notifySuccess(null, "Document deleted");

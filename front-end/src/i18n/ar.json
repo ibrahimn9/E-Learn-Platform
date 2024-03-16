@@ -518,5 +518,8 @@
   "Delete the chapter \"{{title}}\"?": "حذف الفصل «{{title}}»؟",
   "Its documents are deleted with it.": "تُحذف وثائقه معه.",
   "Chapter deleted": "تم حذف الفصل",
-  "The chapter could not be deleted.": "تعذر حذف الفصل."
+  "The chapter could not be deleted.": "تعذر حذف الفصل.",
+  "Delete the document \"{{title}}\"?": "حذف الوثيقة «{{title}}»؟",
+  "Document deleted": "تم حذف الوثيقة",
+  "The document could not be deleted.": "تعذر حذف الوثيقة."
 }
