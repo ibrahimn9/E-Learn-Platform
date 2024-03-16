@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import teacher from "../../services/teacher";
 import useZodForm from "../../hooks/useZodForm";
 import { chapterSchema } from "../../forms/schemas";
@@ -10,6 +11,7 @@ import TextField from "../ui/TextField";
 
 /** Adds a chapter to a module. */
 const AddChapterModal = ({ moduleId, onClose, onCreated }) => {
+  const { t } = useTranslation();
   const form = useZodForm(chapterSchema, { defaultValues: { title: "", description: "" } });
   const {
     register,
@@ -29,12 +31,12 @@ const AddChapterModal = ({ moduleId, onClose, onCreated }) => {
   });
 
   return (
-    <Modal title="Add a chapter" onClose={onClose}>
+    <Modal title={t("Add a chapter")} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
-        <TextField label="Title" error={errors.title?.message} {...register("title")} />
+        <TextField label={t("Title")} error={errors.title?.message} {...register("title")} />
         <TextField
-          label="Description"
+          label={t("Description")}
           multiline
           rows={3}
           error={errors.description?.message}
@@ -42,10 +44,10 @@ const AddChapterModal = ({ moduleId, onClose, onCreated }) => {
         />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Adding..." : "Add chapter"}
+            {isSubmitting ? t("Adding...") : t("Add chapter")}
           </Button>
         </div>
       </form>

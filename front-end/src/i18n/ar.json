@@ -525,5 +525,8 @@
   "Delete document {{title}}": "حذف الوثيقة {{title}}",
   "No document yet.": "لا توجد وثائق بعد.",
   "Add document": "إضافة وثيقة",
-  "Delete chapter": "حذف الفصل"
+  "Delete chapter": "حذف الفصل",
+  "Title": "العنوان",
+  "Add chapter": "إضافة الفصل",
+  "Chapter added": "تمت إضافة الفصل"
 }

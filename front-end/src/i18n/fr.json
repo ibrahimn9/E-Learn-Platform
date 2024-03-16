@@ -497,5 +497,8 @@
   "Delete document {{title}}": "Supprimer le document {{title}}",
   "No document yet.": "Aucun document pour l'instant.",
   "Add document": "Ajouter un document",
-  "Delete chapter": "Supprimer le chapitre"
+  "Delete chapter": "Supprimer le chapitre",
+  "Title": "Titre",
+  "Add chapter": "Ajouter le chapitre",
+  "Chapter added": "Chapitre ajouté"
 }
