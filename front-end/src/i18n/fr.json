@@ -493,5 +493,9 @@
   "The chapter could not be deleted.": "Le chapitre n'a pas pu être supprimé.",
   "Delete the document \"{{title}}\"?": "Supprimer le document « {{title}} » ?",
   "Document deleted": "Document supprimé",
-  "The document could not be deleted.": "Le document n'a pas pu être supprimé."
+  "The document could not be deleted.": "Le document n'a pas pu être supprimé.",
+  "Delete document {{title}}": "Supprimer le document {{title}}",
+  "No document yet.": "Aucun document pour l'instant.",
+  "Add document": "Ajouter un document",
+  "Delete chapter": "Supprimer le chapitre"
 }
