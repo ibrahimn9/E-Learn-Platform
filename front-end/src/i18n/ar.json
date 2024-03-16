@@ -502,5 +502,8 @@
   "{{count}} quizzes_two": "اختباران",
   "{{count}} quizzes_few": "{{count}} اختبارات",
   "{{count}} quizzes_many": "{{count}} اختبارًا",
-  "{{count}} quizzes_other": "{{count}} اختبار"
+  "{{count}} quizzes_other": "{{count}} اختبار",
+  "No data yet": "لا توجد بيانات بعد",
+  "Work handed in: no data yet": "الأعمال المسلّمة: لا توجد بيانات بعد",
+  "Quiz average": "معدل الاختبارات"
 }

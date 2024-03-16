@@ -474,5 +474,8 @@
   "{{count}} assignments_one": "{{count}} devoir",
   "{{count}} assignments_other": "{{count}} devoirs",
   "{{count}} quizzes_one": "{{count}} quiz",
-  "{{count}} quizzes_other": "{{count}} quiz"
+  "{{count}} quizzes_other": "{{count}} quiz",
+  "No data yet": "Pas encore de données",
+  "Work handed in: no data yet": "Travaux rendus : pas encore de données",
+  "Quiz average": "Moyenne aux quiz"
 }

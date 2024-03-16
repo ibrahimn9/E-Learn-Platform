@@ -7,8 +7,6 @@ import { SkeletonCards } from "../ui/Skeleton";
 import { useTeacherDashboard } from "../../queries";
 import { formatDateTime } from "../../utils/datetime";
 
-const percentText = (value) => (value === null ? "No data yet" : `${value}%`);
-
 const deadline = (value) =>
   formatDateTime(value, {
     weekday: "short",
@@ -28,6 +26,7 @@ const rowLink =
  */
 const TeacherStats = ({ teacherId, base }) => {
   const { t } = useTranslation();
+  const percentText = (value) => (value === null ? t("No data yet") : `${value}%`);
   const dashboard = useTeacherDashboard(teacherId);
 
   return (
@@ -88,16 +87,16 @@ const TeacherStats = ({ teacherId, base }) => {
                         ].join(" · ")}
                       </p>
                       {module.submissionRate === null ? (
-                        <p className="mt-3 text-sm text-gray">Work handed in: no data yet</p>
+                        <p className="mt-3 text-sm text-gray">{t("Work handed in: no data yet")}</p>
                       ) : (
                         <ProgressBar
                           className="mt-3"
                           percent={module.submissionRate}
-                          label="Work handed in"
+                          label={t("Work handed in")}
                         />
                       )}
                       <p className="mt-3 text-sm text-gray flex justify-between">
-                        <span>Quiz average</span>
+                        <span>{t("Quiz average")}</span>
                         <span className="font-medium text-primary">
                           {percentText(module.quizAverage)}
                         </span>
