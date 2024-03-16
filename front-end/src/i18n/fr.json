@@ -477,5 +477,8 @@
   "{{count}} quizzes_other": "{{count}} quiz",
   "No data yet": "Pas encore de données",
   "Work handed in: no data yet": "Travaux rendus : pas encore de données",
-  "Quiz average": "Moyenne aux quiz"
+  "Quiz average": "Moyenne aux quiz",
+  "Waiting for a grade": "En attente de note",
+  "Nothing to grade.": "Rien à noter.",
+  "{{number}} to grade": "{{number}} à noter"
 }

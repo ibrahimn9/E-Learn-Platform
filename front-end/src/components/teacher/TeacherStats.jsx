@@ -110,11 +110,11 @@ const TeacherStats = ({ teacherId, base }) => {
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
               <section aria-labelledby="to-grade-heading">
                 <h2 id="to-grade-heading" className="text-gray font-medium">
-                  Waiting for a grade
+                  {t("Waiting for a grade")}
                 </h2>
                 {toGrade.length === 0 ? (
                   <p className="mt-3 bg-surface rounded-md px-4 py-3 text-gray">
-                    Nothing to grade.
+                    {t("Nothing to grade.")}
                   </p>
                 ) : (
                   <ul className={listClass}>
@@ -126,7 +126,7 @@ const TeacherStats = ({ teacherId, base }) => {
                             <span className="block text-sm text-gray">{item.moduleName}</span>
                           </span>
                           <span className="shrink-0 rounded-full bg-[#FFF4CC] dark:bg-amber-900/40 px-3 py-1 text-sm font-medium text-primary">
-                            {item.waiting} to grade
+                            {t("{{number}} to grade", { number: item.waiting })}
                           </span>
                         </Link>
                       </li>

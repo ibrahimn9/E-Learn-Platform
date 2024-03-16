@@ -505,5 +505,8 @@
   "{{count}} quizzes_other": "{{count}} اختبار",
   "No data yet": "لا توجد بيانات بعد",
   "Work handed in: no data yet": "الأعمال المسلّمة: لا توجد بيانات بعد",
-  "Quiz average": "معدل الاختبارات"
+  "Quiz average": "معدل الاختبارات",
+  "Waiting for a grade": "في انتظار التنقيط",
+  "Nothing to grade.": "لا شيء للتنقيط.",
+  "{{number}} to grade": "{{number}} للتنقيط"
 }
