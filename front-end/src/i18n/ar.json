@@ -513,5 +513,6 @@
   "No deadline in the next two weeks.": "لا مواعيد نهائية خلال الأسبوعين القادمين.",
   "Assignment": "واجب",
   "You are not assigned to any module yet": "لم يتم تعيينك في أي مقياس بعد",
-  "Modules are created by the administrator, who also chooses their teachers.": "ينشئ المسؤول المقاييس ويختار أساتذتها أيضًا."
+  "Modules are created by the administrator, who also chooses their teachers.": "ينشئ المسؤول المقاييس ويختار أساتذتها أيضًا.",
+  "No chapter in this module yet.": "لا يوجد فصل في هذا المقياس بعد."
 }

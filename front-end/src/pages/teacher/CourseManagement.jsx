@@ -81,10 +81,13 @@ const CourseManagement = () => {
                       />
                     ))}
                     {isEditor && (
-                      <AddItemCard label="Add a chapter" onClick={() => setChapterFor(module.id)} />
+                      <AddItemCard
+                        label={t("Add a chapter")}
+                        onClick={() => setChapterFor(module.id)}
+                      />
                     )}
                     {!isEditor && !module.chapters.length && (
-                      <p className="text-gray">No chapter in this module yet.</p>
+                      <p className="text-gray">{t("No chapter in this module yet.")}</p>
                     )}
                   </div>
                 </section>
