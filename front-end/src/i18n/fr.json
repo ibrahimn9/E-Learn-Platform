@@ -468,5 +468,11 @@
   "in {{count}} assignments_one": "dans {{count}} devoir",
   "in {{count}} assignments_other": "dans {{count}} devoirs",
   "Your modules": "Vos modules",
-  "of {{name}}": "de {{name}}"
+  "of {{name}}": "de {{name}}",
+  "{{count}} students_one": "{{count}} étudiant",
+  "{{count}} students_other": "{{count}} étudiants",
+  "{{count}} assignments_one": "{{count}} devoir",
+  "{{count}} assignments_other": "{{count}} devoirs",
+  "{{count}} quizzes_one": "{{count}} quiz",
+  "{{count}} quizzes_other": "{{count}} quiz"
 }

@@ -6,5 +6,11 @@
   "{{count}} entries_one": "{{count}} entry",
   "{{count}} entries_other": "{{count}} entries",
   "in {{count}} assignments_one": "in {{count}} assignment",
-  "in {{count}} assignments_other": "in {{count}} assignments"
+  "in {{count}} assignments_other": "in {{count}} assignments",
+  "{{count}} students_one": "{{count}} student",
+  "{{count}} students_other": "{{count}} students",
+  "{{count}} assignments_one": "{{count}} assignment",
+  "{{count}} assignments_other": "{{count}} assignments",
+  "{{count}} quizzes_one": "{{count}} quiz",
+  "{{count}} quizzes_other": "{{count}} quizzes"
 }

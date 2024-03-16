@@ -81,8 +81,11 @@ const TeacherStats = ({ teacherId, base }) => {
                         </Link>
                       </div>
                       <p className="text-sm text-gray">
-                        {module.students} students · {module.assignments} assignments ·{" "}
-                        {module.quizzes} quizzes
+                        {[
+                          t("{{count}} students", { count: module.students }),
+                          t("{{count}} assignments", { count: module.assignments }),
+                          t("{{count}} quizzes", { count: module.quizzes }),
+                        ].join(" · ")}
                       </p>
                       {module.submissionRate === null ? (
                         <p className="mt-3 text-sm text-gray">Work handed in: no data yet</p>
