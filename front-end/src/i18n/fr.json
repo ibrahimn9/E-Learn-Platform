@@ -483,5 +483,7 @@
   "{{number}} to grade": "{{number}} à noter",
   "Coming up": "À venir",
   "No deadline in the next two weeks.": "Aucune échéance dans les deux prochaines semaines.",
-  "Assignment": "Devoir"
+  "Assignment": "Devoir",
+  "You are not assigned to any module yet": "Vous n'êtes encore affecté à aucun module",
+  "Modules are created by the administrator, who also chooses their teachers.": "Les modules sont créés par l'administrateur, qui choisit aussi leurs enseignants."
 }
