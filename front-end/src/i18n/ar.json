@@ -514,5 +514,9 @@
   "Assignment": "واجب",
   "You are not assigned to any module yet": "لم يتم تعيينك في أي مقياس بعد",
   "Modules are created by the administrator, who also chooses their teachers.": "ينشئ المسؤول المقاييس ويختار أساتذتها أيضًا.",
-  "No chapter in this module yet.": "لا يوجد فصل في هذا المقياس بعد."
+  "No chapter in this module yet.": "لا يوجد فصل في هذا المقياس بعد.",
+  "Delete the chapter \"{{title}}\"?": "حذف الفصل «{{title}}»؟",
+  "Its documents are deleted with it.": "تُحذف وثائقه معه.",
+  "Chapter deleted": "تم حذف الفصل",
+  "The chapter could not be deleted.": "تعذر حذف الفصل."
 }

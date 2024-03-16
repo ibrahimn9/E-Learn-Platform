@@ -25,8 +25,8 @@ const CourseManagement = () => {
 
   const deleteChapter = async (chapter) => {
     const confirmed = await confirm({
-      title: `Delete the chapter "${chapter.title}"?`,
-      message: "Its documents are deleted with it.",
+      title: t('Delete the chapter "{{title}}"?', { title: chapter.title }),
+      message: t("Its documents are deleted with it."),
     });
     if (!confirmed) return;
     try {

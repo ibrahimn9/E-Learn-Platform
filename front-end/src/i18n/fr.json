@@ -486,5 +486,9 @@
   "Assignment": "Devoir",
   "You are not assigned to any module yet": "Vous n'êtes encore affecté à aucun module",
   "Modules are created by the administrator, who also chooses their teachers.": "Les modules sont créés par l'administrateur, qui choisit aussi leurs enseignants.",
-  "No chapter in this module yet.": "Aucun chapitre dans ce module pour l'instant."
+  "No chapter in this module yet.": "Aucun chapitre dans ce module pour l'instant.",
+  "Delete the chapter \"{{title}}\"?": "Supprimer le chapitre « {{title}} » ?",
+  "Its documents are deleted with it.": "Ses documents sont supprimés avec lui.",
+  "Chapter deleted": "Chapitre supprimé",
+  "The chapter could not be deleted.": "Le chapitre n'a pas pu être supprimé."
 }
