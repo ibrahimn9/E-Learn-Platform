@@ -500,5 +500,8 @@
   "Delete chapter": "Supprimer le chapitre",
   "Title": "Titre",
   "Add chapter": "Ajouter le chapitre",
-  "Chapter added": "Chapitre ajouté"
+  "Chapter added": "Chapitre ajouté",
+  "Add a document to \"{{title}}\"": "Ajouter un document à « {{title}} »",
+  "File": "Fichier",
+  "Document added": "Document ajouté"
 }

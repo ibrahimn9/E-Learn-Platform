@@ -528,5 +528,8 @@
   "Delete chapter": "حذف الفصل",
   "Title": "العنوان",
   "Add chapter": "إضافة الفصل",
-  "Chapter added": "تمت إضافة الفصل"
+  "Chapter added": "تمت إضافة الفصل",
+  "Add a document to \"{{title}}\"": "إضافة وثيقة إلى «{{title}}»",
+  "File": "الملف",
+  "Document added": "تمت إضافة الوثيقة"
 }
