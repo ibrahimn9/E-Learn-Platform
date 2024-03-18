@@ -531,5 +531,9 @@
   "Chapter added": "تمت إضافة الفصل",
   "Add a document to \"{{title}}\"": "إضافة وثيقة إلى «{{title}}»",
   "File": "الملف",
-  "Document added": "تمت إضافة الوثيقة"
+  "Document added": "تمت إضافة الوثيقة",
+  "Choose the type": "اختر النوع",
+  "Lecture": "محاضرة",
+  "Tutorial (TD)": "أعمال موجهة (TD)",
+  "Lab (TP)": "أعمال تطبيقية (TP)"
 }

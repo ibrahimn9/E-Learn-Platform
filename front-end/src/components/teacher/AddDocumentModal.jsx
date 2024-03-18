@@ -49,10 +49,10 @@ const AddDocumentModal = ({ chapter, onClose, onCreated }) => {
           {...register("description")}
         />
         <TextField label={t("Type")} select error={errors.type?.message} {...register("type")}>
-          <option value="">Choose the type</option>
+          <option value="">{t("Choose the type")}</option>
           {DOCUMENT_TYPES.map((type) => (
             <option key={type.value} value={type.value}>
-              {type.label}
+              {t(type.label)}
             </option>
           ))}
         </TextField>

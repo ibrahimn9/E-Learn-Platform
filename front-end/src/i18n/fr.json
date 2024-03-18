@@ -503,5 +503,9 @@
   "Chapter added": "Chapitre ajouté",
   "Add a document to \"{{title}}\"": "Ajouter un document à « {{title}} »",
   "File": "Fichier",
-  "Document added": "Document ajouté"
+  "Document added": "Document ajouté",
+  "Choose the type": "Choisissez le type",
+  "Lecture": "Cours",
+  "Tutorial (TD)": "Travaux dirigés (TD)",
+  "Lab (TP)": "Travaux pratiques (TP)"
 }
