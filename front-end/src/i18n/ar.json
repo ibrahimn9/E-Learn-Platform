@@ -538,5 +538,8 @@
   "Lab (TP)": "أعمال تطبيقية (TP)",
   "PDF, Office, text, image or archive, up to {{size}} MB.": "PDF أو Office أو نص أو صورة أو أرشيف، حتى {{size}} م.ب.",
   "Add a video": "إضافة فيديو",
-  "No video in this module yet.": "لا يوجد فيديو في هذا المقياس بعد."
+  "No video in this module yet.": "لا يوجد فيديو في هذا المقياس بعد.",
+  "Delete the video \"{{title}}\"?": "حذف الفيديو «{{title}}»؟",
+  "Video deleted": "تم حذف الفيديو",
+  "The video could not be deleted.": "تعذر حذف الفيديو."
 }

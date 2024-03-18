@@ -31,7 +31,8 @@ const MoocManagement = () => {
   const refresh = () => queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
 
   const remove = async (mooc) => {
-    if (!(await confirm({ title: `Delete the video "${mooc.title}"?` }))) return;
+    if (!(await confirm({ title: t('Delete the video "{{title}}"?', { title: mooc.title }) })))
+      return;
     try {
       const response = await moocService.deleteMooc(mooc.id);
       notifySuccess(response.data?.message, "Video deleted");

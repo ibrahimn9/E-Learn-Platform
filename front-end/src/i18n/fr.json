@@ -510,5 +510,8 @@
   "Lab (TP)": "Travaux pratiques (TP)",
   "PDF, Office, text, image or archive, up to {{size}} MB.": "PDF, Office, texte, image ou archive, jusqu'à {{size}} Mo.",
   "Add a video": "Ajouter une vidéo",
-  "No video in this module yet.": "Aucune vidéo dans ce module pour l'instant."
+  "No video in this module yet.": "Aucune vidéo dans ce module pour l'instant.",
+  "Delete the video \"{{title}}\"?": "Supprimer la vidéo « {{title}} » ?",
+  "Video deleted": "Vidéo supprimée",
+  "The video could not be deleted.": "La vidéo n'a pas pu être supprimée."
 }
