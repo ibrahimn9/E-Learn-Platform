@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
@@ -18,6 +19,7 @@ const isProcessing = (modules = []) =>
 
 /** Teacher: the videos of each module; the editor uploads and deletes them. */
 const MoocManagement = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const confirm = useConfirm();
   const { user } = useCurrentUser();
@@ -46,8 +48,8 @@ const MoocManagement = () => {
           query={modulesQuery}
           empty={
             <EmptyState
-              title="You are not assigned to any module yet"
-              hint="Modules are created by the administrator, who also chooses their teachers."
+              title={t("You are not assigned to any module yet")}
+              hint={t("Modules are created by the administrator, who also chooses their teachers.")}
             />
           }
         >
