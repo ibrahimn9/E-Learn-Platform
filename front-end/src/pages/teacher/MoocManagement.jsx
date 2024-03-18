@@ -69,10 +69,13 @@ const MoocManagement = () => {
                       />
                     ))}
                     {isEditor && (
-                      <AddItemCard label="Add a video" onClick={() => setAddingTo(module.id)} />
+                      <AddItemCard
+                        label={t("Add a video")}
+                        onClick={() => setAddingTo(module.id)}
+                      />
                     )}
                     {!isEditor && !module.moocs.length && (
-                      <p className="text-gray">No video in this module yet.</p>
+                      <p className="text-gray">{t("No video in this module yet.")}</p>
                     )}
                   </div>
                 </section>
