@@ -59,7 +59,9 @@ const AddDocumentModal = ({ chapter, onClose, onCreated }) => {
         <FileField
           label={t("File")}
           accept={DOCUMENT_ACCEPT}
-          hint={`PDF, Office, text, image or archive, up to ${DOCUMENT_MAX_MB} MB.`}
+          hint={t("PDF, Office, text, image or archive, up to {{size}} MB.", {
+            size: DOCUMENT_MAX_MB,
+          })}
           error={errors.file?.message}
           {...register("file")}
         />

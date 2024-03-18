@@ -535,5 +535,6 @@
   "Choose the type": "اختر النوع",
   "Lecture": "محاضرة",
   "Tutorial (TD)": "أعمال موجهة (TD)",
-  "Lab (TP)": "أعمال تطبيقية (TP)"
+  "Lab (TP)": "أعمال تطبيقية (TP)",
+  "PDF, Office, text, image or archive, up to {{size}} MB.": "PDF أو Office أو نص أو صورة أو أرشيف، حتى {{size}} م.ب."
 }
