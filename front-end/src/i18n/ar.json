@@ -541,5 +541,7 @@
   "No video in this module yet.": "لا يوجد فيديو في هذا المقياس بعد.",
   "Delete the video \"{{title}}\"?": "حذف الفيديو «{{title}}»؟",
   "Video deleted": "تم حذف الفيديو",
-  "The video could not be deleted.": "تعذر حذف الفيديو."
+  "The video could not be deleted.": "تعذر حذف الفيديو.",
+  "Processing…": "جارٍ المعالجة…",
+  "Processing failed: delete it and upload again": "فشلت المعالجة: احذفه وارفعه من جديد"
 }

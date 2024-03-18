@@ -513,5 +513,7 @@
   "No video in this module yet.": "Aucune vidéo dans ce module pour l'instant.",
   "Delete the video \"{{title}}\"?": "Supprimer la vidéo « {{title}} » ?",
   "Video deleted": "Vidéo supprimée",
-  "The video could not be deleted.": "La vidéo n'a pas pu être supprimée."
+  "The video could not be deleted.": "La vidéo n'a pas pu être supprimée.",
+  "Processing…": "Traitement…",
+  "Processing failed: delete it and upload again": "Échec du traitement : supprimez-la et déposez-la à nouveau"
 }

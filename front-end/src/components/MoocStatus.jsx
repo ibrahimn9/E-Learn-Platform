@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { formatDuration } from "../utils/format";
 
 /**
@@ -5,6 +6,7 @@ import { formatDuration } from "../utils/format";
  * transcodes it, an error when it failed, its length once ready.
  */
 const MoocStatus = ({ mooc }) => {
+  const { t } = useTranslation();
   if (mooc.status === "processing") {
     return (
       <span
@@ -12,14 +14,14 @@ const MoocStatus = ({ mooc }) => {
         role="status"
       >
         <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" aria-hidden="true" />
-        Processing…
+        {t("Processing…")}
       </span>
     );
   }
   if (mooc.status === "failed") {
     return (
       <span className="rounded-full bg-red-100 dark:bg-red-900/40 px-2 py-0.5 text-xs font-medium text-red-800 dark:text-red-200">
-        Processing failed: delete it and upload again
+        {t("Processing failed: delete it and upload again")}
       </span>
     );
   }
