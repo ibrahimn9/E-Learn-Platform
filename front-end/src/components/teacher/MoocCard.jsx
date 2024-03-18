@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import images from "../../constants/images";
 import { fileUrl } from "../../services/http";
 import MoocStatus from "../MoocStatus";
@@ -8,6 +9,7 @@ const linkClass =
 
 /** A video of a module: thumbnail, processing status, and view / delete actions. */
 const MoocCard = ({ mooc, canDelete, onDelete }) => {
+  const { t } = useTranslation();
   const ready = mooc.status === "ready";
   return (
     <article className="p-4 bg-surface rounded-md shadow-md flex flex-col justify-between">
@@ -38,20 +40,20 @@ const MoocCard = ({ mooc, canDelete, onDelete }) => {
             rel="noopener noreferrer"
             className={`${linkClass} hover:opacity-90`}
           >
-            View
+            {t("View")}
           </a>
         ) : (
           <span
             aria-disabled="true"
-            title="Available once the video is processed"
+            title={t("Available once the video is processed")}
             className={`${linkClass} opacity-40 cursor-not-allowed`}
           >
-            View
+            {t("View")}
           </span>
         )}
         {canDelete && (
           <Button variant="danger" className="flex-1 text-sm" onClick={onDelete}>
-            Delete
+            {t("Delete")}
           </Button>
         )}
       </div>

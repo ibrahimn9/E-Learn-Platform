@@ -543,5 +543,7 @@
   "Video deleted": "تم حذف الفيديو",
   "The video could not be deleted.": "تعذر حذف الفيديو.",
   "Processing…": "جارٍ المعالجة…",
-  "Processing failed: delete it and upload again": "فشلت المعالجة: احذفه وارفعه من جديد"
+  "Processing failed: delete it and upload again": "فشلت المعالجة: احذفه وارفعه من جديد",
+  "View": "عرض",
+  "Available once the video is processed": "متاح بعد معالجة الفيديو"
 }
