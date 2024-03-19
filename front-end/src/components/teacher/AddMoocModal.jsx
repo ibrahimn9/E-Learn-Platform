@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import moocService from "../../services/mooc";
 import useZodForm from "../../hooks/useZodForm";
 import { moocSchema } from "../../forms/schemas";
@@ -12,6 +13,7 @@ import FileField from "../ui/FileField";
 
 /** Uploads a video to a module; the server transcodes it in the background. */
 const AddMoocModal = ({ moduleId, onClose, onCreated }) => {
+  const { t } = useTranslation();
   const form = useZodForm(moocSchema, {
     defaultValues: { title: "", description: "", file: undefined },
   });
@@ -42,19 +44,19 @@ const AddMoocModal = ({ moduleId, onClose, onCreated }) => {
   });
 
   return (
-    <Modal title="Add a video" onClose={onClose}>
+    <Modal title={t("Add a video")} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
-        <TextField label="Title" error={errors.title?.message} {...register("title")} />
+        <TextField label={t("Title")} error={errors.title?.message} {...register("title")} />
         <TextField
-          label="Description"
+          label={t("Description")}
           multiline
           rows={3}
           error={errors.description?.message}
           {...register("description")}
         />
         <FileField
-          label="Video"
+          label={t("Video")}
           accept={VIDEO_ACCEPT}
           hint={`MP4, WebM, MKV, MOV or AVI, up to ${VIDEO_MAX_MB} MB. It is available once processed, usually within a minute.`}
           error={errors.file?.message}
@@ -62,10 +64,10 @@ const AddMoocModal = ({ moduleId, onClose, onCreated }) => {
         />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Uploading..." : "Upload video"}
+            {isSubmitting ? t("Uploading...") : t("Upload video")}
           </Button>
         </div>
       </form>

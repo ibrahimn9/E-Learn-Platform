@@ -545,5 +545,8 @@
   "Processing…": "جارٍ المعالجة…",
   "Processing failed: delete it and upload again": "فشلت المعالجة: احذفه وارفعه من جديد",
   "View": "عرض",
-  "Available once the video is processed": "متاح بعد معالجة الفيديو"
+  "Available once the video is processed": "متاح بعد معالجة الفيديو",
+  "Video": "الفيديو",
+  "Upload video": "رفع الفيديو",
+  "Video uploaded": "تم رفع الفيديو"
 }

@@ -517,5 +517,8 @@
   "Processing…": "Traitement…",
   "Processing failed: delete it and upload again": "Échec du traitement : supprimez-la et déposez-la à nouveau",
   "View": "Voir",
-  "Available once the video is processed": "Disponible une fois la vidéo traitée"
+  "Available once the video is processed": "Disponible une fois la vidéo traitée",
+  "Video": "Vidéo",
+  "Upload video": "Déposer la vidéo",
+  "Video uploaded": "Vidéo déposée"
 }
