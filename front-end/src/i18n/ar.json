@@ -550,5 +550,8 @@
   "Upload video": "رفع الفيديو",
   "Video uploaded": "تم رفع الفيديو",
   "MP4, WebM, MKV, MOV or AVI, up to {{size}} MB. It is available once processed, usually within a minute.": "MP4 أو WebM أو MKV أو MOV أو AVI، حتى {{size}} م.ب. يصبح متاحًا بعد المعالجة، عادةً خلال دقيقة.",
-  "No resource in this module yet.": "لا يوجد مورد في هذا المقياس بعد."
+  "No resource in this module yet.": "لا يوجد مورد في هذا المقياس بعد.",
+  "Delete this resource?": "حذف هذا المورد؟",
+  "Resource deleted": "تم حذف المورد",
+  "The resource could not be deleted.": "تعذر حذف المورد."
 }

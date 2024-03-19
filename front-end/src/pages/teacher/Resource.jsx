@@ -22,7 +22,7 @@ const Resource = () => {
   const refresh = () => queryClient.invalidateQueries({ queryKey: keys.teacherModules.all });
 
   const remove = async (resource) => {
-    if (!(await confirm({ title: "Delete this resource?", message: resource.link }))) return;
+    if (!(await confirm({ title: t("Delete this resource?"), message: resource.link }))) return;
     try {
       const response = await resourceService.deleteResource(resource.id);
       notifySuccess(response.data?.message, "Resource deleted");
