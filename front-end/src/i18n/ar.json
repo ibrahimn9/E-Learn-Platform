@@ -548,5 +548,6 @@
   "Available once the video is processed": "متاح بعد معالجة الفيديو",
   "Video": "الفيديو",
   "Upload video": "رفع الفيديو",
-  "Video uploaded": "تم رفع الفيديو"
+  "Video uploaded": "تم رفع الفيديو",
+  "MP4, WebM, MKV, MOV or AVI, up to {{size}} MB. It is available once processed, usually within a minute.": "MP4 أو WebM أو MKV أو MOV أو AVI، حتى {{size}} م.ب. يصبح متاحًا بعد المعالجة، عادةً خلال دقيقة."
 }

@@ -58,7 +58,10 @@ const AddMoocModal = ({ moduleId, onClose, onCreated }) => {
         <FileField
           label={t("Video")}
           accept={VIDEO_ACCEPT}
-          hint={`MP4, WebM, MKV, MOV or AVI, up to ${VIDEO_MAX_MB} MB. It is available once processed, usually within a minute.`}
+          hint={t(
+            "MP4, WebM, MKV, MOV or AVI, up to {{size}} MB. It is available once processed, usually within a minute.",
+            { size: VIDEO_MAX_MB }
+          )}
           error={errors.file?.message}
           {...register("file")}
         />

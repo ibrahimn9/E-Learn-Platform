@@ -520,5 +520,6 @@
   "Available once the video is processed": "Disponible une fois la vidéo traitée",
   "Video": "Vidéo",
   "Upload video": "Déposer la vidéo",
-  "Video uploaded": "Vidéo déposée"
+  "Video uploaded": "Vidéo déposée",
+  "MP4, WebM, MKV, MOV or AVI, up to {{size}} MB. It is available once processed, usually within a minute.": "MP4, WebM, MKV, MOV ou AVI, jusqu'à {{size}} Mo. Elle est disponible une fois traitée, généralement en moins d'une minute."
 }
