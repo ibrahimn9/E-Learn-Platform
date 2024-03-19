@@ -60,10 +60,13 @@ const Resource = () => {
                       />
                     ))}
                     {isEditor && (
-                      <AddItemCard label="Add a resource" onClick={() => setAddingTo(module.id)} />
+                      <AddItemCard
+                        label={t("Add a resource")}
+                        onClick={() => setAddingTo(module.id)}
+                      />
                     )}
                     {!isEditor && !module.resources.length && (
-                      <p className="text-gray">No resource in this module yet.</p>
+                      <p className="text-gray">{t("No resource in this module yet.")}</p>
                     )}
                   </div>
                 </section>

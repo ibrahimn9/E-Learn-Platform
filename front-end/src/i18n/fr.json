@@ -521,5 +521,6 @@
   "Video": "Vidéo",
   "Upload video": "Déposer la vidéo",
   "Video uploaded": "Vidéo déposée",
-  "MP4, WebM, MKV, MOV or AVI, up to {{size}} MB. It is available once processed, usually within a minute.": "MP4, WebM, MKV, MOV ou AVI, jusqu'à {{size}} Mo. Elle est disponible une fois traitée, généralement en moins d'une minute."
+  "MP4, WebM, MKV, MOV or AVI, up to {{size}} MB. It is available once processed, usually within a minute.": "MP4, WebM, MKV, MOV ou AVI, jusqu'à {{size}} Mo. Elle est disponible une fois traitée, généralement en moins d'une minute.",
+  "No resource in this module yet.": "Aucune ressource dans ce module pour l'instant."
 }
