@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
@@ -12,6 +13,7 @@ import { notifyError, notifySuccess } from "../../utils/notify";
 
 /** Teacher: the external links of each module; the editor adds and removes them. */
 const Resource = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const confirm = useConfirm();
   const { user } = useCurrentUser();
@@ -37,8 +39,8 @@ const Resource = () => {
           query={modulesQuery}
           empty={
             <EmptyState
-              title="You are not assigned to any module yet"
-              hint="Modules are created by the administrator, who also chooses their teachers."
+              title={t("You are not assigned to any module yet")}
+              hint={t("Modules are created by the administrator, who also chooses their teachers.")}
             />
           }
         >
