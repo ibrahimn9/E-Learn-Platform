@@ -525,5 +525,9 @@
   "No resource in this module yet.": "Aucune ressource dans ce module pour l'instant.",
   "Delete this resource?": "Supprimer cette ressource ?",
   "Resource deleted": "Ressource supprimée",
-  "The resource could not be deleted.": "La ressource n'a pas pu être supprimée."
+  "The resource could not be deleted.": "La ressource n'a pas pu être supprimée.",
+  "What will students find there?": "Qu'y trouveront les étudiants ?",
+  "Link": "Lien",
+  "Add resource": "Ajouter la ressource",
+  "Resource added": "Ressource ajoutée"
 }

@@ -553,5 +553,9 @@
   "No resource in this module yet.": "لا يوجد مورد في هذا المقياس بعد.",
   "Delete this resource?": "حذف هذا المورد؟",
   "Resource deleted": "تم حذف المورد",
-  "The resource could not be deleted.": "تعذر حذف المورد."
+  "The resource could not be deleted.": "تعذر حذف المورد.",
+  "What will students find there?": "ماذا سيجد الطلاب هناك؟",
+  "Link": "الرابط",
+  "Add resource": "إضافة المورد",
+  "Resource added": "تمت إضافة المورد"
 }
