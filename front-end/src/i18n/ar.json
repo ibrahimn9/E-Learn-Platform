@@ -582,5 +582,10 @@
   "Assignment created": "تم إنشاء الواجب",
   "The assignment could not be created.": "تعذر إنشاء الواجب.",
   "The highest grade; {{grade}} when left empty.": "أعلى نقطة؛ {{grade}} إذا تُرك فارغًا.",
-  "The file students download: PDF, Office, text or an archive, up to {{size}} MB.": "الملف الذي يحمّله الطلاب: PDF أو Office أو نص أو أرشيف، حتى {{size}} م.ب."
+  "The file students download: PDF, Office, text or an archive, up to {{size}} MB.": "الملف الذي يحمّله الطلاب: PDF أو Office أو نص أو أرشيف، حتى {{size}} م.ب.",
+  "Students Answers": "أعمال الطلاب",
+  "Student Name": "اسم الطالب",
+  "Email Address": "البريد الإلكتروني",
+  "Attachment": "المرفق",
+  "Grade": "النقطة"
 }

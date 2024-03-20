@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { TableStatus } from "../../components/ui/QueryState";
@@ -8,6 +9,7 @@ import EvaluateModal from "../../components/teacher/EvaluateModal";
 import { gradeLabel } from "../../forms/schemas";
 
 const AssignmentAnswers = () => {
+  const { t } = useTranslation();
   const { idAssignment } = useParams();
   const queryClient = useQueryClient();
   const answersQuery = useSubmissions(idAssignment);
@@ -17,16 +19,16 @@ const AssignmentAnswers = () => {
   return (
     <>
       <div className="mt-4">
-        <h1 className="text-2xl font-bold text-primary mb-4">Students Answers</h1>
+        <h1 className="text-2xl font-bold text-primary mb-4">{t("Students Answers")}</h1>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[700px] table-fixed border-collapse border border-transparent shadow-md rounded-md overflow-hidden bg-surface">
             <thead>
               <tr>
-                <th className="w-1/4 p-2">Student Name</th>
-                <th className="w-1/4 p-2">Email Address</th>
-                <th className="w-1/4 p-2">Group</th>
-                <th className="w-1/4 p-2">Attachment</th>
-                <th className="w-1/4 p-2">Grade</th>
+                <th className="w-1/4 p-2">{t("Student Name")}</th>
+                <th className="w-1/4 p-2">{t("Email Address")}</th>
+                <th className="w-1/4 p-2">{t("Group")}</th>
+                <th className="w-1/4 p-2">{t("Attachment")}</th>
+                <th className="w-1/4 p-2">{t("Grade")}</th>
               </tr>
             </thead>
             <tbody>
