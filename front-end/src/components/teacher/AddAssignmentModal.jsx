@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import assignmentService from "../../services/assignment";
 import useZodForm from "../../hooks/useZodForm";
 import { DEFAULT_MAX_GRADE, assignmentSchema } from "../../forms/schemas";
@@ -13,6 +14,7 @@ import FileField from "../ui/FileField";
 
 /** Publishes an assignment (statement file + deadline) in a module. */
 const AddAssignmentModal = ({ moduleId, onClose, onCreated }) => {
+  const { t } = useTranslation();
   const form = useZodForm(assignmentSchema, {
     defaultValues: { name: "", description: "", timeEnd: "", maxGrade: "", file: undefined },
   });
@@ -41,26 +43,26 @@ const AddAssignmentModal = ({ moduleId, onClose, onCreated }) => {
   });
 
   return (
-    <Modal title="Create an assignment" onClose={onClose}>
+    <Modal title={t("Create an assignment")} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
-        <TextField label="Name" error={errors.name?.message} {...register("name")} />
+        <TextField label={t("Name")} error={errors.name?.message} {...register("name")} />
         <TextField
-          label="Description"
+          label={t("Description")}
           multiline
           rows={3}
           error={errors.description?.message}
           {...register("description")}
         />
         <TextField
-          label="Deadline"
+          label={t("Deadline")}
           type="datetime-local"
           min={nowLocalInput()}
           error={errors.timeEnd?.message}
           {...register("timeEnd")}
         />
         <TextField
-          label="Marked out of"
+          label={t("Marked out of")}
           type="number"
           inputMode="decimal"
           min={1}
@@ -71,7 +73,7 @@ const AddAssignmentModal = ({ moduleId, onClose, onCreated }) => {
           {...register("maxGrade")}
         />
         <FileField
-          label="Statement"
+          label={t("Statement")}
           accept={DOCUMENT_ACCEPT}
           hint={`The file students download: PDF, Office, text or an archive, up to ${DOCUMENT_MAX_MB} MB.`}
           error={errors.file?.message}
@@ -79,10 +81,10 @@ const AddAssignmentModal = ({ moduleId, onClose, onCreated }) => {
         />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Creating..." : "Create assignment"}
+            {isSubmitting ? t("Creating...") : t("Create assignment")}
           </Button>
         </div>
       </form>

@@ -546,5 +546,11 @@
   "Closed on": "Clôturé le",
   "Due": "À rendre le",
   "Statement": "Énoncé",
-  "Submissions": "Rendus"
+  "Submissions": "Rendus",
+  "Deadline": "Date limite",
+  "Marked out of": "Noté sur",
+  "Creating...": "Création...",
+  "Create assignment": "Créer le devoir",
+  "Assignment created": "Devoir créé",
+  "The assignment could not be created.": "Le devoir n'a pas pu être créé."
 }

@@ -574,5 +574,11 @@
   "Closed on": "أُغلق في",
   "Due": "آخر أجل",
   "Statement": "نص الواجب",
-  "Submissions": "الأعمال المسلّمة"
+  "Submissions": "الأعمال المسلّمة",
+  "Deadline": "آخر أجل",
+  "Marked out of": "منقّط على",
+  "Creating...": "جارٍ الإنشاء...",
+  "Create assignment": "إنشاء الواجب",
+  "Assignment created": "تم إنشاء الواجب",
+  "The assignment could not be created.": "تعذر إنشاء الواجب."
 }
