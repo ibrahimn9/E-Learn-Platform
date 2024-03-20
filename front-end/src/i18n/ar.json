@@ -569,5 +569,10 @@
   "Delete the assignment \"{{name}}\"?": "حذف الواجب «{{name}}»؟",
   "The submissions of the students are deleted with it.": "تُحذف معه أعمال الطلاب المسلّمة.",
   "Assignment deleted": "تم حذف الواجب",
-  "The assignment could not be deleted.": "تعذر حذف الواجب."
+  "The assignment could not be deleted.": "تعذر حذف الواجب.",
+  "Delete the assignment {{name}}": "حذف الواجب {{name}}",
+  "Closed on": "أُغلق في",
+  "Due": "آخر أجل",
+  "Statement": "نص الواجب",
+  "Submissions": "الأعمال المسلّمة"
 }

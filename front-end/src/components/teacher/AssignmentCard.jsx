@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { MdDeleteOutline } from "react-icons/md";
 import { fileUrl } from "../../services/http";
@@ -8,6 +9,7 @@ const actionClass =
 
 /** An assignment of a module: deadline, statement file and the way to its submissions. */
 const AssignmentCard = ({ assignment, canDelete, onDelete }) => {
+  const { t } = useTranslation();
   const deadline = new Date(assignment.timeEnd);
   const closed = deadline < new Date();
   return (
@@ -18,7 +20,7 @@ const AssignmentCard = ({ assignment, canDelete, onDelete }) => {
           <button
             type="button"
             onClick={onDelete}
-            aria-label={`Delete the assignment ${assignment.name}`}
+            aria-label={t("Delete the assignment {{name}}", { name: assignment.name })}
             className="text-red-600 dark:text-red-400 text-2xl hover:opacity-80 shrink-0"
           >
             <MdDeleteOutline aria-hidden="true" />
@@ -26,7 +28,7 @@ const AssignmentCard = ({ assignment, canDelete, onDelete }) => {
         )}
       </div>
       <p className="text-gray text-sm">
-        {closed ? "Closed on " : "Due "}
+        {closed ? t("Closed on") : t("Due")}{" "}
         <time dateTime={deadline.toISOString()}>{formatDateTime(deadline)}</time>
       </p>
       <div className="flex justify-between items-center gap-3">
@@ -36,10 +38,10 @@ const AssignmentCard = ({ assignment, canDelete, onDelete }) => {
           rel="noopener noreferrer"
           className={actionClass}
         >
-          Statement
+          {t("Statement")}
         </a>
         <Link to={`${assignment.id}`} className={actionClass}>
-          Submissions
+          {t("Submissions")}
         </Link>
       </div>
     </article>
