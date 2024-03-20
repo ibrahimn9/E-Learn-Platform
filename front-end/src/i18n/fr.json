@@ -537,5 +537,9 @@
   "Other link": "Autre lien",
   "No resource has been shared in this module yet": "Aucune ressource n'a encore été partagée dans ce module",
   "Create an assignment": "Créer un devoir",
-  "No assignment in this module yet.": "Aucun devoir dans ce module pour l'instant."
+  "No assignment in this module yet.": "Aucun devoir dans ce module pour l'instant.",
+  "Delete the assignment \"{{name}}\"?": "Supprimer le devoir « {{name}} » ?",
+  "The submissions of the students are deleted with it.": "Les rendus des étudiants sont supprimés avec lui.",
+  "Assignment deleted": "Devoir supprimé",
+  "The assignment could not be deleted.": "Le devoir n'a pas pu être supprimé."
 }

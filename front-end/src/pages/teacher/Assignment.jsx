@@ -23,8 +23,8 @@ const Assignment = () => {
 
   const remove = async (assignment) => {
     const confirmed = await confirm({
-      title: `Delete the assignment "${assignment.name}"?`,
-      message: "The submissions of the students are deleted with it.",
+      title: t('Delete the assignment "{{name}}"?', { name: assignment.name }),
+      message: t("The submissions of the students are deleted with it."),
     });
     if (!confirmed) return;
     try {
