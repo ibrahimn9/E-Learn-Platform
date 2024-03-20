@@ -552,5 +552,7 @@
   "Creating...": "Création...",
   "Create assignment": "Créer le devoir",
   "Assignment created": "Devoir créé",
-  "The assignment could not be created.": "Le devoir n'a pas pu être créé."
+  "The assignment could not be created.": "Le devoir n'a pas pu être créé.",
+  "The highest grade; {{grade}} when left empty.": "La note maximale ; {{grade}} si le champ est vide.",
+  "The file students download: PDF, Office, text or an archive, up to {{size}} MB.": "Le fichier que les étudiants téléchargent : PDF, Office, texte ou archive, jusqu'à {{size}} Mo."
 }

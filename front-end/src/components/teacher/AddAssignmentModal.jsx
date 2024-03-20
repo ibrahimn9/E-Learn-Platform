@@ -68,14 +68,17 @@ const AddAssignmentModal = ({ moduleId, onClose, onCreated }) => {
           min={1}
           step="1"
           placeholder={String(DEFAULT_MAX_GRADE)}
-          hint={`The highest grade; ${DEFAULT_MAX_GRADE} when left empty.`}
+          hint={t("The highest grade; {{grade}} when left empty.", { grade: DEFAULT_MAX_GRADE })}
           error={errors.maxGrade?.message}
           {...register("maxGrade")}
         />
         <FileField
           label={t("Statement")}
           accept={DOCUMENT_ACCEPT}
-          hint={`The file students download: PDF, Office, text or an archive, up to ${DOCUMENT_MAX_MB} MB.`}
+          hint={t(
+            "The file students download: PDF, Office, text or an archive, up to {{size}} MB.",
+            { size: DOCUMENT_MAX_MB }
+          )}
           error={errors.file?.message}
           {...register("file")}
         />
