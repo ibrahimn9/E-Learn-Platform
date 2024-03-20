@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { RiPlayList2Fill } from "react-icons/ri";
 import { FaYoutube } from "react-icons/fa";
 import { BiSolidUserRectangle } from "react-icons/bi";
@@ -7,6 +8,7 @@ import { safeHref } from "../utils/safeUrl";
 import { EmptyState } from "./ui/QueryState";
 
 const ResourceDetail = ({ resources = [] }) => {
+  const { t } = useTranslation();
   const types = [
     { name: "ytVd", icon: <FaYoutube /> },
     { name: "ytPl", icon: <RiPlayList2Fill /> },
@@ -15,7 +17,7 @@ const ResourceDetail = ({ resources = [] }) => {
   ];
 
   if (!resources.length) {
-    return <EmptyState title="No resource has been shared in this module yet" />;
+    return <EmptyState title={t("No resource has been shared in this module yet")} />;
   }
 
   return (
