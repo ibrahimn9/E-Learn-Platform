@@ -65,12 +65,12 @@ const Assignment = () => {
                     ))}
                     {isEditor && (
                       <AddItemCard
-                        label="Create an assignment"
+                        label={t("Create an assignment")}
                         onClick={() => setAddingTo(module.id)}
                       />
                     )}
                     {!isEditor && !module.assignments.length && (
-                      <p className="text-gray">No assignment in this module yet.</p>
+                      <p className="text-gray">{t("No assignment in this module yet.")}</p>
                     )}
                   </div>
                 </section>
