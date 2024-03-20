@@ -51,10 +51,10 @@ const AddResourceModal = ({ moduleId, onClose, onCreated }) => {
           {...register("link")}
         />
         <TextField label={t("Type")} select error={errors.type?.message} {...register("type")}>
-          <option value="">Choose a type</option>
+          <option value="">{t("Choose a type")}</option>
           {RESOURCE_TYPES.map((option) => (
             <option key={option.value} value={option.value}>
-              {option.label}
+              {t(option.label)}
             </option>
           ))}
         </TextField>

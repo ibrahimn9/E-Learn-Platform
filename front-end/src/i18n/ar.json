@@ -557,5 +557,10 @@
   "What will students find there?": "ماذا سيجد الطلاب هناك؟",
   "Link": "الرابط",
   "Add resource": "إضافة المورد",
-  "Resource added": "تمت إضافة المورد"
+  "Resource added": "تمت إضافة المورد",
+  "Choose a type": "اختر نوعًا",
+  "YouTube video": "فيديو يوتيوب",
+  "YouTube playlist": "قائمة تشغيل يوتيوب",
+  "YouTube channel": "قناة يوتيوب",
+  "Other link": "رابط آخر"
 }

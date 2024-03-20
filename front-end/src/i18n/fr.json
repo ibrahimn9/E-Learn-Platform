@@ -529,5 +529,10 @@
   "What will students find there?": "Qu'y trouveront les étudiants ?",
   "Link": "Lien",
   "Add resource": "Ajouter la ressource",
-  "Resource added": "Ressource ajoutée"
+  "Resource added": "Ressource ajoutée",
+  "Choose a type": "Choisissez un type",
+  "YouTube video": "Vidéo YouTube",
+  "YouTube playlist": "Playlist YouTube",
+  "YouTube channel": "Chaîne YouTube",
+  "Other link": "Autre lien"
 }
