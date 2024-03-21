@@ -74,11 +74,11 @@ const AssignmentDetail = ({ assignments = [] }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  See my work
+                  {t("See my work")}
                 </a>
               ) : (
                 <button type="button" className={actionClass} onClick={() => setOpen(assignment)}>
-                  See details
+                  {t("See details")}
                 </button>
               )}
             </article>
