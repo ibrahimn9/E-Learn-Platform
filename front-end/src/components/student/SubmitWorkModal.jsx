@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import submissionService from "../../services/submission";
 import { fileUrl } from "../../services/http";
 import useZodForm from "../../hooks/useZodForm";
@@ -15,6 +16,7 @@ const formatDeadline = (date) => formatDateTime(date, { dateStyle: "full", timeS
 
 /** An assignment's instructions and statement, and the form to hand in one's work. */
 const SubmitWorkModal = ({ assignment, onClose, onSubmitted }) => {
+  const { t } = useTranslation();
   const deadline = new Date(assignment.timeEnd);
   const closed = deadline < new Date();
   const form = useZodForm(submissionSchema, { defaultValues: { file: undefined } });
@@ -40,12 +42,12 @@ const SubmitWorkModal = ({ assignment, onClose, onSubmitted }) => {
   return (
     <Modal title={assignment.name} onClose={onClose}>
       <p className={`mb-4 ${closed ? "text-red-700 dark:text-red-300" : "text-darkGray"}`}>
-        {closed ? "Closed on " : "Due "}
+        {closed ? t("Closed on") : t("Due")}{" "}
         <time dateTime={deadline.toISOString()}>{formatDeadline(deadline)}</time>
       </p>
       {assignment.description && (
         <>
-          <h3 className="font-semibold text-primary">Instructions</h3>
+          <h3 className="font-semibold text-primary">{t("Instructions")}</h3>
           <p className="mb-4 whitespace-pre-line">{assignment.description}</p>
         </>
       )}
@@ -55,12 +57,12 @@ const SubmitWorkModal = ({ assignment, onClose, onSubmitted }) => {
         rel="noopener noreferrer"
         className="inline-block mb-6 text-link underline"
       >
-        Download the statement
+        {t("Download the statement")}
       </a>
       {closed ? (
         <div className="flex justify-end">
           <Button variant="ghost" onClick={onClose}>
-            Close
+            {t("Close")}
           </Button>
         </div>
       ) : (
