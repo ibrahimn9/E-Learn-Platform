@@ -566,5 +566,6 @@
   "Excellent": "Excellent",
   "Good": "Bien",
   "Fair": "Passable",
-  "Bad": "Insuffisant"
+  "Bad": "Insuffisant",
+  "No student has handed in work for this assignment yet.": "Aucun étudiant n'a encore rendu de travail pour ce devoir."
 }

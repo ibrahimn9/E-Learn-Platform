@@ -66,7 +66,7 @@ const AssignmentAnswers = () => {
                 query={answersQuery}
                 columns={5}
                 isEmpty={answers.length === 0}
-                emptyText="No student has handed in work for this assignment yet."
+                emptyText={t("No student has handed in work for this assignment yet.")}
               />
             </tbody>
           </table>

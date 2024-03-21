@@ -594,5 +594,6 @@
   "Excellent": "ممتاز",
   "Good": "جيد",
   "Fair": "مقبول",
-  "Bad": "ضعيف"
+  "Bad": "ضعيف",
+  "No student has handed in work for this assignment yet.": "لم يسلّم أي طالب عملًا لهذا الواجب بعد."
 }
