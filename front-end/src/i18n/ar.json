@@ -607,5 +607,8 @@
   "Deadline: {{date}}": "آخر أجل: {{date}}",
   "Status:": "الحالة:",
   "Handed in": "مُسلَّم",
-  "Not handed in": "غير مُسلَّم"
+  "Not handed in": "غير مُسلَّم",
+  "Grade:": "النقطة:",
+  "none yet": "لا شيء بعد",
+  "Feedback from your teacher": "ملاحظات أستاذك"
 }

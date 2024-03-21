@@ -579,5 +579,8 @@
   "Deadline: {{date}}": "Date limite : {{date}}",
   "Status:": "Statut :",
   "Handed in": "Rendu",
-  "Not handed in": "Non rendu"
+  "Not handed in": "Non rendu",
+  "Grade:": "Note :",
+  "none yet": "pas encore",
+  "Feedback from your teacher": "Commentaire de votre enseignant"
 }

@@ -51,17 +51,17 @@ const AssignmentDetail = ({ assignments = [] }) => {
                   </p>
                 </div>
                 <p className="mt-1">
-                  Grade:{" "}
+                  {t("Grade:")}{" "}
                   {gradeLabel(submitted) ? (
-                    <span className="font-medium text-primary">{gradeLabel(submitted)}</span>
+                    <span className="font-medium text-primary">{t(gradeLabel(submitted))}</span>
                   ) : (
-                    "none yet"
+                    t("none yet")
                   )}
                 </p>
                 {submitted?.feedback && (
                   <blockquote className="mt-2 border-s-4 border-blueState bg-gray5 px-3 py-2 text-primary whitespace-pre-line">
                     <span className="block text-xs font-medium text-gray">
-                      Feedback from your teacher
+                      {t("Feedback from your teacher")}
                     </span>
                     {submitted.feedback}
                   </blockquote>
