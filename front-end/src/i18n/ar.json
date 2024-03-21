@@ -615,5 +615,10 @@
   "See details": "عرض التفاصيل",
   "Instructions": "التعليمات",
   "Download the statement": "تحميل نص الواجب",
-  "Close": "إغلاق"
+  "Close": "إغلاق",
+  "Your work": "عملك",
+  "One file (an archive for several), up to {{size}} MB.": "ملف واحد (أرشيف لعدة ملفات)، حتى {{size}} م.ب.",
+  "Hand in": "تسليم",
+  "Your work was handed in": "تم تسليم عملك",
+  "Your work could not be submitted, please retry.": "تعذر إرسال عملك، يرجى إعادة المحاولة."
 }

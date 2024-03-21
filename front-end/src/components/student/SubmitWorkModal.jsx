@@ -69,18 +69,20 @@ const SubmitWorkModal = ({ assignment, onClose, onSubmitted }) => {
         <form onSubmit={save} noValidate>
           <Alert>{errors.root?.server?.message}</Alert>
           <FileField
-            label="Your work"
+            label={t("Your work")}
             accept={DOCUMENT_ACCEPT}
-            hint={`One file (an archive for several), up to ${DOCUMENT_MAX_MB} MB.`}
+            hint={t("One file (an archive for several), up to {{size}} MB.", {
+              size: DOCUMENT_MAX_MB,
+            })}
             error={errors.file?.message}
             {...register("file")}
           />
           <div className="mt-8 flex justify-end gap-3">
             <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Sending..." : "Hand in"}
+              {isSubmitting ? t("Sending...") : t("Hand in")}
             </Button>
           </div>
         </form>
