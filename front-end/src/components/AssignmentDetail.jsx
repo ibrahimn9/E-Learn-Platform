@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { keys, useMySubmissions } from "../queries";
@@ -12,6 +13,7 @@ const actionClass =
 
 /** Student: the assignments of a module, with the work handed in and its evaluation. */
 const AssignmentDetail = ({ assignments = [] }) => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const submissions = useMySubmissions().data ?? [];
   const [open, setOpen] = useState(null); // an assignment
@@ -22,7 +24,7 @@ const AssignmentDetail = ({ assignments = [] }) => {
   };
 
   if (!assignments.length) {
-    return <EmptyState title="No assignment in this module yet" />;
+    return <EmptyState title={t("No assignment in this module yet")} />;
   }
 
   return (
