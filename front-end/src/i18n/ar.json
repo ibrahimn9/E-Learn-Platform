@@ -587,5 +587,12 @@
   "Student Name": "اسم الطالب",
   "Email Address": "البريد الإلكتروني",
   "Attachment": "المرفق",
-  "Grade": "النقطة"
+  "Grade": "النقطة",
+  "Consult": "اطّلاع",
+  "Grade {{name}}": "تنقيط {{name}}",
+  "{{grade}} · change": "{{grade}} · تغيير",
+  "Excellent": "ممتاز",
+  "Good": "جيد",
+  "Fair": "مقبول",
+  "Bad": "ضعيف"
 }

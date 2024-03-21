@@ -45,7 +45,7 @@ const AssignmentAnswers = () => {
                       rel="noreferrer"
                       className="py-1 px-4 border border-gray rounded-md"
                     >
-                      Consult
+                      {t("Consult")}
                     </a>
                   </td>
                   <td className="p-4">
@@ -53,9 +53,11 @@ const AssignmentAnswers = () => {
                       type="button"
                       className="py-1 px-4 bg-gray5 text-primary font-medium rounded-md hover:bg-gray4"
                       onClick={() => setEvaluating(st)}
-                      aria-label={`Grade ${st.fullName}`}
+                      aria-label={t("Grade {{name}}", { name: st.fullName })}
                     >
-                      {gradeLabel(st) ? `${gradeLabel(st)} · change` : "Grade"}
+                      {gradeLabel(st)
+                        ? t("{{grade}} · change", { grade: t(gradeLabel(st)) })
+                        : t("Grade")}
                     </button>
                   </td>
                 </tr>

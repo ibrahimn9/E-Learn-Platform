@@ -559,5 +559,12 @@
   "Student Name": "Nom de l'étudiant",
   "Email Address": "Adresse e-mail",
   "Attachment": "Pièce jointe",
-  "Grade": "Note"
+  "Grade": "Note",
+  "Consult": "Consulter",
+  "Grade {{name}}": "Noter {{name}}",
+  "{{grade}} · change": "{{grade}} · modifier",
+  "Excellent": "Excellent",
+  "Good": "Bien",
+  "Fair": "Passable",
+  "Bad": "Insuffisant"
 }
