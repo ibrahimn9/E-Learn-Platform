@@ -592,5 +592,8 @@
   "One file (an archive for several), up to {{size}} MB.": "Un seul fichier (une archive pour plusieurs), jusqu'à {{size}} Mo.",
   "Hand in": "Rendre",
   "Your work was handed in": "Votre travail a été rendu",
-  "Your work could not be submitted, please retry.": "Votre travail n'a pas pu être envoyé, veuillez réessayer."
+  "Your work could not be submitted, please retry.": "Votre travail n'a pas pu être envoyé, veuillez réessayer.",
+  "Duration: {{minutes}} min": "Durée : {{minutes}} min",
+  "Questions": "Questions",
+  "Student results": "Résultats des étudiants"
 }

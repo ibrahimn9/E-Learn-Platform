@@ -47,22 +47,24 @@ const CreateQuiz = () => {
                       >
                         <h2 className="pt-2 font-medium text-xl">{quiz.quizName}</h2>
                         <div className="py-2 flex w-full items-center justify-between text-gray text-sm">
-                          <p>Deadline: {formatDate(quiz.timeEnd)}</p>
-                          <p>Duration: {Math.floor(quiz.duration)} min</p>
+                          <p>{t("Deadline: {{date}}", { date: formatDate(quiz.timeEnd) })}</p>
+                          <p>
+                            {t("Duration: {{minutes}} min", { minutes: Math.floor(quiz.duration) })}
+                          </p>
                         </div>
                         <div className="flex justify-between items-center gap-3">
                           <Button
                             className="flex-1 text-sm"
                             onClick={() => setConsulting({ quiz, canEdit: isEditor })}
                           >
-                            Questions
+                            {t("Questions")}
                           </Button>
                           <Button
                             variant="secondary"
                             className="flex-1 text-sm"
                             onClick={() => navigate(`${quiz.id}`)}
                           >
-                            Student results
+                            {t("Student results")}
                           </Button>
                         </div>
                       </article>

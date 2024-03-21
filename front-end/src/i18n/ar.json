@@ -620,5 +620,8 @@
   "One file (an archive for several), up to {{size}} MB.": "ملف واحد (أرشيف لعدة ملفات)، حتى {{size}} م.ب.",
   "Hand in": "تسليم",
   "Your work was handed in": "تم تسليم عملك",
-  "Your work could not be submitted, please retry.": "تعذر إرسال عملك، يرجى إعادة المحاولة."
+  "Your work could not be submitted, please retry.": "تعذر إرسال عملك، يرجى إعادة المحاولة.",
+  "Duration: {{minutes}} min": "المدة: {{minutes}} د",
+  "Questions": "الأسئلة",
+  "Student results": "نتائج الطلاب"
 }
