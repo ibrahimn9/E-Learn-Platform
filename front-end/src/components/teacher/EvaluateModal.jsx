@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import assignmentService from "../../services/assignment";
 import useZodForm from "../../hooks/useZodForm";
 import { DEFAULT_MAX_GRADE, evaluationLabel, evaluationSchema } from "../../forms/schemas";
@@ -10,6 +11,7 @@ import TextField from "../ui/TextField";
 
 /** Gives (or changes) the grade of one student's submission, with feedback. */
 const EvaluateModal = ({ assignmentId, submission, onClose, onSaved }) => {
+  const { t } = useTranslation();
   const maxGrade = submission.maxGrade ?? DEFAULT_MAX_GRADE;
   const form = useZodForm(evaluationSchema(maxGrade), {
     defaultValues: {
@@ -39,7 +41,7 @@ const EvaluateModal = ({ assignmentId, submission, onClose, onSaved }) => {
   });
 
   return (
-    <Modal title={`Grade ${submission.fullName}`} onClose={onClose}>
+    <Modal title={t("Grade {{name}}", { name: submission.fullName })} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
         {submission.grade == null && submission.status && (
@@ -48,7 +50,7 @@ const EvaluateModal = ({ assignmentId, submission, onClose, onSaved }) => {
           </p>
         )}
         <TextField
-          label={`Grade (out of ${maxGrade})`}
+          label={t("Grade (out of {{max}})", { max: maxGrade })}
           type="number"
           inputMode="decimal"
           min={0}
@@ -58,19 +60,19 @@ const EvaluateModal = ({ assignmentId, submission, onClose, onSaved }) => {
           {...register("grade")}
         />
         <TextField
-          label="Feedback"
+          label={t("Feedback")}
           multiline
           rows={5}
-          hint="What was good, what to improve. The student reads it with the grade."
+          hint={t("What was good, what to improve. The student reads it with the grade.")}
           error={errors.feedback?.message}
           {...register("feedback")}
         />
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Saving..." : "Save grade"}
+            {isSubmitting ? t("Saving...") : t("Save grade")}
           </Button>
         </div>
       </form>

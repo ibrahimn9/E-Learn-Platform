@@ -567,5 +567,11 @@
   "Good": "Bien",
   "Fair": "Passable",
   "Bad": "Insuffisant",
-  "No student has handed in work for this assignment yet.": "Aucun étudiant n'a encore rendu de travail pour ce devoir."
+  "No student has handed in work for this assignment yet.": "Aucun étudiant n'a encore rendu de travail pour ce devoir.",
+  "Grade (out of {{max}})": "Note (sur {{max}})",
+  "Feedback": "Commentaire",
+  "What was good, what to improve. The student reads it with the grade.": "Ce qui était bien, ce qu'il faut améliorer. L'étudiant le lit avec la note.",
+  "Save grade": "Enregistrer la note",
+  "Grade saved": "Note enregistrée",
+  "The grade could not be saved.": "La note n'a pas pu être enregistrée."
 }

@@ -595,5 +595,11 @@
   "Good": "جيد",
   "Fair": "مقبول",
   "Bad": "ضعيف",
-  "No student has handed in work for this assignment yet.": "لم يسلّم أي طالب عملًا لهذا الواجب بعد."
+  "No student has handed in work for this assignment yet.": "لم يسلّم أي طالب عملًا لهذا الواجب بعد.",
+  "Grade (out of {{max}})": "النقطة (على {{max}})",
+  "Feedback": "الملاحظات",
+  "What was good, what to improve. The student reads it with the grade.": "ما كان جيدًا وما يجب تحسينه. يقرؤه الطالب مع النقطة.",
+  "Save grade": "حفظ النقطة",
+  "Grade saved": "تم حفظ النقطة",
+  "The grade could not be saved.": "تعذر حفظ النقطة."
 }
