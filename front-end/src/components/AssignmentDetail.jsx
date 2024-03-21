@@ -40,13 +40,13 @@ const AssignmentDetail = ({ assignments = [] }) => {
               <h2 className="pt-2 font-medium text-xl">{assignment.name}</h2>
               <div className="py-2 text-gray text-sm">
                 <div className="flex justify-between items-center gap-2">
-                  <p>Deadline: {formatDate(assignment.timeEnd)}</p>
+                  <p>{t("Deadline: {{date}}", { date: formatDate(assignment.timeEnd) })}</p>
                   <p>
-                    Status:{" "}
+                    {t("Status:")}{" "}
                     {submitted ? (
-                      <span className="text-green-700 dark:text-green-300">Handed in</span>
+                      <span className="text-green-700 dark:text-green-300">{t("Handed in")}</span>
                     ) : (
-                      <span className="text-red-700 dark:text-red-300">Not handed in</span>
+                      <span className="text-red-700 dark:text-red-300">{t("Not handed in")}</span>
                     )}
                   </p>
                 </div>

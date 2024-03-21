@@ -603,5 +603,9 @@
   "Grade saved": "تم حفظ النقطة",
   "The grade could not be saved.": "تعذر حفظ النقطة.",
   "Evaluated before grades existed: {{evaluation}}.": "قُيّم قبل اعتماد النقاط: {{evaluation}}.",
-  "No assignment in this module yet": "لا يوجد واجب في هذا المقياس بعد"
+  "No assignment in this module yet": "لا يوجد واجب في هذا المقياس بعد",
+  "Deadline: {{date}}": "آخر أجل: {{date}}",
+  "Status:": "الحالة:",
+  "Handed in": "مُسلَّم",
+  "Not handed in": "غير مُسلَّم"
 }

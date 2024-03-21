@@ -575,5 +575,9 @@
   "Grade saved": "Note enregistrée",
   "The grade could not be saved.": "La note n'a pas pu être enregistrée.",
   "Evaluated before grades existed: {{evaluation}}.": "Évalué avant l'existence des notes : {{evaluation}}.",
-  "No assignment in this module yet": "Aucun devoir dans ce module pour l'instant"
+  "No assignment in this module yet": "Aucun devoir dans ce module pour l'instant",
+  "Deadline: {{date}}": "Date limite : {{date}}",
+  "Status:": "Statut :",
+  "Handed in": "Rendu",
+  "Not handed in": "Non rendu"
 }
