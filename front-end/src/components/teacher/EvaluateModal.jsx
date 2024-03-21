@@ -46,7 +46,9 @@ const EvaluateModal = ({ assignmentId, submission, onClose, onSaved }) => {
         <Alert>{errors.root?.server?.message}</Alert>
         {submission.grade == null && submission.status && (
           <p className="mb-4 text-sm text-gray">
-            Evaluated before grades existed: {evaluationLabel(submission.status)}.
+            {t("Evaluated before grades existed: {{evaluation}}.", {
+              evaluation: t(evaluationLabel(submission.status)),
+            })}
           </p>
         )}
         <TextField

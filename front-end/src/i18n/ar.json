@@ -601,5 +601,6 @@
   "What was good, what to improve. The student reads it with the grade.": "ما كان جيدًا وما يجب تحسينه. يقرؤه الطالب مع النقطة.",
   "Save grade": "حفظ النقطة",
   "Grade saved": "تم حفظ النقطة",
-  "The grade could not be saved.": "تعذر حفظ النقطة."
+  "The grade could not be saved.": "تعذر حفظ النقطة.",
+  "Evaluated before grades existed: {{evaluation}}.": "قُيّم قبل اعتماد النقاط: {{evaluation}}."
 }
