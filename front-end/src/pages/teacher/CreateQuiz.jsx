@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
@@ -12,6 +13,7 @@ import { formatDate } from "../../utils/datetime";
 
 /** Teacher: the quizzes of each module; the editor creates quizzes and questions. */
 const CreateQuiz = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { user } = useCurrentUser();
@@ -26,8 +28,8 @@ const CreateQuiz = () => {
           query={modulesQuery}
           empty={
             <EmptyState
-              title="You are not assigned to any module yet"
-              hint="Modules are created by the administrator, who also chooses their teachers."
+              title={t("You are not assigned to any module yet")}
+              hint={t("Modules are created by the administrator, who also chooses their teachers.")}
             />
           }
         >
