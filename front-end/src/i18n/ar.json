@@ -630,5 +630,9 @@
   "Score": "النتيجة",
   "Answers": "الإجابات",
   "See answers": "عرض الإجابات",
-  "No student has taken this quiz yet.": "لم يجتز أي طالب هذا الاختبار بعد."
+  "No student has taken this quiz yet.": "لم يجتز أي طالب هذا الاختبار بعد.",
+  "Duration (minutes)": "المدة (بالدقائق)",
+  "The time a student has once they open the quiz.": "الوقت المتاح للطالب بعد فتح الاختبار.",
+  "Add quiz": "إضافة الاختبار",
+  "Quiz created": "تم إنشاء الاختبار"
 }

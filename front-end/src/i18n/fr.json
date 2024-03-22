@@ -602,5 +602,9 @@
   "Score": "Score",
   "Answers": "Réponses",
   "See answers": "Voir les réponses",
-  "No student has taken this quiz yet.": "Aucun étudiant n'a encore passé ce quiz."
+  "No student has taken this quiz yet.": "Aucun étudiant n'a encore passé ce quiz.",
+  "Duration (minutes)": "Durée (minutes)",
+  "The time a student has once they open the quiz.": "Le temps dont dispose un étudiant une fois le quiz ouvert.",
+  "Add quiz": "Ajouter le quiz",
+  "Quiz created": "Quiz créé"
 }

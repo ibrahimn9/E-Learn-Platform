@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import quizService from "../../services/quiz";
 import useZodForm from "../../hooks/useZodForm";
 import { MAX_QUIZ_MINUTES, quizSchema } from "../../forms/schemas";
@@ -29,6 +30,7 @@ const SETTINGS = [
 
 /** Creates a quiz in a module: name, duration in minutes, deadline and settings. */
 const AddQuizModal = ({ moduleId, onClose, onCreated }) => {
+  const { t } = useTranslation();
   const form = useZodForm(quizSchema, {
     defaultValues: {
       quizName: "",
@@ -61,21 +63,21 @@ const AddQuizModal = ({ moduleId, onClose, onCreated }) => {
   });
 
   return (
-    <Modal title="Add a quiz" onClose={onClose}>
+    <Modal title={t("Add a quiz")} onClose={onClose}>
       <form onSubmit={save} noValidate>
         <Alert>{errors.root?.server?.message}</Alert>
-        <TextField label="Name" error={errors.quizName?.message} {...register("quizName")} />
+        <TextField label={t("Name")} error={errors.quizName?.message} {...register("quizName")} />
         <TextField
-          label="Duration (minutes)"
+          label={t("Duration (minutes)")}
           type="number"
           min={1}
           max={MAX_QUIZ_MINUTES}
-          hint="The time a student has once they open the quiz."
+          hint={t("The time a student has once they open the quiz.")}
           error={errors.duration?.message}
           {...register("duration")}
         />
         <TextField
-          label="Deadline"
+          label={t("Deadline")}
           type="datetime-local"
           min={nowLocalInput()}
           error={errors.endTime?.message}
@@ -99,10 +101,10 @@ const AddQuizModal = ({ moduleId, onClose, onCreated }) => {
         </fieldset>
         <div className="mt-8 flex justify-end gap-3">
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Adding..." : "Add quiz"}
+            {isSubmitting ? t("Adding...") : t("Add quiz")}
           </Button>
         </div>
       </form>
