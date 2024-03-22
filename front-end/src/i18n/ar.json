@@ -628,5 +628,7 @@
   "No quiz in this module yet.": "لا يوجد اختبار في هذا المقياس بعد.",
   "Students results": "نتائج الطلاب",
   "Score": "النتيجة",
-  "Answers": "الإجابات"
+  "Answers": "الإجابات",
+  "See answers": "عرض الإجابات",
+  "No student has taken this quiz yet.": "لم يجتز أي طالب هذا الاختبار بعد."
 }

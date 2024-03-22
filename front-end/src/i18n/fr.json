@@ -600,5 +600,7 @@
   "No quiz in this module yet.": "Aucun quiz dans ce module pour l'instant.",
   "Students results": "Résultats des étudiants",
   "Score": "Score",
-  "Answers": "Réponses"
+  "Answers": "Réponses",
+  "See answers": "Voir les réponses",
+  "No student has taken this quiz yet.": "Aucun étudiant n'a encore passé ce quiz."
 }

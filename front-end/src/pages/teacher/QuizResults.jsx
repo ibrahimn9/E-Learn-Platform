@@ -41,7 +41,8 @@ const QuizResults = () => {
                       onClick={() => setReviewing(st)}
                       className="text-link hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blueState rounded"
                     >
-                      See answers<span className="sr-only"> of {st.fullName}</span>
+                      {t("See answers")}
+                      <span className="sr-only"> {t("of {{name}}", { name: st.fullName })}</span>
                     </button>
                   </td>
                 </tr>
@@ -50,7 +51,7 @@ const QuizResults = () => {
                 query={resultsQuery}
                 columns={5}
                 isEmpty={studentsResults.length === 0}
-                emptyText="No student has taken this quiz yet."
+                emptyText={t("No student has taken this quiz yet.")}
               />
             </tbody>
           </table>
