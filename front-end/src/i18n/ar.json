@@ -625,5 +625,8 @@
   "Questions": "الأسئلة",
   "Student results": "نتائج الطلاب",
   "Create a quiz": "إنشاء اختبار",
-  "No quiz in this module yet.": "لا يوجد اختبار في هذا المقياس بعد."
+  "No quiz in this module yet.": "لا يوجد اختبار في هذا المقياس بعد.",
+  "Students results": "نتائج الطلاب",
+  "Score": "النتيجة",
+  "Answers": "الإجابات"
 }
