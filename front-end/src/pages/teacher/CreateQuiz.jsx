@@ -70,10 +70,13 @@ const CreateQuiz = () => {
                       </article>
                     ))}
                     {isEditor && (
-                      <AddItemCard label="Create a quiz" onClick={() => setAddingTo(module.id)} />
+                      <AddItemCard
+                        label={t("Create a quiz")}
+                        onClick={() => setAddingTo(module.id)}
+                      />
                     )}
                     {!isEditor && !module.quiz.length && (
-                      <p className="text-gray">No quiz in this module yet.</p>
+                      <p className="text-gray">{t("No quiz in this module yet.")}</p>
                     )}
                   </div>
                 </section>

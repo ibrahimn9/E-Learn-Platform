@@ -623,5 +623,7 @@
   "Your work could not be submitted, please retry.": "تعذر إرسال عملك، يرجى إعادة المحاولة.",
   "Duration: {{minutes}} min": "المدة: {{minutes}} د",
   "Questions": "الأسئلة",
-  "Student results": "نتائج الطلاب"
+  "Student results": "نتائج الطلاب",
+  "Create a quiz": "إنشاء اختبار",
+  "No quiz in this module yet.": "لا يوجد اختبار في هذا المقياس بعد."
 }
