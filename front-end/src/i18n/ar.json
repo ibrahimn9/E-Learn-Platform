@@ -634,5 +634,12 @@
   "Duration (minutes)": "المدة (بالدقائق)",
   "The time a student has once they open the quiz.": "الوقت المتاح للطالب بعد فتح الاختبار.",
   "Add quiz": "إضافة الاختبار",
-  "Quiz created": "تم إنشاء الاختبار"
+  "Quiz created": "تم إنشاء الاختبار",
+  "Settings": "الإعدادات",
+  "Shuffle the questions": "خلط الأسئلة",
+  "Each student gets the questions in their own order.": "يحصل كل طالب على الأسئلة بترتيب خاص به.",
+  "Shuffle the options": "خلط الخيارات",
+  "The options of each question are mixed for each student (not true or false).": "تُخلط خيارات كل سؤال لكل طالب (عدا صحيح أو خطأ).",
+  "Let students review their answers after the deadline": "السماح للطلاب بمراجعة إجاباتهم بعد آخر أجل",
+  "They see what they answered next to the right answers.": "يرون إجاباتهم بجانب الإجابات الصحيحة."
 }

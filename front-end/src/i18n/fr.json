@@ -606,5 +606,12 @@
   "Duration (minutes)": "Durée (minutes)",
   "The time a student has once they open the quiz.": "Le temps dont dispose un étudiant une fois le quiz ouvert.",
   "Add quiz": "Ajouter le quiz",
-  "Quiz created": "Quiz créé"
+  "Quiz created": "Quiz créé",
+  "Settings": "Paramètres",
+  "Shuffle the questions": "Mélanger les questions",
+  "Each student gets the questions in their own order.": "Chaque étudiant reçoit les questions dans son propre ordre.",
+  "Shuffle the options": "Mélanger les options",
+  "The options of each question are mixed for each student (not true or false).": "Les options de chaque question sont mélangées pour chaque étudiant (sauf vrai ou faux).",
+  "Let students review their answers after the deadline": "Permettre aux étudiants de revoir leurs réponses après la date limite",
+  "They see what they answered next to the right answers.": "Ils voient leurs réponses à côté des bonnes réponses."
 }
