@@ -641,5 +641,8 @@
   "Shuffle the options": "خلط الخيارات",
   "The options of each question are mixed for each student (not true or false).": "تُخلط خيارات كل سؤال لكل طالب (عدا صحيح أو خطأ).",
   "Let students review their answers after the deadline": "السماح للطلاب بمراجعة إجاباتهم بعد آخر أجل",
-  "They see what they answered next to the right answers.": "يرون إجاباتهم بجانب الإجابات الصحيحة."
+  "They see what they answered next to the right answers.": "يرون إجاباتهم بجانب الإجابات الصحيحة.",
+  "From the question bank": "من بنك الأسئلة",
+  "Hide the form": "إخفاء النموذج",
+  "Add question": "إضافة سؤال"
 }

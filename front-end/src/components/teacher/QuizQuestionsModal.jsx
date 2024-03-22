@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { IoMdAdd } from "react-icons/io";
@@ -31,6 +32,7 @@ const settingsText = (quiz) =>
  * write new ones, copy some from the question bank, and delete them.
  */
 const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const confirm = useConfirm();
   const questionsQuery = useQuizQuestions(quiz.id);
@@ -57,13 +59,13 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
       onClose={onClose}
       footer={
         <Button variant="ghost" onClick={onClose}>
-          Close
+          {t("Close")}
         </Button>
       }
     >
       <p className="text-sm text-gray mb-4">Settings: {settingsText(quiz)}.</p>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <h3 className="text-darkGray text-lg font-medium">Questions</h3>
+        <h3 className="text-darkGray text-lg font-medium">{t("Questions")}</h3>
         {canEdit && (
           <div className="flex flex-wrap gap-2">
             <Button
@@ -73,7 +75,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
               className="flex items-center gap-1 text-sm"
             >
               <MdLibraryBooks aria-hidden="true" />
-              From the question bank
+              {t("From the question bank")}
             </Button>
             <Button
               onClick={() => togglePanel("write")}
@@ -81,7 +83,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
               className="flex items-center gap-1 text-sm"
             >
               <IoMdAdd aria-hidden="true" />
-              {panel === "write" ? "Hide the form" : "Add question"}
+              {panel === "write" ? t("Hide the form") : t("Add question")}
             </Button>
           </div>
         )}
