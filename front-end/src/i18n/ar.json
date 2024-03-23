@@ -679,5 +679,8 @@
   "Options": "الخيارات",
   "Case, accents and extra spaces are ignored when answers are compared.": "تُتجاهل حالة الأحرف وعلامات التشكيل والمسافات الزائدة عند مقارنة الإجابات.",
   "Accepted answer {{number}}": "الإجابة المقبولة {{number}}",
-  "Option {{number}}": "الخيار {{number}}"
+  "Option {{number}}": "الخيار {{number}}",
+  "Remove accepted answer {{number}}": "إزالة الإجابة المقبولة {{number}}",
+  "Remove option {{number}}": "إزالة الخيار {{number}}",
+  "Remove": "إزالة"
 }

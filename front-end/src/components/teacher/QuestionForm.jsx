@@ -186,9 +186,13 @@ const QuestionForm = ({ quizId, onAdded }) => {
                   type="button"
                   onClick={() => remove(index)}
                   className="mt-8 px-2 py-1 text-sm text-red-700 dark:text-red-300 hover:underline"
-                  aria-label={`Remove ${shortAnswer ? "accepted answer" : "option"} ${index + 1}`}
+                  aria-label={
+                    shortAnswer
+                      ? t("Remove accepted answer {{number}}", { number: index + 1 })
+                      : t("Remove option {{number}}", { number: index + 1 })
+                  }
                 >
-                  Remove
+                  {t("Remove")}
                 </button>
               )}
             </div>

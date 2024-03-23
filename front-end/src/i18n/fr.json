@@ -647,5 +647,8 @@
   "Options": "Options",
   "Case, accents and extra spaces are ignored when answers are compared.": "La casse, les accents et les espaces en trop sont ignorés lors de la comparaison des réponses.",
   "Accepted answer {{number}}": "Réponse acceptée {{number}}",
-  "Option {{number}}": "Option {{number}}"
+  "Option {{number}}": "Option {{number}}",
+  "Remove accepted answer {{number}}": "Retirer la réponse acceptée {{number}}",
+  "Remove option {{number}}": "Retirer l'option {{number}}",
+  "Remove": "Retirer"
 }
