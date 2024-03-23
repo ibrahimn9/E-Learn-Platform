@@ -17,15 +17,17 @@ import QuestionForm from "./QuestionForm";
 import QuestionBankPicker from "./QuestionBankPicker";
 import { questionTypeLabel } from "../../forms/schemas";
 
-/** The settings of a quiz, as a short sentence. */
-const settingsText = (quiz) =>
+/** The settings of a quiz, as a short sentence in the language on screen. */
+const settingsText = (quiz, t) =>
   [
-    quiz.shuffleQuestions ? "questions shuffled" : null,
-    quiz.shuffleOptions ? "options shuffled" : null,
-    quiz.reviewAfterDeadline === 0 ? "no review after the deadline" : "review after the deadline",
+    quiz.shuffleQuestions ? t("questions shuffled") : null,
+    quiz.shuffleOptions ? t("options shuffled") : null,
+    quiz.reviewAfterDeadline === 0
+      ? t("no review after the deadline")
+      : t("review after the deadline"),
   ]
     .filter(Boolean)
-    .join(", ");
+    .join(t(", "));
 
 /**
  * A quiz's questions with their correct answers; the module editor can
@@ -63,7 +65,9 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
         </Button>
       }
     >
-      <p className="text-sm text-gray mb-4">Settings: {settingsText(quiz)}.</p>
+      <p className="text-sm text-gray mb-4">
+        {t("Settings: {{settings}}.", { settings: settingsText(quiz, t) })}
+      </p>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h3 className="text-darkGray text-lg font-medium">{t("Questions")}</h3>
         {canEdit && (

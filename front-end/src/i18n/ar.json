@@ -644,5 +644,11 @@
   "They see what they answered next to the right answers.": "يرون إجاباتهم بجانب الإجابات الصحيحة.",
   "From the question bank": "من بنك الأسئلة",
   "Hide the form": "إخفاء النموذج",
-  "Add question": "إضافة سؤال"
+  "Add question": "إضافة سؤال",
+  "questions shuffled": "الأسئلة مخلوطة",
+  "options shuffled": "الخيارات مخلوطة",
+  "no review after the deadline": "لا مراجعة بعد آخر أجل",
+  "review after the deadline": "مراجعة بعد آخر أجل",
+  ", ": "، ",
+  "Settings: {{settings}}.": "الإعدادات: {{settings}}."
 }
