@@ -639,5 +639,8 @@
   "New question": "Nouvelle question",
   "Question": "Question",
   "Kind of answer": "Type de réponse",
-  "Points": "Points"
+  "Points": "Points",
+  "Right answer": "Bonne réponse",
+  "True": "Vrai",
+  "False": "Faux"
 }

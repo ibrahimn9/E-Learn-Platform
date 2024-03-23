@@ -132,12 +132,12 @@ const QuestionForm = ({ quizId, onAdded }) => {
 
       {type === "true_false" ? (
         <fieldset aria-describedby={answerError ? "question-answer-error" : undefined}>
-          <legend className="text-gray font-medium mb-2">Right answer</legend>
+          <legend className="text-gray font-medium mb-2">{t("Right answer")}</legend>
           <div className="flex gap-6">
             {["true", "false"].map((value) => (
               <label key={value} className="flex items-center gap-2">
                 <input type="radio" value={value} {...register("trueFalseAnswer")} />
-                {value === "true" ? "True" : "False"}
+                {value === "true" ? t("True") : t("False")}
               </label>
             ))}
           </div>

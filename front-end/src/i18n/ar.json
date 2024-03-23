@@ -671,5 +671,8 @@
   "New question": "سؤال جديد",
   "Question": "السؤال",
   "Kind of answer": "نوع الإجابة",
-  "Points": "النقاط"
+  "Points": "النقاط",
+  "Right answer": "الإجابة الصحيحة",
+  "True": "صحيح",
+  "False": "خطأ"
 }
