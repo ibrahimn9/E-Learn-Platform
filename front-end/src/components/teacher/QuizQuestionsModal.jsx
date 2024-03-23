@@ -97,7 +97,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
       <QueryState
         query={questionsQuery}
         isEmpty={(data) => !data.questions.length}
-        empty={<p className="mt-6 text-gray">This quiz has no question yet.</p>}
+        empty={<p className="mt-6 text-gray">{t("This quiz has no question yet.")}</p>}
       >
         {(data) => (
           <ol className="mt-6 space-y-6">
@@ -124,7 +124,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                 </div>
                 {question.type === "short_answer" ? (
                   <p className="text-darkGray">
-                    <span className="text-gray">Accepted answers: </span>
+                    <span className="text-gray">{t("Accepted answers:")} </span>
                     {question.options.map((option) => option.optionText).join(" · ")}
                   </p>
                 ) : (
@@ -143,7 +143,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                           {correct ? (
                             <IoCheckbox
                               className="text-2xl text-green-600 dark:text-green-400"
-                              aria-label="Correct"
+                              aria-label={t("Correct")}
                             />
                           ) : (
                             <MdOutlineCheckBoxOutlineBlank

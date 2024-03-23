@@ -664,5 +664,8 @@
   "{{count}} points_two": "نقطتان",
   "{{count}} points_few": "{{count}} نقاط",
   "{{count}} points_many": "{{count}} نقطة",
-  "{{count}} points_other": "{{count}} نقطة"
+  "{{count}} points_other": "{{count}} نقطة",
+  "This quiz has no question yet.": "لا يحتوي هذا الاختبار على أي سؤال بعد.",
+  "Accepted answers:": "الإجابات المقبولة:",
+  "Correct": "صحيحة"
 }

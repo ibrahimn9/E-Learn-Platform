@@ -632,5 +632,8 @@
   "True or false": "Vrai ou faux",
   "Short answer": "Réponse courte",
   "{{count}} points_one": "{{count}} point",
-  "{{count}} points_other": "{{count}} points"
+  "{{count}} points_other": "{{count}} points",
+  "This quiz has no question yet.": "Ce quiz n'a encore aucune question.",
+  "Accepted answers:": "Réponses acceptées :",
+  "Correct": "Correcte"
 }
