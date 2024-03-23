@@ -626,5 +626,11 @@
   "Delete question {{number}}?": "Supprimer la question {{number}} ?",
   "Delete question {{number}}": "Supprimer la question {{number}}",
   "Question deleted": "Question supprimée",
-  "The question could not be deleted.": "La question n'a pas pu être supprimée."
+  "The question could not be deleted.": "La question n'a pas pu être supprimée.",
+  "Several right answers": "Plusieurs bonnes réponses",
+  "One right answer": "Une seule bonne réponse",
+  "True or false": "Vrai ou faux",
+  "Short answer": "Réponse courte",
+  "{{count}} points_one": "{{count}} point",
+  "{{count}} points_other": "{{count}} points"
 }

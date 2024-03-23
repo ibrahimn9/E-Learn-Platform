@@ -107,8 +107,8 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                   <h4 className="text-darkGray font-medium">
                     {index + 1}. {question.questionText}
                     <span className="ms-2 text-sm font-normal text-gray">
-                      ({questionTypeLabel(question.type)}, {question.note}{" "}
-                      {Number(question.note) === 1 ? "point" : "points"})
+                      ({t(questionTypeLabel(question.type))},{" "}
+                      {t("{{count}} points", { count: Number(question.note) })})
                     </span>
                   </h4>
                   {canEdit && (

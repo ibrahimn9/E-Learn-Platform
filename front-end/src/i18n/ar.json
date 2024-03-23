@@ -654,5 +654,15 @@
   "Delete question {{number}}?": "حذف السؤال {{number}}؟",
   "Delete question {{number}}": "حذف السؤال {{number}}",
   "Question deleted": "تم حذف السؤال",
-  "The question could not be deleted.": "تعذر حذف السؤال."
+  "The question could not be deleted.": "تعذر حذف السؤال.",
+  "Several right answers": "عدة إجابات صحيحة",
+  "One right answer": "إجابة صحيحة واحدة",
+  "True or false": "صحيح أو خطأ",
+  "Short answer": "إجابة قصيرة",
+  "{{count}} points_zero": "{{count}} نقطة",
+  "{{count}} points_one": "نقطة واحدة",
+  "{{count}} points_two": "نقطتان",
+  "{{count}} points_few": "{{count}} نقاط",
+  "{{count}} points_many": "{{count}} نقطة",
+  "{{count}} points_other": "{{count}} نقطة"
 }

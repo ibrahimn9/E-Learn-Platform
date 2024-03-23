@@ -12,5 +12,7 @@
   "{{count}} assignments_one": "{{count}} assignment",
   "{{count}} assignments_other": "{{count}} assignments",
   "{{count}} quizzes_one": "{{count}} quiz",
-  "{{count}} quizzes_other": "{{count}} quizzes"
+  "{{count}} quizzes_other": "{{count}} quizzes",
+  "{{count}} points_one": "{{count}} point",
+  "{{count}} points_other": "{{count}} points"
 }
