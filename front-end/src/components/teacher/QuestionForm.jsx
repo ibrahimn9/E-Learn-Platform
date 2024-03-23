@@ -145,17 +145,21 @@ const QuestionForm = ({ quizId, onAdded }) => {
       ) : (
         <fieldset aria-describedby={answerError ? "question-answer-error" : undefined}>
           <legend className="text-gray font-medium mb-2">
-            {shortAnswer ? "Accepted answers" : "Options"}
+            {shortAnswer ? t("Accepted answers") : t("Options")}
           </legend>
           {shortAnswer && (
             <p className="text-sm text-gray mb-2">
-              Case, accents and extra spaces are ignored when answers are compared.
+              {t("Case, accents and extra spaces are ignored when answers are compared.")}
             </p>
           )}
           {fields.map((field, index) => (
             <div key={field.id} className="flex items-start gap-3 mb-3">
               <TextField
-                label={shortAnswer ? `Accepted answer ${index + 1}` : `Option ${index + 1}`}
+                label={
+                  shortAnswer
+                    ? t("Accepted answer {{number}}", { number: index + 1 })
+                    : t("Option {{number}}", { number: index + 1 })
+                }
                 className="flex-1 !mb-0"
                 error={errors.options?.[index]?.text?.message}
                 {...register(`options.${index}.text`)}
@@ -163,7 +167,7 @@ const QuestionForm = ({ quizId, onAdded }) => {
               {type === "multiple" && (
                 <label className="flex items-center gap-2 mt-9 whitespace-nowrap">
                   <input type="checkbox" {...register(`options.${index}.isCorrect`)} />
-                  Correct
+                  {t("Correct")}
                 </label>
               )}
               {type === "single" && (
@@ -174,7 +178,7 @@ const QuestionForm = ({ quizId, onAdded }) => {
                     checked={Boolean(options[index]?.isCorrect)}
                     onChange={() => pickSingle(index)}
                   />
-                  Correct
+                  {t("Correct")}
                 </label>
               )}
               {fields.length > minRows && (

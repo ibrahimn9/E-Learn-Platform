@@ -674,5 +674,10 @@
   "Points": "النقاط",
   "Right answer": "الإجابة الصحيحة",
   "True": "صحيح",
-  "False": "خطأ"
+  "False": "خطأ",
+  "Accepted answers": "الإجابات المقبولة",
+  "Options": "الخيارات",
+  "Case, accents and extra spaces are ignored when answers are compared.": "تُتجاهل حالة الأحرف وعلامات التشكيل والمسافات الزائدة عند مقارنة الإجابات.",
+  "Accepted answer {{number}}": "الإجابة المقبولة {{number}}",
+  "Option {{number}}": "الخيار {{number}}"
 }

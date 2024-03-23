@@ -642,5 +642,10 @@
   "Points": "Points",
   "Right answer": "Bonne réponse",
   "True": "Vrai",
-  "False": "Faux"
+  "False": "Faux",
+  "Accepted answers": "Réponses acceptées",
+  "Options": "Options",
+  "Case, accents and extra spaces are ignored when answers are compared.": "La casse, les accents et les espaces en trop sont ignorés lors de la comparaison des réponses.",
+  "Accepted answer {{number}}": "Réponse acceptée {{number}}",
+  "Option {{number}}": "Option {{number}}"
 }
