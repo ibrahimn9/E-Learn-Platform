@@ -635,5 +635,9 @@
   "{{count}} points_other": "{{count}} points",
   "This quiz has no question yet.": "Ce quiz n'a encore aucune question.",
   "Accepted answers:": "Réponses acceptées :",
-  "Correct": "Correcte"
+  "Correct": "Correcte",
+  "New question": "Nouvelle question",
+  "Question": "Question",
+  "Kind of answer": "Type de réponse",
+  "Points": "Points"
 }

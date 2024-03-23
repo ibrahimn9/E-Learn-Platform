@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useFieldArray } from "react-hook-form";
 import { IoMdAdd } from "react-icons/io";
 import questionService from "../../services/question";
@@ -42,6 +43,7 @@ const rowsFor = (type, current) => {
  * false, or a short answer typed by the student (with the answers accepted).
  */
 const QuestionForm = ({ quizId, onAdded }) => {
+  const { t } = useTranslation();
   const form = useZodForm(questionSchema, { defaultValues: emptyQuestion() });
   const {
     register,
@@ -86,17 +88,17 @@ const QuestionForm = ({ quizId, onAdded }) => {
 
   return (
     <form onSubmit={save} noValidate className="border border-gray4 rounded-md p-4 mt-4">
-      <h3 className="text-xl font-medium text-darkGray mb-2">New question</h3>
+      <h3 className="text-xl font-medium text-darkGray mb-2">{t("New question")}</h3>
       <Alert>{errors.root?.server?.message}</Alert>
       <TextField
-        label="Question"
+        label={t("Question")}
         multiline
         rows={2}
         error={errors.questionText?.message}
         {...register("questionText")}
       />
       <fieldset className="mb-4">
-        <legend className="text-gray font-medium mb-2">Kind of answer</legend>
+        <legend className="text-gray font-medium mb-2">{t("Kind of answer")}</legend>
         <div className="flex flex-wrap gap-2">
           {QUESTION_TYPES.map((item) => (
             <label
@@ -112,13 +114,13 @@ const QuestionForm = ({ quizId, onAdded }) => {
                 checked={type === item.value}
                 onChange={() => changeType(item.value)}
               />
-              {item.label}
+              {t(item.label)}
             </label>
           ))}
         </div>
       </fieldset>
       <TextField
-        label="Points"
+        label={t("Points")}
         type="number"
         min={0}
         max={100}

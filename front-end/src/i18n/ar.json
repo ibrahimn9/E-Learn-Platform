@@ -667,5 +667,9 @@
   "{{count}} points_other": "{{count}} نقطة",
   "This quiz has no question yet.": "لا يحتوي هذا الاختبار على أي سؤال بعد.",
   "Accepted answers:": "الإجابات المقبولة:",
-  "Correct": "صحيحة"
+  "Correct": "صحيحة",
+  "New question": "سؤال جديد",
+  "Question": "السؤال",
+  "Kind of answer": "نوع الإجابة",
+  "Points": "النقاط"
 }
