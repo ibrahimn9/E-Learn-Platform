@@ -44,7 +44,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
   const refresh = () => queryClient.invalidateQueries({ queryKey: keys.quizQuestions(quiz.id) });
 
   const remove = async (question, number) => {
-    if (!(await confirm({ title: `Delete question ${number}?` }))) return;
+    if (!(await confirm({ title: t("Delete question {{number}}?", { number }) }))) return;
     try {
       const response = await questionService.deleteQuestion(question.id);
       notifySuccess(response.data?.message, "Question deleted");
@@ -115,7 +115,7 @@ const QuizQuestionsModal = ({ quiz, canEdit, onClose }) => {
                     <button
                       type="button"
                       onClick={() => remove(question, index + 1)}
-                      aria-label={`Delete question ${index + 1}`}
+                      aria-label={t("Delete question {{number}}", { number: index + 1 })}
                       className="text-xl text-darkGray hover:text-red-700 dark:hover:text-red-300"
                     >
                       <MdDelete aria-hidden="true" />

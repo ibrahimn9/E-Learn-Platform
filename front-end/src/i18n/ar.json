@@ -650,5 +650,9 @@
   "no review after the deadline": "لا مراجعة بعد آخر أجل",
   "review after the deadline": "مراجعة بعد آخر أجل",
   ", ": "، ",
-  "Settings: {{settings}}.": "الإعدادات: {{settings}}."
+  "Settings: {{settings}}.": "الإعدادات: {{settings}}.",
+  "Delete question {{number}}?": "حذف السؤال {{number}}؟",
+  "Delete question {{number}}": "حذف السؤال {{number}}",
+  "Question deleted": "تم حذف السؤال",
+  "The question could not be deleted.": "تعذر حذف السؤال."
 }

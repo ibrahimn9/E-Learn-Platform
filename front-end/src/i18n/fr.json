@@ -622,5 +622,9 @@
   "no review after the deadline": "pas de révision après la date limite",
   "review after the deadline": "révision après la date limite",
   ", ": ", ",
-  "Settings: {{settings}}.": "Paramètres : {{settings}}."
+  "Settings: {{settings}}.": "Paramètres : {{settings}}.",
+  "Delete question {{number}}?": "Supprimer la question {{number}} ?",
+  "Delete question {{number}}": "Supprimer la question {{number}}",
+  "Question deleted": "Question supprimée",
+  "The question could not be deleted.": "La question n'a pas pu être supprimée."
 }
