@@ -74,9 +74,11 @@ const QuestionBankPicker = ({ quiz, onImported }) => {
                     <label htmlFor={`bank-question-${question.id}`} className="cursor-pointer">
                       <span className="block text-darkGray">{question.questionText}</span>
                       <span className="block text-sm text-gray">
-                        {questionTypeLabel(question.type)} · {question.note}{" "}
-                        {Number(question.note) === 1 ? "point" : "points"} · from{" "}
-                        {question.quizName}
+                        {[
+                          t(questionTypeLabel(question.type)),
+                          t("{{count}} points", { count: Number(question.note) }),
+                          t("from {{quiz}}", { quiz: question.quizName }),
+                        ].join(" · ")}
                       </span>
                     </label>
                   </div>
