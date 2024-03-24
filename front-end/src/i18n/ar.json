@@ -712,5 +712,8 @@
   "Add {{count}} questions_two": "إضافة سؤالين",
   "Add {{count}} questions_few": "إضافة {{count}} أسئلة",
   "Add {{count}} questions_many": "إضافة {{count}} سؤالًا",
-  "Add {{count}} questions_other": "إضافة {{count}} سؤال"
+  "Add {{count}} questions_other": "إضافة {{count}} سؤال",
+  ". ": ". ",
+  "The average (out of 20) counts the quizzes taken and the assignments graded.": "يحتسب المعدل (على 20) الاختبارات المجتازة والواجبات المنقّطة.",
+  "Download CSV": "تحميل CSV"
 }

@@ -20,6 +20,7 @@ const Mark = ({ value }) =>
 
 /** The table of one module: a row per student, a column per quiz and assignment. */
 const GradebookTable = ({ moduleId }) => {
+  const { t } = useTranslation();
   const query = useGradebook(moduleId);
   const book = query.data;
   const columns = 3 + (book?.quizzes.length ?? 0) + (book?.assignments.length ?? 0);
@@ -29,16 +30,20 @@ const GradebookTable = ({ moduleId }) => {
       {book && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-gray">
-            {book.students.length} students · {book.quizzes.length} quizzes ·{" "}
-            {book.assignments.length} assignments. The average (out of 20) counts the quizzes taken
-            and the assignments graded.
+            {[
+              t("{{count}} students", { count: book.students.length }),
+              t("{{count}} quizzes", { count: book.quizzes.length }),
+              t("{{count}} assignments", { count: book.assignments.length }),
+            ].join(" · ")}
+            {t(". ")}
+            {t("The average (out of 20) counts the quizzes taken and the assignments graded.")}
           </p>
           <a
             href={gradebook.csvUrl(moduleId)}
             download
             className="inline-flex items-center gap-2 rounded-md bg-blueState px-4 py-2 text-white hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <MdDownload aria-hidden="true" /> Download CSV
+            <MdDownload aria-hidden="true" /> {t("Download CSV")}
           </a>
         </div>
       )}
