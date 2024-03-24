@@ -698,5 +698,9 @@
   "Mark at least one option as correct": "حدد خيارًا صحيحًا واحدًا على الأقل",
   "The grade": "النقطة",
   "Give a grade": "أعط نقطة",
-  "The maximum grade": "النقطة القصوى"
+  "The maximum grade": "النقطة القصوى",
+  "Question bank": "بنك الأسئلة",
+  "Questions of the module's other quizzes. Ticked ones are copied into this quiz.": "أسئلة الاختبارات الأخرى في المقياس. تُنسخ الأسئلة المحددة إلى هذا الاختبار.",
+  "Search the questions": "البحث في الأسئلة",
+  "No question to reuse in this module yet.": "لا توجد أسئلة لإعادة استخدامها في هذا المقياس بعد."
 }

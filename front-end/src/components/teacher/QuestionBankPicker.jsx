@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { questionTypeLabel } from "../../forms/schemas";
 import { useQuestionBank } from "../../queries";
@@ -14,6 +15,7 @@ import SearchInput from "../ui/SearchInput";
  * originals.
  */
 const QuestionBankPicker = ({ quiz, onImported }) => {
+  const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(() => new Set());
   const [importing, setImporting] = useState(false);
@@ -44,16 +46,16 @@ const QuestionBankPicker = ({ quiz, onImported }) => {
   return (
     <section aria-labelledby="bank-heading" className="border border-gray4 rounded-md p-4 mt-4">
       <h3 id="bank-heading" className="text-xl font-medium text-darkGray">
-        Question bank
+        {t("Question bank")}
       </h3>
       <p className="text-sm text-gray mb-3">
-        Questions of the module&apos;s other quizzes. Ticked ones are copied into this quiz.
+        {t("Questions of the module's other quizzes. Ticked ones are copied into this quiz.")}
       </p>
-      <SearchInput label="Search the questions" value={search} onChange={setSearch} />
+      <SearchInput label={t("Search the questions")} value={search} onChange={setSearch} />
       <QueryState
         query={bank}
         isEmpty={(rows) => rows.filter((q) => q.quizId !== quiz.id).length === 0}
-        empty={<p className="mt-4 text-gray">No question to reuse in this module yet.</p>}
+        empty={<p className="mt-4 text-gray">{t("No question to reuse in this module yet.")}</p>}
       >
         {(rows) => (
           <ul className="mt-4 max-h-80 overflow-y-auto divide-y divide-gray5">
