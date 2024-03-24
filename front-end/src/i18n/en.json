@@ -14,5 +14,7 @@
   "{{count}} quizzes_one": "{{count}} quiz",
   "{{count}} quizzes_other": "{{count}} quizzes",
   "{{count}} points_one": "{{count}} point",
-  "{{count}} points_other": "{{count}} points"
+  "{{count}} points_other": "{{count}} points",
+  "Add {{count}} questions_one": "Add {{count}} question",
+  "Add {{count}} questions_other": "Add {{count}} questions"
 }

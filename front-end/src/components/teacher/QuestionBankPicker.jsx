@@ -90,11 +90,10 @@ const QuestionBankPicker = ({ quiz, onImported }) => {
       <div className="mt-4 flex justify-end">
         <Button onClick={copy} disabled={selected.size === 0 || importing}>
           {importing
-            ? "Adding..."
-            : `Add ${selected.size || ""} question${selected.size === 1 ? "" : "s"}`.replace(
-                "  ",
-                " "
-              )}
+            ? t("Adding...")
+            : selected.size
+              ? t("Add {{count}} questions", { count: selected.size })
+              : t("Add questions")}
         </Button>
       </div>
     </section>

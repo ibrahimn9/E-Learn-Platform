@@ -671,5 +671,10 @@
   "Questions of the module's other quizzes. Ticked ones are copied into this quiz.": "Les questions des autres quiz du module. Celles cochées sont copiées dans ce quiz.",
   "Search the questions": "Rechercher dans les questions",
   "No question to reuse in this module yet.": "Aucune question à réutiliser dans ce module pour l'instant.",
-  "from {{quiz}}": "de {{quiz}}"
+  "from {{quiz}}": "de {{quiz}}",
+  "Add questions": "Ajouter des questions",
+  "Questions added": "Questions ajoutées",
+  "The questions could not be added.": "Les questions n'ont pas pu être ajoutées.",
+  "Add {{count}} questions_one": "Ajouter {{count}} question",
+  "Add {{count}} questions_other": "Ajouter {{count}} questions"
 }

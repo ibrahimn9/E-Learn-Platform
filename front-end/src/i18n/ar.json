@@ -703,5 +703,14 @@
   "Questions of the module's other quizzes. Ticked ones are copied into this quiz.": "أسئلة الاختبارات الأخرى في المقياس. تُنسخ الأسئلة المحددة إلى هذا الاختبار.",
   "Search the questions": "البحث في الأسئلة",
   "No question to reuse in this module yet.": "لا توجد أسئلة لإعادة استخدامها في هذا المقياس بعد.",
-  "from {{quiz}}": "من {{quiz}}"
+  "from {{quiz}}": "من {{quiz}}",
+  "Add questions": "إضافة أسئلة",
+  "Questions added": "تمت إضافة الأسئلة",
+  "The questions could not be added.": "تعذرت إضافة الأسئلة.",
+  "Add {{count}} questions_zero": "إضافة أسئلة",
+  "Add {{count}} questions_one": "إضافة سؤال واحد",
+  "Add {{count}} questions_two": "إضافة سؤالين",
+  "Add {{count}} questions_few": "إضافة {{count}} أسئلة",
+  "Add {{count}} questions_many": "إضافة {{count}} سؤالًا",
+  "Add {{count}} questions_other": "إضافة {{count}} سؤال"
 }
