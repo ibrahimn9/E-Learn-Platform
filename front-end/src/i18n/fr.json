@@ -656,5 +656,8 @@
   "Question added": "Question ajoutée",
   "Module name": "Nom du module",
   "Choose at least one class": "Choisissez au moins une classe",
-  "Choose at least one teacher": "Choisissez au moins un enseignant"
+  "Choose at least one teacher": "Choisissez au moins un enseignant",
+  "Duration": "Durée",
+  "Text": "Texte",
+  "Choose the type of question": "Choisissez le type de question"
 }

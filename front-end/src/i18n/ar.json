@@ -688,5 +688,8 @@
   "Question added": "تمت إضافة السؤال",
   "Module name": "اسم المقياس",
   "Choose at least one class": "اختر قسمًا واحدًا على الأقل",
-  "Choose at least one teacher": "اختر أستاذًا واحدًا على الأقل"
+  "Choose at least one teacher": "اختر أستاذًا واحدًا على الأقل",
+  "Duration": "المدة",
+  "Text": "النص",
+  "Choose the type of question": "اختر نوع السؤال"
 }
