@@ -685,5 +685,8 @@
   "Remove": "إزالة",
   "Add an accepted answer": "إضافة إجابة مقبولة",
   "Add option": "إضافة خيار",
-  "Question added": "تمت إضافة السؤال"
+  "Question added": "تمت إضافة السؤال",
+  "Module name": "اسم المقياس",
+  "Choose at least one class": "اختر قسمًا واحدًا على الأقل",
+  "Choose at least one teacher": "اختر أستاذًا واحدًا على الأقل"
 }

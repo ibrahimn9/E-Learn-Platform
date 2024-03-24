@@ -653,5 +653,8 @@
   "Remove": "Retirer",
   "Add an accepted answer": "Ajouter une réponse acceptée",
   "Add option": "Ajouter une option",
-  "Question added": "Question ajoutée"
+  "Question added": "Question ajoutée",
+  "Module name": "Nom du module",
+  "Choose at least one class": "Choisissez au moins une classe",
+  "Choose at least one teacher": "Choisissez au moins un enseignant"
 }
