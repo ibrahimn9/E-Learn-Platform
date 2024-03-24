@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { translateMessage } from "../../i18n/messages";
 import { useFieldArray } from "react-hook-form";
 import { IoMdAdd } from "react-icons/io";
 import questionService from "../../services/question";
@@ -201,7 +202,7 @@ const QuestionForm = ({ quizId, onAdded }) => {
       )}
       {answerError && (
         <p id="question-answer-error" className="text-sm text-red-700 dark:text-red-300">
-          {answerError}
+          {translateMessage(t, answerError)}
         </p>
       )}
       <div className="flex items-center justify-between mt-4">

@@ -691,5 +691,9 @@
   "Choose at least one teacher": "اختر أستاذًا واحدًا على الأقل",
   "Duration": "المدة",
   "Text": "النص",
-  "Choose the type of question": "اختر نوع السؤال"
+  "Choose the type of question": "اختر نوع السؤال",
+  "Choose True or False": "اختر صحيح أو خطأ",
+  "Give at least one accepted answer": "أعط إجابة مقبولة واحدة على الأقل",
+  "Mark the right option": "حدد الخيار الصحيح",
+  "Mark at least one option as correct": "حدد خيارًا صحيحًا واحدًا على الأقل"
 }

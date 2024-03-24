@@ -659,5 +659,9 @@
   "Choose at least one teacher": "Choisissez au moins un enseignant",
   "Duration": "Durée",
   "Text": "Texte",
-  "Choose the type of question": "Choisissez le type de question"
+  "Choose the type of question": "Choisissez le type de question",
+  "Choose True or False": "Choisissez Vrai ou Faux",
+  "Give at least one accepted answer": "Donnez au moins une réponse acceptée",
+  "Mark the right option": "Indiquez la bonne option",
+  "Mark at least one option as correct": "Indiquez au moins une option correcte"
 }
