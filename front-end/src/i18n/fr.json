@@ -663,5 +663,8 @@
   "Choose True or False": "Choisissez Vrai ou Faux",
   "Give at least one accepted answer": "Donnez au moins une réponse acceptée",
   "Mark the right option": "Indiquez la bonne option",
-  "Mark at least one option as correct": "Indiquez au moins une option correcte"
+  "Mark at least one option as correct": "Indiquez au moins une option correcte",
+  "The grade": "La note",
+  "Give a grade": "Donnez une note",
+  "The maximum grade": "La note maximale"
 }

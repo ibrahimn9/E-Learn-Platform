@@ -695,5 +695,8 @@
   "Choose True or False": "اختر صحيح أو خطأ",
   "Give at least one accepted answer": "أعط إجابة مقبولة واحدة على الأقل",
   "Mark the right option": "حدد الخيار الصحيح",
-  "Mark at least one option as correct": "حدد خيارًا صحيحًا واحدًا على الأقل"
+  "Mark at least one option as correct": "حدد خيارًا صحيحًا واحدًا على الأقل",
+  "The grade": "النقطة",
+  "Give a grade": "أعط نقطة",
+  "The maximum grade": "النقطة القصوى"
 }
