@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { MdDownload } from "react-icons/md";
 import { useGradebook, useTeacherModules } from "../../queries";
@@ -110,6 +111,7 @@ const GradebookTable = ({ moduleId }) => {
 
 /** Teacher: the marks of the students of one of their modules, to read or download. */
 const Gradebook = () => {
+  const { t } = useTranslation();
   const { moduleId } = useParams();
   const navigate = useNavigate();
   const { user } = useCurrentUser();
@@ -118,13 +120,13 @@ const Gradebook = () => {
 
   return (
     <div className="py-6">
-      <h1 className="mb-4 text-2xl font-bold text-primary">Gradebook</h1>
+      <h1 className="mb-4 text-2xl font-bold text-primary">{t("Gradebook")}</h1>
       <QueryState
         query={modulesQuery}
         empty={
           <EmptyState
-            title="You are not assigned to any module yet"
-            hint="Modules are created by the administrator, who also chooses their teachers."
+            title={t("You are not assigned to any module yet")}
+            hint={t("Modules are created by the administrator, who also chooses their teachers.")}
           />
         }
       >
@@ -136,7 +138,7 @@ const Gradebook = () => {
           return (
             <>
               <label className="mb-4 flex flex-wrap items-center gap-2 text-primary">
-                <span className="font-medium">Module</span>
+                <span className="font-medium">{t("Module")}</span>
                 <select
                   value={moduleId}
                   onChange={(event) => navigate(`${base}/${event.target.value}`)}
