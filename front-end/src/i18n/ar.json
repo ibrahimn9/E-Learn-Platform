@@ -682,5 +682,8 @@
   "Option {{number}}": "الخيار {{number}}",
   "Remove accepted answer {{number}}": "إزالة الإجابة المقبولة {{number}}",
   "Remove option {{number}}": "إزالة الخيار {{number}}",
-  "Remove": "إزالة"
+  "Remove": "إزالة",
+  "Add an accepted answer": "إضافة إجابة مقبولة",
+  "Add option": "إضافة خيار",
+  "Question added": "تمت إضافة السؤال"
 }

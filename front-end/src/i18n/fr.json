@@ -650,5 +650,8 @@
   "Option {{number}}": "Option {{number}}",
   "Remove accepted answer {{number}}": "Retirer la réponse acceptée {{number}}",
   "Remove option {{number}}": "Retirer l'option {{number}}",
-  "Remove": "Retirer"
+  "Remove": "Retirer",
+  "Add an accepted answer": "Ajouter une réponse acceptée",
+  "Add option": "Ajouter une option",
+  "Question added": "Question ajoutée"
 }

@@ -215,11 +215,11 @@ const QuestionForm = ({ quizId, onAdded }) => {
             className="flex items-center gap-1"
           >
             <IoMdAdd aria-hidden="true" />
-            {shortAnswer ? "Add an accepted answer" : "Add option"}
+            {shortAnswer ? t("Add an accepted answer") : t("Add option")}
           </Button>
         )}
         <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Adding..." : "Add question"}
+          {isSubmitting ? t("Adding...") : t("Add question")}
         </Button>
       </div>
     </form>
