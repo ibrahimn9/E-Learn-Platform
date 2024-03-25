@@ -683,5 +683,6 @@
   "Quiz, /{{total}}": "Quiz, /{{total}}",
   "Assignment, /{{total}}": "Devoir, /{{total}}",
   "Average /20": "Moyenne /20",
-  "No mark": "Pas de note"
+  "No mark": "Pas de note",
+  "No cohort takes this module yet.": "Aucun groupe ne suit encore ce module."
 }

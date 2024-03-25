@@ -719,5 +719,6 @@
   "Quiz, /{{total}}": "اختبار، /{{total}}",
   "Assignment, /{{total}}": "واجب، /{{total}}",
   "Average /20": "المعدل /20",
-  "No mark": "لا توجد نقطة"
+  "No mark": "لا توجد نقطة",
+  "No cohort takes this module yet.": "لا يدرس أي فوج هذا المقياس بعد."
 }

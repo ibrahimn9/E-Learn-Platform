@@ -112,7 +112,7 @@ const GradebookTable = ({ moduleId }) => {
               query={query}
               columns={columns}
               isEmpty={book?.students.length === 0}
-              emptyText="No cohort takes this module yet."
+              emptyText={t("No cohort takes this module yet.")}
             />
           </tbody>
         </table>
