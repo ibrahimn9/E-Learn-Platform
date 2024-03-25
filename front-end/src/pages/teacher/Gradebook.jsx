@@ -48,29 +48,35 @@ const GradebookTable = ({ moduleId }) => {
       )}
       <div className="overflow-x-auto rounded-md bg-surface shadow-md">
         <table className="w-full text-sm">
-          <caption className="sr-only">Gradebook of {book?.module.name ?? "the module"}</caption>
+          <caption className="sr-only">
+            {book ? t("Gradebook of {{name}}", { name: book.module.name }) : t("Gradebook")}
+          </caption>
           <thead className="border-b border-gray4 text-gray">
             <tr>
               <th scope="col" className="sticky start-0 bg-surface px-3 py-2 text-start">
-                Student
+                {t("Student")}
               </th>
               <th scope="col" className={cell}>
-                Group
+                {t("Group")}
               </th>
               {book?.quizzes.map((quiz) => (
                 <th key={`q${quiz.id}`} scope="col" className={cell}>
                   <span className="block font-medium text-primary">{quiz.name}</span>
-                  <span className="block text-xs">Quiz, /{quiz.total}</span>
+                  <span className="block text-xs">
+                    {t("Quiz, /{{total}}", { total: quiz.total })}
+                  </span>
                 </th>
               ))}
               {book?.assignments.map((assignment) => (
                 <th key={`a${assignment.id}`} scope="col" className={cell}>
                   <span className="block font-medium text-primary">{assignment.name}</span>
-                  <span className="block text-xs">Assignment, /{assignment.maxGrade}</span>
+                  <span className="block text-xs">
+                    {t("Assignment, /{{total}}", { total: assignment.maxGrade })}
+                  </span>
                 </th>
               ))}
               <th scope="col" className={cell}>
-                Average /20
+                {t("Average /20")}
               </th>
             </tr>
           </thead>

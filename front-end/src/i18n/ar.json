@@ -714,5 +714,9 @@
   "Add {{count}} questions_many": "إضافة {{count}} سؤالًا",
   "Add {{count}} questions_other": "إضافة {{count}} سؤال",
   "The average (out of 20) counts the quizzes taken and the assignments graded.": "يحتسب المعدل (على 20) الاختبارات المجتازة والواجبات المنقّطة.",
-  "Download CSV": "تحميل CSV"
+  "Download CSV": "تحميل CSV",
+  "Gradebook of {{name}}": "سجل العلامات لـ {{name}}",
+  "Quiz, /{{total}}": "اختبار، /{{total}}",
+  "Assignment, /{{total}}": "واجب، /{{total}}",
+  "Average /20": "المعدل /20"
 }

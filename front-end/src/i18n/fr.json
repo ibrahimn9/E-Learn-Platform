@@ -678,5 +678,9 @@
   "Add {{count}} questions_one": "Ajouter {{count}} question",
   "Add {{count}} questions_other": "Ajouter {{count}} questions",
   "The average (out of 20) counts the quizzes taken and the assignments graded.": "La moyenne (sur 20) compte les quiz passés et les devoirs notés.",
-  "Download CSV": "Télécharger le CSV"
+  "Download CSV": "Télécharger le CSV",
+  "Gradebook of {{name}}": "Carnet de notes de {{name}}",
+  "Quiz, /{{total}}": "Quiz, /{{total}}",
+  "Assignment, /{{total}}": "Devoir, /{{total}}",
+  "Average /20": "Moyenne /20"
 }
