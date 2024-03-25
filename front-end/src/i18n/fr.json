@@ -682,5 +682,6 @@
   "Gradebook of {{name}}": "Carnet de notes de {{name}}",
   "Quiz, /{{total}}": "Quiz, /{{total}}",
   "Assignment, /{{total}}": "Devoir, /{{total}}",
-  "Average /20": "Moyenne /20"
+  "Average /20": "Moyenne /20",
+  "No mark": "Pas de note"
 }

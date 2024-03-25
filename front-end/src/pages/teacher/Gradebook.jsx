@@ -9,14 +9,16 @@ import gradebook from "../../services/gradebook";
 const cell = "px-3 py-2 text-center whitespace-nowrap";
 
 /** A mark as "7.5", or a dash when there is none yet. */
-const Mark = ({ value }) =>
-  value === null || value === undefined ? (
-    <span className="text-gray" aria-label="No mark">
+const Mark = ({ value }) => {
+  const { t } = useTranslation();
+  return value === null || value === undefined ? (
+    <span className="text-gray" aria-label={t("No mark")}>
       –
     </span>
   ) : (
     <>{value}</>
   );
+};
 
 /** The table of one module: a row per student, a column per quiz and assignment. */
 const GradebookTable = ({ moduleId }) => {

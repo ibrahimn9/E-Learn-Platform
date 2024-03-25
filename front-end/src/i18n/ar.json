@@ -718,5 +718,6 @@
   "Gradebook of {{name}}": "سجل العلامات لـ {{name}}",
   "Quiz, /{{total}}": "اختبار، /{{total}}",
   "Assignment, /{{total}}": "واجب، /{{total}}",
-  "Average /20": "المعدل /20"
+  "Average /20": "المعدل /20",
+  "No mark": "لا توجد نقطة"
 }
