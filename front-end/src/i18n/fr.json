@@ -684,5 +684,7 @@
   "Assignment, /{{total}}": "Devoir, /{{total}}",
   "Average /20": "Moyenne /20",
   "No mark": "Pas de note",
-  "No cohort takes this module yet.": "Aucun groupe ne suit encore ce module."
+  "No cohort takes this module yet.": "Aucun groupe ne suit encore ce module.",
+  "You are not enrolled in any module yet": "Vous n'êtes encore inscrit à aucun module",
+  "Your modules appear here once your cohort is assigned to them.": "Vos modules apparaissent ici dès que votre groupe y est affecté."
 }

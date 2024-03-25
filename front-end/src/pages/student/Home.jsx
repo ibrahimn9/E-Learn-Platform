@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import images from "../../constants/images";
 import { useStudentModules } from "../../queries";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
@@ -6,6 +7,7 @@ import useCurrentUser from "../../hooks/useCurrentUser";
 import ProgressBar from "../../components/ui/ProgressBar";
 
 const Home = () => {
+  const { t } = useTranslation();
   const { user } = useCurrentUser();
   const id = user?.id;
 
@@ -16,14 +18,14 @@ const Home = () => {
       <div>
         <div className="flex gap-2 mt-6">
           <div className="basis-[70%] flex-grow">
-            <h1 className="text-2xl font-bold text-primary mb-4">My Courses</h1>
+            <h1 className="text-2xl font-bold text-primary mb-4">{t("My Courses")}</h1>
 
             <QueryState
               query={modulesQuery}
               empty={
                 <EmptyState
-                  title="You are not enrolled in any module yet"
-                  hint="Your modules appear here once your cohort is assigned to them."
+                  title={t("You are not enrolled in any module yet")}
+                  hint={t("Your modules appear here once your cohort is assigned to them.")}
                 />
               }
             >

@@ -720,5 +720,7 @@
   "Assignment, /{{total}}": "واجب، /{{total}}",
   "Average /20": "المعدل /20",
   "No mark": "لا توجد نقطة",
-  "No cohort takes this module yet.": "لا يدرس أي فوج هذا المقياس بعد."
+  "No cohort takes this module yet.": "لا يدرس أي فوج هذا المقياس بعد.",
+  "You are not enrolled in any module yet": "لست مسجلًا في أي مقياس بعد",
+  "Your modules appear here once your cohort is assigned to them.": "تظهر مقاييسك هنا بمجرد تعيين فوجك فيها."
 }
