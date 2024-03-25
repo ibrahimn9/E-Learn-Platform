@@ -35,8 +35,7 @@ const GradebookTable = ({ moduleId }) => {
               t("{{count}} quizzes", { count: book.quizzes.length }),
               t("{{count}} assignments", { count: book.assignments.length }),
             ].join(" · ")}
-            {t(". ")}
-            {t("The average (out of 20) counts the quizzes taken and the assignments graded.")}
+            . {t("The average (out of 20) counts the quizzes taken and the assignments graded.")}
           </p>
           <a
             href={gradebook.csvUrl(moduleId)}
