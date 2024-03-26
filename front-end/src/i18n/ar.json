@@ -737,5 +737,6 @@
   "Graded: {{grade}}": "منقّط: {{grade}}",
   "Submitted": "مُسلَّم",
   "Missed": "فائت",
-  "To do": "للإنجاز"
+  "To do": "للإنجاز",
+  "No deadline": "بلا آخر أجل"
 }

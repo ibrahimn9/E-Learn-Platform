@@ -701,5 +701,6 @@
   "Graded: {{grade}}": "Noté : {{grade}}",
   "Submitted": "Rendu",
   "Missed": "Manqué",
-  "To do": "À faire"
+  "To do": "À faire",
+  "No deadline": "Pas de date limite"
 }

@@ -6,8 +6,6 @@ import useCurrentUser from "../../hooks/useCurrentUser";
 import { gradeLabel } from "../../forms/schemas";
 import { formatDateTime } from "../../utils/datetime";
 
-const formatDate = (value) => (value ? formatDateTime(value) : "No deadline");
-
 /** Status label of one assignment for the student, in the language on screen. */
 const statusOf = (item, t) => {
   const grade = gradeLabel({ grade: item.grade, maxGrade: item.maxGrade, status: item.evaluation });
@@ -75,7 +73,9 @@ const Assignments = () => {
                             {item.moduleName}
                           </Link>
                         </td>
-                        <td className="p-3">{formatDate(item.timeEnd)}</td>
+                        <td className="p-3">
+                          {item.timeEnd ? formatDateTime(item.timeEnd) : t("No deadline")}
+                        </td>
                         <td className={`p-3 font-medium ${status.tone}`}>{status.label}</td>
                       </tr>
                     );
