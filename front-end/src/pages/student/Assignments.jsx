@@ -42,10 +42,10 @@ const Assignments = () => {
               <table className="w-full text-start text-sm">
                 <thead className="text-gray border-b border-gray4">
                   <tr>
-                    <th className="p-3">Assignment</th>
-                    <th className="p-3">Module</th>
-                    <th className="p-3">Deadline</th>
-                    <th className="p-3">Status</th>
+                    <th className="p-3">{t("Assignment")}</th>
+                    <th className="p-3">{t("Module")}</th>
+                    <th className="p-3">{t("Deadline")}</th>
+                    <th className="p-3">{t("Status")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -58,7 +58,7 @@ const Assignments = () => {
                           {item.description && <p className="text-gray">{item.description}</p>}
                           {item.feedback && (
                             <p className="mt-1 text-primary whitespace-pre-line">
-                              <span className="font-medium">Feedback: </span>
+                              <span className="font-medium">{t("Feedback:")} </span>
                               {item.feedback}
                             </p>
                           )}
