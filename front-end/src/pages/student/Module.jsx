@@ -40,7 +40,10 @@ const Module = () => {
         {summary?.total > 0 ? (
           <ProgressBar
             className="mb-6 max-w-md"
-            label={`${summary.finished} of ${summary.total} documents and videos finished`}
+            label={t("{{finished}} of {{total}} documents and videos finished", {
+              finished: summary.finished,
+              total: summary.total,
+            })}
             percent={summary.percent}
           />
         ) : (
@@ -53,7 +56,7 @@ const Module = () => {
             to: item.path ? `${base}/${item.path}` : base,
           }))}
         />
-        <QueryState query={moduleQuery} errorText="This module could not be loaded.">
+        <QueryState query={moduleQuery} errorText={t("This module could not be loaded.")}>
           {(content) => (
             <>
               {tab === "" && <DocumentDetails chapters={content.chapters} />}

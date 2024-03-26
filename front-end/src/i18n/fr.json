@@ -690,5 +690,7 @@
   "Completed": "Terminé",
   "{{finished}} of {{total}} finished": "{{finished}} sur {{total}} terminés",
   "Module content": "Contenu du module",
-  "MOOCs": "MOOC"
+  "MOOCs": "MOOC",
+  "{{finished}} of {{total}} documents and videos finished": "{{finished}} sur {{total}} documents et vidéos terminés",
+  "This module could not be loaded.": "Ce module n'a pas pu être chargé."
 }

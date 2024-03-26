@@ -726,5 +726,7 @@
   "Completed": "مكتمل",
   "{{finished}} of {{total}} finished": "{{finished}} من {{total}} مكتملة",
   "Module content": "محتوى المقياس",
-  "MOOCs": "MOOC"
+  "MOOCs": "MOOC",
+  "{{finished}} of {{total}} documents and videos finished": "{{finished}} من {{total}} وثائق وفيديوهات مكتملة",
+  "This module could not be loaded.": "تعذر تحميل هذا المقياس."
 }
