@@ -722,5 +722,7 @@
   "No mark": "لا توجد نقطة",
   "No cohort takes this module yet.": "لا يدرس أي فوج هذا المقياس بعد.",
   "You are not enrolled in any module yet": "لست مسجلًا في أي مقياس بعد",
-  "Your modules appear here once your cohort is assigned to them.": "تظهر مقاييسك هنا بمجرد تعيين فوجك فيها."
+  "Your modules appear here once your cohort is assigned to them.": "تظهر مقاييسك هنا بمجرد تعيين فوجك فيها.",
+  "Completed": "مكتمل",
+  "{{finished}} of {{total}} finished": "{{finished}} من {{total}} مكتملة"
 }

@@ -45,8 +45,11 @@ const Home = () => {
                           <ProgressBar
                             label={
                               module.progress.percent === 100
-                                ? "Completed"
-                                : `${module.progress.finished} of ${module.progress.total} finished`
+                                ? t("Completed")
+                                : t("{{finished}} of {{total}} finished", {
+                                    finished: module.progress.finished,
+                                    total: module.progress.total,
+                                  })
                             }
                             percent={module.progress.percent}
                           />
