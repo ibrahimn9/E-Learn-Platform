@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Navigate, useParams } from "react-router-dom";
 import MoocDetail from "../../components/MoocDetail";
 import ResourceDetail from "../../components/ResourceDetail";
@@ -21,6 +22,7 @@ const TABS = [
 
 /** Student: one module, its content split into tabs that have their own URL. */
 const Module = () => {
+  const { t } = useTranslation();
   const { id, moduleId, tab = "" } = useParams();
   const moduleQuery = useModuleContent(moduleId);
   const moduleData = moduleQuery.data ?? null;
@@ -45,9 +47,9 @@ const Module = () => {
           <div className="mb-4" />
         )}
         <TabLinks
-          label="Module content"
+          label={t("Module content")}
           tabs={TABS.map((item) => ({
-            label: item.label,
+            label: t(item.label),
             to: item.path ? `${base}/${item.path}` : base,
           }))}
         />

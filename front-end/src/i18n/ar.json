@@ -724,5 +724,7 @@
   "You are not enrolled in any module yet": "لست مسجلًا في أي مقياس بعد",
   "Your modules appear here once your cohort is assigned to them.": "تظهر مقاييسك هنا بمجرد تعيين فوجك فيها.",
   "Completed": "مكتمل",
-  "{{finished}} of {{total}} finished": "{{finished}} من {{total}} مكتملة"
+  "{{finished}} of {{total}} finished": "{{finished}} من {{total}} مكتملة",
+  "Module content": "محتوى المقياس",
+  "MOOCs": "MOOC"
 }
