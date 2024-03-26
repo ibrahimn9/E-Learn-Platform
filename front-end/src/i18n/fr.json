@@ -702,5 +702,8 @@
   "Submitted": "Rendu",
   "Missed": "Manqué",
   "To do": "À faire",
-  "No deadline": "Pas de date limite"
+  "No deadline": "Pas de date limite",
+  "Your history could not be loaded.": "Votre historique n'a pas pu être chargé.",
+  "Nothing here yet": "Rien pour l'instant",
+  "The quizzes you take and the work you hand in will be listed here, with their marks.": "Les quiz que vous passez et les travaux que vous rendez apparaîtront ici, avec leurs notes."
 }

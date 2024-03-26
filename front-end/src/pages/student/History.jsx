@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { MdQuiz, MdWorkHistory } from "react-icons/md";
 import { useStudentHistory } from "../../queries";
@@ -84,19 +85,22 @@ const Entry = ({ item, studentId }) => {
 
 /** Student: everything they handed in, newest first, with their marks. */
 const History = () => {
+  const { t } = useTranslation();
   const { user } = useCurrentUser();
   const historyQuery = useStudentHistory(user?.id);
 
   return (
     <div className="py-6">
-      <h1 className="mb-6 text-2xl font-bold text-primary">History</h1>
+      <h1 className="mb-6 text-2xl font-bold text-primary">{t("History")}</h1>
       <QueryState
         query={historyQuery}
-        errorText="Your history could not be loaded."
+        errorText={t("Your history could not be loaded.")}
         empty={
           <EmptyState
-            title="Nothing here yet"
-            hint="The quizzes you take and the work you hand in will be listed here, with their marks."
+            title={t("Nothing here yet")}
+            hint={t(
+              "The quizzes you take and the work you hand in will be listed here, with their marks."
+            )}
           />
         }
       >

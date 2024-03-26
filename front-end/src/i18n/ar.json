@@ -738,5 +738,8 @@
   "Submitted": "مُسلَّم",
   "Missed": "فائت",
   "To do": "للإنجاز",
-  "No deadline": "بلا آخر أجل"
+  "No deadline": "بلا آخر أجل",
+  "Your history could not be loaded.": "تعذر تحميل سجلك.",
+  "Nothing here yet": "لا شيء هنا بعد",
+  "The quizzes you take and the work you hand in will be listed here, with their marks.": "ستظهر هنا الاختبارات التي تجتازها والأعمال التي تسلّمها، مع نقاطها."
 }
