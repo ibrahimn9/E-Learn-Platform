@@ -692,5 +692,9 @@
   "Module content": "Contenu du module",
   "MOOCs": "MOOC",
   "{{finished}} of {{total}} documents and videos finished": "{{finished}} sur {{total}} documents et vidéos terminés",
-  "This module could not be loaded.": "Ce module n'a pas pu être chargé."
+  "This module could not be loaded.": "Ce module n'a pas pu être chargé.",
+  "My assignments": "Mes devoirs",
+  "Assignments could not be loaded.": "Les devoirs n'ont pas pu être chargés.",
+  "You have no assignment yet": "Vous n'avez encore aucun devoir",
+  "Assignments published by your teachers will be listed here.": "Les devoirs publiés par vos enseignants apparaîtront ici."
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useMyAssignments } from "../../queries";
 import QueryState, { EmptyState } from "../../components/ui/QueryState";
@@ -17,6 +18,7 @@ const statusOf = (item) => {
 };
 
 const Assignments = () => {
+  const { t } = useTranslation();
   const { user } = useCurrentUser();
   const id = user?.id;
   const assignmentsQuery = useMyAssignments();
@@ -24,14 +26,14 @@ const Assignments = () => {
   return (
     <>
       <div className="py-6">
-        <h1 className="text-2xl font-bold text-primary mb-6">My assignments</h1>
+        <h1 className="text-2xl font-bold text-primary mb-6">{t("My assignments")}</h1>
         <QueryState
           query={assignmentsQuery}
-          errorText="Assignments could not be loaded."
+          errorText={t("Assignments could not be loaded.")}
           empty={
             <EmptyState
-              title="You have no assignment yet"
-              hint="Assignments published by your teachers will be listed here."
+              title={t("You have no assignment yet")}
+              hint={t("Assignments published by your teachers will be listed here.")}
             />
           }
         >

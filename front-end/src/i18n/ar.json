@@ -728,5 +728,9 @@
   "Module content": "محتوى المقياس",
   "MOOCs": "MOOC",
   "{{finished}} of {{total}} documents and videos finished": "{{finished}} من {{total}} وثائق وفيديوهات مكتملة",
-  "This module could not be loaded.": "تعذر تحميل هذا المقياس."
+  "This module could not be loaded.": "تعذر تحميل هذا المقياس.",
+  "My assignments": "واجباتي",
+  "Assignments could not be loaded.": "تعذر تحميل الواجبات.",
+  "You have no assignment yet": "ليس لديك أي واجب بعد",
+  "Assignments published by your teachers will be listed here.": "ستظهر هنا الواجبات التي ينشرها أساتذتك."
 }
