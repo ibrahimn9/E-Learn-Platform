@@ -8,13 +8,17 @@ import { formatDateTime } from "../../utils/datetime";
 
 const formatDate = (value) => (value ? formatDateTime(value) : "No deadline");
 
-/** Status label of one assignment for the student. */
-const statusOf = (item) => {
+/** Status label of one assignment for the student, in the language on screen. */
+const statusOf = (item, t) => {
   const grade = gradeLabel({ grade: item.grade, maxGrade: item.maxGrade, status: item.evaluation });
-  if (grade) return { label: `Graded: ${grade}`, tone: "text-green-700 dark:text-green-300" };
-  if (item.submitted) return { label: "Submitted", tone: "text-link" };
-  if (item.deadlinePassed) return { label: "Missed", tone: "text-red-700 dark:text-red-300" };
-  return { label: "To do", tone: "text-orange-600" };
+  if (grade)
+    return {
+      label: t("Graded: {{grade}}", { grade: t(grade) }),
+      tone: "text-green-700 dark:text-green-300",
+    };
+  if (item.submitted) return { label: t("Submitted"), tone: "text-link" };
+  if (item.deadlinePassed) return { label: t("Missed"), tone: "text-red-700 dark:text-red-300" };
+  return { label: t("To do"), tone: "text-orange-600" };
 };
 
 const Assignments = () => {
@@ -50,7 +54,7 @@ const Assignments = () => {
                 </thead>
                 <tbody>
                   {items.map((item) => {
-                    const status = statusOf(item);
+                    const status = statusOf(item, t);
                     return (
                       <tr key={item.id} className="border-b border-gray4 last:border-0">
                         <td className="p-3">

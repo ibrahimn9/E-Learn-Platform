@@ -733,5 +733,9 @@
   "Assignments could not be loaded.": "تعذر تحميل الواجبات.",
   "You have no assignment yet": "ليس لديك أي واجب بعد",
   "Assignments published by your teachers will be listed here.": "ستظهر هنا الواجبات التي ينشرها أساتذتك.",
-  "Feedback:": "الملاحظات:"
+  "Feedback:": "الملاحظات:",
+  "Graded: {{grade}}": "منقّط: {{grade}}",
+  "Submitted": "مُسلَّم",
+  "Missed": "فائت",
+  "To do": "للإنجاز"
 }

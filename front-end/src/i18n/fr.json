@@ -697,5 +697,9 @@
   "Assignments could not be loaded.": "Les devoirs n'ont pas pu être chargés.",
   "You have no assignment yet": "Vous n'avez encore aucun devoir",
   "Assignments published by your teachers will be listed here.": "Les devoirs publiés par vos enseignants apparaîtront ici.",
-  "Feedback:": "Commentaire :"
+  "Feedback:": "Commentaire :",
+  "Graded: {{grade}}": "Noté : {{grade}}",
+  "Submitted": "Rendu",
+  "Missed": "Manqué",
+  "To do": "À faire"
 }
