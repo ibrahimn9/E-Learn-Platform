@@ -114,17 +114,24 @@ const History = () => {
             <>
               <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Summary
-                  label="Quizzes taken"
+                  label={t("Quizzes taken")}
                   value={quizzes.length}
-                  detail={quizMean === null ? null : `${quizMean}% of the points on average`}
+                  detail={
+                    quizMean === null
+                      ? null
+                      : t("{{percent}}% of the points on average", { percent: quizMean })
+                  }
                 />
                 <Summary
-                  label="Work handed in"
+                  label={t("Work handed in")}
                   value={work.length}
                   detail={
                     graded.length
-                      ? `${graded.length} graded, ${gradeMean}% of the maximum on average`
-                      : "None graded yet"
+                      ? t("{{graded}} graded, {{percent}}% of the maximum on average", {
+                          graded: graded.length,
+                          percent: gradeMean,
+                        })
+                      : t("None graded yet")
                   }
                 />
               </div>

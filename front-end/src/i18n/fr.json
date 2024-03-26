@@ -705,5 +705,8 @@
   "No deadline": "Pas de date limite",
   "Your history could not be loaded.": "Votre historique n'a pas pu être chargé.",
   "Nothing here yet": "Rien pour l'instant",
-  "The quizzes you take and the work you hand in will be listed here, with their marks.": "Les quiz que vous passez et les travaux que vous rendez apparaîtront ici, avec leurs notes."
+  "The quizzes you take and the work you hand in will be listed here, with their marks.": "Les quiz que vous passez et les travaux que vous rendez apparaîtront ici, avec leurs notes.",
+  "{{percent}}% of the points on average": "{{percent}} % des points en moyenne",
+  "{{graded}} graded, {{percent}}% of the maximum on average": "{{graded}} notés, {{percent}} % du maximum en moyenne",
+  "None graded yet": "Aucun noté pour l'instant"
 }
