@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IoClose } from "react-icons/io5";
 import { useParams } from "react-router-dom";
@@ -13,16 +14,17 @@ import { formatDateTime } from "../utils/datetime";
 
 /** One question, answered the way its type asks: ticks, one choice, or a typed answer. */
 const AnswerField = ({ question, chosen = [], text = "", onToggle, onPick, onType }) => {
+  const { t } = useTranslation();
   if (question.type === "short_answer") {
     return (
       <label className="block mt-2">
-        <span className="sr-only">Your answer</span>
+        <span className="sr-only">{t("Your answer")}</span>
         <input
           type="text"
           value={text}
           maxLength={1000}
           onChange={(event) => onType(event.target.value)}
-          placeholder="Your answer"
+          placeholder={t("Your answer")}
           className="w-full md:w-[80%] border border-gray4 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blueState"
         />
       </label>
