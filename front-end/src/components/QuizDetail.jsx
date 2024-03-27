@@ -55,6 +55,7 @@ const AnswerField = ({ question, chosen = [], text = "", onToggle, onPick, onTyp
 };
 
 const QuizDetail = ({ quiz = [] }) => {
+  const { t } = useTranslation();
   const { moduleId } = useParams();
 
   // results of this student in the module
@@ -167,7 +168,7 @@ const QuizDetail = ({ quiz = [] }) => {
 
   return (
     <div className="mt-12 w-full">
-      {!quiz.length && <p className="ms-2 text-gray">No quiz in this module yet.</p>}
+      {!quiz.length && <p className="ms-2 text-gray">{t("No quiz in this module yet.")}</p>}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ms-2">
         {quiz.map((item) => {
           const done = resultOf(item.id);
@@ -179,11 +180,11 @@ const QuizDetail = ({ quiz = [] }) => {
               <p className="pt-2 font-medium text-xl">{item.quizName}</p>
               <div className="py-2">
                 <p className="text-gray text-sm">
-                  Status:{" "}
+                  {t("Status:")}{" "}
                   {done ? (
-                    <span className="text-green-700 dark:text-green-300">Completed</span>
+                    <span className="text-green-700 dark:text-green-300">{t("Completed")}</span>
                   ) : (
-                    <span className="text-red-700 dark:text-red-300">Not completed</span>
+                    <span className="text-red-700 dark:text-red-300">{t("Not completed")}</span>
                   )}
                 </p>
                 <div className="flex w-full items-center justify-between">
