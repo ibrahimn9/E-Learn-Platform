@@ -744,5 +744,10 @@
   "The quizzes you take and the work you hand in will be listed here, with their marks.": "ستظهر هنا الاختبارات التي تجتازها والأعمال التي تسلّمها، مع نقاطها.",
   "{{percent}}% of the points on average": "{{percent}}% من النقاط في المتوسط",
   "{{graded}} graded, {{percent}}% of the maximum on average": "{{graded}} منقّطة، {{percent}}% من الحد الأقصى في المتوسط",
-  "None graded yet": "لا شيء منقّط بعد"
+  "None graded yet": "لا شيء منقّط بعد",
+  "Not graded yet": "لم يُنقّط بعد",
+  "Quiz:": "اختبار:",
+  "Assignment:": "واجب:",
+  "Quiz taken on": "اجتيز الاختبار في",
+  "Handed in on": "سُلّم في"
 }

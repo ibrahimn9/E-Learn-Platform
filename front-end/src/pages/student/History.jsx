@@ -40,9 +40,10 @@ const Summary = ({ label, value, detail }) => (
 
 /** One quiz or piece of work in the timeline. */
 const Entry = ({ item, studentId }) => {
+  const { t } = useTranslation();
   const isQuiz = item.type === "quiz";
   const Icon = isQuiz ? MdQuiz : MdWorkHistory;
-  const mark = isQuiz ? `${item.score} / ${item.total}` : gradeLabel(item) || "Not graded yet";
+  const mark = isQuiz ? `${item.score} / ${item.total}` : t(gradeLabel(item) || "Not graded yet");
   const tab = isQuiz ? "quiz" : "assignments";
   return (
     <li className="flex gap-4 rounded-md bg-surface p-4 shadow-sm">
@@ -50,7 +51,7 @@ const Entry = ({ item, studentId }) => {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-medium text-primary">
-            <span className="sr-only">{isQuiz ? "Quiz" : "Assignment"}: </span>
+            <span className="sr-only">{isQuiz ? t("Quiz:") : t("Assignment:")} </span>
             {item.name}
           </h3>
           <span
@@ -64,7 +65,7 @@ const Entry = ({ item, studentId }) => {
           </span>
         </div>
         <p className="text-sm text-gray">
-          {isQuiz ? "Quiz taken" : "Handed in"} on{" "}
+          {isQuiz ? t("Quiz taken on") : t("Handed in on")}{" "}
           <time dateTime={item.date}>{formatDateTime(item.date)}</time> ·{" "}
           <Link
             to={`/student/${studentId}/modules/${item.moduleId}/${tab}`}
