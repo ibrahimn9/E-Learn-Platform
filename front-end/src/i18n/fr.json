@@ -715,5 +715,8 @@
   "Quiz taken on": "Quiz passé le",
   "Handed in on": "Rendu le",
   "Your answer": "Votre réponse",
-  "Not completed": "Non terminé"
+  "Not completed": "Non terminé",
+  "none": "aucune",
+  "Duration: unlimited": "Durée : illimitée",
+  "Score: {{score}}": "Score : {{score}}"
 }

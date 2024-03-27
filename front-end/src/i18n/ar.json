@@ -751,5 +751,8 @@
   "Quiz taken on": "اجتيز الاختبار في",
   "Handed in on": "سُلّم في",
   "Your answer": "إجابتك",
-  "Not completed": "غير مكتمل"
+  "Not completed": "غير مكتمل",
+  "none": "لا يوجد",
+  "Duration: unlimited": "المدة: غير محدودة",
+  "Score: {{score}}": "النتيجة: {{score}}"
 }

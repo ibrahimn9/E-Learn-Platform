@@ -189,17 +189,21 @@ const QuizDetail = ({ quiz = [] }) => {
                 </p>
                 <div className="flex w-full items-center justify-between">
                   <p className="text-red-700 dark:text-red-300 text-sm">
-                    Deadline: {item.timeEnd ? formatDateTime(item.timeEnd) : "none"}
+                    {t("Deadline: {{date}}", {
+                      date: item.timeEnd ? formatDateTime(item.timeEnd) : t("none"),
+                    })}
                   </p>
                   <p className="text-gray text-sm">
-                    Duration: {item.duration ? `${Math.floor(item.duration)} min` : "unlimited"}
+                    {item.duration
+                      ? t("Duration: {{minutes}} min", { minutes: Math.floor(item.duration) })
+                      : t("Duration: unlimited")}
                   </p>
                 </div>
               </div>
               <div className="pt-2 space-y-2">
                 {done && (
                   <p className="w-full text-center text-sm py-2 rounded-md bg-green-50 dark:bg-green-950/40 text-green-800 dark:text-green-200 font-medium">
-                    Score: {done.score}
+                    {t("Score: {{score}}", { score: done.score })}
                   </p>
                 )}
                 {item.reviewAvailable === 1 || item.reviewAvailable === true ? (
