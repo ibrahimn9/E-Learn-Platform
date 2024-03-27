@@ -48,7 +48,7 @@ const AnswerField = ({ question, chosen = [], text = "", onToggle, onPick, onTyp
           onChange={() => (single ? onPick(optionId) : onToggle(optionId))}
           className="h-4 w-4 accent-blueState"
         />
-        <span className="text-darkGray">{option}</span>
+        <span className="text-darkGray">{question.type === "true_false" ? t(option) : option}</span>
       </label>
     );
   });
