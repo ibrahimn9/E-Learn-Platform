@@ -212,7 +212,8 @@ const QuizDetail = ({ quiz = [] }) => {
                     onClick={() => setReviewing(item)}
                     className="w-full text-sm py-2 border border-blueState text-link rounded-md font-medium hover:bg-page"
                   >
-                    Review the answers<span className="sr-only"> of {item.quizName}</span>
+                    {t("Review the answers")}
+                    <span className="sr-only"> {t("of {{name}}", { name: item.quizName })}</span>
                   </button>
                 ) : null}
                 {!done && !(item.reviewAvailable === 1 || item.reviewAvailable === true) && (
@@ -221,7 +222,7 @@ const QuizDetail = ({ quiz = [] }) => {
                     onClick={() => openQuiz(item)}
                     className="w-full flex justify-center items-center text-sm py-2 border bg-blueState border-blueState text-white rounded-md font-medium hover:opacity-[0.8]"
                   >
-                    {item.startedAt ? "Resume" : "Start"}
+                    {item.startedAt ? t("Resume") : t("Start")}
                   </button>
                 )}
                 {done &&
@@ -229,7 +230,7 @@ const QuizDetail = ({ quiz = [] }) => {
                   item.timeEnd &&
                   item.reviewAfterDeadline !== 0 && (
                     <p className="text-center text-xs text-gray">
-                      Answers can be reviewed after the deadline.
+                      {t("Answers can be reviewed after the deadline.")}
                     </p>
                   )}
               </div>

@@ -718,5 +718,9 @@
   "Not completed": "Non terminé",
   "none": "aucune",
   "Duration: unlimited": "Durée : illimitée",
-  "Score: {{score}}": "Score : {{score}}"
+  "Score: {{score}}": "Score : {{score}}",
+  "Review the answers": "Revoir les réponses",
+  "Resume": "Reprendre",
+  "Start": "Commencer",
+  "Answers can be reviewed after the deadline.": "Les réponses pourront être revues après la date limite."
 }

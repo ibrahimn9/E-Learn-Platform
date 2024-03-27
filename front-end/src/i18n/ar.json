@@ -754,5 +754,9 @@
   "Not completed": "غير مكتمل",
   "none": "لا يوجد",
   "Duration: unlimited": "المدة: غير محدودة",
-  "Score: {{score}}": "النتيجة: {{score}}"
+  "Score: {{score}}": "النتيجة: {{score}}",
+  "Review the answers": "مراجعة الإجابات",
+  "Resume": "استئناف",
+  "Start": "بدء",
+  "Answers can be reviewed after the deadline.": "يمكن مراجعة الإجابات بعد آخر أجل."
 }
