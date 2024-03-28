@@ -770,5 +770,7 @@
   "Your answers could not be submitted, please retry": "تعذر إرسال إجاباتك، يرجى إعادة المحاولة",
   "{{quiz}}: {{student}}'s answers": "{{quiz}}: إجابات {{student}}",
   "{{quiz}}: your answers": "{{quiz}}: إجاباتك",
-  "The answers could not be loaded.": "تعذر تحميل الإجابات."
+  "The answers could not be loaded.": "تعذر تحميل الإجابات.",
+  "Score: {{score}} of {{total}}": "النتيجة: {{score}} من {{total}}",
+  "Not taken. The quiz was out of {{total}}.": "لم يُجتز. كان الاختبار على {{total}}."
 }

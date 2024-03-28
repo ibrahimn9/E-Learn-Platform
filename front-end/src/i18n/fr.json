@@ -734,5 +734,7 @@
   "Your answers could not be submitted, please retry": "Vos réponses n'ont pas pu être envoyées, veuillez réessayer",
   "{{quiz}}: {{student}}'s answers": "{{quiz}} : réponses de {{student}}",
   "{{quiz}}: your answers": "{{quiz}} : vos réponses",
-  "The answers could not be loaded.": "Les réponses n'ont pas pu être chargées."
+  "The answers could not be loaded.": "Les réponses n'ont pas pu être chargées.",
+  "Score: {{score}} of {{total}}": "Score : {{score}} sur {{total}}",
+  "Not taken. The quiz was out of {{total}}.": "Non passé. Le quiz était sur {{total}}."
 }

@@ -27,58 +27,61 @@ const ReviewOption = ({ option }) => {
 };
 
 /** The answers given, question by question, next to the right ones. */
-export const QuizReview = ({ review }) => (
-  <>
-    <p className="text-darkGray">
-      {review.submitted
-        ? `Score: ${review.score} of ${review.total}`
-        : `Not taken. The quiz was out of ${review.total}.`}
-    </p>
-    <ol className="mt-6 space-y-6">
-      {review.questions.map((question, index) => (
-        <li key={question.id}>
-          <div className="flex items-start justify-between gap-4">
-            <h3 className="text-darkGray font-medium">
-              {index + 1}. {question.questionText}
-              <span className="ms-2 text-sm font-normal text-gray">
-                ({questionTypeLabel(question.type)})
-              </span>
-            </h3>
-            <p
-              className={`flex items-center gap-1 text-sm whitespace-nowrap ${
-                question.isCorrect
-                  ? "text-green-700 dark:text-green-300"
-                  : "text-red-700 dark:text-red-300"
-              }`}
-            >
-              {question.isCorrect ? (
-                <IoCheckmarkCircle aria-hidden="true" />
-              ) : (
-                <IoCloseCircle aria-hidden="true" />
-              )}
-              {question.isCorrect ? "Right" : question.answered ? "Wrong" : "Not answered"},{" "}
-              {points(question.points)} of {question.note}
-            </p>
-          </div>
-          {question.type === "short_answer" ? (
-            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-              <dt className="text-gray">Your answer</dt>
-              <dd className="text-darkGray">{question.answer || "–"}</dd>
-              <dt className="text-gray">Accepted</dt>
-              <dd className="text-darkGray">{question.acceptedAnswers.join(" · ")}</dd>
-            </dl>
-          ) : (
-            <ul className="mt-2 space-y-2">
-              {question.options.map((option) => (
-                <ReviewOption key={option.id} option={option} />
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
-    </ol>
-  </>
-);
+export const QuizReview = ({ review }) => {
+  const { t } = useTranslation();
+  return (
+    <>
+      <p className="text-darkGray">
+        {review.submitted
+          ? t("Score: {{score}} of {{total}}", { score: review.score, total: review.total })
+          : t("Not taken. The quiz was out of {{total}}.", { total: review.total })}
+      </p>
+      <ol className="mt-6 space-y-6">
+        {review.questions.map((question, index) => (
+          <li key={question.id}>
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="text-darkGray font-medium">
+                {index + 1}. {question.questionText}
+                <span className="ms-2 text-sm font-normal text-gray">
+                  ({questionTypeLabel(question.type)})
+                </span>
+              </h3>
+              <p
+                className={`flex items-center gap-1 text-sm whitespace-nowrap ${
+                  question.isCorrect
+                    ? "text-green-700 dark:text-green-300"
+                    : "text-red-700 dark:text-red-300"
+                }`}
+              >
+                {question.isCorrect ? (
+                  <IoCheckmarkCircle aria-hidden="true" />
+                ) : (
+                  <IoCloseCircle aria-hidden="true" />
+                )}
+                {question.isCorrect ? "Right" : question.answered ? "Wrong" : "Not answered"},{" "}
+                {points(question.points)} of {question.note}
+              </p>
+            </div>
+            {question.type === "short_answer" ? (
+              <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+                <dt className="text-gray">Your answer</dt>
+                <dd className="text-darkGray">{question.answer || "–"}</dd>
+                <dt className="text-gray">Accepted</dt>
+                <dd className="text-darkGray">{question.acceptedAnswers.join(" · ")}</dd>
+              </dl>
+            ) : (
+              <ul className="mt-2 space-y-2">
+                {question.options.map((option) => (
+                  <ReviewOption key={option.id} option={option} />
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+};
 
 /**
  * The review of a quiz in a dialog: the student's own (no `studentId`),
