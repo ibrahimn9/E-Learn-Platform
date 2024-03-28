@@ -731,5 +731,8 @@
   "Tick every right answer.": "Cochez toutes les bonnes réponses.",
   "Send Answers": "Envoyer les réponses",
   "This quiz cannot be opened": "Ce quiz ne peut pas être ouvert",
-  "Your answers could not be submitted, please retry": "Vos réponses n'ont pas pu être envoyées, veuillez réessayer"
+  "Your answers could not be submitted, please retry": "Vos réponses n'ont pas pu être envoyées, veuillez réessayer",
+  "{{quiz}}: {{student}}'s answers": "{{quiz}} : réponses de {{student}}",
+  "{{quiz}}: your answers": "{{quiz}} : vos réponses",
+  "The answers could not be loaded.": "Les réponses n'ont pas pu être chargées."
 }

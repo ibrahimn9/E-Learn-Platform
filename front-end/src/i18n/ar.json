@@ -767,5 +767,8 @@
   "Tick every right answer.": "حدد كل الإجابات الصحيحة.",
   "Send Answers": "إرسال الإجابات",
   "This quiz cannot be opened": "لا يمكن فتح هذا الاختبار",
-  "Your answers could not be submitted, please retry": "تعذر إرسال إجاباتك، يرجى إعادة المحاولة"
+  "Your answers could not be submitted, please retry": "تعذر إرسال إجاباتك، يرجى إعادة المحاولة",
+  "{{quiz}}: {{student}}'s answers": "{{quiz}}: إجابات {{student}}",
+  "{{quiz}}: your answers": "{{quiz}}: إجاباتك",
+  "The answers could not be loaded.": "تعذر تحميل الإجابات."
 }

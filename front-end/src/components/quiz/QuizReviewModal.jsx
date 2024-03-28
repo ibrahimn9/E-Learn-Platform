@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { IoCheckmarkCircle, IoCloseCircle } from "react-icons/io5";
 import { questionTypeLabel } from "../../forms/schemas";
 import { useQuizReview } from "../../queries";
@@ -84,20 +85,25 @@ export const QuizReview = ({ review }) => (
  * or a student's answers for their teacher.
  */
 const QuizReviewModal = ({ quizId, quizName, studentId, studentName, onClose }) => {
+  const { t } = useTranslation();
   const review = useQuizReview(quizId, studentId);
-  const name = quizName ?? review.data?.quiz.name ?? "Quiz";
+  const name = quizName ?? review.data?.quiz.name ?? t("Quiz");
   return (
     <Modal
-      title={studentName ? `${name}: ${studentName}'s answers` : `${name}: your answers`}
+      title={
+        studentName
+          ? t("{{quiz}}: {{student}}'s answers", { quiz: name, student: studentName })
+          : t("{{quiz}}: your answers", { quiz: name })
+      }
       size="lg"
       onClose={onClose}
       footer={
         <Button variant="ghost" onClick={onClose}>
-          Close
+          {t("Close")}
         </Button>
       }
     >
-      <QueryState query={review} errorText="The answers could not be loaded.">
+      <QueryState query={review} errorText={t("The answers could not be loaded.")}>
         {(data) => <QuizReview review={data} />}
       </QueryState>
     </Modal>
