@@ -741,5 +741,7 @@
   "Wrong": "Faux",
   "Not answered": "Sans réponse",
   "{{points}} of {{note}}": "{{points}} sur {{note}}",
-  "Accepted": "Acceptées"
+  "Accepted": "Acceptées",
+  "your answer": "votre réponse",
+  "right answer": "bonne réponse"
 }

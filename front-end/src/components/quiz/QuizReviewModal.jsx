@@ -8,6 +8,7 @@ import QueryState from "../ui/QueryState";
 
 /** One option of a reviewed question: ticked or not, right or not. */
 const ReviewOption = ({ option }) => {
+  const { t } = useTranslation();
   let tone = "border-gray4";
   if (option.isCorrect)
     tone = "border-green-400 dark:border-green-600 bg-green-50 dark:bg-green-950/40";
@@ -16,7 +17,7 @@ const ReviewOption = ({ option }) => {
     <li className={`border rounded-md px-3 py-2 flex items-center justify-between gap-3 ${tone}`}>
       <span className="text-darkGray">{option.optionText}</span>
       <span className="text-sm text-gray whitespace-nowrap">
-        {[option.chosen ? "your answer" : null, option.isCorrect ? "right answer" : null]
+        {[option.chosen ? t("your answer") : null, option.isCorrect ? t("right answer") : null]
           .filter(Boolean)
           .join(" · ")}
       </span>
