@@ -7,7 +7,7 @@ import Button from "../ui/Button";
 import QueryState from "../ui/QueryState";
 
 /** One option of a reviewed question: ticked or not, right or not. */
-const ReviewOption = ({ option }) => {
+const ReviewOption = ({ option, trueFalse }) => {
   const { t } = useTranslation();
   let tone = "border-gray4";
   if (option.isCorrect)
@@ -15,7 +15,7 @@ const ReviewOption = ({ option }) => {
   else if (option.chosen) tone = "border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40";
   return (
     <li className={`border rounded-md px-3 py-2 flex items-center justify-between gap-3 ${tone}`}>
-      <span className="text-darkGray">{option.optionText}</span>
+      <span className="text-darkGray">{trueFalse ? t(option.optionText) : option.optionText}</span>
       <span className="text-sm text-gray whitespace-nowrap">
         {[option.chosen ? t("your answer") : null, option.isCorrect ? t("right answer") : null]
           .filter(Boolean)
@@ -79,7 +79,11 @@ export const QuizReview = ({ review }) => {
             ) : (
               <ul className="mt-2 space-y-2">
                 {question.options.map((option) => (
-                  <ReviewOption key={option.id} option={option} />
+                  <ReviewOption
+                    key={option.id}
+                    option={option}
+                    trueFalse={question.type === "true_false"}
+                  />
                 ))}
               </ul>
             )}
