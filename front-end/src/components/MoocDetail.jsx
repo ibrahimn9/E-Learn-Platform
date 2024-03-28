@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useParams, useSearchParams } from "react-router-dom";
 import { FaCheckCircle } from "react-icons/fa";
 import images from "../constants/images";
@@ -19,6 +20,7 @@ const thumbnailSource = (thumbnail) =>
 
 /** The player of one video, resuming where the student stopped and saving their place. */
 const VideoPlayer = ({ moduleId, mooc, saved, src }) => {
+  const { t } = useTranslation();
   const handlers = useVideoProgress(moduleId, mooc, saved);
   return (
     // uploaded videos have no caption file yet: nothing to put in a <track>
@@ -31,9 +33,9 @@ const VideoPlayer = ({ moduleId, mooc, saved, src }) => {
       {...handlers}
     >
       <source src={src} type="video/mp4" />
-      Your browser cannot play this video.{" "}
+      {t("Your browser cannot play this video.")}{" "}
       <a href={src} className="underline">
-        Download it
+        {t("Download it")}
       </a>
       .
     </video>
