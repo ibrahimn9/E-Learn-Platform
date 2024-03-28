@@ -776,5 +776,6 @@
   "Right": "صحيح",
   "Wrong": "خطأ",
   "Not answered": "بلا إجابة",
-  "{{points}} of {{note}}": "{{points}} من {{note}}"
+  "{{points}} of {{note}}": "{{points}} من {{note}}",
+  "Accepted": "المقبولة"
 }

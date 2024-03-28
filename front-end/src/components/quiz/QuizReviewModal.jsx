@@ -70,9 +70,9 @@ export const QuizReview = ({ review }) => {
             </div>
             {question.type === "short_answer" ? (
               <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-                <dt className="text-gray">Your answer</dt>
+                <dt className="text-gray">{t("Your answer")}</dt>
                 <dd className="text-darkGray">{question.answer || "–"}</dd>
-                <dt className="text-gray">Accepted</dt>
+                <dt className="text-gray">{t("Accepted")}</dt>
                 <dd className="text-darkGray">{question.acceptedAnswers.join(" · ")}</dd>
               </dl>
             ) : (
