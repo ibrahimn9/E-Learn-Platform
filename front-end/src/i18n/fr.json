@@ -726,5 +726,10 @@
   "Close the quiz (the timer keeps running)": "Fermer le quiz (le chronomètre continue)",
   "Close (the timer keeps running)": "Fermer (le chronomètre continue)",
   "Total score: {{score}}": "Score total : {{score}}",
-  "Time left: {{time}}": "Temps restant : {{time}}"
+  "Time left: {{time}}": "Temps restant : {{time}}",
+  "Q{{number}}.": "Q{{number}}.",
+  "Tick every right answer.": "Cochez toutes les bonnes réponses.",
+  "Send Answers": "Envoyer les réponses",
+  "This quiz cannot be opened": "Ce quiz ne peut pas être ouvert",
+  "Your answers could not be submitted, please retry": "Vos réponses n'ont pas pu être envoyées, veuillez réessayer"
 }

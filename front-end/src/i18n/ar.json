@@ -762,5 +762,10 @@
   "Close the quiz (the timer keeps running)": "إغلاق الاختبار (يستمر المؤقت)",
   "Close (the timer keeps running)": "إغلاق (يستمر المؤقت)",
   "Total score: {{score}}": "مجموع النقاط: {{score}}",
-  "Time left: {{time}}": "الوقت المتبقي: {{time}}"
+  "Time left: {{time}}": "الوقت المتبقي: {{time}}",
+  "Q{{number}}.": "س{{number}}.",
+  "Tick every right answer.": "حدد كل الإجابات الصحيحة.",
+  "Send Answers": "إرسال الإجابات",
+  "This quiz cannot be opened": "لا يمكن فتح هذا الاختبار",
+  "Your answers could not be submitted, please retry": "تعذر إرسال إجاباتك، يرجى إعادة المحاولة"
 }

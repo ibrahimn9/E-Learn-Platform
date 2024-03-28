@@ -288,10 +288,10 @@ const QuizDetail = ({ quiz = [] }) => {
               {questionsData?.questions.map((q, index) => (
                 <fieldset key={q.id} className="mt-4">
                   <legend className="text-darkGray text-md font-medium">
-                    Q{index + 1}. {q.questionText}
+                    {t("Q{{number}}.", { number: index + 1 })} {q.questionText}
                   </legend>
                   {q.type === "multiple" || !q.type ? (
-                    <p className="text-xs text-gray mt-1">Tick every right answer.</p>
+                    <p className="text-xs text-gray mt-1">{t("Tick every right answer.")}</p>
                   ) : null}
                   <AnswerField
                     question={q}
@@ -319,7 +319,7 @@ const QuizDetail = ({ quiz = [] }) => {
                 disabled={submitting}
                 className="text-sm py-2 px-6 mt-6 border bg-blueState border-blueState text-white rounded-md font-medium hover:opacity-[0.8] disabled:opacity-50"
               >
-                {submitting ? "Sending..." : "Send Answers"}
+                {submitting ? t("Sending...") : t("Send Answers")}
               </button>
             </div>
           </div>
