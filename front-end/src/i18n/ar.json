@@ -772,5 +772,9 @@
   "{{quiz}}: your answers": "{{quiz}}: إجاباتك",
   "The answers could not be loaded.": "تعذر تحميل الإجابات.",
   "Score: {{score}} of {{total}}": "النتيجة: {{score}} من {{total}}",
-  "Not taken. The quiz was out of {{total}}.": "لم يُجتز. كان الاختبار على {{total}}."
+  "Not taken. The quiz was out of {{total}}.": "لم يُجتز. كان الاختبار على {{total}}.",
+  "Right": "صحيح",
+  "Wrong": "خطأ",
+  "Not answered": "بلا إجابة",
+  "{{points}} of {{note}}": "{{points}} من {{note}}"
 }

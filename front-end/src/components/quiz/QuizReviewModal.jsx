@@ -6,8 +6,6 @@ import Modal from "../ui/Modal";
 import Button from "../ui/Button";
 import QueryState from "../ui/QueryState";
 
-const points = (value) => `${value} ${Number(value) === 1 ? "point" : "points"}`;
-
 /** One option of a reviewed question: ticked or not, right or not. */
 const ReviewOption = ({ option }) => {
   let tone = "border-gray4";
@@ -43,7 +41,7 @@ export const QuizReview = ({ review }) => {
               <h3 className="text-darkGray font-medium">
                 {index + 1}. {question.questionText}
                 <span className="ms-2 text-sm font-normal text-gray">
-                  ({questionTypeLabel(question.type)})
+                  ({t(questionTypeLabel(question.type))})
                 </span>
               </h3>
               <p
@@ -58,8 +56,16 @@ export const QuizReview = ({ review }) => {
                 ) : (
                   <IoCloseCircle aria-hidden="true" />
                 )}
-                {question.isCorrect ? "Right" : question.answered ? "Wrong" : "Not answered"},{" "}
-                {points(question.points)} of {question.note}
+                {question.isCorrect
+                  ? t("Right")
+                  : question.answered
+                    ? t("Wrong")
+                    : t("Not answered")}
+                {t(", ")}
+                {t("{{points}} of {{note}}", {
+                  points: t("{{count}} points", { count: Number(question.points) }),
+                  note: question.note,
+                })}
               </p>
             </div>
             {question.type === "short_answer" ? (
