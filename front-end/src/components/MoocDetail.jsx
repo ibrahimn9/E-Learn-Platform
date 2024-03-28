@@ -51,6 +51,7 @@ const watchedPercent = (mooc, saved) => {
 
 /** Student: the module's videos; the one playing is in the URL (?video=<id>), so it can be shared. */
 const MoocDetail = ({ moocs = [] }) => {
+  const { t } = useTranslation();
   const { moduleId } = useParams();
   const progressQuery = useModuleProgress(moduleId);
   const savedOf = (moocId) => progressQuery.data?.videos?.find((video) => video.moocId === moocId);
@@ -61,7 +62,7 @@ const MoocDetail = ({ moocs = [] }) => {
   if (!moocs.length) {
     return (
       <div className="bg-surface px-4 md:px-8 py-10 mt-4 rounded-md text-center text-gray">
-        No video has been published in this module yet.
+        {t("No video has been published in this module yet.")}
       </div>
     );
   }
@@ -95,7 +96,7 @@ const MoocDetail = ({ moocs = [] }) => {
           )
         ) : (
           <p className="text-center text-red-700 dark:text-red-300 py-10">
-            This video link is not valid.
+            {t("This video link is not valid.")}
           </p>
         )}
       </div>

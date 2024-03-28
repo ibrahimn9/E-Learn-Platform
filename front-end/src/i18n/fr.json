@@ -745,5 +745,7 @@
   "your answer": "votre réponse",
   "right answer": "bonne réponse",
   "Your browser cannot play this video.": "Votre navigateur ne peut pas lire cette vidéo.",
-  "Download it": "Téléchargez-la"
+  "Download it": "Téléchargez-la",
+  "No video has been published in this module yet.": "Aucune vidéo n'a encore été publiée dans ce module.",
+  "This video link is not valid.": "Ce lien vidéo n'est pas valide."
 }
