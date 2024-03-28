@@ -758,5 +758,9 @@
   "Review the answers": "مراجعة الإجابات",
   "Resume": "استئناف",
   "Start": "بدء",
-  "Answers can be reviewed after the deadline.": "يمكن مراجعة الإجابات بعد آخر أجل."
+  "Answers can be reviewed after the deadline.": "يمكن مراجعة الإجابات بعد آخر أجل.",
+  "Close the quiz (the timer keeps running)": "إغلاق الاختبار (يستمر المؤقت)",
+  "Close (the timer keeps running)": "إغلاق (يستمر المؤقت)",
+  "Total score: {{score}}": "مجموع النقاط: {{score}}",
+  "Time left: {{time}}": "الوقت المتبقي: {{time}}"
 }

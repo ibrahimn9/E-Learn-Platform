@@ -722,5 +722,9 @@
   "Review the answers": "Revoir les réponses",
   "Resume": "Reprendre",
   "Start": "Commencer",
-  "Answers can be reviewed after the deadline.": "Les réponses pourront être revues après la date limite."
+  "Answers can be reviewed after the deadline.": "Les réponses pourront être revues après la date limite.",
+  "Close the quiz (the timer keeps running)": "Fermer le quiz (le chronomètre continue)",
+  "Close (the timer keeps running)": "Fermer (le chronomètre continue)",
+  "Total score: {{score}}": "Score total : {{score}}",
+  "Time left: {{time}}": "Temps restant : {{time}}"
 }

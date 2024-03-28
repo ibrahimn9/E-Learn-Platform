@@ -260,8 +260,8 @@ const QuizDetail = ({ quiz = [] }) => {
               onClick={closeQuiz}
               disabled={submitting}
               className="absolute top-4 end-4 text-2xl text-gray hover:text-darkGray"
-              aria-label="Close the quiz (the timer keeps running)"
-              title="Close (the timer keeps running)"
+              aria-label={t("Close the quiz (the timer keeps running)")}
+              title={t("Close (the timer keeps running)")}
             >
               <IoClose />
             </button>
@@ -270,7 +270,7 @@ const QuizDetail = ({ quiz = [] }) => {
             </h2>
             <div className="flex items-center justify-between mb-2">
               <h4 className="text-darkGray text-lg font-medium">
-                Total score: {questionsData?.scoreTotal}
+                {t("Total score: {{score}}", { score: questionsData?.scoreTotal })}
               </h4>
               {timeLeft !== null && (
                 <h4
@@ -279,7 +279,7 @@ const QuizDetail = ({ quiz = [] }) => {
                   }`}
                   aria-live="polite"
                 >
-                  Time left: {formatTime(timeLeft)}
+                  {t("Time left: {{time}}", { time: formatTime(timeLeft) })}
                 </h4>
               )}
             </div>
