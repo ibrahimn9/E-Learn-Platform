@@ -77,7 +77,7 @@ const MoocDetail = ({ moocs = [] }) => {
     <div className="bg-surface px-4 md:px-8 lg:px-[100px] py-6 mt-4 rounded-md h-auto">
       <ProgressBar
         className="mb-4 max-w-md"
-        label={`${watched} of ${moocs.length} videos watched`}
+        label={t("{{watched}} of {{total}} videos watched", { watched, total: moocs.length })}
         percent={(watched / moocs.length) * 100}
       />
       <div className="border border-primary rounded-md p-4 md:p-8">
@@ -103,13 +103,13 @@ const MoocDetail = ({ moocs = [] }) => {
       <p className="text-center text-xl font-semibold text-primary mt-4">{selected.title}</p>
       {savedOf(selected.id)?.completed && (
         <p className="flex justify-center items-center gap-1 text-sm text-green-700 dark:text-green-300">
-          <FaCheckCircle aria-hidden="true" /> Watched
+          <FaCheckCircle aria-hidden="true" /> {t("Watched")}
         </p>
       )}
       {selected.description && <p className="text-center text-gray mt-1">{selected.description}</p>}
       {others.length > 0 && (
         <div className="mt-4">
-          <p className="text-primary font-medium text-lg mb-4">Other videos</p>
+          <p className="text-primary font-medium text-lg mb-4">{t("Other videos")}</p>
           <div className="flex gap-4 overflow-x-auto max-w-full pb-4">
             {others.map((mooc) => {
               const thumb = thumbnailSource(mooc.thumbnail);
@@ -133,7 +133,7 @@ const MoocDetail = ({ moocs = [] }) => {
                     </span>
                     {saved?.completed && (
                       <span className="absolute start-1 top-1 inline-flex items-center gap-1 rounded bg-surface/90 px-1.5 py-0.5 text-xs font-medium text-green-700 dark:text-green-300">
-                        <FaCheckCircle aria-hidden="true" /> Watched
+                        <FaCheckCircle aria-hidden="true" /> {t("Watched")}
                       </span>
                     )}
                     {percent > 0 && (

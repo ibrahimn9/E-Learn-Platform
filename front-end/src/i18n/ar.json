@@ -783,5 +783,7 @@
   "Your browser cannot play this video.": "لا يستطيع متصفحك تشغيل هذا الفيديو.",
   "Download it": "حمّله",
   "No video has been published in this module yet.": "لم يُنشر أي فيديو في هذا المقياس بعد.",
-  "This video link is not valid.": "رابط الفيديو هذا غير صالح."
+  "This video link is not valid.": "رابط الفيديو هذا غير صالح.",
+  "{{watched}} of {{total}} videos watched": "{{watched}} من {{total}} فيديوهات مُشاهَدة",
+  "Other videos": "فيديوهات أخرى"
 }
