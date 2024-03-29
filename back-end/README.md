@@ -1,7 +1,18 @@
-# Setting Up an Express App for E-Learning platform
+# E-Learn API
+
+The Express 4 API of E-Learn: accounts and sessions, classes, cohorts and
+modules, course content, quizzes, assignments, notifications and the audit
+log, over MySQL 8. The React app in [`../front-end`](../front-end/README.md)
+is its only client.
 
 ## Prerequisites
-- Node.js installed on your system
+
+- Node.js 20 (the version is pinned in [`../.nvmrc`](../.nvmrc): `nvm use`).
+- MySQL 8, or Docker to run it with `docker compose up` from the root.
+- An SMTP server for the emails. In development the Docker stack starts
+  MailHog, which catches every message at http://localhost:8025.
+- FFmpeg is not needed: `ffmpeg-static` ships a build for the video jobs.
+- Redis 7 is optional: without it the API processes videos itself.
 
 
 ## Installation
