@@ -65,6 +65,9 @@ maintainable, tested and deployable application.
 - An activity log for admins: who added, changed or deleted which account,
   cohort, class or module and when, with filters by record, action, dates
   and text (`GET /api/v1/audit-log`).
+- The interface in English, French and Arabic (right to left), picked from
+  the top bar, the landing or the sign-in page and remembered; dates,
+  plurals and validation and server messages follow the chosen language.
 - Health check at `GET /api/v1/health`, structured JSON logs with a request
   id, graceful shutdown.
 - An error boundary, 404 and 403 pages, loading skeletons, empty states and
