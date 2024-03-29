@@ -51,7 +51,7 @@ const DocumentDetails = ({ chapters = [] }) => {
     },
   });
   const toggleFinished = (docId) => toggleMutation.mutate({ docId, next: !finished.has(docId) });
-  const error = toggleMutation.isError ? "Your progress could not be saved, please retry." : "";
+  const error = toggleMutation.isError ? t("Your progress could not be saved, please retry.") : "";
 
   if (!chapters.length) {
     return (
@@ -72,7 +72,7 @@ const DocumentDetails = ({ chapters = [] }) => {
       {total > 0 && (
         <ProgressBar
           className="ms-3 mb-4 max-w-md"
-          label={`${done} of ${total} documents finished`}
+          label={t("{{done}} of {{total}} documents finished", { done, total })}
           percent={(done / total) * 100}
         />
       )}
@@ -118,7 +118,7 @@ const DocumentDetails = ({ chapters = [] }) => {
                   >
                     <img src={images.file} alt="" />
                     <span>
-                      <span className="block text-gray">Document</span>
+                      <span className="block text-gray">{t("Document")}</span>
                       <span className="block text-primary">{doc.title}</span>
                     </span>
                   </a>
@@ -130,7 +130,7 @@ const DocumentDetails = ({ chapters = [] }) => {
                       isFinished ? "bg-[#57D9A3]" : "bg-gray"
                     }`}
                   >
-                    {isFinished ? "Finished" : "Mark as finished"}
+                    {isFinished ? t("Finished") : t("Mark as finished")}
                   </button>
                 </div>
               );

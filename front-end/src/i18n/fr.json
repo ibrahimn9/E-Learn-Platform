@@ -751,5 +751,10 @@
   "{{watched}} of {{total}} videos watched": "{{watched}} sur {{total}} vidéos regardées",
   "Other videos": "Autres vidéos",
   "No chapter has been published in this module yet.": "Aucun chapitre n'a encore été publié dans ce module.",
-  "No document in this chapter yet.": "Aucun document dans ce chapitre pour l'instant."
+  "No document in this chapter yet.": "Aucun document dans ce chapitre pour l'instant.",
+  "Your progress could not be saved, please retry.": "Votre progression n'a pas pu être enregistrée, veuillez réessayer.",
+  "{{done}} of {{total}} documents finished": "{{done}} sur {{total}} documents terminés",
+  "Document": "Document",
+  "Finished": "Terminé",
+  "Mark as finished": "Marquer comme terminé"
 }

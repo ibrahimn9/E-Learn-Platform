@@ -787,5 +787,10 @@
   "{{watched}} of {{total}} videos watched": "{{watched}} من {{total}} فيديوهات مُشاهَدة",
   "Other videos": "فيديوهات أخرى",
   "No chapter has been published in this module yet.": "لم يُنشر أي فصل في هذا المقياس بعد.",
-  "No document in this chapter yet.": "لا توجد وثيقة في هذا الفصل بعد."
+  "No document in this chapter yet.": "لا توجد وثيقة في هذا الفصل بعد.",
+  "Your progress could not be saved, please retry.": "تعذر حفظ تقدمك، يرجى إعادة المحاولة.",
+  "{{done}} of {{total}} documents finished": "{{done}} من {{total}} وثائق مكتملة",
+  "Document": "وثيقة",
+  "Finished": "مكتمل",
+  "Mark as finished": "تحديد كمكتمل"
 }
