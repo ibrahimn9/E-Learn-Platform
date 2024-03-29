@@ -792,5 +792,8 @@
   "{{done}} of {{total}} documents finished": "{{done}} من {{total}} وثائق مكتملة",
   "Document": "وثيقة",
   "Finished": "مكتمل",
-  "Mark as finished": "تحديد كمكتمل"
+  "Mark as finished": "تحديد كمكتمل",
+  "Course outline": "مخطط الدرس",
+  "Finished:": "مكتمل:",
+  "No document yet": "لا توجد وثائق بعد"
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { FaChevronRight, FaChevronDown } from "react-icons/fa";
 import { ImRadioUnchecked, ImCheckmark } from "react-icons/im";
@@ -9,6 +10,7 @@ import { fileUrl } from "../services/http";
  * whose id is in `finished` are ticked.
  */
 const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
+  const { t } = useTranslation();
   const done = new Set(finished);
   // chapters the reader opened or closed; the others follow the default
   const [toggled, setToggled] = useState({});
@@ -19,7 +21,7 @@ const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
 
   return (
     <aside className={`bg-surface rounded-md shadow-sm p-4 ${className}`}>
-      <nav aria-label="Course outline" className="max-h-[70vh] overflow-y-auto">
+      <nav aria-label={t("Course outline")} className="max-h-[70vh] overflow-y-auto">
         {modules.map((module) => (
           <section key={module.id}>
             <h2 className="text-primary text-lg font-medium">{module.name}</h2>
@@ -55,7 +57,7 @@ const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
                             ) : (
                               <ImRadioUnchecked className="text-gray shrink-0" aria-hidden="true" />
                             )}
-                            {done.has(doc.id) && <span className="sr-only">Finished:</span>}
+                            {done.has(doc.id) && <span className="sr-only">{t("Finished:")}</span>}
                             <a
                               href={fileUrl(doc.file)}
                               target="_blank"
@@ -67,7 +69,7 @@ const CourseOutline = ({ modules = [], finished = [], className = "" }) => {
                           </li>
                         ))}
                         {!chapter.documents.length && (
-                          <li className="text-gray text-sm">No document yet</li>
+                          <li className="text-gray text-sm">{t("No document yet")}</li>
                         )}
                       </ul>
                     )}

@@ -756,5 +756,8 @@
   "{{done}} of {{total}} documents finished": "{{done}} sur {{total}} documents terminés",
   "Document": "Document",
   "Finished": "Terminé",
-  "Mark as finished": "Marquer comme terminé"
+  "Mark as finished": "Marquer comme terminé",
+  "Course outline": "Plan du cours",
+  "Finished:": "Terminé :",
+  "No document yet": "Aucun document pour l'instant"
 }
