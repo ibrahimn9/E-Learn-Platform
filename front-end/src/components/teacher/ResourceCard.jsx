@@ -1,9 +1,11 @@
+import { useTranslation } from "react-i18next";
 import { MdDeleteOutline } from "react-icons/md";
 import { resourceType } from "../../constants/resourceTypes";
 import { safeHref } from "../../utils/safeUrl";
 
 /** An external link shared with a module, with its kind shown as an icon. */
 const ResourceCard = ({ resource, canDelete, onDelete }) => {
+  const { t } = useTranslation();
   const { Icon, label } = resourceType(resource.type);
   return (
     <article className="relative flex flex-col rounded-md shadow-md overflow-hidden min-h-[200px]">
@@ -30,7 +32,7 @@ const ResourceCard = ({ resource, canDelete, onDelete }) => {
           <button
             type="button"
             onClick={onDelete}
-            aria-label={`Delete the resource ${resource.description}`}
+            aria-label={t("Delete the resource {{name}}", { name: resource.description })}
             className="text-red-600 dark:text-red-400 text-2xl hover:opacity-80 shrink-0"
           >
             <MdDeleteOutline aria-hidden="true" />

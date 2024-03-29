@@ -759,5 +759,6 @@
   "Mark as finished": "Marquer comme terminé",
   "Course outline": "Plan du cours",
   "Finished:": "Terminé :",
-  "No document yet": "Aucun document pour l'instant"
+  "No document yet": "Aucun document pour l'instant",
+  "Delete the resource {{name}}": "Supprimer la ressource {{name}}"
 }

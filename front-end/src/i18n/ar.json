@@ -795,5 +795,6 @@
   "Mark as finished": "تحديد كمكتمل",
   "Course outline": "مخطط الدرس",
   "Finished:": "مكتمل:",
-  "No document yet": "لا توجد وثائق بعد"
+  "No document yet": "لا توجد وثائق بعد",
+  "Delete the resource {{name}}": "حذف المورد {{name}}"
 }
