@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -9,6 +10,7 @@ import { fileUrl } from "../services/http";
 import ProgressBar from "./ui/ProgressBar";
 
 const DocumentDetails = ({ chapters = [] }) => {
+  const { t } = useTranslation();
   const { moduleId } = useParams();
   const [openChapters, setOpenChapters] = useState({});
   const queryClient = useQueryClient();
@@ -54,7 +56,7 @@ const DocumentDetails = ({ chapters = [] }) => {
   if (!chapters.length) {
     return (
       <div className="bg-surface p-10 mt-4 rounded-md text-center text-gray">
-        No chapter has been published in this module yet.
+        {t("No chapter has been published in this module yet.")}
       </div>
     );
   }
@@ -98,7 +100,7 @@ const DocumentDetails = ({ chapters = [] }) => {
             <span className="text-2xl font-medium">{chapter.title}</span>
           </button>
           {openChapters[chapter.id] && !chapter.documents?.length && (
-            <p className="mt-4 ms-6 text-gray">No document in this chapter yet.</p>
+            <p className="mt-4 ms-6 text-gray">{t("No document in this chapter yet.")}</p>
           )}
           {openChapters[chapter.id] &&
             chapter.documents?.map((doc) => {

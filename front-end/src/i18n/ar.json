@@ -785,5 +785,7 @@
   "No video has been published in this module yet.": "لم يُنشر أي فيديو في هذا المقياس بعد.",
   "This video link is not valid.": "رابط الفيديو هذا غير صالح.",
   "{{watched}} of {{total}} videos watched": "{{watched}} من {{total}} فيديوهات مُشاهَدة",
-  "Other videos": "فيديوهات أخرى"
+  "Other videos": "فيديوهات أخرى",
+  "No chapter has been published in this module yet.": "لم يُنشر أي فصل في هذا المقياس بعد.",
+  "No document in this chapter yet.": "لا توجد وثيقة في هذا الفصل بعد."
 }
