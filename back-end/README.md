@@ -32,22 +32,19 @@ is its only client.
 
 ## Configuration
 
-1. Set up your environment variables:
-    - Create a `.env` file in the root directory.
-    - Define environment variables such as database connection details, API keys, etc.
+The API reads its settings from `back-end/.env`. Start from the example,
+which explains every variable:
 
-    Example `.env` file:
-    ```
-    PORT=3000
-    DB_HOST=localhost
-    DB_USER=root
-    DB_PASSWORD=your_password
-    DB_NAME=elearning_db
-    ```
+```bash
+cp .env.example .env
+```
 
-2. Set up your database:
-    - Create a database with the name specified in your `.env` file.
-    - Run any database migrations or seed data scripts if needed.
+The defaults match the Docker stack of the root `docker-compose.yml`
+(MySQL on 3306, MailHog on 1025). Only `DB_HOST`, `DB_USER`, `DB_NAME` and
+`JWT_SECRET_KEY` are required: the server checks its configuration when it
+starts (`config/index.js`) and refuses to run with a missing or invalid
+value, naming it. In production, `JWT_SECRET_KEY` must be a long random
+string; see [`../.env.production.example`](../.env.production.example).
 
 ## Running the Server
 
