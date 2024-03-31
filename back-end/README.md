@@ -42,8 +42,8 @@ cp .env.example .env
 The defaults match the Docker stack of the root `docker-compose.yml`
 (MySQL on 3306, MailHog on 1025). Only `DB_HOST`, `DB_USER`, `DB_NAME` and
 `JWT_SECRET_KEY` are required: the server checks its configuration when it
-starts (`config/index.js`) and refuses to run with a missing or invalid
-value, naming it. In production, `JWT_SECRET_KEY` must be a long random
+starts (`config/index.js`) and exits, naming the missing ones, when any is
+empty. In production, `JWT_SECRET_KEY` must be a long random
 string; see [`../.env.production.example`](../.env.production.example).
 
 ## Running the Server
