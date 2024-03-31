@@ -16,10 +16,23 @@ E-Learn Platform is a web-based application designed to facilitate distance lear
 - Design and Modeling: draw.io
 
 ## Getting Started:
-To set up the project locally, follow these steps:
-1. Clone the repository.
-2. Install dependencies using `npm install`.
-3. Start the development server using `npm start`.
+With Docker, one command starts MySQL, MailHog, the API and the web app:
+
+```bash
+docker compose up    # web app on http://localhost:5173, emails on http://localhost:8025
+```
+
+Without Docker, with Node 20 and a MySQL 8 server:
+
+```bash
+npm ci                                   # every app, from the root
+cp back-end/.env.example back-end/.env   # then set the database and SMTP settings
+cp front-end/.env.example front-end/.env
+npm run db:migrate && npm run db:seed    # schema, then demo accounts
+npm run dev                              # API on :3000 and web app on :5173
+```
+
+Each app has its own readme: [API](back-end/README.md), [web app](front-end/README.md).
 
 To run it in production, see the [deployment guide](docs/deployment.md).
 Changes between versions are listed in the [changelog](CHANGELOG.md).
