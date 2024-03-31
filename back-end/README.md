@@ -107,8 +107,8 @@ directly, or if a service imports Express.
 
 ## Issues and Feedback
 
-If you encounter any issues with the demo code or have any feedback, please [open an issue](https://github.com/ibrahimn9/E-Learn-Platform/issues) in this repository.
+Found a bug or have an idea? [Open an issue](https://github.com/ibrahimn9/E-Learn-Platform/issues). Security problems go through the private process of [`SECURITY.md`](../SECURITY.md) instead.
 
 ## License
 
-This  code is provided under the [MIT License](LICENSE).
+MIT, see [`LICENSE`](../LICENSE).
