@@ -1,0 +1,32 @@
+# Configuration
+
+Every setting of E-Learn comes from environment variables. The API reads
+them from `back-end/.env`, the web app from `front-end/.env` at build time,
+and the production stack from `.env.production`. Each folder has an
+example file to copy:
+
+| File                                                          | Copy to                | Used by                                                  |
+| ------------------------------------------------------------- | ---------------------- | -------------------------------------------------------- |
+| [`back-end/.env.example`](../back-end/.env.example)           | `back-end/.env`        | the API, the worker and the database scripts             |
+| [`front-end/.env.example`](../front-end/.env.example)         | `front-end/.env`       | the Vite dev server and `npm run build`                  |
+| [`.env.production.example`](../.env.production.example)       | `.env.production`      | `docker-compose.prod.yml` ([deployment](deployment.md)) |
+
+The API checks its variables once, in
+[`back-end/config/index.js`](../back-end/config/index.js); no other file
+reads `process.env`. When a **required** one is empty it exits with a
+message naming it.
+
+## API
+
+### Server
+
+| Variable       | Required | Default                    | Description                                                                                                                                 |
+| -------------- | -------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`     | no       | `development`              | `development`, `production` or `test`. Development adds the stack trace to error responses; production sends the session cookie over HTTPS only.                                         |
+| `PORT`         | no       | `3000`                     | Port the API listens on.                                                                                                                    |
+| `LOG_LEVEL`    | no       | `info` (`silent` in tests) | pino level: `fatal`, `error`, `warn`, `info`, `debug`, `trace` or `silent`.                                                                 |
+| `API_URL`      | no       | `http://localhost:$PORT`   | Public URL of the API, used to build the links to uploaded files.                                                                          |
+| `FRONTEND_URL` | no       | `http://localhost:5173`    | Public URL of the web app: links in emails, and the CORS origin when `CORS_ORIGINS` is empty.                                              |
+| `CORS_ORIGINS` | no       | `FRONTEND_URL`             | Comma-separated origins allowed to call the API with cookies.                                                                               |
+| `TRUST_PROXY`  | no       | off                        | Reverse proxies in front of the API, for the client IP of the rate limits: `1` behind nginx, `2` with a load balancer too, or a list of addresses. |
+| `STORAGE_DIR`  | no       | `back-end/public`          | Folder of the uploaded files (`uploads/`, `videos/`, `img/`). In production, a persistent volume shared with the worker.                   |
