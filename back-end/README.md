@@ -66,13 +66,16 @@ To change the schema, add the next file, such as `020_short_name.sql`,
 and never edit one that was already applied somewhere: a migration runs
 once per database.
 
-## Running the Server
+## Running
 
-To start the Express server, run the following command:
 ```bash
-npm run start
+npm run dev       # http://localhost:3000, restarts on each save (nodemon)
+npm start         # the same without restarts, as in production
+npm run worker    # video and email jobs, when REDIS_URL is set
 ```
 
+`GET /api/v1/health` answers once the API is up and the database reachable.
+From the root, `npm run dev` starts the API and the web app together.
 
 ## Tests
 
