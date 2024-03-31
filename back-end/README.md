@@ -46,6 +46,26 @@ starts (`config/index.js`) and exits, naming the missing ones, when any is
 empty. In production, `JWT_SECRET_KEY` must be a long random
 string; see [`../.env.production.example`](../.env.production.example).
 
+## Database
+
+The schema is built by numbered SQL migrations in `db/migrations/`. The
+runner creates the database when it does not exist, applies the pending
+files in order and records each one in `schema_migrations`:
+
+```bash
+npm run db:migrate          # apply the pending migrations
+npm run db:status           # list the applied and pending ones
+npm run db:seed             # demo accounts, a class, a cohort and a module
+npm run db:seed -- --admin-only   # production: the first admin, nothing else
+```
+
+The seed can run again safely: it reuses the rows it finds. Passwords left
+empty in `SEED_*_PASSWORD` are generated and printed once.
+
+To change the schema, add the next file, such as `020_short_name.sql`,
+and never edit one that was already applied somewhere: a migration runs
+once per database.
+
 ## Running the Server
 
 To start the Express server, run the following command:
