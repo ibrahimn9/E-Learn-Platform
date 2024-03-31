@@ -17,18 +17,17 @@ is its only client.
 
 ## Installation
 
-1. Clone the repository From:
-    ```bash
-    git clone https://github.com/ibrahimn9/E-Learn-Platform.git
-    ```
+The repository is an npm workspace: install every app at once, from the
+root, with the single `package-lock.json`:
 
-2. Install the dependencies of every app from the repository root (npm workspaces, one `package-lock.json`):
-    ```bash
-    cd E-Learn-Platform
-    npm ci
-    ```
+```bash
+git clone https://github.com/ibrahimn9/E-Learn-Platform.git
+cd E-Learn-Platform
+npm ci
+```
 
-    To add a dependency to the API, run `npm install --save-exact <name> -w back-end` from the root.
+To add a dependency to the API, run
+`npm install --save-exact <name> -w back-end` from the root.
 
 ## Configuration
 
