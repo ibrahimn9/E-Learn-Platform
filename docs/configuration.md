@@ -79,3 +79,16 @@ time, which is fine for development only.
 | -------------------- | ------------- | ------- | ----------------------------------------------------------------------------------------------------- |
 | `REDIS_URL`          | in production |         | Redis 7 for the job queue, such as `redis://localhost:6379`. The worker refuses to start without it.  |
 | `WORKER_CONCURRENCY` | no            | `1`     | Jobs one worker runs at the same time. Video conversion is CPU-heavy: raise it only with spare cores. |
+
+### Seed script and tests
+
+Read by `npm run db:seed` and the integration tests only.
+
+| Variable                                                           | Default                                           | Description                                                                                  |
+| ------------------------------------------------------------------ | ------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `SEED_ADMIN_EMAIL`                                                 | `admin@elearn.local`                              | Email of the first admin.                                                                    |
+| `SEED_ADMIN_NAME`                                                  | `Platform Admin`                                  | Name of the first admin.                                                                     |
+| `SEED_ADMIN_PASSWORD`                                              | generated                                         | Password of the first admin; when empty, a random one is printed once.                       |
+| `SEED_TEACHER_EMAIL`, `SEED_TEACHER_NAME`, `SEED_TEACHER_PASSWORD` | `teacher@elearn.local`, `Demo Teacher`, generated | The demo teacher (not created with `--admin-only`).                                          |
+| `SEED_STUDENT_EMAIL`, `SEED_STUDENT_NAME`, `SEED_STUDENT_PASSWORD` | `student@elearn.local`, `Demo Student`, generated | The demo student (not created with `--admin-only`).                                          |
+| `TEST_DB_NAME`                                                     | `elearn_test`                                     | Database the integration tests drop and recreate on every run. Its name must end in `_test`. |
