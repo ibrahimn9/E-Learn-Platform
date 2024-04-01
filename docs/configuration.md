@@ -30,3 +30,16 @@ message naming it.
 | `CORS_ORIGINS` | no       | `FRONTEND_URL`             | Comma-separated origins allowed to call the API with cookies.                                                                                      |
 | `TRUST_PROXY`  | no       | off                        | Reverse proxies in front of the API, for the client IP of the rate limits: `1` behind nginx, `2` with a load balancer too, or a list of addresses. |
 | `STORAGE_DIR`  | no       | `back-end/public`          | Folder of the uploaded files (`uploads/`, `videos/`, `img/`). In production, a persistent volume shared with the worker.                           |
+
+### Database
+
+| Variable              | Required | Default | Description                                                                                                                               |
+| --------------------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `DB_HOST`             | yes      |         | MySQL 8 host.                                                                                                                             |
+| `DB_PORT`             | no       | `3306`  | MySQL port.                                                                                                                               |
+| `DB_USER`             | yes      |         | MySQL user. It needs the rights to create tables and triggers (see the `--log-bin-trust-function-creators` note in `docker-compose.yml`). |
+| `DB_PASSWORD`         | no       | empty   | Password of `DB_USER`.                                                                                                                    |
+| `DB_NAME`             | yes      |         | Database name; `npm run db:migrate` creates it when it does not exist.                                                                    |
+| `DB_CONNECTION_LIMIT` | no       | `10`    | Connections in the pool.                                                                                                                  |
+| `DB_CONNECT_RETRIES`  | no       | `5`     | Attempts to reach MySQL at startup before giving up, for a database container that is still starting.                                     |
+| `DB_CONNECT_DELAY_MS` | no       | `2000`  | Wait between those attempts.                                                                                                              |
