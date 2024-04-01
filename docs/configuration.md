@@ -43,3 +43,10 @@ message naming it.
 | `DB_CONNECTION_LIMIT` | no       | `10`    | Connections in the pool.                                                                                                                  |
 | `DB_CONNECT_RETRIES`  | no       | `5`     | Attempts to reach MySQL at startup before giving up, for a database container that is still starting.                                     |
 | `DB_CONNECT_DELAY_MS` | no       | `2000`  | Wait between those attempts.                                                                                                              |
+
+### Sessions
+
+| Variable         | Required | Default | Description                                                                                                                                                  |
+| ---------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `JWT_SECRET_KEY` | yes      |         | Signs the session tokens. A long random string: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`. Changing it signs everybody out. |
+| `JWT_EXPIRES_IN` | no       | `7d`    | Lifetime of a session, in the [ms](https://github.com/vercel/ms) format: `15m`, `12h`, `7d`.                                                                 |
