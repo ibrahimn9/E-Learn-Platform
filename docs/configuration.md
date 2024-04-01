@@ -50,3 +50,20 @@ message naming it.
 | ---------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `JWT_SECRET_KEY` | yes      |         | Signs the session tokens. A long random string: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`. Changing it signs everybody out. |
 | `JWT_EXPIRES_IN` | no       | `7d`    | Lifetime of a session, in the [ms](https://github.com/vercel/ms) format: `15m`, `12h`, `7d`.                                                                 |
+
+### Email
+
+The API sends invitations, address checks, password resets and
+notifications through SMTP. In development, the Docker stack's MailHog
+(port 1025) catches them all and shows them at http://localhost:8025.
+
+| Variable         | Required   | Default      | Description                                                                          |
+| ---------------- | ---------- | ------------ | ------------------------------------------------------------------------------------ |
+| `EMAIL_HOST`     | for emails |              | SMTP server. Without it no email can leave, so invitations and password resets fail. |
+| `EMAIL_PORT`     | no         | `587`        | SMTP port: `587` (STARTTLS), `465` (TLS) or `1025` for MailHog.                      |
+| `EMAIL_USER`     | no         |              | SMTP user, when the server asks for one.                                             |
+| `EMAIL_PASSWORD` | no         |              | SMTP password.                                                                       |
+| `EMAIL_FROM`     | no         | `EMAIL_USER` | Sender shown to recipients, such as `E-Learn <no-reply@example.com>`.                |
+| `APP_NAME`       | no         | `E-Learn`    | Name used in the subjects and bodies of the emails.                                  |
+| `EMAIL_LOGO_URL` | no         |              | Absolute URL of a logo for the emails; the app name is shown without it.             |
+| `EMAIL_SUPPORT`  | no         |              | Address shown in the email footer for questions.                                     |
