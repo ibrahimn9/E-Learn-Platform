@@ -51,7 +51,9 @@
     "mysql2": "3.6.5",
     "nodemailer": "6.9.8",
     "pino": "8.17.2",
-    "pino-http": "9.0.0"
+    "pino-http": "9.0.0",
+    "swagger-jsdoc": "6.2.8",
+    "swagger-ui-express": "5.0.0"
   },
   "devDependencies": {
     "@types/bcrypt": "5.0.2",
