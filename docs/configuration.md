@@ -67,3 +67,15 @@ notifications through SMTP. In development, the Docker stack's MailHog
 | `APP_NAME`       | no         | `E-Learn`    | Name used in the subjects and bodies of the emails.                                  |
 | `EMAIL_LOGO_URL` | no         |              | Absolute URL of a logo for the emails; the app name is shown without it.             |
 | `EMAIL_SUPPORT`  | no         |              | Address shown in the email footer for questions.                                     |
+
+### Background jobs
+
+Videos are converted (H.264/AAC MP4, at most 720p, with a thumbnail) and
+notification emails sent by jobs. With Redis they go through a queue that
+`npm run worker` processes; without it the API runs them itself, one at a
+time, which is fine for development only.
+
+| Variable             | Required      | Default | Description                                                                                           |
+| -------------------- | ------------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| `REDIS_URL`          | in production |         | Redis 7 for the job queue, such as `redis://localhost:6379`. The worker refuses to start without it.  |
+| `WORKER_CONCURRENCY` | no            | `1`     | Jobs one worker runs at the same time. Video conversion is CPU-heavy: raise it only with spare cores. |
