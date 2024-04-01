@@ -102,3 +102,24 @@ Changing one needs a new build.
 | Variable       | Required | Default                 | Description                                                                                                                  |
 | -------------- | -------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `VITE_API_URL` | no       | `http://localhost:3000` | Base URL of the API, without a trailing slash. Use `/` when the app and the API share an origin, as in the production image. |
+
+## Production stack
+
+`docker-compose.prod.yml` builds the API's settings from these, so the
+variables above that it derives (`FRONTEND_URL`, `API_URL`, `DB_HOST`,
+`REDIS_URL`, `STORAGE_DIR`, `NODE_ENV`) are not set by hand. The
+[deployment guide](deployment.md) walks through the whole setup.
+
+| Variable              | Required | Default  | Description                                                                                                             |
+| --------------------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `PUBLIC_URL`          | yes      |          | Address of the site as typed in the browser, such as `https://learn.example.com`. Becomes `FRONTEND_URL` and `API_URL`. |
+| `WEB_PORT`            | no       | `8080`   | Host port of the nginx container; point the TLS proxy at it.                                                            |
+| `MYSQL_ROOT_PASSWORD` | yes      |          | Root password of the MySQL container.                                                                                   |
+| `DB_NAME`, `DB_USER`  | no       | `elearn` | Database and user created on the first start.                                                                           |
+| `DB_PASSWORD`         | yes      |          | Password of that user.                                                                                                  |
+| `IMAGE_PREFIX`        | no       | `elearn` | Images are named `<prefix>-api:<tag>` and `<prefix>-web:<tag>`.                                                         |
+| `IMAGE_TAG`           | no       | `latest` | Tag of the images built or pulled, such as a release version.                                                           |
+
+`TRUST_PROXY`, `JWT_SECRET_KEY`, `JWT_EXPIRES_IN`, the `EMAIL_*` variables,
+`APP_NAME`, `LOG_LEVEL` and `WORKER_CONCURRENCY` mean the same as for the
+API, and `EMAIL_HOST` and `EMAIL_FROM` are required there.
