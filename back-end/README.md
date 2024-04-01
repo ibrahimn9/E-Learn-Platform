@@ -44,6 +44,8 @@ The defaults match the Docker stack of the root `docker-compose.yml`
 starts (`config/index.js`) and exits, naming the missing ones, when any is
 empty. In production, `JWT_SECRET_KEY` must be a long random
 string; see [`../.env.production.example`](../.env.production.example).
+Every variable, with its default, is listed in the
+[configuration reference](../docs/configuration.md).
 
 ## Database
 

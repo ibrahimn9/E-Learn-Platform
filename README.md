@@ -33,6 +33,7 @@ npm run dev                              # API on :3000 and web app on :5173
 ```
 
 Each app has its own readme: [API](back-end/README.md), [web app](front-end/README.md).
+Every environment variable is described in the [configuration reference](docs/configuration.md).
 
 To run it in production, see the [deployment guide](docs/deployment.md).
 Changes between versions are listed in the [changelog](CHANGELOG.md).

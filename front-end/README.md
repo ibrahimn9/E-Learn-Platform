@@ -11,6 +11,8 @@ cp .env.example .env    # VITE_API_URL points at the API, http://localhost:3000 
 npm run dev             # http://localhost:5173
 ```
 
+The variables are described in the [configuration reference](../docs/configuration.md#web-app).
+
 To add a dependency, run `npm install --save-exact <name> -w front-end` from the root.
 
 ## Scripts
