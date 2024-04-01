@@ -92,3 +92,13 @@ Read by `npm run db:seed` and the integration tests only.
 | `SEED_TEACHER_EMAIL`, `SEED_TEACHER_NAME`, `SEED_TEACHER_PASSWORD` | `teacher@elearn.local`, `Demo Teacher`, generated | The demo teacher (not created with `--admin-only`).                                          |
 | `SEED_STUDENT_EMAIL`, `SEED_STUDENT_NAME`, `SEED_STUDENT_PASSWORD` | `student@elearn.local`, `Demo Student`, generated | The demo student (not created with `--admin-only`).                                          |
 | `TEST_DB_NAME`                                                     | `elearn_test`                                     | Database the integration tests drop and recreate on every run. Its name must end in `_test`. |
+
+## Web app
+
+Vite reads `front-end/.env` when it starts or builds, and writes the values
+into the JavaScript bundle: they are public, so never put a secret there.
+Changing one needs a new build.
+
+| Variable       | Required | Default                 | Description                                                                                                                  |
+| -------------- | -------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL` | no       | `http://localhost:3000` | Base URL of the API, without a trailing slash. Use `/` when the app and the API share an origin, as in the production image. |
