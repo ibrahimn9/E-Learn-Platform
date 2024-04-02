@@ -15,6 +15,7 @@ const hpp = require("hpp");
 const config = require("./config/index");
 const requestLogger = require("./middlewares/requestLogger");
 const apiRoutes = require("./routes");
+const apiDocs = require("./routes/docs");
 const app = express();
 
 // Behind a reverse proxy (nginx, a load balancer) the client IP and protocol
@@ -60,6 +61,8 @@ app.use("/api", csrfProtection);
 mountProtectedFiles(app);
 
 app.use("/api/v1", apiRoutes);
+// The OpenAPI document and its browsable page
+app.use("/api", apiDocs);
 
 // For Unmounted Url
 app.all("*", (req, res, next) => {
