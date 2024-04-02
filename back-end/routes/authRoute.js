@@ -184,7 +184,7 @@ router.post("/reset-password", emailLimiter, resetPasswordValidator, resetPasswo
  *             required: [currentPassword, newPassword]
  *             properties:
  *               currentPassword: { type: string, format: password }
- *               newPassword: { type: string, format: password, minLength: 8, description: At least 8 characters, with a letter and a digit }
+ *               newPassword: { type: string, format: password, minLength: 8, description: "At least 8 characters, with a letter and a digit" }
  *     responses:
  *       200:
  *         description: Changed; this session stays open

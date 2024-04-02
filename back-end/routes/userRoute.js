@@ -52,7 +52,7 @@ router.get("/:userId", getUser);
  *     summary: One account (admin)
  *     parameters:
  *       - { name: userId, in: path, required: true, schema: { type: integer } }
- *       - { name: role, in: query, schema: { type: string, enum: [student, teacher] }, description: When given, the account must have it }
+ *       - { name: role, in: query, schema: { type: string, enum: [student, teacher] }, description: "When given, the account must have it" }
  *     responses:
  *       200:
  *         description: The account
