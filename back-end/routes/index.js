@@ -7,7 +7,27 @@ const { health } = require("../controllers/healthController");
  */
 const router = express.Router();
 
-// Health check (no auth): reports whether the database is reachable
+/**
+ * @openapi
+ * /health:
+ *   get:
+ *     tags: [Operations]
+ *     summary: Liveness and readiness check
+ *     description: For load balancers and monitoring. No session needed.
+ *     security: []
+ *     responses:
+ *       200:
+ *         description: The API runs and the database answers
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status: { type: string, example: ok }
+ *                 database: { type: string, example: up }
+ *                 uptime: { type: integer, description: Seconds since the start }
+ *       503: { description: The database does not answer (status degraded) }
+ */
 router.get("/health", health);
 
 router.use("/auth", require("./authRoute"));
