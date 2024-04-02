@@ -32,6 +32,24 @@ const definition = {
 			},
 		},
 		parameters: {
+			// paging is opt-in: without page or limit a list comes whole
+			Page: {
+				name: "page",
+				in: "query",
+				description: "Page number; giving it (or `limit`) turns paging on",
+				schema: { type: "integer", minimum: 1, default: 1 },
+			},
+			Limit: {
+				name: "limit",
+				in: "query",
+				description: "Rows per page",
+				schema: { type: "integer", minimum: 1, maximum: 100, default: 20 },
+			},
+			Order: {
+				name: "order",
+				in: "query",
+				schema: { type: "string", enum: ["asc", "desc"] },
+			},
 			XRequestedWith: {
 				name: "X-Requested-With",
 				in: "header",
@@ -41,6 +59,18 @@ const definition = {
 			},
 		},
 		schemas: {
+			ListMeta: {
+				type: "object",
+				description: "`page`, `limit` and `totalPages` only when the list is paged",
+				properties: {
+					page: { type: "integer", example: 1 },
+					limit: { type: "integer", example: 20 },
+					total: { type: "integer", example: 57 },
+					totalPages: { type: "integer", example: 3 },
+					sort: { type: "string", example: "name" },
+					order: { type: "string", enum: ["asc", "desc"] },
+				},
+			},
 			Error: {
 				type: "object",
 				properties: {
