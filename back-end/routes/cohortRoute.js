@@ -68,4 +68,95 @@ router
     deleteCohort
   );
 
+/**
+ * @openapi
+ * tags:
+ *   - name: Cohorts
+ *     description: The groups of a class and their teachers
+ *
+ * /cohorts:
+ *   get:
+ *     tags: [Cohorts]
+ *     summary: List the cohorts (admin)
+ *     parameters:
+ *       - { name: className, in: query, schema: { type: string } }
+ *       - { name: specialty, in: query, schema: { type: string } }
+ *       - { name: groupNumber, in: query, schema: { type: string } }
+ *     responses:
+ *       200: { description: The cohorts with their teachers }
+ *       401: { $ref: "#/components/responses/Unauthorized" }
+ *       403: { $ref: "#/components/responses/Forbidden" }
+ *   post:
+ *     tags: [Cohorts]
+ *     summary: Create a cohort (admin)
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [className, groupNumber]
+ *             properties:
+ *               className: { type: string, maxLength: 50, example: 2CS }
+ *               specialty: { type: string, maxLength: 100 }
+ *               groupNumber: { type: integer, minimum: 1, maximum: 99 }
+ *               teachers: { type: array, items: { type: integer }, description: Ids of its teachers }
+ *     responses:
+ *       201: { description: Created }
+ *       400: { $ref: "#/components/responses/BadRequest" }
+ *       401: { $ref: "#/components/responses/Unauthorized" }
+ *       403: { $ref: "#/components/responses/Forbidden" }
+ *
+ * /cohorts/{cohortId}:
+ *   parameters:
+ *     - { name: cohortId, in: path, required: true, schema: { type: integer } }
+ *   get:
+ *     tags: [Cohorts]
+ *     summary: One cohort (admin)
+ *     responses:
+ *       200: { description: The cohort }
+ *       401: { $ref: "#/components/responses/Unauthorized" }
+ *       403: { $ref: "#/components/responses/Forbidden" }
+ *       404: { $ref: "#/components/responses/NotFound" }
+ *   put:
+ *     tags: [Cohorts]
+ *     summary: Change the group number or the teachers of a cohort (admin)
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [groupNumber]
+ *             properties:
+ *               groupNumber: { type: integer, minimum: 1, maximum: 99 }
+ *               teachers: { type: array, items: { type: integer } }
+ *     responses:
+ *       200: { description: Updated }
+ *       400: { $ref: "#/components/responses/BadRequest" }
+ *       401: { $ref: "#/components/responses/Unauthorized" }
+ *       403: { $ref: "#/components/responses/Forbidden" }
+ *       404: { $ref: "#/components/responses/NotFound" }
+ *   delete:
+ *     tags: [Cohorts]
+ *     summary: Delete a cohort (admin)
+ *     responses:
+ *       204: { description: Deleted }
+ *       401: { $ref: "#/components/responses/Unauthorized" }
+ *       403: { $ref: "#/components/responses/Forbidden" }
+ *       404: { $ref: "#/components/responses/NotFound" }
+ *
+ * /cohorts/{cohortId}/modules:
+ *   get:
+ *     tags: [Cohorts]
+ *     summary: The modules of a cohort, with their chapters and documents
+ *     description: For an admin, or a student of that cohort.
+ *     parameters:
+ *       - { name: cohortId, in: path, required: true, schema: { type: integer } }
+ *     responses:
+ *       200: { description: The modules }
+ *       401: { $ref: "#/components/responses/Unauthorized" }
+ *       403: { $ref: "#/components/responses/Forbidden" }
+ */
+
 module.exports = router;
