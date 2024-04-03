@@ -56,7 +56,7 @@ router.post(
  *             properties:
  *               file: { type: string, format: binary, description: "PDF, Office, text, image or archive, up to 25 MB" }
  *               title: { type: string, maxLength: 255 }
- *               type: { type: string, enum: [COUR, TD, TP], description: "Lecture, tutorial (TD) or lab (TP)" }
+ *               type: { type: string, maxLength: 50, example: COUR, description: "The app sends COUR (lecture), TD (tutorial) or TP (lab)" }
  *               description: { type: string, maxLength: 5000 }
  *     responses:
  *       201: { description: Added }
