@@ -19,3 +19,12 @@ describe("OpenAPI document", () => {
 		);
 	});
 });
+
+describe("OpenAPI document validity", () => {
+	test("follows the OpenAPI schema, route comments included", async () => {
+		const SwaggerParser = require("@apidevtools/swagger-parser");
+		// validate() resolves the $refs in place: give it a copy
+		const spec = JSON.parse(JSON.stringify(buildSpec()));
+		await expect(SwaggerParser.validate(spec)).resolves.toBeDefined();
+	});
+});
