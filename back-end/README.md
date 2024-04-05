@@ -78,6 +78,14 @@ npm run worker    # video and email jobs, when REDIS_URL is set
 `GET /api/v1/health` answers once the API is up and the database reachable.
 From the root, `npm run dev` starts the API and the web app together.
 
+## API reference
+
+The running API documents itself: open <http://localhost:3000/api/docs> to
+browse every endpoint and try it with your session, or fetch the OpenAPI 3
+document from `/api/docs.json` (for Postman or a client generator). The
+document is built from the `@openapi` comments of `routes/`: update them with
+the route, and `npm run test:unit` fails when a route has none.
+
 ## Tests
 
 ```bash
