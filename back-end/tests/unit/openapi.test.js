@@ -28,3 +28,44 @@ describe("OpenAPI document validity", () => {
 		await expect(SwaggerParser.validate(spec)).resolves.toBeDefined();
 	});
 });
+
+/**
+ * "get /quizzes/:quizId" for every route of the API router, nested
+ * routers included (the prefix is read back from Express's mount regexp).
+ */
+const apiRoutes = () => {
+	const routes = [];
+	const walk = (stack, prefix) => {
+		for (const layer of stack) {
+			if (layer.route) {
+				const path = layer.route.path === "/" && prefix ? "" : layer.route.path;
+				// router.route().all() answers 405s, it is not an endpoint
+				for (const method of Object.keys(layer.route.methods).filter((m) => m !== "_all")) {
+					routes.push(`${method} ${prefix}${path}`);
+				}
+			} else if (layer.handle?.stack) {
+				const mount = layer.regexp.source.match(/^\^\\(\/.*?)\\\/\?\(\?=/);
+				walk(layer.handle.stack, prefix + (mount ? mount[1].replace(/\\\//g, "/") : ""));
+			}
+		}
+	};
+	walk(require("../../routes").stack, "");
+	return routes;
+};
+
+describe("OpenAPI coverage", () => {
+	const documented = Object.entries(/** @type {any} */ (buildSpec()).paths).flatMap(([path, operations]) =>
+		Object.keys(operations)
+			.filter((key) => key !== "parameters")
+			.map((method) => `${method} ${path.replace(/\{(\w+)\}/g, ":$1")}`)
+	);
+	const routes = apiRoutes();
+
+	test("documents every route", () => {
+		expect(routes.filter((route) => !documented.includes(route))).toEqual([]);
+	});
+
+	test("documents no route that does not exist", () => {
+		expect(documented.filter((route) => !routes.includes(route))).toEqual([]);
+	});
+});
