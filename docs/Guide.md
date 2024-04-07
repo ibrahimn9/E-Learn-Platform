@@ -65,3 +65,24 @@ npm run test:unit -w back-end
 
 They fail when the document is not valid OpenAPI, when a route has no
 description and when a description names a route that does not exist.
+
+## Changing the database
+
+Every change to the schema is a new file in `back-end/db/migrations/`,
+numbered after the last one: `020_something.sql`. `npm run db:migrate` applies
+the files it has not applied yet, in order, and records them in the
+`schema_migrations` table; `npm run db:status -w back-end` lists them.
+
+- Never edit a migration that was merged: databases have already run it.
+  Fix it with the next one.
+- Start the file with a comment that says why the change is made.
+- Follow the schema's conventions: plural snake_case table names, an
+  `id INT AUTO_INCREMENT PRIMARY KEY`, named foreign keys
+  (`fk_notifications_user`) with the `ON DELETE` behaviour chosen on purpose,
+  and an index for each column a list filters or sorts by.
+- Dates are stored in UTC (`DATETIME`); the API and the web app convert them.
+- When the demo data should show the new feature, extend
+  `back-end/scripts/seed.js`. It must stay safe to run twice.
+
+The integration tests build their database from the migrations, so a
+broken migration fails them.
