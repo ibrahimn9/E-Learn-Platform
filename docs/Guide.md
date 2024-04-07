@@ -86,3 +86,26 @@ the files it has not applied yet, in order, and records them in the
 
 The integration tests build their database from the migrations, so a
 broken migration fails them.
+
+## Adding a screen
+
+The web app reads the API in three layers:
+
+1. **Service** (`front-end/src/services/notifications.js`): one function per
+   endpoint, built on the shared `http` client, which sends the session
+   cookie and the `X-Requested-With` header.
+2. **Query hook** (`front-end/src/queries/hooks.js`): `useNotifications()`
+   wraps the service in TanStack Query under a key of
+   `front-end/src/queries/keys.js`. Components never call a service to read
+   data; they use a hook, so the answer is cached and shared.
+3. **Component**: shows the hook's `data`, a skeleton while `isPending`
+   and `ErrorState` (the API's message and a retry button) on `isError`;
+   `EmptyState` says when there is nothing yet. All three are in
+   `front-end/src/components/ui/QueryState.jsx`. After a change
+   (a mutation, or a direct service call), invalidate the narrowest key that
+   covers it: `queryClient.invalidateQueries({ queryKey: keys.notifications })`.
+
+Each role has its own area (`front-end/src/areas/`) where its pages are
+routed, under `/admin/:id`, `/teacher/:id` or `/student/:id`. A form uses
+`useZodForm` with a schema of `front-end/src/forms/schemas.js`; its rules
+repeat the limits of the API validator, so both give the same messages.
