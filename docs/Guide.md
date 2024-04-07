@@ -45,3 +45,23 @@ file of a resource has the same name in its folder:
 An admin action that changes an account, a cohort, a class or a module also
 goes through `audited("entity.verb", {...})` (`middlewares/audit.js`), so it
 shows in the activity log.
+
+## Documenting the endpoint
+
+The [API reference](ApiDocumentation.md) at `/api/docs` is built from the
+`@openapi` comment at the end of each route file. Describe the new path
+there: its tag, a summary that names who may call it, the parameters, the
+request body and the answers. Reuse what `config/openapi.js` already
+defines: the `Page`, `Limit` and `Order` parameters, the `ListMeta` and
+`Error` schemas and the `BadRequest`, `Unauthorized`, `Forbidden` and
+`NotFound` answers.
+
+YAML is picky inside `{ ... }`: quote a value that holds a comma or a colon
+(`description: "Ready, processing or failed"`). Then run the unit tests:
+
+```bash
+npm run test:unit -w back-end
+```
+
+They fail when the document is not valid OpenAPI, when a route has no
+description and when a description names a route that does not exist.
