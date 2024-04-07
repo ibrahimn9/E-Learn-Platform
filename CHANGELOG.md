@@ -68,6 +68,8 @@ maintainable, tested and deployable application.
 - The interface in English, French and Arabic (right to left), picked from
   the top bar, the landing or the sign-in page and remembered; dates,
   plurals and validation and server messages follow the chosen language.
+- An OpenAPI 3 reference of every endpoint, built from the route comments
+  and served at `/api/docs` (Swagger UI) and `/api/docs.json`.
 - Health check at `GET /api/v1/health`, structured JSON logs with a request
   id, graceful shutdown.
 - An error boundary, 404 and 403 pages, loading skeletons, empty states and
