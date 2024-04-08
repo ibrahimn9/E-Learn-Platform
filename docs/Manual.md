@@ -18,3 +18,18 @@ receive an email titled **Your account is ready**.
 
 The link no longer works after 72 hours. Use **Forgot password?** on the
 sign-in page to get a new one.
+
+## Signing in
+
+Open the platform and choose **Sign in**. After signing in you land on the
+home page of your role: the dashboard for administrators and teachers,
+your courses for students. You stay signed in on that browser for up to a
+week; **Log out**, in the menu under your name, ends the session.
+
+**Forgot your password?** Choose **Forgot password?** on the sign-in page
+and enter your email address. The email holds a link valid for 30 minutes;
+the new password signs you out of every other browser and device.
+
+If the platform answers that your email address is not verified yet, it
+has just sent you a verification link: open it from your inbox (it stays
+valid for 24 hours) and you are signed in.
