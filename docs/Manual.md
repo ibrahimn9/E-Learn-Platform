@@ -33,3 +33,19 @@ the new password signs you out of every other browser and device.
 If the platform answers that your email address is not verified yet, it
 has just sent you a verification link: open it from your inbox (it stays
 valid for 24 hours) and you are signed in.
+
+## Getting around
+
+Every page has the same frame:
+
+- **The menu**, on the left (behind the ☰ button on a phone), lists the
+  pages of your role.
+- **The search box**, at the top, finds the modules, documents and videos
+  you can open. Type at least 2 characters and press Enter (on a phone, the
+  magnifier opens the search page).
+- **The language**: English, Français or العربية. The interface follows the
+  choice at once, Arabic from right to left, and the browser remembers it.
+- **The theme switch** (sun or moon) changes between light and dark.
+- **The bell** (students) counts the unread notifications: a new quiz or
+  assignment in one of your modules, a grade. Open one to go to its page;
+  **Mark all as read** clears the count.
