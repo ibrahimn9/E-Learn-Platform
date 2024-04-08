@@ -136,3 +136,24 @@ fails when a catalogue lacks one of them.
 - **Arabic is written right to left.** Use the logical Tailwind classes
   (`ms-2`, `pe-4`, `start-0`, `text-start`) rather than `ml-2` or `left-0`,
   and check the screen once in Arabic.
+
+## Testing the change
+
+| Change                      | Test                                                                         |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| A rule in a service or util | A unit test in `back-end/tests/unit/`                                        |
+| An endpoint                 | An integration test in `back-end/tests/integration/` (Supertest, real MySQL) |
+| A component or a hook       | A Vitest test next to it: `NotificationBell.test.jsx`                        |
+| A whole journey             | A Playwright test in `e2e/tests/`                                            |
+
+An integration test signs in with the agents of
+`back-end/tests/integration/helpers/` (they keep the session cookie and send
+the headers the browser sends) and checks both the answer and what the
+database holds after it. The integration tests share one database, so they
+run one file after the other (`--runInBand`, as the npm script does).
+
+Before pushing, run what CI runs:
+
+```bash
+npm run check
+```
