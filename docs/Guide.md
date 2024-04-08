@@ -109,3 +109,30 @@ Each role has its own area (`front-end/src/areas/`) where its pages are
 routed, under `/admin/:id`, `/teacher/:id` or `/student/:id`. A form uses
 `useZodForm` with a schema of `front-end/src/forms/schemas.js`; its rules
 repeat the limits of the API validator, so both give the same messages.
+
+## Translating the interface
+
+The interface is in English, French and Arabic. The English sentence is the
+key, so write the text in English inside `t()`:
+
+```jsx
+const { t } = useTranslation();
+<h2>{t("Notifications")}</h2>
+<p>{t("New quiz in {{module}}", { module: quiz.moduleName })}</p>
+```
+
+Then add the translations to `front-end/src/i18n/fr.json` and `ar.json`,
+under the same English key. A test reads every `t("...")` of the sources and
+fails when a catalogue lacks one of them.
+
+- **Plurals** use `count`: `t("{{count}} students", { count })`. Give the
+  forms in `en.json` (`_one`, `_other`), in `fr.json` and in `ar.json`, which
+  also has `_zero`, `_two`, `_few` and `_many`. Use `count` only for a
+  plural; name other numbers differently (`{{total}}`).
+- **Validation and API messages** are English sentences too. They are
+  translated where they are shown, through `translateMessage`
+  (`front-end/src/i18n/messages.js`): add a sentence to the catalogues, or a
+  template to `TEMPLATES` when the message is built around a value.
+- **Arabic is written right to left.** Use the logical Tailwind classes
+  (`ms-2`, `pe-4`, `start-0`, `text-start`) rather than `ml-2` or `left-0`,
+  and check the screen once in Arabic.
