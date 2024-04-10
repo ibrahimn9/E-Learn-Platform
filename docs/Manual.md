@@ -49,3 +49,17 @@ Every page has the same frame:
 - **The bell** (students) counts the unread notifications: a new quiz or
   assignment in one of your modules, a grade. Open one to go to its page;
   **Mark all as read** clears the count.
+
+## Your profile
+
+**My profile**, in the menu under your name, holds:
+
+- **Profile picture**: a PNG, JPEG or WebP image of at most 2 MB, shown
+  beside your name. **Use my initials** removes it.
+- **Name**: your full name as others see it. Only an administrator can
+  change your email address.
+- **Password**: give the current one, then the new one twice. Changing it
+  signs you out everywhere else.
+- **Notifications** (students): whether each notification is also sent to
+  you by email.
+- **Appearance**: light, dark, or the same as the device.
