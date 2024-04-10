@@ -63,3 +63,12 @@ Every page has the same frame:
 - **Notifications** (students): whether each notification is also sent to
   you by email.
 - **Appearance**: light, dark, or the same as the device.
+
+## Something went wrong?
+
+- **The link of an email does not work** ("invalid or expired"): it was
+  already used or is too old. Ask for a new one with **Forgot password?**.
+- **"You do not have access to this page"**: the page belongs to another
+  role. **Back to my home page** returns to yours.
+- **Anything else**: write to the administrators of the platform with the
+  page you were on, what you did and the message shown.
