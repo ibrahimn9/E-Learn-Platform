@@ -69,3 +69,77 @@ Each step can stop the request: a missing session answers `401`, a wrong
 role or module `403`, an invalid field `400` with the field's message. The
 [API readme](../back-end/README.md#project-structure) describes each folder,
 and the [developer guide](Guide.md) how to add an endpoint.
+
+## Database
+
+Twenty-eight tables (and `schema_migrations`, kept by the migration
+runner), in snake_case, linked by foreign keys. Deleting a module deletes
+its content: chapters, documents, videos, quizzes and assignments. Deleting
+a teacher keeps their modules, quizzes and assignments and clears the link
+to them (`SET NULL`); deleting a student deletes their answers, results and
+submissions. A class that still has cohorts cannot be deleted. Dates are
+stored in UTC.
+
+### Accounts and the school year
+
+```mermaid
+erDiagram
+    users ||--o| student_profiles : "a student has"
+    cohorts |o--o{ student_profiles : "groups"
+    classes ||--o{ cohorts : "is split into"
+    users ||--o{ cohort_teachers : "teaches"
+    cohorts ||--o{ cohort_teachers : "is taught by"
+    modules ||--o{ module_cohorts : "is given to"
+    cohorts ||--o{ module_cohorts : "follows"
+    modules ||--o{ class_modules : "belongs to"
+    classes ||--o{ class_modules : "has"
+    modules ||--o{ module_teachers : "is taught by"
+    users ||--o{ module_teachers : "teaches"
+    users |o--o{ modules : "edits"
+    users ||--o{ verification_tokens : "has"
+    users ||--o{ notifications : "receives"
+    users |o--o{ audit_log : "acts in"
+
+    users {
+        int id PK
+        varchar full_name
+        varchar email UK
+        enum role "admin, teacher, student"
+        tinyint is_verified
+        int token_version
+        varchar avatar
+        tinyint email_notifications
+    }
+    student_profiles {
+        int user_id PK
+        int cohort_id FK
+    }
+    classes {
+        int id PK
+        varchar name
+        varchar specialty
+    }
+    cohorts {
+        int id PK
+        int group_number
+        int class_id FK
+    }
+    modules {
+        int id PK
+        varchar name
+        varchar semester
+        int editor_id FK
+    }
+    verification_tokens {
+        int id PK
+        int user_id FK
+        char token "SHA-256 of the link's token"
+        enum purpose "verify, reset"
+        datetime expires_at
+    }
+```
+
+A class (a year and specialty, such as 2CS) is split into cohorts, the
+groups students belong to. A module is given to cohorts; its editor and the
+teachers of `module_teachers` manage it, and the students of those cohorts
+follow it.
