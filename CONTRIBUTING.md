@@ -41,12 +41,12 @@ A value that only looks like a secret (a test password) belongs in a test file o
 
 ## Where things are
 
-| Folder       | What it holds                                                                                                         |
-| ------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `back-end/`  | Express API: routes → middlewares → validators → controllers → services → models, SQL migrations in `db/migrations/`. |
-| `front-end/` | React app (Vite, Tailwind, TanStack Query, React Hook Form + Zod). Its README lists the conventions and the UI kit.   |
-| `e2e/`       | Playwright journeys of the admin, the teacher and the student.                                                        |
-| `docs/`      | Project documentation.                                                                                                |
+| Folder       | What it holds                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `back-end/`  | Express API: routes → middlewares → validators → controllers → services → models, SQL migrations in `db/migrations/`.           |
+| `front-end/` | React app (Vite, Tailwind, TanStack Query, React Hook Form + Zod). Its README lists the conventions and the UI kit.             |
+| `e2e/`       | Playwright journeys of the admin, the teacher and the student.                                                                  |
+| `docs/`      | Project documentation, listed in [docs/README.md](docs/README.md); the [developer guide](docs/Guide.md) walks through a change. |
 
 ## Making a change
 
