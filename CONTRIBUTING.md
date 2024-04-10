@@ -57,7 +57,7 @@ A value that only looks like a secret (a test password) belongs in a test file o
    - a pure function → a unit test in `back-end/tests/unit/`;
    - a component → a test next to it (`Thing.test.jsx`, Vitest + Testing Library);
    - a whole journey that changed → `e2e/tests/`.
-4. A database change is a **new** migration file (`db/migrations/013_*.sql`). Never edit one that was merged: databases already ran it.
+4. A database change is a **new** migration file, numbered after the last one (`db/migrations/020_*.sql`). Never edit one that was merged: databases already ran it.
 5. A new environment variable goes in `back-end/.env.example` (or `front-end/.env.example`) with a comment.
 6. Run the checks CI runs:
 
