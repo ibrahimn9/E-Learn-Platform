@@ -4,6 +4,22 @@
 
 The E-Learn platform is a web-based application designed to facilitate distance learning and teaching for the Ecole Supérieure en Informatique de Sidi Bel Abbes. This document outlines the detailed requirements for the platform's functionalities and features.
 
+## Status
+
+These are the requirements the project started from. Where the platform
+differs today:
+
+- Nobody registers: administrators create the accounts, one by one or from
+  a CSV file, and each person gets an email to choose a password.
+- There are no discussion forums yet.
+- Students are notified of new quizzes, assignments and grades in the app
+  and, if they wish, by email; there are no course announcements.
+- Administrators see their reports on the dashboard (accounts, content,
+  students by class, weekly activity) and every account change in the
+  activity log.
+
+The [user manual](Manual.md) describes what the platform does.
+
 ## User Stories
 
 - As a teacher, I want to upload course materials, so that students can access them for self-study.
