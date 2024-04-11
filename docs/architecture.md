@@ -207,3 +207,43 @@ erDiagram
 
 The progress, attempt, answer, result and submission tables also point to
 the student in `users`, which the diagram leaves out to stay readable.
+
+## Sessions and emails
+
+The session is a JWT in an httpOnly, `SameSite=Lax` cookie named
+`access_token` (`Secure` in production). JavaScript cannot read it, and the
+API never trusts what it says about the role: each request loads the
+account. The token carries the account's `token_version`; raising it (when
+the person signs out or changes their password) ends every session of the
+account at once.
+
+### Signing in
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant W as Web app
+    participant A as API
+    participant D as MySQL
+    U->>W: email and password
+    W->>A: POST /auth/sign-in
+    A->>D: account by email
+    A->>A: bcrypt comparison
+    alt wrong email or password
+        A-->>W: 400 Invalid email or password
+    else not verified yet
+        A->>D: new verification token (hash)
+        A-)U: verification email
+        A-->>W: 200, verification required
+    else verified
+        A-->>W: 200 + Set-Cookie access_token (JWT: id, role, token version)
+        W-->>U: the role's home page
+        W->>A: every later request carries the cookie
+        A->>D: account, is the token version the same?
+        A-->>W: 401 when the session ended, else the answer
+    end
+```
+
+One address may try to sign in ten times in fifteen minutes; after that the
+API answers `429` until the window passes. The endpoints that send emails or
+use a link allow five calls in fifteen minutes.
