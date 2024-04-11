@@ -280,3 +280,32 @@ sequenceDiagram
 
 The invitation is the same reset link, sent when the account is created
 with a password nobody knows.
+
+## Who may do what
+
+Roles decide which pages and endpoints someone reaches; for anything inside
+a module, membership decides too. A teacher manages the modules they edit
+or teach, a student reads the modules given to their cohort, an admin sees
+everything (`back-end/services/accessService.js`).
+
+| Action                                                    |   Admin    |    Teacher    |                                  Student                                  |
+| --------------------------------------------------------- | :--------: | :-----------: | :-----------------------------------------------------------------------: |
+| Create, import and delete teacher and student accounts    |     ✓      |               |                                                                           |
+| Manage classes, cohorts and modules, assign teachers      |     ✓      |               |                                                                           |
+| Read the dashboard and the activity log                   |     ✓      |               |                                                                           |
+| See a teacher's dashboard                                 |     ✓      |   their own   |                                                                           |
+| Read a module's chapters, documents, videos and resources |     ✓      | their modules |                          their cohort's modules                           |
+| Add chapters, documents, videos and resources             |            | their modules |                                                                           |
+| Create and edit quizzes and their questions               |            | their modules |                                                                           |
+| Take a quiz                                               |            | preview only  |                           once, within its time                           |
+| Read quiz results and a student's answers                 |     ✓      | their modules | their own score; their answers after the deadline when the quiz allows it |
+| Create and edit assignments                               |            | their modules |                                                                           |
+| Hand in work                                              |            |               |                      until the deadline or the grade                      |
+| Grade work                                                |            | their modules |                                                                           |
+| Read and download the gradebook                           |     ✓      | their modules |                                                                           |
+| Mark documents and videos as finished                     |            |               |                                     ✓                                     |
+| Search                                                    | everything | their modules |                          their cohort's modules                           |
+| Edit their own profile and password                       |     ✓      |       ✓       |                                     ✓                                     |
+
+An uploaded file is served only to those who may read the record it
+belongs to; a submitted file only to its author and the module's teachers.
