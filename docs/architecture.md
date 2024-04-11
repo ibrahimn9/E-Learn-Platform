@@ -247,3 +247,36 @@ sequenceDiagram
 One address may try to sign in ten times in fifteen minutes; after that the
 API answers `429` until the window passes. The endpoints that send emails or
 use a link allow five calls in fifteen minutes.
+
+### Invitations, verification and password resets
+
+The three links work the same way: the API emails a random token and stores
+only its SHA-256 hash, with a purpose and an expiry. A link is used once.
+
+| Link               | Sent when                                                  | Valid for  | Opens                          |
+| ------------------ | ---------------------------------------------------------- | ---------- | ------------------------------ |
+| Invitation         | An admin creates or imports the account without a password | 72 hours   | `/reset-password?token=...`    |
+| Email verification | An unverified account signs in, or asks again              | 24 hours   | `/verify-email/:userId/:token` |
+| Password reset     | Someone asks with **Forgot password?**                     | 30 minutes | `/reset-password?token=...`    |
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant W as Web app
+    participant A as API
+    participant D as MySQL
+    U->>W: Forgot password? (email)
+    W->>A: POST /auth/forgot-password
+    A->>D: replace the reset token (hash, expiry)
+    A-)U: email with the link
+    A-->>W: 200, the same answer for an unknown email
+    U->>W: opens /reset-password?token=…, new password
+    W->>A: POST /auth/reset-password
+    A->>D: valid reset token for this hash?
+    A->>D: one transaction: use the token, save the bcrypt hash,<br/>mark the email verified, raise the token version
+    A-->>W: 200
+    W-->>U: sign in with the new password
+```
+
+The invitation is the same reset link, sent when the account is created
+with a password nobody knows.
