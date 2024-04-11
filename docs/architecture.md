@@ -143,3 +143,67 @@ A class (a year and specialty, such as 2CS) is split into cohorts, the
 groups students belong to. A module is given to cohorts; its editor and the
 teachers of `module_teachers` manage it, and the students of those cohorts
 follow it.
+
+### Course content and assessments
+
+```mermaid
+erDiagram
+    modules ||--o{ chapters : "has"
+    chapters ||--o{ documents : "holds"
+    modules ||--o{ moocs : "has videos"
+    modules ||--o{ resources : "links to"
+    modules ||--o{ quizzes : "has"
+    quizzes ||--o{ questions : "asks"
+    questions ||--o{ options : "offers"
+    quizzes ||--o{ student_quizzes : "attempt"
+    quizzes ||--o{ quiz_answers : "answers"
+    quizzes ||--o{ results : "scores"
+    modules ||--o{ assignments : "has"
+    assignments ||--o{ submissions : "receives"
+    assignments ||--o{ files : "statement and work"
+    assignments ||--o{ assignment_results : "grades"
+    documents ||--o{ document_progress : "finished by"
+    moocs ||--o{ mooc_progress : "watched by"
+
+    quizzes {
+        int id PK
+        int module_id FK
+        int duration "minutes"
+        datetime time_end
+        tinyint shuffle_questions
+        tinyint review_after_deadline
+    }
+    questions {
+        int id PK
+        int quiz_id FK
+        enum type "multiple, single, true_false, short_answer"
+        double note "points"
+    }
+    student_quizzes {
+        int student_id FK
+        int quiz_id FK
+        datetime started_at "the timer"
+        datetime submitted_at
+    }
+    assignments {
+        int id PK
+        int module_id FK
+        datetime time_end
+        decimal max_grade
+    }
+    assignment_results {
+        int assignment_id FK
+        int student_id FK
+        decimal grade
+        text feedback
+    }
+    moocs {
+        int id PK
+        int module_id FK
+        enum status "processing, ready, failed"
+        int duration_seconds
+    }
+```
+
+The progress, attempt, answer, result and submission tables also point to
+the student in `users`, which the diagram leaves out to stay readable.
