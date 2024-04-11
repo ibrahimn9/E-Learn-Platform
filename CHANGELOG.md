@@ -70,6 +70,8 @@ maintainable, tested and deployable application.
   plurals and validation and server messages follow the chosen language.
 - A user manual, a developer guide and an index of the documentation in
   [docs/](docs/README.md).
+- An [architecture document](docs/architecture.md): system and database
+  diagrams, the session and email-link flows and the permissions of each role.
 - An OpenAPI 3 reference of every endpoint, built from the route comments
   and served at `/api/docs` (Swagger UI) and `/api/docs.json`.
 - Health check at `GET /api/v1/health`, structured JSON logs with a request
