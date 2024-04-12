@@ -11,7 +11,7 @@ import {
   uiLocale,
   weekLabel,
 } from "./datetime";
-import { formatDuration, formatTime } from "./format";
+import { classLabel, formatDuration, formatTime } from "./format";
 import { homePath } from "./home";
 import { notifyError, notifySuccess } from "./notify";
 import { isSafeHttpUrl, safeHref } from "./safeUrl";
@@ -171,5 +171,12 @@ describe("dates in the interface's language", () => {
     // Algerian Arabic keeps Latin digits
     expect(formatDate(date)).toMatch(/20/);
     await i18n.changeLanguage("en");
+  });
+});
+
+describe("classLabel", () => {
+  it("adds the specialty to the year when there is one", () => {
+    expect(classLabel({ name: "2CS", specialty: "ISI" })).toBe("2CS/ISI");
+    expect(classLabel({ name: "1CP", specialty: null })).toBe("1CP");
   });
 });

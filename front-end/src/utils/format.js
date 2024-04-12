@@ -16,3 +16,6 @@ export const formatTime = (totalSeconds) => {
   const ss = String(s % 60).padStart(2, "0");
   return hours ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
 };
+
+/** "2CS/ISI": a class is named by its year and, when it has one, its specialty. */
+export const classLabel = (cls) => (cls.specialty ? `${cls.name}/${cls.specialty}` : cls.name);
