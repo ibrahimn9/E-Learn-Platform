@@ -122,9 +122,9 @@ router.get("/:studentId/history", requireSelf("studentId"), getStudentHistory);
  *     tags: [Students]
  *     summary: Import students from a CSV file (admin)
  *     description: >
- *       Columns `fullName`, `email`, `classId` and `groupNumber`, and an
- *       optional `password`. Nothing is created when a row is invalid: the
- *       400 lists the rows and their errors.
+ *       Columns `fullName`, `email`, `class` (`2CS/ISI`, or the class id)
+ *       and `groupNumber`, and an optional `password`. Nothing is created
+ *       when a row is invalid: the 400 lists the rows and their errors.
  *     requestBody:
  *       required: true
  *       content:
