@@ -17,6 +17,9 @@ import EditModuleModal from "./EditModuleModal";
 const PAGE_SIZE = 7;
 const NO_FILTERS = { classes: [], modules: [], editors: [], teachers: [] };
 
+/** "2CS/ISI": a year alone does not tell two classes apart. */
+const classLabel = (cls) => (cls.specialty ? `${cls.name}/${cls.specialty}` : cls.name);
+
 /** Keeps the first item of each id. */
 const uniqueById = (items) => [...new Map(items.map((item) => [item.id, item])).values()];
 
@@ -89,7 +92,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
           multiple
           options={classes.map((cls) => ({
             value: cls.id,
-            label: cls.specialty ? `${cls.name}/${cls.specialty}` : cls.name,
+            label: classLabel(cls),
           }))}
           value={filters.classes}
           onChange={setFilter("classes")}
@@ -148,7 +151,7 @@ const ModuleTable = ({ allTeachers, classes }) => {
                 <td className="p-4">
                   {classes
                     .filter((cls) => module.classIds.includes(cls.id))
-                    .map((cls) => cls.name)
+                    .map(classLabel)
                     .join(", ") || "—"}
                 </td>
                 <td className="p-4">{teacherName(module.editorId) ?? "—"}</td>

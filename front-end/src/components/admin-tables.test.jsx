@@ -240,7 +240,7 @@ describe("ModuleTable", () => {
       within(row)
         .getAllByRole("cell")
         .map((cell) => cell.textContent)
-    ).toEqual(["Networks", "3CS", "Invited Teacher", "Invited Teacher", ""]);
+    ).toEqual(["Networks", "3CS/SIW", "Invited Teacher", "Invited Teacher", ""]);
   });
 
   it("filters by name, class, editor and teacher", async () => {
