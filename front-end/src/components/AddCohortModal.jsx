@@ -9,8 +9,7 @@ import Alert from "./ui/Alert";
 import Button from "./ui/Button";
 import TextField from "./ui/TextField";
 import SelectField from "./ui/SelectField";
-
-const classLabel = (cls) => (cls.specialty ? `${cls.name}/${cls.specialty}` : cls.name);
+import { classLabel } from "../utils/format";
 
 /** Creates a group of a class (and specialty), with its teachers. */
 const AddCohortModal = ({ teachers, classes, onClose, onCreated }) => {
