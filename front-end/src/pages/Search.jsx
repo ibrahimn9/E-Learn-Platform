@@ -8,6 +8,13 @@ import SearchInput from "../components/ui/SearchInput";
 import { SkeletonRows } from "../components/ui/Skeleton";
 import { formatDuration } from "../utils/format";
 import { MIN_SEARCH_LENGTH, searchResultPath } from "../utils/searchLinks";
+import { DOCUMENT_TYPES } from "../forms/schemas";
+
+/** "COUR" -> "Lecture"; a type written before the list existed is shown as it is. */
+const documentType = (type, t) => {
+  const known = DOCUMENT_TYPES.find((item) => item.value === type);
+  return known ? t(known.label) : type;
+};
 
 const SECTIONS = [
   {
@@ -22,7 +29,8 @@ const SECTIONS = [
     key: "documents",
     title: "Documents",
     name: (item) => item.title,
-    detail: (item) => `${item.moduleName} · ${item.chapterTitle} · ${item.type}`,
+    detail: (item, t) =>
+      [item.moduleName, item.chapterTitle, documentType(item.type, t)].filter(Boolean).join(" · "),
   },
   {
     kind: "video",
@@ -120,7 +128,7 @@ const Search = () => {
                               {section.name(item)}
                             </span>
                             <span className="block text-sm text-gray truncate">
-                              {section.detail(item)}
+                              {section.detail(item, t)}
                             </span>
                           </Link>
                         </li>

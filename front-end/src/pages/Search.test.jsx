@@ -71,6 +71,22 @@ describe("Search page", () => {
     expect(screen.getByRole("searchbox", { name: /Search modules/ })).toHaveValue("normal");
   });
 
+  it("names the kind of each document", async () => {
+    const lecture = { ...results.documents.items[0], id: 9, title: "BCNF", type: "COUR" };
+    const documents = { items: [lecture, results.documents.items[0]], more: false };
+    api.on("GET", "/search?q=normal", { data: { ...results, documents } });
+    open("/student/5/search?q=normal");
+
+    const region = await screen.findByRole("region", { name: /Documents/ });
+    expect(within(region).getByRole("link", { name: /BCNF/ })).toHaveTextContent(
+      "Databases · Normal forms · Lecture"
+    );
+    // a type from before the list is shown as it was written
+    expect(within(region).getByRole("link", { name: /Third normal form/ })).toHaveTextContent(
+      "Databases · Normal forms · Cours"
+    );
+  });
+
   it("sends teachers to their management pages", async () => {
     current.role = "teacher";
     api.on("GET", "/search?q=normal", { data: results });
