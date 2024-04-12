@@ -13,6 +13,7 @@ import SearchInput from "./ui/SearchInput";
 import Pagination from "./ui/Pagination";
 import RowActions from "./ui/RowActions";
 import EditStudentModal from "./EditStudentModal";
+import { classLabel } from "../utils/format";
 
 const PAGE_SIZE = 7;
 const NO_FILTERS = { status: null, classes: [], cohorts: [] };
@@ -21,7 +22,6 @@ const STATUS_OPTIONS = [
   { value: "inactive", label: "Inactive" },
 ];
 
-const classLabel = (cls) => (cls.specialty ? `${cls.name}/${cls.specialty}` : cls.name);
 /** A cohort belongs to a class when name and specialty both match. */
 const inClass = (cohort, cls) =>
   cls.name === cohort.name && (cls.specialty ?? null) === (cohort.specialty ?? null);
