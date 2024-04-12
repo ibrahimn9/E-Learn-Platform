@@ -13,12 +13,10 @@ import SearchInput from "./ui/SearchInput";
 import Pagination from "./ui/Pagination";
 import RowActions from "./ui/RowActions";
 import EditModuleModal from "./EditModuleModal";
+import { classLabel } from "../utils/format";
 
 const PAGE_SIZE = 7;
 const NO_FILTERS = { classes: [], modules: [], editors: [], teachers: [] };
-
-/** "2CS/ISI": a year alone does not tell two classes apart. */
-const classLabel = (cls) => (cls.specialty ? `${cls.name}/${cls.specialty}` : cls.name);
 
 /** Keeps the first item of each id. */
 const uniqueById = (items) => [...new Map(items.map((item) => [item.id, item])).values()];
