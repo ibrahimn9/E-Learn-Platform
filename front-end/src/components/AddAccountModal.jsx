@@ -9,8 +9,7 @@ import Alert from "./ui/Alert";
 import Button from "./ui/Button";
 import TextField from "./ui/TextField";
 import SelectField from "./ui/SelectField";
-
-const classLabel = (cls) => (cls.specialty ? `${cls.name}/${cls.specialty}` : cls.name);
+import { classLabel } from "../utils/format";
 
 /**
  * Creates one student or teacher account. Students also get a class and a
