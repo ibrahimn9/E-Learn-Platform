@@ -62,6 +62,22 @@ describe("student CSV import", () => {
 		expect(res.body.data.imported).toBe(1);
 	});
 
+	test("a class can be named as the app shows it", async () => {
+		const csv = ["fullName,email,class,group", "Grace Hopper,grace@test.local,2CS/ISI,1"].join("\n");
+		const res = await upload(csv);
+		expect(res.status).toBe(201);
+		const [[row]] = await db.query(
+			"SELECT c.class_id AS classId FROM users u JOIN student_profiles sp ON sp.user_id = u.id JOIN cohorts c ON c.id = sp.cohort_id WHERE u.email = 'grace@test.local'"
+		);
+		expect(row.classId).toBe(ids.class);
+	});
+
+	test("an unknown class name is reported on its line", async () => {
+		const res = await upload(["fullName,email,class,group", "Grace Hopper,grace@test.local,2CS/XYZ,1"].join("\n"));
+		expect(res.status).toBe(400);
+		expect(JSON.stringify(res.body)).toMatch(/no cohort 1 in class 2CS\/XYZ/);
+	});
+
 	test("missing columns are reported", async () => {
 		const res = await upload("fullName,email\nAda,ada@test.local\n");
 		expect(res.status).toBe(400);

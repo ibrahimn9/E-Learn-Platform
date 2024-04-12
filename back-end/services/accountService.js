@@ -6,6 +6,7 @@ const User = require("../models/user.model");
 const Student = require("../models/student.model");
 const Teacher = require("../models/teacher.model");
 const Cohort = require("../models/cohort.model");
+const Class = require("../models/class.model");
 const ApiError = require("../utils/ApiError");
 const logger = require("../utils/logger");
 const { importUsers } = require("../utils/csvImport");
@@ -71,8 +72,20 @@ const createTeacher = ({ fullName, email, password }, adminId) =>
 	createAccount("teacher", { fullName, email, password }, adminId);
 
 /**
- * Imports students from a CSV file: fullName, email, classId, groupNumber,
- * password (optional). All rows or none.
+ * The class of a CSV row: its id, or its name as the app shows it
+ * ("2CS/ISI"). null when no class matches.
+ */
+const classIdOf = async (value) => {
+	if (/^\d+$/.test(value)) return Number(value);
+	const [name, specialty] = value.split("/").map((part) => part.trim());
+	if (!name || !specialty) return null;
+	const [[found]] = await Class.findByName(name, specialty);
+	return found ? found.id : null;
+};
+
+/**
+ * Imports students from a CSV file: fullName, email, classId (or class,
+ * "2CS/ISI"), groupNumber, password (optional). All rows or none.
  */
 const importStudents = (filePath, adminId) => {
 	const cohorts = new Map(); // "classId/groupNumber" -> cohort id (or null)
@@ -85,9 +98,12 @@ const importStudents = (filePath, adminId) => {
 			if (!row.classId) errors.push("classId is required");
 			if (!row.groupNumber) errors.push("groupNumber is required");
 			if (!row.classId || !row.groupNumber) return undefined;
-			const key = `${row.classId}/${row.groupNumber}`;
+			const key = `${row.classId}#${row.groupNumber}`;
 			if (!cohorts.has(key)) {
-				const [[found]] = await Cohort.getCohortIdByClassAndGroupNumber(row.classId, row.groupNumber);
+				const classId = await classIdOf(row.classId);
+				const [[found]] = classId
+					? await Cohort.getCohortIdByClassAndGroupNumber(classId, row.groupNumber)
+					: [[undefined]];
 				cohorts.set(key, found ? found.id : null);
 			}
 			const cohortId = cohorts.get(key);
