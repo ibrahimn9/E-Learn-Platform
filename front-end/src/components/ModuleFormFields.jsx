@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
 import TextField from "./ui/TextField";
 import SelectField from "./ui/SelectField";
-
-const classLabel = (cls) => (cls.specialty ? `${cls.name}/${cls.specialty}` : cls.name);
+import { classLabel } from "../utils/format";
 
 /**
  * The fields of the add and edit module forms. The classes of a module are
