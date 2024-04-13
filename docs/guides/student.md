@@ -56,3 +56,21 @@ deadline has passed: each question with your answer, the right one and the
 points you got.
 
 ![The review of a quiz after its deadline](../images/guide/student-quiz-review.png)
+
+## Handing in an assignment
+
+The **Assignments** tab of a module shows its assignments with their
+deadline and status: **Not handed in**, **Handed in**, then your grade and
+your teacher's feedback.
+
+1. Choose **See details**: the instructions, and **Download the statement**
+   when the teacher attached one.
+2. Under **Your work**, choose your file: one file of at most 25 MB (put
+   several files in an archive).
+3. Choose **Hand in**.
+
+![An assignment ready to be handed in](../images/guide/student-assignment.png)
+
+You can replace your work as many times as you like until the deadline,
+and as long as the teacher has not graded it. **See my work** opens what
+you handed in.
