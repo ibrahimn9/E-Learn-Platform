@@ -18,3 +18,31 @@ The **Dashboard** sums up your modules:
   **Coming up**: the next quiz and assignment deadlines.
 
 ![The teacher dashboard](../images/guide/teacher-dashboard.png)
+
+## Publishing the course
+
+**My Courses** shows each module with its chapters.
+
+1. **Add a chapter**: a title and, if you like, a description.
+2. In the chapter, **Add document**: a title, a type (Lecture, Tutorial (TD)
+   or Lab (TP)), a description and the file: a PDF, an Office document, a
+   text, an image or an archive of at most 25 MB.
+
+Students see the new document at once in the module's **Documents** tab.
+The bin icon beside a document deletes it, **Delete chapter** the chapter
+with its documents.
+
+![The chapters of two modules](../images/guide/teacher-courses.png)
+
+![Adding a document to a chapter](../images/guide/teacher-add-document.png)
+
+**My MOOCs** holds the module's videos. **Add a video**: a title, a
+description and the file (MP4, WebM, MKV, MOV or AVI, at most 500 MB). The
+platform converts it to a format every browser plays, at most 720p, and
+makes its thumbnail; the card shows **Processing…** meanwhile, and students
+see the video once it is ready.
+
+![The videos of a module](../images/guide/teacher-videos.png)
+
+**Resources** shares links: a YouTube video, playlist or channel, or any
+other site, with a line saying what students will find there.
