@@ -74,3 +74,17 @@ your teacher's feedback.
 You can replace your work as many times as you like until the deadline,
 and as long as the teacher has not graded it. **See my work** opens what
 you handed in.
+
+## Following your work
+
+**Assignments**, in the menu, lists the assignments of every module in one
+table: the deadline, what is still to do, the grades and the feedback.
+
+**History** keeps what you have done, newest first: every quiz taken with
+its score, and every assignment handed in with its grade and feedback. The
+cards at the top give your averages.
+
+![The history of a student](../images/guide/student-history.png)
+
+The bell in the top bar tells you about a new quiz or assignment in one of
+your modules and about each grade; see the [user manual](../Manual.md#getting-around).
