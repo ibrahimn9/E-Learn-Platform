@@ -33,3 +33,26 @@ The other tabs hold the rest of the module:
   sites).
 
 ![A video of the module, with the list of the other videos](../images/guide/student-video.png)
+
+## Taking a quiz
+
+The **Quiz** tab lists the module's quizzes with their deadline and
+duration. You have **one attempt** per quiz.
+
+1. Choose **Start**. The timer starts at once and runs on the server: it
+   keeps running if you close the window, change device or lose the
+   connection. **Resume** brings you back to your questions.
+2. Answer each question: one choice (round buttons), several choices (tick
+   every right answer, as in the picture below), true or false, or a short
+   answer to type. Case, accents and extra spaces do not matter in typed
+   answers.
+3. Choose **Send Answers**. Your score shows at once. When the time runs
+   out with the quiz open, the answers given so far are sent.
+
+![A quiz in progress, with the time left](../images/guide/student-quiz.png)
+
+When the teacher allows it, **Review the answers** appears once the
+deadline has passed: each question with your answer, the right one and the
+points you got.
+
+![The review of a quiz after its deadline](../images/guide/student-quiz-review.png)
