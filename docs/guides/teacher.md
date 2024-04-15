@@ -46,3 +46,30 @@ see the video once it is ready.
 
 **Resources** shares links: a YouTube video, playlist or channel, or any
 other site, with a line saying what students will find there.
+
+## Quizzes
+
+**Quiz** lists the quizzes of each module.
+
+1. **Create a quiz**: a name, the duration (the minutes a student has once
+   they open it), the deadline and the settings: shuffle the questions,
+   shuffle the options, and let students review their answers after the
+   deadline. The deadline must leave the whole duration from now.
+2. **Questions**, on the quiz, opens its questions. **Add question** asks
+   for the question, its points and its kind:
+   - one right answer, or several right answers: give the options and tick
+     the right ones;
+   - true or false: choose the right one;
+   - short answer: give the accepted answers. Case, accents and extra
+     spaces are ignored when the answers are compared.
+3. **From the question bank** copies questions of the module's other quizzes
+   into this one.
+
+![The questions of a quiz, with the right answers ticked](../images/guide/teacher-quiz-questions.png)
+
+Students are notified of the new quiz. Each has one attempt, timed by the
+server, and gets their score at once. **Student results** lists the scores,
+best first; **See answers** shows a student's answers next to the right
+ones.
+
+![The results of a quiz](../images/guide/teacher-quiz-results.png)
