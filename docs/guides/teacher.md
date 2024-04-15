@@ -73,3 +73,19 @@ best first; **See answers** shows a student's answers next to the right
 ones.
 
 ![The results of a quiz](../images/guide/teacher-quiz-results.png)
+
+## Assignments and grading
+
+**Homework** lists the assignments of each module.
+
+1. **Create an assignment**: a name, the instructions, the deadline, the
+   grade it is marked out of (20 when left empty) and, if you like, the
+   statement as a file.
+2. Students are notified, and hand in one file each until the deadline.
+   They can replace it until you grade it.
+3. **Submissions**, on the assignment, lists the work handed in. **Consult**
+   opens a student's file; **Grade** asks for the grade and your feedback.
+   The student is notified and reads both in their history. A grade can be
+   changed later (**change**).
+
+![Grading a student's work](../images/guide/teacher-grading.png)
