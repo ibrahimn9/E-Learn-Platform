@@ -5,6 +5,7 @@ import { apiError, renderWithProviders } from "../test/render";
 import * as data from "../test/data";
 import admin from "../services/admin";
 import AddAccountModal from "./AddAccountModal";
+import AddClassModal from "./AddClassModal";
 import AddCohortModal from "./AddCohortModal";
 import AddModuleModal from "./AddModuleModal";
 
@@ -93,6 +94,28 @@ describe("AddAccountModal", () => {
       password: "Welcome2024",
     });
     expect(onClose).not.toHaveBeenCalled();
+  });
+});
+
+describe("AddClassModal", () => {
+  it("sends the year and the specialty", async () => {
+    api.on("POST", "/classes", { message: "Specialty added successfully" });
+    const { user, dialog, onCreated } = setup((props) => <AddClassModal {...props} />);
+    await user.selectOptions(within(dialog).getByLabelText("Year"), "3CS");
+    await user.type(within(dialog).getByLabelText("Specialty"), "SIW");
+    await user.click(within(dialog).getByRole("button", { name: "Add class" }));
+
+    expect(await screen.findByText("Specialty added successfully")).toBeInTheDocument();
+    expect(api.calls[0]).toEqual(["POST", "/classes", { className: "3CS", specialty: "SIW" }]);
+    expect(onCreated).toHaveBeenCalled();
+  });
+
+  it("checks the fields before sending", async () => {
+    const { user, dialog } = setup((props) => <AddClassModal {...props} />);
+    await user.click(within(dialog).getByRole("button", { name: "Add class" }));
+    expect(within(dialog).getByText("Choose the year", { selector: "p" })).toBeInTheDocument();
+    expect(within(dialog).getByText("Specialty is required")).toBeInTheDocument();
+    expect(api.calls).toEqual([]);
   });
 });
 

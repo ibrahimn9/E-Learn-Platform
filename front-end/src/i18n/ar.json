@@ -796,5 +796,10 @@
   "Course outline": "مخطط الدرس",
   "Finished:": "مكتمل:",
   "No document yet": "لا توجد وثائق بعد",
-  "Delete the resource {{name}}": "حذف المورد {{name}}"
+  "Delete the resource {{name}}": "حذف المورد {{name}}",
+  "Add a class": "إضافة قسم",
+  "Choose the year": "اختر السنة",
+  "For example ISI or SIW.": "مثلا ISI أو SIW.",
+  "Add class": "إضافة القسم",
+  "Class created": "تم إنشاء القسم"
 }

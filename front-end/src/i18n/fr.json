@@ -760,5 +760,10 @@
   "Course outline": "Plan du cours",
   "Finished:": "Terminé :",
   "No document yet": "Aucun document pour l'instant",
-  "Delete the resource {{name}}": "Supprimer la ressource {{name}}"
+  "Delete the resource {{name}}": "Supprimer la ressource {{name}}",
+  "Add a class": "Ajouter une classe",
+  "Choose the year": "Choisissez l'année",
+  "For example ISI or SIW.": "Par exemple ISI ou SIW.",
+  "Add class": "Ajouter la classe",
+  "Class created": "Classe créée"
 }
