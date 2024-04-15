@@ -62,6 +62,8 @@ maintainable, tested and deployable application.
   administrators, and how accounts are created.
 - A dark theme: a switch in the top bar, on the landing and sign-in pages,
   and a choice in the profile between light, dark and the device's setting.
+- Admins add classes from the cohorts page, and the student CSV import names
+  a class as the app shows it (`2CS/ISI`) instead of by its id.
 - An activity log for admins: who added, changed or deleted which account,
   cohort, class or module and when, with filters by record, action, dates
   and text (`GET /api/v1/audit-log`).
