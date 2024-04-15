@@ -4,16 +4,18 @@ import { useQueryClient } from "@tanstack/react-query";
 import { FaPlus } from "react-icons/fa6";
 import CohortTable from "../../components/CohortTable";
 import AddCohortModal from "../../components/AddCohortModal";
+import AddClassModal from "../../components/AddClassModal";
 import Button from "../../components/ui/Button";
 import { keys, useClasses, useUsers } from "../../queries";
 
-/** Admin: create, list, edit and delete cohorts. */
+/** Admin: create, list, edit and delete cohorts, and add the classes they belong to. */
 const CreateCohort = () => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const teachers = useUsers("teacher").data ?? [];
   const classes = useClasses().data ?? [];
   const [adding, setAdding] = useState(false);
+  const [addingClass, setAddingClass] = useState(false);
 
   return (
     <>
@@ -24,6 +26,14 @@ const CreateCohort = () => {
             <FaPlus aria-hidden="true" />
             {t("Add cohort")}
           </Button>
+          <Button
+            variant="secondary"
+            onClick={() => setAddingClass(true)}
+            className="flex items-center gap-2"
+          >
+            <FaPlus aria-hidden="true" />
+            {t("Add class")}
+          </Button>
         </div>
         <CohortTable allTeachers={teachers} />
       </div>
@@ -33,6 +43,12 @@ const CreateCohort = () => {
           classes={classes}
           onClose={() => setAdding(false)}
           onCreated={() => queryClient.invalidateQueries({ queryKey: keys.cohorts })}
+        />
+      )}
+      {addingClass && (
+        <AddClassModal
+          onClose={() => setAddingClass(false)}
+          onCreated={() => queryClient.invalidateQueries({ queryKey: keys.classes })}
         />
       )}
     </>
