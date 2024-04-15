@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { file, futureDateTime, httpUrl, newPassword } from "./rules";
-import { questionSchema, resetPasswordSchema, signInSchema, studentAccountSchema } from "./schemas";
+import {
+  addClassSchema,
+  questionSchema,
+  resetPasswordSchema,
+  signInSchema,
+  studentAccountSchema,
+} from "./schemas";
 
 /** The first message zod gives for each path ("" for the whole object). */
 const messages = (schema, value) => {
@@ -131,5 +137,15 @@ describe("links, dates and files", () => {
     const big = new File([new Uint8Array(1024 * 1024 + 1)], "big.PDF");
     expect(messages(pdf, big)[""]).toBe("Document must be at most 1 MB");
     expect(pdf.parse(new File(["x"], "notes.pdf")).name).toBe("notes.pdf");
+  });
+});
+
+describe("class", () => {
+  it("needs a year of the second cycle and a specialty", () => {
+    expect(addClassSchema.safeParse({ className: "2CS", specialty: "ISI" }).success).toBe(true);
+    expect(messages(addClassSchema, { className: "1CP", specialty: "" })).toEqual({
+      className: "Choose the year",
+      specialty: "Specialty is required",
+    });
   });
 });

@@ -102,6 +102,16 @@ export const editModuleSchema = z.object({
   semester: z.union([z.literal(""), oneOf(SEMESTERS, "Choose the semester")]),
 });
 
+// --- classes (classValidator) ---
+
+/** The years a class can be in: the second cycle of the school. */
+export const CLASS_YEARS = ["2CS", "3CS"];
+
+export const addClassSchema = z.object({
+  className: oneOf(CLASS_YEARS, "Choose the year"),
+  specialty: requiredText("Specialty", 100),
+});
+
 // --- cohorts (cohortValidator) ---
 
 export const addCohortSchema = z.object({
