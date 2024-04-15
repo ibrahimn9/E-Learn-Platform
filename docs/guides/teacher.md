@@ -89,3 +89,12 @@ ones.
    changed later (**change**).
 
 ![Grading a student's work](../images/guide/teacher-grading.png)
+
+## The gradebook
+
+**Gradebook** shows every student of a module with their marks: one column
+per quiz and per assignment, and their average out of 20, which counts the
+quizzes taken and the assignments graded. **Download CSV** saves it for a
+spreadsheet.
+
+![The gradebook of a module](../images/guide/teacher-gradebook.png)
