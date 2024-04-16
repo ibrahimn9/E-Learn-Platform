@@ -32,6 +32,8 @@ home page of your role: the dashboard for administrators and teachers,
 your courses for students. You stay signed in on that browser for up to a
 week; **Log out**, in the menu under your name, ends the session.
 
+![The sign-in page](images/guide/sign-in.png)
+
 **Forgot your password?** Choose **Forgot password?** on the sign-in page
 and enter your email address. The email holds a link valid for 30 minutes;
 the new password signs you out of every other browser and device.
