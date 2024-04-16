@@ -4,7 +4,13 @@ E-Learn is the distance-learning platform of the school. Administrators
 set up the year (classes, groups, modules and accounts), teachers publish
 their courses, quizzes and assignments, and students follow them. This
 manual covers what every account shares; the guides of each role describe
-their own pages.
+their own pages:
+
+- [Student guide](guides/student.md): courses, quizzes and assignments;
+- [Teacher guide](guides/teacher.md): publishing, quizzes, grading and the
+  gradebook;
+- [Administrator guide](guides/admin.md): classes, cohorts, accounts and
+  modules.
 
 ## Your account
 
