@@ -78,3 +78,12 @@ those of the cohorts of its classes. The pencil changes these choices; the
 bin deletes the module with everything published in it.
 
 ![Adding a module](../images/guide/admin-add-module.png)
+
+## The activity log
+
+**Activity log** records every account, cohort, class and module an
+administrator created, changed or deleted: when, who, and what changed.
+Filter it by kind of record, action and dates, or search the text. Entries
+stay even when the record or the administrator is deleted.
+
+![The activity log](../images/guide/admin-activity-log.png)
