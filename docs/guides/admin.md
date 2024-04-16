@@ -21,3 +21,18 @@ everything teachers published. **Activity of the last weeks** draws the
 quizzes taken and the work handed in, week by week.
 
 ![The admin dashboard](../images/guide/admin-dashboard.png)
+
+## Classes and cohorts
+
+**Cohorts** lists the groups of every class with their teachers.
+
+- **Add class**: the year (2CS or 3CS) and the specialty.
+- **Add cohort**: the class, the group number and the teachers of the
+  group. A new cohort follows the modules already given to its class.
+
+The pencil changes a cohort's number and teachers, the bin deletes it: its
+students stay, without a group, until you move them.
+
+![The cohorts of the year](../images/guide/admin-cohorts.png)
+
+![Adding a class](../images/guide/admin-add-class.png)
