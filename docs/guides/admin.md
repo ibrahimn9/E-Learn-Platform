@@ -44,8 +44,9 @@ box. Accounts are created two ways:
 
 - **Add teacher** or **Add student**: the full name, the email address and,
   for a student, the class and group. Leave the password empty: the person
-  gets an email to choose their own, valid 72 hours. A password you type is
-  theirs at once, and you give it to them yourself.
+  gets an email to choose their own, valid 72 hours. With a password you
+  type, you give it to them yourself; their first sign-in sends them a link
+  to confirm their email address.
 - **Import CSV file**: many accounts at once, from a spreadsheet saved as
   CSV with a header line. Nothing is imported when a line is wrong: the
   message lists every wrong line, to fix and import again.
