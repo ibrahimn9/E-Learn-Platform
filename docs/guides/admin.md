@@ -63,3 +63,18 @@ The pencil of a student changes their name or email, or moves them to
 another group or class. The bin deletes an account: a deleted student's
 answers, results and work go with it; a deleted teacher's modules, quizzes
 and assignments stay.
+
+## Modules
+
+**Modules** lists the modules with their classes, editor and teachers.
+**Add module** asks for:
+
+- the name, a description and the semester;
+- the classes that take it: every cohort of those classes follows it;
+- the editor, the teacher in charge, and the other teachers.
+
+The editor and the teachers manage the module's content; its students are
+those of the cohorts of its classes. The pencil changes these choices; the
+bin deletes the module with everything published in it.
+
+![Adding a module](../images/guide/admin-add-module.png)
