@@ -58,6 +58,8 @@ Every page has the same frame:
   assignment in one of your modules, a grade. Open one to go to its page;
   **Mark all as read** clears the count.
 
+![The notifications of a student](images/guide/notifications.png)
+
 ## Your profile
 
 **My profile**, in the menu under your name, holds:
