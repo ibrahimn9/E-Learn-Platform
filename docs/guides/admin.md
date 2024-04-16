@@ -36,3 +36,30 @@ students stay, without a group, until you move them.
 ![The cohorts of the year](../images/guide/admin-cohorts.png)
 
 ![Adding a class](../images/guide/admin-add-class.png)
+
+## Accounts
+
+**Teachers** and **Students** list the accounts, with filters and a search
+box. Accounts are created two ways:
+
+- **Add teacher** or **Add student**: the full name, the email address and,
+  for a student, the class and group. Leave the password empty: the person
+  gets an email to choose their own, valid 72 hours. A password you type is
+  theirs at once, and you give it to them yourself.
+- **Import CSV file**: many accounts at once, from a spreadsheet saved as
+  CSV with a header line. Nothing is imported when a line is wrong: the
+  message lists every wrong line, to fix and import again.
+
+  | Accounts | Columns                                                                                |
+  | -------- | -------------------------------------------------------------------------------------- |
+  | Students | `fullName`, `email`, `class` (such as `2CS/ISI`), `groupNumber`, `password` (optional) |
+  | Teachers | `fullName`, `email`, `password` (optional)                                             |
+
+  Templates are in [`back-end/samples`](../../back-end/samples).
+
+![The student accounts](../images/guide/admin-students.png)
+
+The pencil of a student changes their name or email, or moves them to
+another group or class. The bin deletes an account: a deleted student's
+answers, results and work go with it; a deleted teacher's modules, quizzes
+and assignments stay.
