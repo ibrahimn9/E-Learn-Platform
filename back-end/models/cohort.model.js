@@ -56,9 +56,6 @@ class Cohort {
   static deleteById(id) {
     return db.execute("DELETE FROM cohorts WHERE id = ?", [id]);
   }
-  static findByClassId(id) {
-    return db.execute("SELECT id FROM cohorts WHERE class_id = ? ", [id]);
-  }
   static async getCohortIdByClassAndGroupNumber(classId, groupNumber) {
     return await db.execute(
       "SELECT id FROM cohorts WHERE class_id = ? AND group_number = ?",
