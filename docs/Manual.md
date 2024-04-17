@@ -74,6 +74,8 @@ Every page has the same frame:
   you by email.
 - **Appearance**: light, dark, or the same as the device.
 
+![The profile page](images/guide/profile.png)
+
 ## Something went wrong?
 
 - **The link of an email does not work** ("invalid or expired"): it was
