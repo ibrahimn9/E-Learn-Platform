@@ -20,13 +20,6 @@ class AssignmentResult {
     );
   }
 
-  static findById(id) {
-    return db.execute("SELECT * FROM assignment_results  WHERE id = ?", [id]);
-  }
-
-  static deleteById(id) {
-    return db.execute("DELETE FROM  assignment_results WHERE id = ?", [id]);
-  }
   static findByAssignmentId(id) {
     return db.execute(
       "SELECT ar.status, ar.grade, ar.feedback, ass.max_grade, ass.name,ass.description,ass.time_begin,ass.time_end,s.full_name FROM assignment_results AS ar LEFT JOIN users AS s ON s.id = ar.student_id LEFT JOIN assignments AS ass ON ar.assignment_id = ass.id  WHERE ar.assignment_id = ? ",
