@@ -32,9 +32,6 @@ class File {
 			[assignmentId, studentId]
 		);
 	}
-	static deleteById(id) {
-		return db.execute("DELETE FROM  files WHERE id = ?", [id]);
-	}
 }
 
 module.exports = File;
