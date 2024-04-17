@@ -70,7 +70,8 @@ maintainable, tested and deployable application.
 - The interface in English, French and Arabic (right to left), picked from
   the top bar, the landing or the sign-in page and remembered; dates,
   plurals and validation and server messages follow the chosen language.
-- A user manual, a developer guide and an index of the documentation in
+- A user manual, guides for students, teachers and administrators with
+  screenshots, a developer guide and an index of the documentation in
   [docs/](docs/README.md).
 - An [architecture document](docs/architecture.md): system and database
   diagrams, the session and email-link flows and the permissions of each role.
