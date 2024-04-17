@@ -114,11 +114,6 @@ class Module {
 			[cohorteId]
 		);
 	}
-	static getAll() {
-		return db.execute(`
-    SELECT * FROM modules
-    `);
-	}
 	static deleteById(id) {
 		return db.execute("DELETE FROM modules WHERE id = ?", [id]);
 	}
