@@ -14,9 +14,6 @@ class Class {
   static findById(id) {
     return db.execute("SELECT * FROM classes WHERE id = ?", [id]);
   }
-  static fetchById(id) {
-    return db.execute("SELECT * FROM classes WHERE id = ?", [id]);
-  }
   static findByName(name, specialty) {
     // a missing filter matches every class
     specialty = specialty || null;
