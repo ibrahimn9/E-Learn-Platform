@@ -13,13 +13,6 @@ class Option {
 		);
 	}
 
-	static findById(id) {
-		return db.execute("SELECT * FROM options  WHERE id = ?", [id]);
-	}
-
-	static deleteById(id) {
-		return db.execute("DELETE FROM  options WHERE id = ?", [id]);
-	}
 	static deleteByQuestionId(id, conn = db) {
 		return conn.execute("DELETE FROM options WHERE question_id = ?", [id]);
 	}
