@@ -25,6 +25,10 @@ class Assignment {
       ]
     );
   }
+  /**
+   * Assignments with their module and teacher, filtered by teacher and module (a missing filter
+   * matches all).
+   */
   static fetchAll(teacherId, moduleId) {
     teacherId = teacherId || null;
     moduleId = moduleId || null;
@@ -34,6 +38,7 @@ class Assignment {
     );
   }
 
+  /** Every assignment of a module. */
   static getAll(moduleId) {
     moduleId = moduleId || null;
     return db.execute("SELECT * FROM assignments WHERE module_id = ?", [
@@ -41,6 +46,7 @@ class Assignment {
     ]);
   }
 
+  /** One assignment with its module, its teacher and the id of its statement file. */
   static findById(id) {
     return db.execute(
       `SELECT ass.id, ass.name, ass.description, ass.time_begin, ass.time_end,
@@ -58,9 +64,11 @@ class Assignment {
     );
   }
 
+  /** Deletes an assignment; its submissions, files and grades go with it (foreign keys). */
   static deleteById(id) {
     return db.execute("DELETE FROM  assignments WHERE id = ?", [id]);
   }
+  /** Changes the fields given; a null or empty value keeps the stored one. */
   static updateAssignment(id, name, description, moduleId, endTime, maxGrade) {
     return db.execute(
       `UPDATE assignments
