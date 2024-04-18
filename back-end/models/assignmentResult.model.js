@@ -20,6 +20,7 @@ class AssignmentResult {
     );
   }
 
+  /** The grades of an assignment, with the student's name and the assignment's details. */
   static findByAssignmentId(id) {
     return db.execute(
       "SELECT ar.status, ar.grade, ar.feedback, ass.max_grade, ass.name,ass.description,ass.time_begin,ass.time_end,s.full_name FROM assignment_results AS ar LEFT JOIN users AS s ON s.id = ar.student_id LEFT JOIN assignments AS ass ON ar.assignment_id = ass.id  WHERE ar.assignment_id = ? ",
@@ -32,6 +33,7 @@ class AssignmentResult {
       assignmentId,
     ]);
   }
+  /** The grade of one student for an assignment: one row, or none yet. */
   static findByAssignmentAndStudent(assignmentId, studentId) {
     return db.execute(
       "SELECT * FROM assignment_results WHERE assignment_id = ? AND student_id = ?",
