@@ -13,17 +13,9 @@ class Result {
     );
   }
 
-  static findById(id) {
-    return db.execute("SELECT * FROM results  WHERE id = ?", [id]);
-  }
-
   /** A student's result for a quiz: [[row]] or [[]]. */
   static ofStudent(quizId, studentId) {
     return db.execute("SELECT score, created_at FROM results WHERE quiz_id = ? AND student_id = ?", [quizId, studentId]);
-  }
-
-  static deleteById(id) {
-    return db.execute("DELETE FROM  results WHERE id = ?", [id]);
   }
 
   /** Results of a quiz with the student details, in one query. */
