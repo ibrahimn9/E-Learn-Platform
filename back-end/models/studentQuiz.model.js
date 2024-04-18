@@ -16,14 +16,6 @@ class student_quizzes {
 		);
 	}
 
-	static findById(id) {
-		return db.execute("SELECT * FROM student_quizzes  WHERE id = ?", [id]);
-	}
-
-	static deleteById(id) {
-		return db.execute("DELETE FROM  student_quizzes WHERE id = ?", [id]);
-	}
-
 	/**
 	 * The quiz and this student's attempt, with the time rules evaluated by
 	 * the database clock (the same clock timeEnd was stored with).
