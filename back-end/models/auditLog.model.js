@@ -4,6 +4,7 @@ const { findPage } = require("../utils/listQuery");
 
 /** The audit log: one row per change an admin made. */
 class AuditLog {
+	/** Writes one entry; the summary is cut to the 500 characters of its column. */
 	static create({ actorId, actorName, action, entityType, entityId = null, summary, ip = null }) {
 		return db.execute(
 			`INSERT INTO audit_log (actor_id, actor_name, action, entity_type, entity_id, summary, ip)
