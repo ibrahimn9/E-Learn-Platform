@@ -12,6 +12,7 @@ class CohorteTeacherAssociation {
 			[this.teacherId, this.cohortId]
 		);
 	}
+	/** Removes every teacher from a cohort (before its new list is saved). */
 	static deleteByIdCohort(id, conn = db) {
 		return conn.execute(
 			"DELETE FROM cohort_teachers WHERE cohort_id = ?",
