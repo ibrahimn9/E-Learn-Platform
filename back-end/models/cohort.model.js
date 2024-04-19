@@ -12,15 +12,21 @@ class Cohort {
       [this.groupNumber, this.classId, this.createdBy]
     );
   }
+  /** One cohort as stored. */
   static findWithId(id) {
     return db.execute("SELECT * FROM cohorts WHERE id = ?", [id]);
   }
+  /** One cohort with its class, when the admin `adminId` created it. */
   static findById(id, adminId) {
     return db.execute(
       "SELECT cohorts.id , cohorts.group_number ,cohorts.created_by ,classes.name , classes.specialty FROM cohorts LEFT JOIN classes ON cohorts.class_id = classes.id WHERE cohorts.id = ? AND cohorts.created_by = ? ",
       [id, adminId]
     );
   }
+  /**
+   * Cohorts with their class, filtered by class, group number and creator (a missing filter matches
+   * all).
+   */
   static fetchAll(classId, groupNumber, createdBy) {
     // Check if classId is null or undefined, and set it to NULL if it is
     classId = classId || null;
@@ -32,6 +38,7 @@ class Cohort {
       [classId, classId, groupNumber, groupNumber, createdBy]
     );
   }
+  /** The ids of the teachers of a cohort. */
   static getTeachersFromCohortId(idCohort) {
     return db.execute(
       "SELECT teacher_id FROM  cohort_teachers WHERE (cohort_teachers.cohort_id = ?)",
@@ -53,15 +60,18 @@ class Cohort {
       [classId]
     );
   }
+  /** Deletes a cohort; its students stay, without a cohort. */
   static deleteById(id) {
     return db.execute("DELETE FROM cohorts WHERE id = ?", [id]);
   }
+  /** The cohort numbered `groupNumber` in a class: one row, or none. */
   static async getCohortIdByClassAndGroupNumber(classId, groupNumber) {
     return await db.execute(
       "SELECT id FROM cohorts WHERE class_id = ? AND group_number = ?",
       [classId, groupNumber]
     );
   }
+  /** Renumbers a cohort. */
   static updateGroupNumber(cohortId, newGroupNumber, conn = db) {
     return conn.execute(
       "UPDATE cohorts SET group_number = ? WHERE id = ?",
