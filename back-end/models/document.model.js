@@ -20,6 +20,7 @@ class Document {
     if (!chapterIds.length) return Promise.resolve([[]]);
     return db.query("SELECT * FROM documents WHERE chapter_id IN (?) ORDER BY id", [chapterIds]);
   }
+  /** Deletes a document record; the caller removes its file. */
   static deleteById(idDocument) {
     return db.execute("DELETE FROM documents where id=?", [idDocument]);
   }
