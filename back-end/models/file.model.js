@@ -21,6 +21,7 @@ class File {
 		);
 	}
 
+	/** One attached file: an assignment statement or a student's work. */
 	static findById(id) {
 		return db.execute("SELECT * FROM files  WHERE id = ?", [id]);
 	}
