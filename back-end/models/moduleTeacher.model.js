@@ -10,6 +10,7 @@ class ModuleTeacherAssociation {
       [this.teacherId, this.moduleId]
     );
   }
+  /** Removes every teacher from a module (before its new list is saved). */
   static deleteTeachers(id, conn = db) {
     return conn.execute(
       "DELETE FROM module_teachers WHERE module_id = ?",
