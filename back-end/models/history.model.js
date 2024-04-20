@@ -2,6 +2,7 @@ const db = require("../config/database");
 
 /** What a student handed in: quiz results and submitted work, with their marks. */
 class History {
+	/** The quizzes a student took, with their score, the quiz's total and the module. */
 	static quizResults(studentId) {
 		return db.execute(
 			`SELECT q.id, q.quiz_name AS name, q.module_id, m.name AS module_name,
@@ -15,6 +16,7 @@ class History {
 		);
 	}
 
+	/** The work a student handed in, with the grade and feedback when there is one. */
 	static submissions(studentId) {
 		return db.execute(
 			`SELECT a.id, a.name, a.module_id, m.name AS module_name, s.updated_at AS date,
