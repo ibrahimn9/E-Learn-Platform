@@ -53,6 +53,7 @@ class Mooc {
 			options
 		);
 	}
+	/** One video with its module and the module's editor. */
 	static findById(id) {
 		return db.execute(
 			`${SELECT_MOOC} WHERE moocs.id = ?`,
@@ -69,6 +70,7 @@ class Mooc {
 		);
 	}
 
+	/** Changes the title and description given; a missing value keeps the stored one. */
 	static updateMooc(title, description, id) {
 		description = description || null;
 		title = title || null;
@@ -93,6 +95,7 @@ class Mooc {
 		return db.execute("SELECT id, link FROM moocs WHERE status = 'processing' ORDER BY id");
 	}
 
+	/** Marks a video whose processing failed, with the reason cut to 255 characters. */
 	static markFailed(id, reason) {
 		return db.execute(
 			"UPDATE moocs SET status = 'failed', processing_error = ? WHERE id = ?",
@@ -100,6 +103,7 @@ class Mooc {
 		);
 	}
 
+	/** Deletes a video record; the caller removes its files. */
 	static deleteById(id) {
 		return db.execute("DELETE FROM  moocs WHERE id = ?", [id]);
 	}
