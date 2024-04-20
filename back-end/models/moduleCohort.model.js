@@ -11,6 +11,7 @@ class ModuleCohorteAssociation {
 			[this.moduleId, this.cohortId]
 		);
 	}
+	/** The ids of every student of a module: those of the cohorts that follow it. */
 	static getStudentIds(moduleId) {
 		return db.execute(
 			"SELECT sp.user_id AS id FROM module_cohorts AS mc JOIN student_profiles AS sp ON sp.cohort_id = mc.cohort_id WHERE mc.module_id = ?",
