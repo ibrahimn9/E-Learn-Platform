@@ -62,10 +62,10 @@ class Submission {
       [studentId, assignmentId]
     );
   }
-  static findByStudentIdAndAssignmentId(id1, id2) {
+  static findByStudentIdAndAssignmentId(assignmentId, studentId) {
     return db.execute(
-      "SELECT * FROM submissions AS s WHERE s.student_id = ? And s.assignment_id = ?",
-      [id2, id1]
+      "SELECT * FROM submissions AS s WHERE s.student_id = ? AND s.assignment_id = ?",
+      [studentId, assignmentId]
     );
   }
 }
