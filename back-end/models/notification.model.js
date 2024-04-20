@@ -14,6 +14,10 @@ class Notification {
 		]);
 	}
 
+	/**
+	 * A user's latest notifications, newest first, at most `limit`; only the unread ones with
+	 * `unreadOnly`.
+	 */
 	static listForUser(userId, { limit, unreadOnly }) {
 		return db.query(
 			`SELECT id, type, title, body, link, read_at, created_at
@@ -25,6 +29,7 @@ class Notification {
 		);
 	}
 
+	/** How many of a user's notifications are unread, as a number. */
 	static async unreadCount(userId) {
 		const [[row]] = await db.execute(
 			"SELECT COUNT(*) AS unread FROM notifications WHERE user_id = ? AND read_at IS NULL",
@@ -41,6 +46,7 @@ class Notification {
 		);
 	}
 
+	/** Marks every unread notification of a user as read now. */
 	static markAllRead(userId) {
 		return db.execute("UPDATE notifications SET read_at = NOW() WHERE user_id = ? AND read_at IS NULL", [userId]);
 	}
