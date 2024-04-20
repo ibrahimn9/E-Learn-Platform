@@ -13,6 +13,7 @@ class Option {
 		);
 	}
 
+	/** Deletes the options of a question (before its new list is saved). */
 	static deleteByQuestionId(id, conn = db) {
 		return conn.execute("DELETE FROM options WHERE question_id = ?", [id]);
 	}
