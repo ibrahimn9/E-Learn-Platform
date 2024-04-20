@@ -28,6 +28,7 @@ class Module {
 		);
 	}
 
+	/** The ids of the teachers of a module. */
 	static getTeachersFromModuleId(moduleId) {
 		return db.execute(
 			"SELECT teacher_id FROM  module_teachers WHERE (module_teachers.module_id = ?)",
@@ -98,6 +99,7 @@ class Module {
 		);
 		return { ...page, rows: page.rows.map(withClassIds) };
 	}
+	/** One module with the ids of its classes. */
 	static async findById(id) {
 		const [rows] = await db.execute(
 			`${MODULE_WITH_CLASSES} WHERE m.id = ? GROUP BY m.id`,
@@ -105,6 +107,7 @@ class Module {
 		);
 		return [rows.map(withClassIds)];
 	}
+	/** The modules a cohort follows. */
 	static getModulesByCohortId(cohorteId) {
 		return db.execute(
 			`SELECT modules.*
@@ -114,10 +117,14 @@ class Module {
 			[cohorteId]
 		);
 	}
+	/** Deletes a module with everything published in it (foreign keys). */
 	static deleteById(id) {
 		return db.execute("DELETE FROM modules WHERE id = ?", [id]);
 	}
 
+	/**
+	 * Changes the name, description, semester and editor given; a missing value keeps the stored one.
+	 */
 	static updateEditor(name, description, semester, editorId, id, conn = db) {
 		name = name || null;
 		description = description || null;
@@ -143,6 +150,7 @@ WHERE id = ?;`,
 			]
 		);
 	}
+	/** The modules of a student: those followed by their cohort. */
 	static getModulesByStudentId(idStudent) {
 		return db.execute(
 			`SELECT DISTINCT modules.*
@@ -154,6 +162,7 @@ WHERE id = ?;`,
 			[idStudent]
 		);
 	}
+	/** The cohorts of a class that takes the module: they follow it once it is created. */
 	static fetchCohortsByClassIdAndModuleId(moduleId, classId, conn = db) {
 		return conn.execute(
 			"SELECT cohorts.id FROM modules LEFT JOIN class_modules ON modules.id = class_modules.module_id LEFT JOIN cohorts ON class_modules.class_id = cohorts.class_id WHERE modules.id = ? AND  class_modules.class_id = ? ",
