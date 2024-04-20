@@ -28,6 +28,7 @@ class Gradebook {
 		);
 	}
 
+	/** The assignments of a module, by deadline (those without one last). */
 	static assignments(moduleId) {
 		return db.execute(
 			`SELECT a.id, a.name, a.time_end, a.max_grade
@@ -38,6 +39,7 @@ class Gradebook {
 		);
 	}
 
+	/** Every student's score in every quiz of a module. */
 	static quizResults(moduleId) {
 		return db.execute(
 			`SELECT r.quiz_id, r.student_id, r.score
@@ -48,6 +50,7 @@ class Gradebook {
 		);
 	}
 
+	/** Every grade (or older free-text evaluation) given in the module's assignments. */
 	static assignmentResults(moduleId) {
 		return db.execute(
 			`SELECT ar.assignment_id, ar.student_id, ar.grade, ar.status
