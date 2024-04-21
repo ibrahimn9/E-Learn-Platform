@@ -70,6 +70,7 @@ class Quiz {
 			[studentId]
 		);
 	}
+	/** One quiz as stored. */
 	static findById(id) {
 		return db.execute("SELECT * FROM quizzes  WHERE id = ?", [id]);
 	}
@@ -100,6 +101,7 @@ class Quiz {
 			[minutes, id]
 		);
 	}
+	/** The quizzes of a module, newest first. */
 	static findByIdModule(id) {
 		return db.execute(
 			"SELECT * FROM quizzes WHERE module_id = ? ORDER BY time_begin DESC",
@@ -119,6 +121,7 @@ class Quiz {
 			[studentId, moduleId]
 		);
 	}
+	/** The quizzes a teacher created, newest first. */
 	static findByIdTeacher(id) {
 		return db.execute(
 			"SELECT * FROM quizzes WHERE teacher_id = ? ORDER BY time_begin DESC",
@@ -141,9 +144,11 @@ class Quiz {
 			[studentId, quizId]
 		);
 	}
+	/** Deletes a quiz with its questions, attempts and results. */
 	static deleteById(id) {
 		return db.execute("DELETE FROM  quizzes WHERE id = ?", [id]);
 	}
+	/** The points of a quiz: the sum of its questions' points (null without questions). */
 	static getScoreTotal(id) {
 		return db.execute(
 			"SELECT sum(qu.note) AS score_total FROM quizzes AS q LEFT JOIN questions AS qu ON q.id = qu.quiz_id WHERE q.id = ?",
