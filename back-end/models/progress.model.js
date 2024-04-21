@@ -22,6 +22,7 @@ class Progress {
 		);
 	}
 
+	/** Marks a document as not finished for a student. */
 	static unmarkDocument(studentId, documentId) {
 		return db.execute(
 			"DELETE FROM document_progress WHERE student_id = ? AND document_id = ?",
