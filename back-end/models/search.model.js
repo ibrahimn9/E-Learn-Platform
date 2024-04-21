@@ -26,6 +26,9 @@ const moduleScope = (column, user, role) => {
  * matches come before those matching only in their description.
  */
 class Search {
+	/**
+	 * Modules whose name or description contains the pattern, within `scope`, the name matches first.
+	 */
 	static modules(pattern, scope, limit) {
 		const [condition, params] = scope("m.id");
 		return db.query(
@@ -38,6 +41,7 @@ class Search {
 		);
 	}
 
+	/** Documents whose title, description or chapter title contains the pattern, within `scope`. */
 	static documents(pattern, scope, limit) {
 		const [condition, params] = scope("c.module_id");
 		return db.query(
