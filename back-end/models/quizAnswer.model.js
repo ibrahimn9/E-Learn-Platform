@@ -25,6 +25,7 @@ class QuizAnswer {
 		);
 	}
 
+	/** The answers a student gave in a quiz, with whether each was right and its points. */
 	static ofStudent(quizId, studentId) {
 		return db.execute(
 			"SELECT question_id, option_ids, answer_text, is_correct, points FROM quiz_answers WHERE quiz_id = ? AND student_id = ?",
