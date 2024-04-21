@@ -14,19 +14,23 @@ class Question {
 		);
 	}
 
+	/** One question as stored. */
 	static findById(id) {
 		return db.execute("SELECT * FROM questions  WHERE id = ?", [id]);
 	}
 
+	/** Deletes a question with its options and the answers given to it. */
 	static deleteById(id) {
 		return db.execute("DELETE FROM  questions WHERE id = ?", [id]);
 	}
+	/** The questions of a quiz in the order they were added. */
 	static findQuestionsByQuiz(id) {
 		return db.execute(
 			"SELECT question_text, note, type, id FROM questions WHERE quiz_id = ? ORDER BY id",
 			[id]
 		);
 	}
+	/** The id, points and kind of each question of a quiz: what scoring needs. */
 	static getQuestionsIdsAndNote(id) {
 		return db.execute("SELECT id, note, type FROM questions WHERE quiz_id = ? ORDER BY id", [id]);
 	}
