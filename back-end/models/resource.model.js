@@ -22,6 +22,10 @@ class Resource {
       [this.description, this.type, this.link, this.moduleId]
     );
   }
+  /**
+   * Resources, newest first, filtered by type and by text in the description (a missing filter
+   * matches all).
+   */
   static fetchAll(description, type) {
     description = containsPattern(description);
     type = type || null;
@@ -32,9 +36,11 @@ class Resource {
       [type, type, description, description]
     );
   }
+  /** One resource with its module. */
   static findById(id) {
     return db.execute(`${SELECT_RESOURCE} WHERE r.id = ?`, [id]);
   }
+  /** Changes the description and link given; a missing value keeps the stored one. */
   static updateResource(description, link, id) {
     description = description || null;
     link = link || null;
@@ -43,9 +49,11 @@ class Resource {
       [description, link, id]
     );
   }
+  /** Deletes a resource. */
   static deleteById(id) {
     return db.execute("DELETE FROM resources WHERE id = ?", [id]);
   }
+  /** The resources of a module, newest first. */
   static findByModuleId(id) {
     return db.execute(`${SELECT_RESOURCE} WHERE r.module_id = ? ORDER BY r.id DESC`, [id]);
   }
