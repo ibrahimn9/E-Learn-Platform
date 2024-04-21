@@ -27,6 +27,7 @@ class Student {
     );
   }
 
+  /** Deletes a student account; their answers, results and work go with it. */
   static removeById(id) {
     return User.removeById(id, "student");
   }
