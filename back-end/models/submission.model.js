@@ -62,6 +62,7 @@ class Submission {
       [studentId, assignmentId]
     );
   }
+  /** A student's submission for an assignment: one row, or none. Takes the assignment first. */
   static findByStudentIdAndAssignmentId(assignmentId, studentId) {
     return db.execute(
       "SELECT * FROM submissions AS s WHERE s.student_id = ? AND s.assignment_id = ?",
