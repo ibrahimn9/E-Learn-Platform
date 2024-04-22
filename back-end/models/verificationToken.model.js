@@ -17,9 +17,11 @@ class VerificationToken {
 			[this.userId, this.token, this.purpose, this.expiresAt]
 		);
 	}
+	/** Deletes one token: a link that was used. */
 	static deleteById(id, conn = db) {
 		return conn.execute(`DELETE FROM verification_tokens WHERE id = ?`, [id]);
 	}
+	/** Deletes a user's tokens of one purpose, so older links stop working. */
 	static deleteAll(userId, purpose, conn = db) {
 		return conn.execute(
 			`DELETE FROM verification_tokens WHERE user_id = ? AND purpose = ?`,
