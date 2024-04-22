@@ -21,6 +21,7 @@ const findCohort = async (classId, groupNumber) => {
 	return cohort.id;
 };
 
+/** Throws a 409 when another account already uses this email. */
 const assertEmailFree = async (email) => {
 	if (await User.emailTaken(email)) {
 		throw new ApiError("An account with this email already exists", 409);
@@ -63,11 +64,16 @@ const createAccount = async (role, { fullName, email, password, cohortId }, admi
 	return { id, invited };
 };
 
+/**
+ * Creates a student account in the cohort of the given class and group, recorded as created by the
+ * admin.
+ */
 const createStudent = async ({ fullName, email, password, classId, groupNumber }, adminId) => {
 	const cohortId = await findCohort(classId, groupNumber);
 	return createAccount("student", { fullName, email, password, cohortId }, adminId);
 };
 
+/** Creates a teacher account, recorded as created by the admin. */
 const createTeacher = ({ fullName, email, password }, adminId) =>
 	createAccount("teacher", { fullName, email, password }, adminId);
 
@@ -148,16 +154,19 @@ const updateStudent = async (id, { fullName, email, groupNumber, classId }) => {
 	});
 };
 
+/** Deletes a student account. 404 when there is no such student. */
 const removeStudent = async (id) => {
 	const [result] = await Student.removeById(id);
 	if (result.affectedRows === 0) throw new ApiError("Student not found", 404);
 };
 
+/** Deletes a teacher account. 404 when there is no such teacher. */
 const removeTeacher = async (id) => {
 	const [result] = await Teacher.removeById(id);
 	if (result.affectedRows === 0) throw new ApiError("Teacher not found", 404);
 };
 
+/** Deletes every student of a class. 404 when the class has none. */
 const removeStudentsOfClass = async (classId) => {
 	const [result] = await Student.removeByClassId(classId);
 	if (result.affectedRows === 0) {
