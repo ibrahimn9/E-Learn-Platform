@@ -22,6 +22,7 @@ class Teacher {
     );
   }
 
+  /** One teacher account, without its password. */
   static findById(id) {
     return db.execute(
       "SELECT id, full_name, email, is_verified, created_by FROM users WHERE id = ? AND role = 'teacher'",
@@ -36,6 +37,7 @@ class Teacher {
     return new Set(rows.map((row) => row.id));
   }
 
+  /** Deletes a teacher account; what they created stays, without its author. */
   static removeById(id) {
     return User.removeById(id, "teacher");
   }
