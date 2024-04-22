@@ -21,6 +21,7 @@ const futureDate = (value) => {
 	return date;
 };
 
+/** The assignment with this id. 404 when there is none. */
 const getAssignment = async (id) => {
 	const [[assignment]] = await Assignment.findById(id);
 	if (!assignment) throw new ApiError(`No assignment for this id ${id}`, 404);
@@ -85,6 +86,7 @@ const listAssignments = async ({ teacherId, moduleId }, user, role) => {
 	return rows;
 };
 
+/** The assignments of a module. */
 const assignmentsOfModule = async (moduleId) => {
 	const [rows] = await Assignment.getAll(moduleId);
 	return rows;
@@ -140,6 +142,7 @@ const submitWork = async (assignmentId, studentId, file) => {
 	return { replaced: Boolean(existing) };
 };
 
+/** Every submission a student handed in. */
 const submissionsOfStudent = async (studentId) => {
 	const [rows] = await Submission.findByStudentId(studentId);
 	return rows;
@@ -185,6 +188,7 @@ const evaluate = async (assignmentId, { studentId, grade, feedback, status }, gr
 	return { created: existing.length === 0 };
 };
 
+/** The grades given for an assignment. */
 const evaluationsOfAssignment = async (assignmentId) => {
 	const [rows] = await AssignmentResult.findByAssignmentId(assignmentId);
 	return rows;
