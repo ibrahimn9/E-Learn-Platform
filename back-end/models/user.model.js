@@ -129,11 +129,13 @@ class User {
     return new Set(rows.map((row) => row.email.toLowerCase()));
   }
 
+  /** Whether an account, of any role, already uses this email address. */
   static async emailTaken(email) {
     const [rows] = await db.execute("SELECT 1 FROM users WHERE email = ? LIMIT 1", [email]);
     return rows.length > 0;
   }
 
+  /** Marks the email address of an account as confirmed, or not. */
   static setVerified(id, isVerified, conn = db) {
     return conn.execute("UPDATE users SET is_verified = ? WHERE id = ?", [isVerified, id]);
   }
@@ -143,18 +145,22 @@ class User {
     return db.execute("UPDATE users SET full_name = ? WHERE id = ?", [fullName, id]);
   }
 
+  /** Whether the account also gets its notifications by email. */
   static setEmailNotifications(id, enabled) {
     return db.execute("UPDATE users SET email_notifications = ? WHERE id = ?", [enabled ? 1 : 0, id]);
   }
 
+  /** Stores the path of the profile picture, or null to use the initials. */
   static setAvatar(id, avatar) {
     return db.execute("UPDATE users SET avatar = ? WHERE id = ?", [avatar, id]);
   }
 
+  /** The bcrypt hash of an account's password, to check the current one. */
   static findPasswordHash(id) {
     return db.execute("SELECT password FROM users WHERE id = ?", [id]);
   }
 
+  /** Stores a new bcrypt hash; the caller ends the other sessions. */
   static setPasswordHash(id, passwordHash, conn = db) {
     return conn.execute("UPDATE users SET password = ? WHERE id = ?", [passwordHash, id]);
   }
