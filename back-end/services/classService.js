@@ -2,6 +2,7 @@
 const Class = require("../models/class.model");
 const ApiError = require("../utils/ApiError");
 
+/** The class with this id. 404 when there is none. */
 const getClass = async (id) => {
 	const [[found]] = await Class.findById(id);
 	if (!found) throw new ApiError(`No class for this id ${id}`, 404);
@@ -29,11 +30,13 @@ const createClass = async ({ className, specialty }) => {
 	}
 };
 
+/** Renames the specialty of a class. 404 when the class does not exist. */
 const updateSpecialty = async (id, specialty) => {
 	await getClass(id);
 	await Class.updateSpecialty(specialty, id);
 };
 
+/** Deletes a class. 404 when it does not exist. */
 const deleteClass = async (id) => {
 	await getClass(id);
 	await Class.deleteById(id);
