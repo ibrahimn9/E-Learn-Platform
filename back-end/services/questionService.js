@@ -43,6 +43,9 @@ const insertQuestion = async (conn, quizId, { text, note, type = DEFAULT_TYPE, o
 	}
 };
 
+/**
+ * Adds a question and its options to a quiz in one transaction. 404 when the quiz does not exist.
+ */
 const addQuestion = async (quizId, { questionText, note, type = DEFAULT_TYPE, options }) => {
 	await getQuiz(quizId);
 	await withTransaction((conn) =>
@@ -61,6 +64,7 @@ const addQuestions = async (quizId, { questions, options = [] }) => {
 	});
 };
 
+/** The question with this id. 404 when there is none. */
 const getQuestion = async (id) => {
 	const [[question]] = await Question.findById(id);
 	if (!question) throw new ApiError(`No question for this id ${id}`, 404);
