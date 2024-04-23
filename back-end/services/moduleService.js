@@ -34,6 +34,7 @@ const attachContent = async (modules) => {
 	return modules;
 };
 
+/** The teacher with this id. 400 when there is none. */
 const findTeacher = async (id) => {
 	const [[teacher]] = await Teacher.findById(id);
 	if (!teacher) throw new ApiError(`there is no teacher with this id ${id}`, 400);
@@ -60,6 +61,7 @@ const listModules = async ({ className, specialty, name, editor, semester }, lis
 	return { rows: await attachTeacherIds(rows), meta };
 };
 
+/** The module with this id and the ids of its teachers in `teachers`. 404 when there is none. */
 const getModule = async (id) => {
 	const [[module]] = await Module.findById(id);
 	if (!module) throw new ApiError(`No module for this id ${id}`, 404);
@@ -129,6 +131,7 @@ const modulesOfTeacher = async (teacherId) => {
 	return attachContent(modules);
 };
 
+/** The modules a student follows through their cohort. */
 const modulesOfStudent = async (studentId) => {
 	const [modules] = await Module.getModulesByStudentId(studentId);
 	return modules;
