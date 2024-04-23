@@ -66,6 +66,7 @@ const setAvatar = async (userId, file) => {
 	return publicAccount(userId);
 };
 
+/** Clears the avatar of a user, deletes its file and returns the updated account. */
 const removeAvatar = async (userId) => {
 	const before = await User.findById(userId);
 	await User.setAvatar(userId, null);
