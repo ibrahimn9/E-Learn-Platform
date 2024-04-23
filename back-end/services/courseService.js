@@ -7,6 +7,7 @@ const groupBy = require("../utils/groupBy");
 const ApiError = require("../utils/ApiError");
 const { deleteWithFiles } = require("../utils/storedFiles");
 
+/** Adds a chapter to a module. */
 const createChapter = async (moduleId, { title, description }) => {
 	await new Chapter(title, description, moduleId).save();
 };
@@ -30,6 +31,7 @@ const addDocument = async (chapterId, { title, description, type }, file) => {
 	await new Document(title, description, type, `/uploads/${file.filename}`, chapterId).save();
 };
 
+/** Deletes a document and its stored files. */
 const deleteDocument = (documentId) =>
 	deleteWithFiles("document", documentId, () => Document.deleteById(documentId));
 
@@ -39,6 +41,7 @@ const finishedDocuments = async (studentId, moduleId) => {
 	return rows.map((row) => row.documentId);
 };
 
+/** Marks a document as finished for a student, or clears the mark when `finished` is false. */
 const setDocumentFinished = (studentId, documentId, finished) =>
 	finished ? Progress.markDocument(studentId, documentId) : Progress.unmarkDocument(studentId, documentId);
 
