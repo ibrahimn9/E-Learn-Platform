@@ -31,6 +31,7 @@ const listCohorts = async ({ className, specialty, groupNumber }, adminId) => {
 	return cohorts;
 };
 
+/** A cohort of the admin with the ids of its teachers in `teachers`. 404 when there is none. */
 const getCohort = async (id, adminId) => {
 	const [[cohort]] = await Cohort.findById(id, adminId);
 	if (!cohort) throw new ApiError("Cohort not found", 404);
