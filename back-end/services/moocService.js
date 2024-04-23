@@ -5,6 +5,7 @@ const { enqueue } = require("../jobs/queue");
 const { deleteWithFiles } = require("../utils/storedFiles");
 const { assertModuleAccess } = require("./accessService");
 
+/** The MOOC with this id. 404 when there is none. */
 const getMooc = async (id) => {
 	const [[mooc]] = await Mooc.findById(id);
 	if (!mooc) throw new ApiError(`No mooc for this id ${id}`, 404);
@@ -41,6 +42,7 @@ const moocsOfModule = async (moduleId, role) => {
 	return rows;
 };
 
+/** Changes the title and description of a MOOC. 404 when it does not exist. */
 const updateMooc = async (id, { title, description }) => {
 	await getMooc(id);
 	await Mooc.updateMooc(title, description, id);
