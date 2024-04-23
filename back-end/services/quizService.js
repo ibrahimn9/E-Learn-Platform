@@ -9,6 +9,7 @@ const withTransaction = require("../utils/transaction");
 const { checkQuizTiming, parseDuration, MAX_DURATION_MINUTES } = require("../utils/quizTiming");
 const notifications = require("./notificationService");
 
+/** The quiz with this id. 404 when there is none. */
 const getQuiz = async (id) => {
 	const [[quiz]] = await Quiz.findById(id);
 	if (!quiz) throw new ApiError(`No quiz for this id ${id}`, 404);
@@ -106,6 +107,7 @@ const quizzesOfModule = async (moduleId, user, role) => {
 	return rows;
 };
 
+/** The quizzes a teacher created. 404 when the teacher does not exist. */
 const quizzesOfTeacher = async (teacherId) => {
 	const [[teacher]] = await Teacher.findById(teacherId);
 	if (!teacher) throw new ApiError("There is no teacher for this id", 404);
