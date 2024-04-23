@@ -18,6 +18,9 @@ const MAX_LIST = 50;
 /** The job queue, loaded on first use (it requires this service's callers). */
 const enqueue = (name, data) => require("../jobs/queue").enqueue(name, data);
 
+/**
+ * A deadline as it reads in a notification ("Mon 4 Mar, 23:59 UTC"), or null when there is none.
+ */
 const deadlineText = (date) =>
 	date
 		? new Date(date).toLocaleString("en-GB", {
@@ -52,11 +55,13 @@ const safely =
 		}
 	};
 
+/** The name of a module, or "your module" when it no longer exists. */
 const moduleName = async (moduleId) => {
 	const [[module]] = await Module.findById(moduleId);
 	return module ? module.name : "your module";
 };
 
+/** The ids of the students of every cohort that follows the module. */
 const studentsOf = async (moduleId) => {
 	const [rows] = await ModuleCohort.getStudentIds(moduleId);
 	return rows.map((row) => row.id);
@@ -97,6 +102,10 @@ const workGraded = safely("grade", async ({ studentId, assignment, grade, feedba
 	});
 });
 
+/**
+ * The latest notifications of a user (20 by default, at most MAX_LIST; only the unread ones on
+ * request) with their unread count.
+ */
 const list = async (userId, { limit = 20, unreadOnly = false } = {}) => {
 	const [rows] = await Notification.listForUser(userId, {
 		limit: Math.min(Math.max(Number(limit) || 20, 1), MAX_LIST),
@@ -105,12 +114,17 @@ const list = async (userId, { limit = 20, unreadOnly = false } = {}) => {
 	return { notifications: rows, unread: await Notification.unreadCount(userId) };
 };
 
+/**
+ * Marks one notification of the user as read and returns the new unread count. 404 when it is not
+ * theirs.
+ */
 const markRead = async (userId, id) => {
 	const [{ affectedRows }] = await Notification.markRead(userId, id);
 	if (!affectedRows) throw new ApiError(`No notification for this id ${id}`, 404);
 	return { unread: await Notification.unreadCount(userId) };
 };
 
+/** Marks every notification of the user as read. */
 const markAllRead = async (userId) => {
 	await Notification.markAllRead(userId);
 	return { unread: 0 };
