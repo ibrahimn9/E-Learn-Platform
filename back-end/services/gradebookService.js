@@ -10,6 +10,7 @@ const { toCsv } = require("../utils/csv");
 /** Averages are given on this scale, the one of the school's report cards. */
 const AVERAGE_SCALE = 20;
 
+/** Rounds a number to two decimals. */
 const round2 = (value) => Math.round(value * 100) / 100;
 
 /**
