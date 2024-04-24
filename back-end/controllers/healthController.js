@@ -4,7 +4,7 @@ const { pingDatabase } = require("../utils/dbReady");
  * @desc    Liveness / readiness check for load balancers and monitoring
  * @route   /api/v1/health
  * @method  GET
- * @access  Public
+ * @access  public
 ------------------------------------------------*/
 const health = async (req, res) => {
   const dbUp = await pingDatabase();
