@@ -12,6 +12,10 @@ const ApiError = require("../utils/ApiError");
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
+/**
+ * Rejects a state-changing request from an origin not allowed, or without X-Requested-With, with a
+ * 403.
+ */
 const csrfProtection = (req, res, next) => {
 	if (SAFE_METHODS.has(req.method)) return next();
 
