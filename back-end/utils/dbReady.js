@@ -1,6 +1,7 @@
 const pool = require("../config/database");
 const logger = require("./logger");
 
+/** Resolves after `ms` milliseconds. */
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Resolve true if the database answers a trivial query. */
