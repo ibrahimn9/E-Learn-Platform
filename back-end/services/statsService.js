@@ -36,6 +36,10 @@ const weeklyActivity = (rows, now = new Date(), weeks = ACTIVITY_WEEKS) => {
 	return buckets;
 };
 
+/**
+ * The figures of the admin dashboard: the totals, the students of each class and the daily activity
+ * of the last ACTIVITY_WEEKS weeks.
+ */
 const adminDashboard = async (now = new Date()) => {
 	const since = weekStart(new Date(now.getTime() - (ACTIVITY_WEEKS - 1) * 7 * DAY_MS));
 	const [counts, [classes], [activity]] = await Promise.all([
@@ -77,6 +81,7 @@ const adminDashboard = async (now = new Date()) => {
 	};
 };
 
+/** `part` as a rounded percentage of `whole`, or null when `whole` is 0. */
 const percent = (part, whole) => (whole > 0 ? Math.round((part * 100) / whole) : null);
 
 /**
