@@ -18,6 +18,10 @@ const FILE_TYPES = {
 	image: [".png", ".jpg", ".jpeg", ".webp"],
 };
 
+/**
+ * Multer storage that writes uploads to `directory` under a fresh random name, keeping only the
+ * lower-cased extension.
+ */
 const diskStorage = (directory, prefix = "") =>
 	multer.diskStorage({
 		destination: (req, file, callback) => callback(null, directory),
