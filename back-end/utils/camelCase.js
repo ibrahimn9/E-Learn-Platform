@@ -5,6 +5,7 @@
 const camelKey = (key) =>
   key.includes("_") ? key.replace(/_+([a-z0-9])/g, (match, char) => char.toUpperCase()) : key;
 
+/** A copy of a row with every column name in camelCase. */
 const camelizeRow = (row) => {
   const out = {};
   for (const key of Object.keys(row)) out[camelKey(key)] = row[key];
