@@ -24,6 +24,10 @@ const QUERIES = {
   ],
 };
 
+/**
+ * The distinct file URLs of a record of this kind (document, chapter, mooc, assignment or module)
+ * and of the rows deleted with it.
+ */
 const storedFilesOf = async (kind, id) => {
   const urls = new Set();
   for (const sql of QUERIES[kind]) {
