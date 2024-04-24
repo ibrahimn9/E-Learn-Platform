@@ -3,6 +3,10 @@ const config = require("../config/index");
 
 const COOKIE_NAME = "access_token";
 
+/**
+ * The cookie options shared by setting and clearing the session cookie, so the browser matches
+ * them.
+ */
 const baseOptions = () => ({
 	httpOnly: true, // not readable from JavaScript (XSS cannot steal it)
 	secure: config.isProduction, // HTTPS only in production
@@ -20,6 +24,7 @@ const setAuthCookie = (res, token) => {
 	return res;
 };
 
+/** Removes the session cookie. */
 const clearAuthCookie = (res) => {
 	res.clearCookie(COOKIE_NAME, baseOptions());
 	return res;
