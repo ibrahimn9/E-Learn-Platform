@@ -1,12 +1,14 @@
 const { rateLimit } = require("express-rate-limit");
 const config = require("../config/index");
 
+/** Answers a request over the limit with the API's JSON error body. */
 const handler = (req, res, next, options) =>
 	res.status(options.statusCode).json({
 		status: "failed",
 		message: "Too many attempts, please try again later",
 	});
 
+/** A limiter allowing `max` requests per IP in a window of `windowMinutes`; off in tests. */
 const create = (max, windowMinutes) =>
 	rateLimit({
 		windowMs: windowMinutes * 60 * 1000,
