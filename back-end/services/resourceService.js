@@ -2,6 +2,7 @@
 const Resource = require("../models/resource.model");
 const ApiError = require("../utils/ApiError");
 
+/** The resource with this id. 404 when there is none. */
 const getResource = async (id) => {
 	const [[resource]] = await Resource.findById(id);
 	if (!resource) throw new ApiError(`No resource for this id ${id}`, 404);
@@ -23,16 +24,19 @@ const listResources = async ({ description, type }) => {
 	return rows;
 };
 
+/** The resources of a module. */
 const resourcesOfModule = async (moduleId) => {
 	const [rows] = await Resource.findByModuleId(moduleId);
 	return rows;
 };
 
+/** Changes the description and link of a resource. 404 when it does not exist. */
 const updateResource = async (id, { description, link }) => {
 	await getResource(id);
 	await Resource.updateResource(description, link, id);
 };
 
+/** Deletes a resource. 404 when it does not exist. */
 const deleteResource = async (id) => {
 	await getResource(id);
 	await Resource.deleteById(id);
