@@ -2,6 +2,7 @@
   "name": "elearn-e2e",
   "version": "0.9.0",
   "private": true,
+  "license": "MIT",
   "description": "End-to-end tests of the three main journeys, run in a real browser against the API and the front-end",
   "scripts": {
     "test": "playwright test",
