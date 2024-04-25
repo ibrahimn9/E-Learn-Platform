@@ -60,7 +60,7 @@ const SideNav = ({ homeRoute, items }) => {
                 className={itemClass(route === active)}
                 aria-current={route !== active ? undefined : route === pathname ? "page" : "true"}
               >
-                <Icon aria-hidden="true" />
+                <Icon aria-hidden="true" className="shrink-0" />
                 {t(name)}
               </Link>
             </li>
