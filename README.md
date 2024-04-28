@@ -1,7 +1,15 @@
-# E-Learn Platform
+# E-Learn
 
-## Overview:
-E-Learn Platform is a web-based application designed to facilitate distance learning and teaching for the Ecole Supérieure en Informatique de Sidi Bel Abbes. It provides a comprehensive set of features for teachers, students, and administrators to manage courses, resources, and assessments.
+The learning platform of ESI Sidi Bel Abbès: teachers publish their courses,
+videos, quizzes and assignments once, students follow every module of their
+group, and administrators run the classes and accounts.
+
+[![CI](https://github.com/ibrahimn9/E-Learn-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/ibrahimn9/E-Learn-Platform/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node 20](https://img.shields.io/badge/node-20-339933.svg?logo=node.js&logoColor=white)](.nvmrc)
+[![MySQL 8](https://img.shields.io/badge/mysql-8.0-4479A1.svg?logo=mysql&logoColor=white)](docker-compose.yml)
+
+![The landing page of E-Learn](docs/images/readme/landing.png)
 
 ## Key Features:
 - Teachers can upload courses, tutorial sheets, practical work sheets, and MOOCs.
