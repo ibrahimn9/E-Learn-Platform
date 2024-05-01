@@ -11,6 +11,18 @@ group, and administrators run the classes and accounts.
 
 ![The landing page of E-Learn](docs/images/readme/landing.png)
 
+## Screenshots
+
+| Teacher dashboard, dark theme                                       | Timed quiz of a student                                       |
+| ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| ![Teacher dashboard](docs/images/readme/teacher-dashboard-dark.png) | ![A quiz in progress](docs/images/guide/student-quiz.png)     |
+| **Chapters and documents of a module, in Arabic**                   | **Search across modules and documents**                       |
+| ![Module page in Arabic](docs/images/readme/student-module-ar.png)  | ![Search results](docs/images/readme/student-search-dark.png) |
+
+More screens, with what each one does, are in the guides for
+[students](docs/guides/student.md), [teachers](docs/guides/teacher.md) and
+[administrators](docs/guides/admin.md).
+
 ## Key Features:
 - Teachers can upload courses, tutorial sheets, practical work sheets, and MOOCs.
 - Students can access and download courses, follow MOOCs, and complete assessments.
