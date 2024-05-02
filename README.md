@@ -23,10 +23,42 @@ More screens, with what each one does, are in the guides for
 [students](docs/guides/student.md), [teachers](docs/guides/teacher.md) and
 [administrators](docs/guides/admin.md).
 
-## Key Features:
-- Teachers can upload courses, tutorial sheets, practical work sheets, and MOOCs.
-- Students can access and download courses, follow MOOCs, and complete assessments.
-- Administrators can enroll students in courses, create cohorts, and manage user roles and permissions.
+## About
+
+E-Learn started in 2024 as a student project at the Ecole Supérieure en
+Informatique of Sidi Bel Abbès, to keep the courses of a class in one place
+instead of scattered across emails and shared drives. Every account belongs to
+one of three roles.
+
+**Administrators**
+
+- Classes and their specialties, cohorts (the groups of a class) and modules.
+- Teacher and student accounts, one by one or imported from a CSV file; each
+  person gets an email to choose a password.
+- A dashboard of the platform and an activity log of every account change.
+
+**Teachers**
+
+- Chapters with lecture, tutorial and lab documents, MOOC videos (converted to
+  MP4 in the background) and external resources.
+- Timed quizzes with single choice, multiple choice, true or false and short
+  answer questions, shuffled per student, with the results of the class.
+- Assignments with a deadline, the work handed in, grades and written feedback,
+  and a gradebook per module exported as CSV.
+- A dashboard of the work handed in, the quiz averages and the next deadlines.
+
+**Students**
+
+- The modules of their group, their documents and videos, with progress kept
+  as they finish them.
+- Quizzes with a countdown and the score at once, and their answers to review
+  after the deadline.
+- Assignments to hand in, then their grade and the teacher's feedback, and the
+  history of everything they did.
+- Notifications of new quizzes, assignments and grades, in the app and by email.
+
+Everyone gets search, a profile with an avatar, a dark theme and the interface
+in English, French or Arabic (right to left).
 
 ## Technologies Used:
 - Frontend: React.js, HTML5, CSS3, JavaScript
