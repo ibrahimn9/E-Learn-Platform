@@ -74,6 +74,47 @@ in English, French or Arabic (right to left).
 | Quality   | Jest and Supertest, Vitest and Testing Library, Playwright, ESLint, Prettier, TypeScript checks on JavaScript   |
 | Delivery  | Docker, nginx, Docker Compose, GitHub Actions                                                                   |
 
+## Architecture
+
+The browser talks to the React app, which calls the REST API under `/api/v1`.
+The API keeps its data in MySQL and its files on disk, and hands slow work
+(video conversion, emails) to a worker through Redis. The
+[architecture document](docs/architecture.md) draws the system, the request
+pipeline, the database and the main flows.
+
+```text
+back-end/
+├── app.js, index.js   Express app and its HTTP server
+├── worker.js          background worker for the Redis jobs
+├── config/            environment, database pool, OpenAPI definition
+├── routes/            URL → middlewares → controller, with the OpenAPI of each route
+├── middlewares/       authentication, roles, CSRF, rate limits, uploads, errors
+├── validators/        express-validator rules of each request
+├── controllers/       read the request, call a service, send the response
+├── services/          business rules, shared by controllers and jobs
+├── models/            the SQL queries, the only code that touches the database
+├── jobs/              video processing and notification email jobs
+├── utils/             errors, tokens, mail, files, CSV, pagination helpers
+├── views/emails/      EJS templates of the emails
+├── db/migrations/     numbered SQL migrations
+├── scripts/           migrate and seed commands
+├── samples/           CSV files to try the imports
+└── tests/             unit and integration tests
+
+front-end/src/
+├── main.jsx, App.jsx  entry point and routes
+├── areas/             the admin, teacher and student areas with their menus
+├── pages/             one component per screen
+├── components/        shared UI: tables, modals, layout, quiz, uploads
+├── forms/             Zod schemas of the forms
+├── queries/           TanStack Query client, keys and hooks
+├── services/          API calls, one module per resource
+├── context/, hooks/   session state and reusable hooks
+├── i18n/              French and Arabic catalogues (English is the key)
+├── constants/, utils/ shared values and formatting helpers
+└── test/              test setup and helpers
+```
+
 ## Getting Started:
 With Docker, one command starts MySQL, MailHog, the API and the web app:
 
