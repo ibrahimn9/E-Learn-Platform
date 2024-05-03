@@ -60,12 +60,19 @@ one of three roles.
 Everyone gets search, a profile with an avatar, a dark theme and the interface
 in English, French or Arabic (right to left).
 
-## Technologies Used:
-- Frontend: React.js, HTML5, CSS3, JavaScript
-- Backend: Node.js, Express
-- Version Control: Git, GitHub
-- Project Management: Trello
-- Design and Modeling: draw.io
+## Tech stack
+
+| Layer     | Technologies                                                                                                    |
+| --------- | --------------------------------------------------------------------------------------------------------------- |
+| Front-end | React 18, Vite 5, React Router 6, Tailwind CSS 3, TanStack Query 5, React Hook Form with Zod, i18next, Chart.js |
+| Back-end  | Node.js 20, Express 4, mysql2, JSON Web Tokens in an httpOnly cookie, bcrypt, express-validator, helmet, pino   |
+| Files     | Multer for uploads, FFmpeg (bundled by `ffmpeg-static`) for video conversion and thumbnails                     |
+| Jobs      | BullMQ on Redis 7 for video processing and notification emails                                                  |
+| Email     | Nodemailer with EJS templates, MailHog in development                                                           |
+| Data      | MySQL 8 with versioned SQL migrations                                                                           |
+| API docs  | OpenAPI 3 from swagger-jsdoc, served by Swagger UI                                                              |
+| Quality   | Jest and Supertest, Vitest and Testing Library, Playwright, ESLint, Prettier, TypeScript checks on JavaScript   |
+| Delivery  | Docker, nginx, Docker Compose, GitHub Actions                                                                   |
 
 ## Getting Started:
 With Docker, one command starts MySQL, MailHog, the API and the web app:
