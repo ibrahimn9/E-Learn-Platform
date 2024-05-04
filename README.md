@@ -150,30 +150,23 @@ The API applies the migrations and seeds demo data on start.
 `REDIS_URL=redis://redis:6379 docker compose --profile queue up` also starts
 Redis and the worker, to convert uploaded videos as production does.
 
-## Getting Started:
-With Docker, one command starts MySQL, MailHog, the API and the web app:
+## Manual setup
+
+With Node 20 and a MySQL 8 server running:
 
 ```bash
-docker compose up    # web app on http://localhost:5173, emails on http://localhost:8025
-```
-
-Without Docker, with Node 20 and a MySQL 8 server:
-
-```bash
-npm ci                                   # every app, from the root
-cp back-end/.env.example back-end/.env   # then set the database and SMTP settings
+git clone https://github.com/ibrahimn9/E-Learn-Platform.git
+cd E-Learn-Platform
+npm ci                                    # installs every app (npm workspaces)
+cp back-end/.env.example back-end/.env    # set DB_*, JWT_SECRET_KEY and EMAIL_*
 cp front-end/.env.example front-end/.env
-npm run db:migrate && npm run db:seed    # schema, then demo accounts
-npm run dev                              # API on :3000 and web app on :5173
+npm run db:migrate                        # creates the database and its tables
+npm run db:seed                           # an admin, a demo teacher and student
+npm run dev                               # API on :3000 and web app on :5173
 ```
 
-Each app has its own readme: [API](back-end/README.md), [web app](front-end/README.md).
-Every environment variable is described in the [configuration reference](docs/configuration.md).
-With the API running, its endpoints are documented at <http://localhost:3000/api/docs>.
-How the parts fit together is drawn in the [architecture document](docs/architecture.md).
-
-To run it in production, see the [deployment guide](docs/deployment.md).
-Changes between versions are listed in the [changelog](CHANGELOG.md).
+Open <http://localhost:5173>. Without `SEED_*_PASSWORD` in `back-end/.env`,
+the seed prints the generated passwords once.
 
 ## License:
 This project is licensed under the [MIT License](LICENSE).
