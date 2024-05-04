@@ -124,6 +124,32 @@ front-end/src/
 - **Redis 7** only for the background jobs (required in production).
 - FFmpeg needs no install: `ffmpeg-static` ships the binary.
 
+## Quick start with Docker
+
+```bash
+git clone https://github.com/ibrahimn9/E-Learn-Platform.git
+cd E-Learn-Platform
+docker compose up
+```
+
+The API applies the migrations and seeds demo data on start.
+
+| Service  | URL                              |
+| -------- | -------------------------------- |
+| Web app  | <http://localhost:5173>          |
+| API      | <http://localhost:3000/api/v1>   |
+| API docs | <http://localhost:3000/api/docs> |
+| MailHog  | <http://localhost:8025>          |
+
+| Role    | Email                  | Password       |
+| ------- | ---------------------- | -------------- |
+| Admin   | `admin@elearn.local`   | `Admin12345`   |
+| Teacher | `teacher@elearn.local` | `Teacher12345` |
+| Student | `student@elearn.local` | `Student12345` |
+
+`REDIS_URL=redis://redis:6379 docker compose --profile queue up` also starts
+Redis and the worker, to convert uploaded videos as production does.
+
 ## Getting Started:
 With Docker, one command starts MySQL, MailHog, the API and the web app:
 
