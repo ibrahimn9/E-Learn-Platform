@@ -115,6 +115,15 @@ front-end/src/
 └── test/              test setup and helpers
 ```
 
+## Prerequisites
+
+- **Node.js 20** and npm 10 (`nvm use` reads [`.nvmrc`](.nvmrc)).
+- **MySQL 8**, or Docker to run it for you.
+- **An SMTP server** for invitations and password resets: MailHog from the
+  compose file in development, any SMTP account in production.
+- **Redis 7** only for the background jobs (required in production).
+- FFmpeg needs no install: `ffmpeg-static` ships the binary.
+
 ## Getting Started:
 With Docker, one command starts MySQL, MailHog, the API and the web app:
 
