@@ -168,5 +168,21 @@ npm run dev                               # API on :3000 and web app on :5173
 Open <http://localhost:5173>. Without `SEED_*_PASSWORD` in `back-end/.env`,
 the seed prints the generated passwords once.
 
+## Configuration
+
+Each app reads a `.env` file; the examples list every variable. The ones to
+set first:
+
+| Variable                        | Description                                             |
+| ------------------------------- | ------------------------------------------------------- |
+| `DB_HOST`, `DB_USER`, `DB_NAME` | The MySQL server, user and database                     |
+| `JWT_SECRET_KEY`                | A long random string that signs the sessions            |
+| `EMAIL_HOST`                    | SMTP server for invitations and resets                  |
+| `REDIS_URL`                     | Redis for the job queue, in production                  |
+| `VITE_API_URL` (front-end)      | Base URL of the API, `http://localhost:3000` by default |
+
+The [configuration reference](docs/configuration.md) describes every variable
+of both apps and of the production stack, with its default.
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
