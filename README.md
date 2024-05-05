@@ -184,5 +184,27 @@ set first:
 The [configuration reference](docs/configuration.md) describes every variable
 of both apps and of the production stack, with its default.
 
+## Available scripts
+
+From the repository root:
+
+| Command                  | What it does                                               |
+| ------------------------ | ---------------------------------------------------------- |
+| `npm run dev`            | API and web app together, reloading on change              |
+| `npm run db:migrate`     | Applies the pending migrations                             |
+| `npm run db:seed`        | Creates the first admin and the demo accounts              |
+| `npm test`               | Every unit and integration test                            |
+| `npm run test:coverage`  | The tests with coverage reports                            |
+| `npm run test:e2e`       | The Playwright journeys                                    |
+| `npm run lint`           | ESLint on both apps                                        |
+| `npm run typecheck`      | TypeScript checks of the JavaScript of both apps           |
+| `npm run build`          | Production build of the web app                            |
+| `npm run check`          | Lint, format, types, tests and build: what CI runs         |
+| `npm run release -- <v>` | Sets every package version and dates the changelog section |
+
+In `back-end/`: `npm start`, `npm run worker`, `npm run db:status`,
+`npm run test:unit` and `npm run test:integration`. In `front-end/`:
+`npm run preview`, `npm run test:watch` and `npm run format`.
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
