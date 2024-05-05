@@ -206,5 +206,21 @@ In `back-end/`: `npm start`, `npm run worker`, `npm run db:status`,
 `npm run test:unit` and `npm run test:integration`. In `front-end/`:
 `npm run preview`, `npm run test:watch` and `npm run format`.
 
+## API
+
+The API lives under `/api/v1` and is described in OpenAPI 3: browse it at
+<http://localhost:3000/api/docs>, or fetch the JSON at `/api/docs.json`.
+
+- **Sessions**: `POST /api/v1/auth/sign-in` sets an httpOnly cookie that every
+  later request sends; `POST /api/v1/auth/sign-out` clears it.
+- **CSRF**: requests that change data carry `X-Requested-With`, and are
+  refused from origins that are not allowed.
+- **Errors** share one shape, with `status` set to `failed` for a client error
+  and `error` for a server error:
+
+```json
+{ "status": "failed", "message": "An account with this email already exists" }
+```
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
