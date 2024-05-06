@@ -233,5 +233,20 @@ The schema changes only through numbered files in
 `020_course_announcements.sql`), run `npm run db:migrate`, and check what is
 applied with `npm run db:status`. A migration that has run is never edited.
 
+## Testing
+
+```bash
+npm test                         # unit and integration tests of both apps
+npm run test:unit -w back-end    # API logic, no database
+npm run test:integration -w back-end   # API against a real MySQL (TEST_DB_NAME)
+npm test -w front-end            # components and pages with Vitest
+npm run test:e2e                 # browser journeys of the three roles
+```
+
+The integration tests drop and recreate `elearn_test` on each run. The
+[end-to-end readme](e2e/README.md) explains the Playwright setup. CI runs all
+of them, plus the secret scan and a smoke test of the production images, on
+every push to `master` and every pull request.
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
