@@ -248,5 +248,19 @@ The integration tests drop and recreate `elearn_test` on each run. The
 of them, plus the secret scan and a smoke test of the production images, on
 every push to `master` and every pull request.
 
+## Deployment
+
+`docker-compose.prod.yml` runs nginx serving the build and forwarding the API,
+the API, the worker, a one-shot migration, MySQL and Redis, with the uploads on
+a persistent volume. Put a TLS proxy in front of it, fill `.env.production`
+from its example and run:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d
+```
+
+The [deployment guide](docs/deployment.md) covers the first install, HTTPS,
+updates, backups and running without Docker.
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
