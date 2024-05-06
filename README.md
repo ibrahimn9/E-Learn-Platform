@@ -222,5 +222,16 @@ The API lives under `/api/v1` and is described in OpenAPI 3: browse it at
 { "status": "failed", "message": "An account with this email already exists" }
 ```
 
+## Database
+
+MySQL 8, with users, classes, cohorts and modules on one side and the content
+and the work of students on the other. The
+[entity relationship diagrams](docs/architecture.md#database) show every table.
+
+The schema changes only through numbered files in
+[`back-end/db/migrations/`](back-end/db/migrations): add the next one (such as
+`020_course_announcements.sql`), run `npm run db:migrate`, and check what is
+applied with `npm run db:status`. A migration that has run is never edited.
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
