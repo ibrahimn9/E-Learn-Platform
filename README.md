@@ -267,5 +267,12 @@ updates, backups and running without Docker.
 Please report vulnerabilities privately as explained in
 [SECURITY.md](SECURITY.md), not in a public issue.
 
+## Roadmap
+
+- Discussion forums per module.
+- Course announcements from teachers.
+
+Changes between versions are listed in the [changelog](CHANGELOG.md).
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
