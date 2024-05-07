@@ -262,5 +262,10 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up -d
 The [deployment guide](docs/deployment.md) covers the first install, HTTPS,
 updates, backups and running without Docker.
 
+## Security
+
+Please report vulnerabilities privately as explained in
+[SECURITY.md](SECURITY.md), not in a public issue.
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
