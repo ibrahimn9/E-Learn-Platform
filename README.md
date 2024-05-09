@@ -291,5 +291,6 @@ a translation.
 
 Built at the Ecole Supérieure en Informatique of Sidi Bel Abbès.
 
-## License:
-This project is licensed under the [MIT License](LICENSE).
+## License
+
+E-Learn is released under the [MIT License](LICENSE).
