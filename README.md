@@ -274,5 +274,14 @@ Please report vulnerabilities privately as explained in
 
 Changes between versions are listed in the [changelog](CHANGELOG.md).
 
+## Contributing
+
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the
+setup, where things are, the checks a pull request must pass and the
+[commit message rules](CONTRIBUTING.md#commit-messages). Everyone taking part
+follows the [code of conduct](CODE_OF_CONDUCT.md). The
+[developer guide](docs/Guide.md) walks through adding an endpoint, a screen or
+a translation.
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
