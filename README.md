@@ -283,5 +283,13 @@ follows the [code of conduct](CODE_OF_CONDUCT.md). The
 [developer guide](docs/Guide.md) walks through adding an endpoint, a screen or
 a translation.
 
+## Authors
+
+- Ibrahim Hamdani ([@ibrahimn9](https://github.com/ibrahimn9))
+- Lokman Zeddoun ([@lokmanzeddoun](https://github.com/lokmanzeddoun))
+- Ayoub Kadri ([@kadri-ayoub-2022](https://github.com/kadri-ayoub-2022))
+
+Built at the Ecole Supérieure en Informatique of Sidi Bel Abbès.
+
 ## License:
 This project is licensed under the [MIT License](LICENSE).
