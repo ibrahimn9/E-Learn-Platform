@@ -73,6 +73,8 @@ maintainable, tested and deployable application.
 - A user manual, guides for students, teachers and administrators with
   screenshots, a developer guide and an index of the documentation in
   [docs/](docs/README.md).
+- A readme that presents the platform with screenshots, its stack and
+  layout, and how to run, configure, test and deploy it.
 - An [architecture document](docs/architecture.md): system and database
   diagrams, the session and email-link flows and the permissions of each role.
 - An OpenAPI 3 reference of every endpoint, built from the route comments
