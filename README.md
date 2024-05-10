@@ -23,6 +23,26 @@ More screens, with what each one does, are in the guides for
 [students](docs/guides/student.md), [teachers](docs/guides/teacher.md) and
 [administrators](docs/guides/admin.md).
 
+## Contents
+
+- [About](#about)
+- [Tech stack](#tech-stack)
+- [Architecture](#architecture)
+- [Prerequisites](#prerequisites)
+- [Quick start with Docker](#quick-start-with-docker)
+- [Manual setup](#manual-setup)
+- [Configuration](#configuration)
+- [Available scripts](#available-scripts)
+- [API](#api)
+- [Database](#database)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Security](#security)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [Authors](#authors)
+- [License](#license)
+
 ## About
 
 E-Learn started in 2024 as a student project at the Ecole Supérieure en
