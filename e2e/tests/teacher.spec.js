@@ -39,7 +39,7 @@ test("teacher fills a module with a chapter, a quiz and an assignment", async ({
     let dialog = page.getByRole("dialog");
     await dialog.getByLabel("Name").fill(names.quiz);
     await dialog.getByLabel("Duration (minutes)").fill("15");
-    await dialog.getByLabel("Deadline").fill(nextMonth());
+    await dialog.getByLabel("Deadline", { exact: true }).fill(nextMonth());
     await dialog.getByRole("button", { name: "Add quiz" }).click();
     await expect(dialog).toBeHidden();
 
