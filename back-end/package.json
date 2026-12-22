@@ -42,7 +42,7 @@
     "morgan": "1.10.0",
     "multer": "1.4.5-lts.1",
     "mysql2": "3.6.5",
-    "nodemailer": "6.9.8"
+    "nodemailer": "10.6.8"
   },
   "devDependencies": {
     "nodemon": "3.0.2"
